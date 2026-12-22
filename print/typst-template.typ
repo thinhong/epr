@@ -1,9 +1,9 @@
 // Layout of the EPR PDFs (A4). Used by _quarto-pdf-vi.yml, for one chapter and for the whole set.
 //
-// White pages, no boxes and no colour fields: the order comes from type, white space and a few thin
-// lines. Source Serif 4 for reading, STIX Two Math for formulas, Inter for the small text (running
+// White pages: the order comes from type, white space and a few thin lines. Only the parts to remember
+// (callouts and the closing key points) stand in a pale blue box. Source Serif 4 for reading, STIX Two Math for formulas, Inter for the small text (running
 // head, captions, tables, labels), JetBrains Mono for code. Oxford blue for titles, cobalt only for
-// links and small marks. Section numbers and the labels of steps and callouts hang in the left margin.
+// links and small marks. Section numbers and the labels of steps hang in the left margin.
 // Colours are the web tokens in assets/tokens.css.
 
 #let epr-ink = rgb("#14263b")
@@ -12,6 +12,7 @@
 #let epr-blue = rgb("#002147")
 #let epr-cobalt = rgb("#1B4DC7")
 #let epr-line = rgb("#cfe0f2")
+#let epr-surface = rgb("#f1f6fd")
 
 #let epr-margin = 32mm // left and right
 #let epr-foot = 28mm   // bottom
@@ -48,17 +49,25 @@
 // i18n/lang.lua wraps callouts, algorithm steps (.algo-step), the closing "Key points" section and
 // code in the four functions below.
 #let epr-label(body) = epr-margin-label(dy: 0.24em, text(font: epr-sans, size: 7.8pt, weight: 600, fill: epr-cobalt, body))
-#let epr-callout(title: none, body) = context block(width: 100%, above: 20pt, below: 20pt, breakable: epr-tall(body), {
-  if title != none { epr-label(title) }
-  body
-})
+// The pale blue box reaches a little into the margins, so the text in it keeps the edge of the text
+// around it.
+#let epr-box(above: 22pt, below: 22pt, body) = context block(
+  width: 100%,
+  fill: epr-surface,
+  radius: 3pt,
+  inset: (y: 13pt),
+  outset: (x: 12pt),
+  above: above,
+  below: below,
+  breakable: epr-tall(body),
+  body,
+)
+#let epr-callout(body) = epr-box(body)
 #let epr-step(label, body) = context block(width: 100%, above: 15pt, below: 15pt, breakable: epr-tall(body), {
-  epr-label(label)
+  if label != none { epr-label(label) }
   body
 })
-#let epr-summary(title, label: none, body) = context block(width: 100%, above: 34pt, below: 30pt, breakable: epr-tall(body), {
-  epr-rule(paint: epr-blue, thickness: 0.8pt)
-  v(15pt, weak: true)
+#let epr-summary(title, label: none, body) = epr-box(above: 34pt, below: 34pt, {
   [#heading(level: 2, numbering: none, title)#label]
   body
 })

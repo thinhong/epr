@@ -69,8 +69,8 @@ chapters in that order, and one reference list. The home page has a button for i
 
 ## PDF layout
 
-`print/typst-template.typ` lays out the PDFs. The pages are white and plain: no boxes and no colour
-fields, only type, white space and a few thin lines.
+`print/typst-template.typ` lays out the PDFs. The pages are white and plain: type, white space and
+a few thin lines. Only callouts and the closing key points stand in a pale blue box.
 
 - Opener with the chapter number, the title and the authors. The book title is not printed. Pages
   the book does not number, such as the part page `epithreshold.qmd`, get no chapter label and no
@@ -80,15 +80,15 @@ fields, only type, white space and a few thin lines.
 - Source Serif 4 for the text, STIX Two Math for formulas, Inter for the small text around them
   (running head, captions, tables, labels) and JetBrains Mono for code. The web pages keep their
   Inter body.
-- Section numbers and the labels of steps ("Bước 1") and callouts ("Ý chính") hang in the left
-  margin. Sections, figures and tables are numbered like the web book (1.1, Hình 1.1).
+- Section numbers and the labels of steps ("Bước 1") hang in the left margin. Sections, figures and tables are numbered like the web book (1.1, Hình 1.1).
 - A figure or table with a caption stays where it is in the `.qmd` file, right after the text before
   it. When the page has no room left for it, the text goes on and the figure opens the next page. No
   `placement` setting is needed in the `.qmd` files. A table taller than 180 mm stays in the text and
   continues on the next page.
 - Code stands between two thin lines, coloured by `print/harbor.tmTheme`. It continues on the next
   page at a blank line (a part taller than 70 mm may break inside).
-- The closing key points (the heading id must contain `key-points`) start with a dark line.
+- A pale blue box marks what to remember: callouts (their title, such as "Ý chính", is shown on the
+  web only) and the closing key points (the heading id must contain `key-points`).
 - A paragraph that introduces a formula, or that ends with a colon before a list, steps or code, is
   not left alone at the foot of a page. A line does not break between a number and the word before or
   after it ("tuần 25", "8 ca").

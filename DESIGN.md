@@ -94,7 +94,7 @@ hard-code a hex in a chapter script except pure white highlights (`#ffffff`).
 ## 3. Typography
 
 - **Body:** Inter (Google), weights 400/500/600/700.
-- **Headings:** Source Serif 4 (Google), weights 600/700, in Oxford blue. This is the one place the book reads as "serif". The printed PDFs are the exception: their body text is Source Serif 4 too, formulas are in STIX Two Math, and Inter is kept for small text. Their pages are white and plain, with no boxes and no colour fields (see "PDF layout" in `i18n/README.md`).
+- **Headings:** Source Serif 4 (Google), weights 600/700, in Oxford blue. This is the one place the book reads as "serif". The printed PDFs are the exception: their body text is Source Serif 4 too, formulas are in STIX Two Math, and Inter is kept for small text. Their pages are white and plain, and only callouts and the closing key points stand in a pale blue box (see "PDF layout" in `i18n/README.md`).
 - **Monospace:** JetBrains Mono, for code blocks, inline code and figure formulas.
 - **Base:** root 15px, line-height 1.62.
 - **In SVG figures:** figure text stays sans (Inter), even though page headings are serif. Keep a clear hierarchy in the 760-wide viewBox: panel titles about 16px in `heading`, axis and tick numbers about 13 to 14px in `muted`, threshold labels about 14px in the role's **ink** tone. Nothing the learner must read should be smaller than 12px. Use `font-variant-numeric: tabular-nums` for changing numbers.

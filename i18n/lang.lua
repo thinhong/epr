@@ -224,7 +224,7 @@ local function step(el, raw)
       title.content = inlines
     end
   end
-  raw(label and "#epr-step[" .. label .. "][" or "#epr-callout[")
+  raw(label and "#epr-step[" .. label .. "][" or "#epr-step(none)[")
 end
 
 -- Print: algorithm steps (.algo-step) get their label in the margin. A figure or table with a
@@ -317,18 +317,12 @@ local function link(el)
   return el
 end
 
--- Print: a callout becomes a plain box (epr-callout in print/typst-template.typ). Quarto's own
+-- Print: a callout becomes a pale blue box without its title (epr-callout in
+-- print/typst-template.typ). Quarto's own
 -- Typst callout imports the Font Awesome package, which Quarto 1.8 downloads at every new build.
 local function callout(el)
   if not keep or not quarto.doc.is_format("typst") then return nil end
-  local out = {}
-  if el.title and pandoc.utils.stringify(el.title) ~= "" then
-    out[1] = pandoc.RawBlock("typst", "#epr-callout(title: [")
-    out[2] = pandoc.Plain(quarto.utils.as_inlines(el.title))
-    out[3] = pandoc.RawBlock("typst", "])[")
-  else
-    out[1] = pandoc.RawBlock("typst", "#epr-callout[")
-  end
+  local out = { pandoc.RawBlock("typst", "#epr-callout[") }
   for _, b in ipairs(quarto.utils.as_blocks(el.content)) do out[#out + 1] = b end
   out[#out + 1] = pandoc.RawBlock("typst", "]")
   return out

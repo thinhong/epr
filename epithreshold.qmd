@@ -1,17 +1,230 @@
 ---
 title: "Epidemic threshold"
+title-vi: "Ngưỡng dịch"
+author: Thinh Ong
 format: html
 ---
 
-In applied surveillance, epidemic threshold is a statistical or operational cut-off separating "expected/endemic" from "excess/epidemic" counts.
+::: {.lang-en}
+An epidemic is an increase in the number of cases above the level considered normal in a population, in an area [@centersfordiseasecontrolandprevention2012]. Vietnam's Law on Disease Prevention (Law No. 114/2025/QH15, in force from 1 July 2026) defines an epidemic as the occurrence of a communicable disease with more cases than normally expected in a given period, in a given area [@vn_luat_phongbenh2025].
 
-there are two types of thresholds used to initiate response: an alert threshold and an epidemic threshold [@who2019]
+An epidemic threshold is a specific number that marks when cases (or another surveillance indicator) exceed the normal level. It is the basis for deciding whether to intervene.
+:::
 
--   Alert threshold: a lower cut-off whose, whose crossing triggers heightened vigilance, investigation and preparedness (but not yet full response). such as when there is one suspected case (as for an epidemic-prone disease or for a disease targeted for elimination or eradication) or when there is an unexplained increase for any disease or unusual pattern seen over a period of time in weekly or monthly summary reporting.
--   epidemic threshold: a higher cut-off whose crossing confirms epidemic activity and triggers control/response measures. For rare diseases or diseases targeted for eradication, detection of a single case suggests an epidemic. In such situations, one case is unusual and is a serious event. In other situations, a number of cases will trigger a response.
+::: {.lang-vi}
+Dịch là sự gia tăng số ca bệnh vượt quá mức được coi là bình thường trong một quần thể, tại một khu vực [@centersfordiseasecontrolandprevention2012]. Luật Phòng bệnh (luật số 114/2025/QH15 có hiệu lực từ ngày 1/7/2026) định nghĩa dịch bệnh là "sự xuất hiện bệnh truyền nhiễm với số người mắc bệnh vượt quá số người mắc bệnh dự tính bình thường trong một khoảng thời gian xác định ở một khu vực nhất định" [@vn_luat_phongbenh2025].
 
-FOr example, alert threshold is 2nd quartile/Median of confirmed malaria cases for the past five years, epidemic threshold for malaria in some countries is 3rd Quartile of confirmed malaria cases [@who2019].
+Ngưỡng dịch là con số cụ thể xác định khi nào số ca bệnh (hoặc một chỉ số giám sát khác) vượt quá mức bình thường, làm căn cứ để ra quyết định can thiệp.
+:::
 
-These threshold measure how deviation the current situation compared to a Endemic / baseline level: the expected, normal background frequency of a disease in a place/season [@centersfordiseasecontrolandprevention2012].
+## [The normal expected level]{.lang-en}[Mức dự tính bình thường]{.lang-vi} {#sec-thr-expected}
 
-This was first mentioned by Serfling "at a distance of 1.64 standard deviations above the trend line, a level which experience has shown to be useful for distinguishing epidemic increase from random variation." [@serfling1963]. Observations above it indicate epidemic/excess activity. The Serfling approach remains the basis of CDC's influenza epidemic threshold and excess-mortality estimation.
+::: {.lang-en}
+By this definition, an epidemic threshold is calculated from the normal expected level, also called the baseline or endemic level: the number of cases usually present in a community [@centersfordiseasecontrolandprevention2012]. For a seasonal disease, the normal level can be understood in two ways:
+
+1. **The usual level at the same time in past years.** The rise in cases that comes with every season counts as normal. [RKI](rki.qmd), the [Bayesian method](bayes.qmd), [Farrington](farrington.qmd) and the endemic channel [@bortman1999] use this meaning: cases in a week or a month are compared with the same period in past years.
+2. **The level without an epidemic.** The normal level is the number of cases expected if there were no epidemic. The [Serfling method](serfling.qmd) estimates it from the weeks outside epidemics [@serfling1963], and [MEM](mem.qmd) (the Moving Epidemic Method) from the weeks before each epidemic [@vega2013].
+
+[CUSUM](cusum.qmd) can use either meaning, depending on how the expected count $m$ is calculated.
+
+Choose the meaning that fits the purpose of surveillance. The first suits detecting more cases than in other years. The second suits finding when the epidemic season starts and ends. In influenza surveillance, WHO sets a separate threshold for each of these two purposes [@who2013gess].
+:::
+
+::: {.lang-vi}
+Dựa trên định nghĩa này, ngưỡng dịch được tính từ mức dự tính bình thường, còn gọi là mức nền (baseline) hay mức lưu hành (endemic level), tức là số lượng ca bệnh thường có trong cộng đồng [@centersfordiseasecontrolandprevention2012]. Với bệnh có tính mùa, mức bình thường có hai cách hiểu:
+
+1. **Mức thường gặp vào cùng thời điểm các năm trước.** Đợt tăng ca bệnh theo mùa hằng năm được coi là bình thường. [RKI](rki.qmd), [phương pháp Bayes](bayes.qmd), [Farrington](farrington.qmd) và kênh lưu hành (endemic channel) [@bortman1999] dùng cách hiểu này: số ca trong tuần hoặc trong tháng được so với cùng kỳ các năm trước.
+2. **Mức khi không có dịch.** Mức bình thường là số ca dự kiến nếu không có dịch. [Phương pháp Serfling](serfling.qmd) ước lượng mức này từ các tuần ngoài đợt dịch [@serfling1963], còn [MEM](mem.qmd) (Moving Epidemic Method) ước lượng từ các tuần trước mỗi đợt dịch [@vega2013].
+
+Riêng [CUSUM](cusum.qmd) dùng được theo cả hai cách, tùy cách tính số ca kỳ vọng $m$.
+
+Cần chọn cách hiểu theo mục đích giám sát. Cách thứ nhất phù hợp để phát hiện số ca cao hơn mọi năm. Cách thứ hai phù hợp để xác định khi nào mùa dịch bắt đầu và kết thúc. Trong giám sát cúm, WHO đặt một ngưỡng riêng cho mỗi mục đích này [@who2013gess].
+:::
+
+## [Kinds of threshold]{.lang-en}[Các loại ngưỡng]{.lang-vi} {#sec-thr-kinds}
+
+::: {.lang-en}
+Besides the epidemic threshold, surveillance also uses alert, intensity and post-epidemic thresholds. Each one is used to answer a different question (@tbl-thr-kinds).
+:::
+
+::: {.lang-vi}
+Ngoài ngưỡng dịch, trong giám sát còn có ngưỡng cảnh báo, ngưỡng cường độ và ngưỡng sau dịch. Mỗi loại dùng để trả lời một câu hỏi khác nhau (Bảng [-@tbl-thr-kinds]).
+:::
+
+| [Threshold]{.lang-en}[Ngưỡng]{.lang-vi} | [Question]{.lang-en}[Câu hỏi]{.lang-vi} | [Use]{.lang-en}[Cách dùng]{.lang-vi} |
+|:-----------------------------|:-------------------------------|:-----------------------------|
+| [Alert threshold]{.lang-en}[Ngưỡng cảnh báo (alert threshold)]{.lang-vi} [@who2019] | [Are cases far enough above the normal expected level to need investigation?]{.lang-en}[Số ca có cao hơn mức dự tính bình thường đến mức cần điều tra không?]{.lang-vi} | [When cases cross the threshold, investigate further.]{.lang-en}[Khi số ca vượt ngưỡng, điều tra thêm.]{.lang-vi} |
+| [Epidemic threshold, also called action threshold]{.lang-en}[Ngưỡng dịch (epidemic threshold), còn gọi là ngưỡng hành động (action threshold)]{.lang-vi} [@who2019; @vega2013] | [Are cases far enough above the normal expected level to count as an epidemic?]{.lang-en}[Số ca có cao hơn mức dự tính bình thường đến mức phải coi là dịch không?]{.lang-vi} | [When cases cross the threshold, intervene.]{.lang-en}[Khi số ca vượt ngưỡng, triển khai can thiệp.]{.lang-vi} |
+| [Intensity thresholds]{.lang-en}[Ngưỡng cường độ (intensity thresholds)]{.lang-vi} [@vega2015] | [Compared with past epidemics, how large is this one?]{.lang-en}[So với các đợt dịch trước, đợt dịch này lớn đến mức nào?]{.lang-vi} | [During an epidemic, grade each week as low, medium, high or very high.]{.lang-en}[Trong đợt dịch, xếp từng tuần vào mức thấp, trung bình, cao hoặc rất cao.]{.lang-vi} |
+| [Post-epidemic threshold]{.lang-en}[Ngưỡng sau dịch (post-epidemic threshold)]{.lang-vi} [@vega2013; @lozano_mem] | [Have cases fallen to the level of the weeks after past epidemics?]{.lang-en}[Số ca đã giảm về mức của các tuần sau dịch trong những mùa trước chưa?]{.lang-vi} | [When cases fall below the threshold, the epidemic is considered over.]{.lang-en}[Khi số ca xuống dưới ngưỡng, đợt dịch được coi là đã kết thúc.]{.lang-vi} |
+
+: [Kinds of threshold, in the order they are used in an epidemic.]{.lang-en}[Các loại ngưỡng, xếp theo diễn biến của một đợt dịch.]{.lang-vi} {#tbl-thr-kinds}
+
+::: {.lang-en}
+The alert threshold is set below the epidemic threshold, to leave time to investigate before an intervention is needed. In return, there are more false alarms: cases cross the threshold although there is no epidemic. When cases cross the epidemic threshold, the intervention can be vaccination, a community awareness campaign or better infection control in health facilities [@who2019]. For a disease targeted for elimination or eradication, such as polio, a single suspected case is enough for an alert [@who2019].
+
+Names vary between documents. The names alert threshold and epidemic threshold used here follow WHO's guidelines for Integrated Disease Surveillance and Response (IDSR) [@who2019]. In WHO's standards for influenza surveillance, the threshold for the start and end of the season is called the seasonal threshold, and the alert threshold is the level above which cases are higher than in most years at the same time of year [@who2013gess].
+:::
+
+::: {.lang-vi}
+Ngưỡng cảnh báo được đặt thấp hơn ngưỡng dịch để có thời gian điều tra trước khi phải can thiệp. Đổi lại, sẽ có nhiều báo động giả (false alarm) hơn, tức là số ca vượt ngưỡng nhưng không có dịch. Khi số ca vượt ngưỡng dịch, biện pháp can thiệp có thể là tiêm chủng, truyền thông cho cộng đồng hoặc tăng cường kiểm soát nhiễm khuẩn ở cơ sở y tế [@who2019]. Với bệnh đang hướng tới loại trừ hoặc thanh toán, ví dụ bại liệt, chỉ một ca nghi ngờ cũng đủ để cảnh báo [@who2019].
+
+Tên gọi các ngưỡng có thể khác nhau tùy tài liệu. Ở đây, hai tên ngưỡng cảnh báo và ngưỡng dịch được dùng theo hướng dẫn giám sát và đáp ứng bệnh tích hợp (Integrated Disease Surveillance and Response, IDSR) của WHO [@who2019]. Trong hướng dẫn giám sát cúm của WHO, ngưỡng xác định lúc mùa dịch bắt đầu và kết thúc được gọi là seasonal threshold, còn alert threshold là mức mà khi vượt qua, số ca cao hơn phần lớn các năm vào cùng thời điểm [@who2013gess].
+:::
+
+## [How alert and epidemic thresholds are calculated]{.lang-en}[Cách tính ngưỡng cảnh báo và ngưỡng dịch]{.lang-vi} {#sec-thr-build}
+
+::: {.lang-en}
+::: {.callout-note title="Core idea"}
+Most alert and epidemic thresholds have the same form: **threshold = normal level + safety margin for random variation**. The methods differ in how they estimate these two parts.
+:::
+
+The safety margin is needed because cases always vary around the normal level. If the normal level itself were the threshold, nearly half of all normal weeks would cross it.
+
+The safety margin is usually a number of standard deviations. For example, with a mean of 100 cases a week, a standard deviation of 15 and a margin of 2 standard deviations, the threshold is 100 + 2 × 15 = 130 cases a week. @tbl-thr-rules gives the normal level and the safety margin in some common rules.
+:::
+
+::: {.lang-vi}
+::: {.callout-note title="Ý chính"}
+Hầu hết ngưỡng cảnh báo và ngưỡng dịch có cùng một dạng: **ngưỡng = mức bình thường + biên an toàn cho dao động ngẫu nhiên**. Các phương pháp khác nhau ở cách ước lượng hai thành phần này.
+:::
+
+Cần có biên an toàn vì số ca luôn dao động quanh mức bình thường. Nếu lấy chính mức bình thường làm ngưỡng, gần một nửa số tuần bình thường cũng sẽ vượt ngưỡng.
+
+Biên an toàn thường được tính bằng số lần độ lệch chuẩn. Ví dụ, nếu trung bình là 100 ca mỗi tuần, độ lệch chuẩn là 15 ca và biên an toàn là 2 lần độ lệch chuẩn thì ngưỡng là 100 + 2 × 15 = 130 ca mỗi tuần. Bảng [-@tbl-thr-rules] liệt kê mức bình thường và biên an toàn trong một số quy tắc thường gặp.
+:::
+
+| [Rule]{.lang-en}[Quy tắc]{.lang-vi} | [Normal level]{.lang-en}[Mức bình thường]{.lang-vi} | [Safety margin]{.lang-en}[Biên an toàn]{.lang-vi} |
+|:----------------------|:------------------------------|:--------------------|
+| Serfling [-@serfling1963] | [Regression with trend and seasonal terms, fitted to the weeks outside epidemics]{.lang-en}[Hồi quy có xu hướng và thành phần theo mùa, ước lượng trên các tuần ngoài đợt dịch]{.lang-vi} | [1.64 standard deviations]{.lang-en}[1,64 độ lệch chuẩn]{.lang-vi} |
+| [CDC, pneumonia and influenza deaths]{.lang-en}[CDC, tử vong do viêm phổi và cúm]{.lang-vi} [@brammer2013] | [Seasonal regression on the previous five years]{.lang-en}[Hồi quy theo mùa trên số liệu 5 năm trước]{.lang-vi} | [1.645 standard deviations]{.lang-en}[1,645 độ lệch chuẩn]{.lang-vi} |
+| [CDC, influenza-like illness (ILI)]{.lang-en}[CDC, hội chứng cúm (influenza-like illness, ILI)]{.lang-vi} [@brammer2013] | [Mean of the non-influenza weeks in the previous three seasons]{.lang-en}[Trung bình các tuần không có cúm của 3 mùa trước]{.lang-vi} | [2 standard deviations]{.lang-en}[2 độ lệch chuẩn]{.lang-vi} |
+| [WHO, average curve for influenza]{.lang-en}[WHO, đường cong trung bình cho cúm]{.lang-vi} [@who2013gess] | [Weekly mean of past seasons, aligned on the median week of their peaks]{.lang-en}[Trung bình theo tuần của các mùa trước, sau khi căn theo tuần trung vị của đỉnh dịch]{.lang-vi} | [1.645 standard deviations (alert threshold)]{.lang-en}[1,645 độ lệch chuẩn (alert threshold)]{.lang-vi} |
+| [Endemic channel]{.lang-en}[Kênh lưu hành]{.lang-vi} [@bortman1999] | [Median of the same week or month in past years]{.lang-en}[Trung vị của cùng tuần hoặc cùng tháng các năm trước]{.lang-vi} | [Up to the third quartile; above it is the epidemic zone]{.lang-en}[Đến tứ phân vị thứ ba; trên mức này là vùng dịch]{.lang-vi} |
+| [Malaria, Cullen method]{.lang-en}[Sốt rét, phương pháp Cullen]{.lang-vi} [@cullen1984] | [Monthly mean of years with normal transmission]{.lang-en}[Trung bình theo tháng của các năm lan truyền bình thường]{.lang-vi} | [2 standard deviations]{.lang-en}[2 độ lệch chuẩn]{.lang-vi} |
+
+: [The normal level and the safety margin in some common rules.]{.lang-en}[Mức bình thường và biên an toàn trong một số quy tắc thường gặp.]{.lang-vi} {#tbl-thr-rules}
+
+## [Intensity thresholds]{.lang-en}[Ngưỡng cường độ]{.lang-vi} {#sec-thr-intensity}
+
+::: {.lang-en}
+The epidemic threshold only shows whether there is an epidemic, because a small season and a large one cross the same threshold. To know how large an epidemic is, compare it with past epidemics. Intensity thresholds are used for this purpose, so they are calculated from the weeks with the most cases in past epidemics [@vega2015].
+
+All three systems in @tbl-thr-levels use three thresholds to divide intensity into four levels, but the names of the levels differ. In the European definitions, "medium" is the usual level, "high" is higher than usual and "very high" is exceptionally high [@vega2015]. CDC sets its three thresholds so that the chance of exceeding them in an influenza season is 50%, 10% and 2% [@cdc_severity]. In other words, about one season in ten reaches the high level or above.
+:::
+
+::: {.lang-vi}
+Ngưỡng dịch chỉ cho biết có dịch hay không, vì mùa dịch nhỏ và mùa dịch lớn đều vượt cùng một ngưỡng. Muốn biết đợt dịch lớn đến mức nào, cần so với các đợt dịch trước. Ngưỡng cường độ dùng cho mục đích này, nên được tính từ các tuần có số ca cao nhất trong các đợt dịch trước [@vega2015].
+
+Cả ba hệ thống trong Bảng [-@tbl-thr-levels] đều dùng ba ngưỡng để chia cường độ thành bốn mức, nhưng tên gọi các mức không giống nhau. Theo định nghĩa ở châu Âu, mức "trung bình" là mức thường gặp, mức "cao" là cao hơn thường lệ và mức "rất cao" là cao bất thường [@vega2015]. CDC đặt ba ngưỡng sao cho xác suất bị vượt trong một mùa cúm lần lượt là 50%, 10% và 2% [@cdc_severity], tức là khoảng 10 mùa mới có 1 mùa đạt mức cao trở lên.
+:::
+
+| [System]{.lang-en}[Hệ thống]{.lang-vi} | [Levels, lowest to highest]{.lang-en}[Các mức, từ thấp đến cao]{.lang-vi} | [Method]{.lang-en}[Phương pháp]{.lang-vi} |
+|:------------------|:-------------------------------------|:--------------------|
+| [European influenza surveillance]{.lang-en}[Giám sát cúm ở châu Âu]{.lang-vi} [@vega2015] | [low, medium, high, very high; below the epidemic threshold is the baseline level]{.lang-en}[thấp (low), trung bình (medium), cao (high), rất cao (very high); dưới ngưỡng dịch là mức nền (baseline)]{.lang-vi} | MEM |
+| [WHO, PISA framework]{.lang-en}[WHO, khung PISA]{.lang-vi} [@who2025pisa; @fluwatch2023] | [low, moderate, high, extraordinary]{.lang-en}[thấp (low), vừa (moderate), cao (high), đặc biệt cao (extraordinary)]{.lang-vi} | [MEM or the WHO method]{.lang-en}[MEM hoặc phương pháp của WHO]{.lang-vi} |
+| [CDC, United States]{.lang-en}[CDC, Hoa Kỳ]{.lang-vi} [@cdc_severity] | [low, moderate, high, very high]{.lang-en}[thấp (low), vừa (moderate), cao (high), rất cao (very high)]{.lang-vi} | MEM |
+
+: [Names of the intensity levels in three systems.]{.lang-en}[Tên các mức cường độ trong ba hệ thống.]{.lang-vi} {#tbl-thr-levels}
+
+::: {.lang-en}
+MEM was developed for influenza but has also been used for other diseases, such as hand, foot and mouth disease in Beijing [@dong2023]. The [MEM chapter](mem.qmd#sec-mem-step3) explains how these thresholds are calculated.
+:::
+
+::: {.lang-vi}
+MEM được xây dựng cho cúm nhưng cũng đã được dùng cho bệnh khác, ví dụ bệnh tay chân miệng ở Bắc Kinh [@dong2023]. Cách tính các ngưỡng này được trình bày trong [chương MEM](mem.qmd#sec-mem-step3).
+:::
+
+## [Intensity and severity]{.lang-en}[Cường độ và mức độ nghiêm trọng]{.lang-vi} {#sec-thr-severity}
+
+::: {.lang-en}
+Intensity is not the same as severity [@vega2015]. Intensity shows how many cases there are compared with past seasons. Severity also covers how ill people become and how health services are affected. WHO's PISA framework (Pandemic Influenza Severity Assessment), used for both seasonal and pandemic influenza, sets separate thresholds for three indicators [@who2025pisa; @fluwatch2023]:
+
+- **Transmissibility:** how many people get sick each week.
+- **Seriousness of disease:** how sick they become.
+- **Impact:** how the epidemic affects the health system and society.
+
+A season with many mild cases can therefore be high on transmissibility and low on seriousness. CDC also uses three indicators to classify the severity of influenza seasons: the percentage of outpatient visits for influenza-like illness, the rate of influenza-related hospitalisations and the percentage of all deaths that are due to influenza [@cdc_severity; @biggerstaff2018].
+:::
+
+::: {.lang-vi}
+Cường độ không đồng nghĩa với mức độ nghiêm trọng (severity) [@vega2015]. Cường độ cho biết số ca nhiều hay ít so với các mùa trước. Khi đánh giá mức độ nghiêm trọng, còn phải xét người mắc bệnh nặng đến đâu và hệ thống y tế bị ảnh hưởng thế nào. Khung PISA của WHO (Pandemic Influenza Severity Assessment), dùng cho cả cúm mùa và đại dịch cúm, đặt ngưỡng riêng cho ba chỉ số [@who2025pisa; @fluwatch2023]:
+
+- **Khả năng lây truyền (transmissibility):** có bao nhiêu người mắc bệnh mỗi tuần.
+- **Mức độ nặng của bệnh (seriousness of disease):** người mắc bệnh nặng đến đâu.
+- **Tác động (impact):** đợt dịch ảnh hưởng thế nào đến hệ thống y tế và xã hội.
+
+Vì vậy, một mùa có nhiều ca nhẹ có thể ở mức cao về khả năng lây truyền nhưng ở mức thấp về mức độ nặng. CDC cũng dùng ba chỉ số để phân loại mức độ nghiêm trọng của mùa cúm: tỷ lệ lượt khám ngoại trú vì hội chứng cúm, tỷ suất nhập viện liên quan đến cúm và tỷ lệ tử vong do cúm trong tổng số tử vong [@cdc_severity; @biggerstaff2018].
+:::
+
+## [Choosing and judging a threshold]{.lang-en}[Chọn và đánh giá ngưỡng]{.lang-vi} {#sec-thr-judge}
+
+::: {.lang-en}
+The lower the threshold, the earlier it detects an epidemic, but the more false alarms it gives. The higher the threshold, the fewer false alarms there are, but detection is later and small epidemics are easily missed. So choose a threshold for each disease, indicator and place, according to the local capacity to investigate and respond.
+
+The method also affects the result. On the same data from Morocco, the influenza season started on average in week 46 by the WHO method but in week 49 by MEM [@rguig2020]. On dengue data from Brazil, different definitions of an outbreak picked out outbreaks that differed in frequency, duration and number of cases [@brady2015]. Before choosing, therefore, try the candidate thresholds on data from past years and compare them on four criteria [@vega2013]:
+
+- **Sensitivity:** among epidemic weeks, the share above the threshold.
+- **Specificity:** among non-epidemic weeks, the share that is not above the threshold.
+- **Positive predictive value:** among weeks above the threshold, the share that is truly epidemic.
+- **Timeliness:** the number of weeks from the start of the epidemic to the first week above the threshold.
+
+These criteria can only be calculated if we know which weeks were truly epidemic. Real data cannot show this for certain, so thresholds should also be tried on [simulated data](simulation.qmd), in which the epidemic weeks are known.
+:::
+
+::: {.lang-vi}
+Ngưỡng càng thấp thì phát hiện dịch càng sớm nhưng càng nhiều báo động giả. Ngưỡng càng cao thì càng ít báo động giả, nhưng phát hiện muộn hơn và dễ bỏ sót các đợt dịch nhỏ. Vì vậy, cần chọn ngưỡng riêng cho từng bệnh, từng chỉ số và từng địa phương, tùy theo khả năng điều tra và đáp ứng ở đó.
+
+Phương pháp tính cũng ảnh hưởng đến kết quả. Trên cùng một bộ số liệu ở Maroc, mùa cúm bắt đầu trung bình vào tuần 46 theo phương pháp của WHO nhưng vào tuần 49 theo MEM [@rguig2020]. Trên số liệu sốt xuất huyết ở Brazil, mỗi cách định nghĩa dịch cho ra những đợt dịch khác nhau về tần suất, thời gian kéo dài và số ca [@brady2015]. Do đó, trước khi chọn, cần thử các ngưỡng trên số liệu các năm trước và so sánh theo bốn tiêu chí [@vega2013]:
+
+- **Độ nhạy (sensitivity):** trong các tuần có dịch, tỷ lệ tuần vượt ngưỡng.
+- **Độ đặc hiệu (specificity):** trong các tuần không có dịch, tỷ lệ tuần không vượt ngưỡng.
+- **Giá trị dự báo dương tính (positive predictive value):** trong các tuần vượt ngưỡng, tỷ lệ tuần thật sự có dịch.
+- **Tính kịp thời (timeliness):** số tuần từ khi dịch bắt đầu đến tuần đầu tiên vượt ngưỡng.
+
+Muốn tính các tiêu chí này, phải biết tuần nào thật sự có dịch. Số liệu thực tế không cho biết chắc điều đó, nên cần thử thêm trên [số liệu mô phỏng](simulation.qmd), trong đó các tuần có dịch đã được biết trước.
+:::
+
+## [Before using a threshold]{.lang-en}[Trước khi dùng ngưỡng]{.lang-vi} {#sec-thr-check}
+
+::: {.lang-en}
+Check or prepare the following:
+
+1. **Stable indicator.** The case definition, tests and reporting sites must be the same as in past years. If the population or the number of sites has changed, use rates instead of counts.
+2. **Enough past data.** At least five seasons are usually needed [@vega2013; @fluwatch2023], and about ten for intensity thresholds [@bracher2025].
+3. **Unusual data left out.** Leave out large past epidemics when calculating the normal level. If they stay in, they push the normal level up and make the next epidemic harder to detect. Seasons with very few cases should also be left out, as CDC did with the 2020/21 influenza season [@cdc_severity]. Set the rule for what to leave out before the calculation.
+4. **Seasonality of the disease.** RKI and Farrington assume that the seasonal rise comes at the same time every year, and MEM assumes one epidemic per season. For a disease such as dengue, whose epidemics change in timing and size from year to year [@brady2015], these assumptions may not hold.
+5. **Size of the area.** Small areas have few cases, so their means and standard deviations are unstable. The more areas are monitored, the more false alarms there are: at a false alarm rate of 5% per week, 100 areas give about 5 false alarms a week. If boundaries have changed, recalculate the data of past years on the new boundaries.
+6. **Reporting delays.** Data for the latest weeks are often incomplete, so an epidemic may be detected late. The function `bodaDelay()` in the R package `surveillance` allows for this delay [@salmon2015].
+7. **Action plan.** Agree in advance who does what when cases cross each threshold. Before each season, recalculate the thresholds and record the indicator, the method and the years used.
+:::
+
+::: {.lang-vi}
+Cần kiểm tra và chuẩn bị các điểm sau:
+
+1. **Chỉ số ổn định.** Định nghĩa ca bệnh, xét nghiệm và các điểm báo cáo phải giống như các năm trước. Nếu dân số hoặc số điểm báo cáo đã thay đổi, dùng tỷ lệ thay cho số ca.
+2. **Đủ số liệu các năm trước.** Thường cần ít nhất 5 mùa [@vega2013; @fluwatch2023], riêng ngưỡng cường độ cần khoảng 10 mùa [@bracher2025].
+3. **Loại số liệu bất thường.** Khi tính mức bình thường, cần loại các đợt dịch lớn trước đây. Nếu giữ lại, các đợt dịch này đẩy mức bình thường lên và làm đợt dịch tiếp theo khó bị phát hiện hơn. Cũng nên loại các mùa có quá ít ca, như CDC đã loại mùa cúm 2020/21 [@cdc_severity]. Quy tắc loại phải được đặt ra trước khi tính.
+4. **Tính mùa của bệnh.** RKI và Farrington giả định đợt tăng theo mùa xảy ra vào cùng thời điểm mỗi năm, còn MEM giả định mỗi mùa có một đợt dịch. Với bệnh có thời điểm và quy mô dịch thay đổi qua các năm như sốt xuất huyết [@brady2015], các giả định này có thể không đúng.
+5. **Quy mô địa bàn.** Địa bàn nhỏ có ít ca, nên trung bình và độ lệch chuẩn không ổn định. Theo dõi càng nhiều địa bàn thì càng nhiều báo động giả: với tỷ lệ báo động giả 5% mỗi tuần, 100 địa bàn sẽ có khoảng 5 báo động giả mỗi tuần. Nếu địa giới đã thay đổi, cần tính lại số liệu các năm trước theo địa giới mới.
+6. **Độ trễ báo cáo.** Số liệu các tuần gần nhất thường chưa đủ, nên dịch có thể bị phát hiện muộn. Hàm `bodaDelay()` trong gói `surveillance` của R có tính đến độ trễ này [@salmon2015].
+7. **Kế hoạch hành động.** Thống nhất trước ai làm gì khi số ca vượt từng ngưỡng. Trước mỗi mùa, tính lại ngưỡng và ghi lại chỉ số, phương pháp và các năm đã dùng.
+:::
+
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {.unnumbered}
+
+::: {.lang-en}
+- An epidemic threshold is a specific number that marks when cases exceed the normal level. It is the basis for deciding whether to intervene.
+- For a seasonal disease, the normal level can be the level at the same time in past years or the level without an epidemic. Use the first to detect more cases than in other years, and the second to find when the epidemic season starts and ends.
+- When cases cross the alert threshold, investigate. When they cross the epidemic threshold, intervene. Both are usually the normal level plus a safety margin.
+- Intensity thresholds are calculated from the highest weeks of past epidemics and show how large an epidemic is. To assess severity, also consider how ill people become and how the health system is affected.
+- Before using a threshold, judge its sensitivity, specificity, positive predictive value and timeliness on local data.
+:::
+
+::: {.lang-vi}
+- Ngưỡng dịch là con số cụ thể xác định khi nào số ca bệnh vượt quá mức bình thường, làm căn cứ để ra quyết định can thiệp.
+- Với bệnh có tính mùa, mức bình thường có thể là mức vào cùng thời điểm các năm trước hoặc mức khi không có dịch. Dùng cách thứ nhất để phát hiện số ca cao hơn mọi năm, dùng cách thứ hai để xác định khi nào mùa dịch bắt đầu và kết thúc.
+- Khi số ca vượt ngưỡng cảnh báo thì điều tra, khi vượt ngưỡng dịch thì can thiệp. Hai ngưỡng này thường bằng mức bình thường cộng biên an toàn.
+- Ngưỡng cường độ được tính từ các tuần cao nhất của các đợt dịch trước và cho biết đợt dịch lớn đến mức nào. Muốn đánh giá mức độ nghiêm trọng, cần xét thêm người mắc bệnh nặng đến đâu và hệ thống y tế bị ảnh hưởng thế nào.
+- Trước khi dùng, cần đánh giá độ nhạy, độ đặc hiệu, giá trị dự báo dương tính và tính kịp thời của ngưỡng trên số liệu của địa phương.
+:::

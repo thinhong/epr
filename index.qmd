@@ -1,9 +1,29 @@
+---
+title-vi: "Lời tựa"
+---
+
 # Preface {.unnumbered}
 
-This is a Quarto book.
+::: {.lang-en}
+This book began on 26 June 2026, in response to a practical need of the Ho Chi Minh City Center for Disease Control (HCDC) in epidemic preparedness and response. It is being written alongside research in this field and opens with a series of chapters on [epidemic thresholds](epithreshold.qmd). Other topics will be added as the research continues.
 
-To learn more about Quarto books visit <https://quarto.org/docs/books>.
+It is written by Dr\ Thinh Ong, Dr\ Phung Khanh Lam and HCDC's Department of Epidemic Surveillance, Warning, Preparedness and Emergency Response. The authors of each chapter are named at the top of that chapter.
 
-```{r}
-1 + 1
-```
+While writing it, we came to understand each method for calculating epidemic thresholds better, and saw that each one suits different situations and different kinds of epidemic. For example, [CUSUM](cusum.qmd) is often used to detect small rises that last for many weeks, while [MEM](mem.qmd) suits diseases with one clear epidemic each season. To choose the right method, you have to understand how it works, but formulas alone are often hard to picture. The book therefore explains each calculation step by step and visualises it with interactive figures, so that readers can see how every number is worked out.
+
+Our hope is that the book will be used to train people who work in epidemiology and in epidemic preparedness and response, at HCDC and in other units with similar duties. It is meant for learning and research, and does not replace the current regulations and professional guidelines of the health authorities.
+
+We sincerely thank the leadership of HCDC and the leadership of the Oxford University Clinical Research Unit (OUCRU) for their trust, help and support throughout this work. We welcome comments from colleagues to help us improve the book.
+:::
+
+::: {.lang-vi}
+Tài liệu này ra đời ngày 26/6/2026, xuất phát từ nhu cầu thực tiễn của Trung tâm Kiểm soát bệnh tật Thành phố Hồ Chí Minh (HCDC) trong công tác chuẩn bị và đáp ứng dịch bệnh. Nội dung được biên soạn song song với các nghiên cứu về lĩnh vực này, mở đầu là chuỗi bài về [ngưỡng dịch](epithreshold.qmd). Những chủ đề khác sẽ được bổ sung trong quá trình nghiên cứu về sau.
+
+Nhóm biên soạn gồm TS.\ BS.\ Ong Phúc Thịnh, TS.\ BS.\ Phùng Khánh Lâm và Khoa Giám sát, cảnh báo, chuẩn bị và đáp ứng khẩn cấp dịch bệnh của HCDC. Tên tác giả của từng chương được ghi ở đầu chương.
+
+Trong quá trình biên soạn, chúng tôi hiểu rõ hơn từng phương pháp tính ngưỡng dịch và nhận thấy mỗi phương pháp phù hợp với những tình huống và đặc điểm dịch bệnh khác nhau. Chẳng hạn, [CUSUM](cusum.qmd) thường được dùng để phát hiện những đợt tăng nhẹ nhưng kéo dài nhiều tuần, còn [MEM](mem.qmd) phù hợp với bệnh có một đợt dịch rõ rệt mỗi mùa. Muốn chọn đúng phương pháp thì phải hiểu cách tính, nhưng nếu chỉ đọc công thức toán thì thường khó hình dung. Vì vậy, tài liệu giải thích cách tính theo từng bước và trực quan hóa bằng hình minh họa tương tác, để người đọc thấy rõ mỗi con số được tính ra như thế nào.
+
+Mong muốn của chúng tôi là tài liệu sẽ được dùng để đào tạo những người làm công tác dịch tễ, chuẩn bị và đáp ứng dịch bệnh, tại HCDC cũng như ở các đơn vị có nhiệm vụ tương tự. Tài liệu phục vụ học tập và nghiên cứu, không thay thế các quy định và hướng dẫn chuyên môn hiện hành của ngành y tế.
+
+Nhóm biên soạn xin trân trọng cảm ơn Ban Giám đốc HCDC và Ban Giám đốc Đơn vị Nghiên cứu Lâm sàng Đại học Oxford (OUCRU) đã tin tưởng, giúp đỡ và tạo điều kiện thuận lợi trong suốt quá trình thực hiện. Chúng tôi mong nhận được góp ý của quý đồng nghiệp để tài liệu ngày càng hoàn thiện.
+:::

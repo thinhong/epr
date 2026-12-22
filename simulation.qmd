@@ -1,0 +1,1072 @@
+---
+title: "Simulated benchmark data"
+author: Thinh Ong
+# MathJax SVG output, as in the MEM chapter: the formula strips stay
+# narrow enough for a phone
+format:
+  html:
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"
+---
+
+To compare epidemic threshold methods, we need series in which we know which
+weeks are epidemic. Real surveillance data cannot tell us this: any "truth" we
+mark on a real series is itself the output of some rule or of expert judgement.
+In a three-round Delphi survey, for example, 57 influenza experts agreed on the
+start and the end of 23 of 26 French influenza epidemics [@debin2013], and
+@souty2018 used these periods as the gold standard to compare detection methods.
+Such labels remain judgements, and they exist for few seasons. A simulated
+benchmark builds the series and its truth together. This chapter describes six
+ways to do it, with a figure for each, and their variants. Each figure builds its data in steps, one row per step, with the formula of
+the step above its plot. Point at a week in any row (a season, in the last
+figure), or tap it on a phone: every row then works out its formula for it.
+Point at a blue symbol in a formula to see where it is in the plots.
+
+A simulation study has five parts, which @morris2019 call ADEMP: the aims, the
+data-generating mechanisms, the estimands (here, the truth that a method should
+recover), the methods, and the performance measures. This chapter is about the
+data-generating mechanism and the truth it defines. It covers one series of
+counts at a time; generators of spatial clusters, such as the 1,220,000
+benchmark data sets of @kulldorff2003, and of several correlated series
+[@levin2018] are outside its scope.
+
+## Where the truth comes from {#sec-sim-truth}
+
+The designs differ in one question: how does the epidemic signal enter the
+series? The answer fixes what the truth is, and so which questions a design can
+test (@tbl-sim-designs).
+
+::: {.sim-stack}
+
+| Design | How the signal enters | The truth | What it can test |
+|---|---|---|---|
+| [Additive injection](#sec-sim-inject) | Outbreak cases are made apart from a baseline and added to it | The weeks that received added cases | Detection, false alarms and timeliness of aberration methods |
+| [Latent state switching](#sec-sim-switch) | A hidden two-state chain decides which weeks are outbreak weeks | The hidden state of each week | Whether a method recovers the outbreak weeks |
+| [Change point](#sec-sim-change) | The series changes once, at a chosen week, and stays changed | The change week | The delay to an alarm, and the false alarms before the change |
+| [Seasonal wave](#sec-sim-wave) | Each season holds one or more waves with their own timing and size | The onset, peak, end and level of each wave | Onset timing and intensity levels |
+| [Mechanistic](#sec-sim-sir) | A transmission model makes the whole series | Read from a hidden quantity of the model, by a stated rule | Methods under irregular dynamics that no template describes |
+| [Season resampling](#sec-sim-resample) | Real seasons are drawn again at random; nothing is added | No week-level truth; a level for each season, from the place of its peak among all peaks | Calibration of intensity thresholds |
+
+: Six designs for simulated benchmark data. {#tbl-sim-designs}
+
+:::
+
+Two words need care. In this book an [epidemic threshold](epithreshold.qmd)
+separates the expected, endemic level from excess counts. The designs use
+"outbreak" and "epidemic" for different things: in additive injection the
+seasonal rise belongs to the baseline and only the added cases are the outbreak,
+while in the seasonal-wave design the seasonal rise is the epidemic. Each section
+says what its truth is. The truth must also be fixed before any method runs: if
+it is set by a threshold rule, such as the mean plus 2 standard deviations, the
+benchmark tests that rule against itself.
+
+The designs suit different methods. [CUSUM](cusum.qmd) and the [RKI](rki.qmd),
+[Bayes](bayes.qmd) and [Farrington](farrington.qmd) methods flag weeks with more
+counts than expected; additive injection, latent state switching and change point
+give a truth of this kind, the weeks with added or changed counts. [MEM](mem.qmd)
+sets an epidemic threshold and intensity levels for a seasonal epidemic; the
+seasonal-wave design gives a truth for both, the mechanistic design gives
+epidemic weeks by a stated rule, and season resampling gives intensity levels
+only.
+
+The designs can be combined. @zacher2022, for example, drew the outbreak weeks
+from a hidden chain and added outbreak cases to a baseline of the first design.
+Published studies also use variants of each design, and some generators are
+fitted to real data (@tbl-sim-variants). The sections below describe them.
+
+::: {.sim-stack}
+
+| Variant | Family | What changes | Sources |
+|---|---|---|---|
+| Real baseline | [Additive injection](#sec-sim-inject) | The baseline is a real series | @mandl2004; @jackson2007 |
+| Real outbreak signal | [Additive injection](#sec-sim-inject) | The outbreak signal is taken from a real outbreak | @wallstrom2005; @jackson2007; @texier2017 |
+| Fitted switching model | [Latent state switching](#sec-sim-switch) | A model with an epidemic and a non-epidemic phase is fitted to influenza or dengue data | @lestrat1999; @martinezbeneito2008; @nunes2013; @lim2020 |
+| Change in a transmission model | [Change point](#sec-sim-change) | The reproduction number changes at chosen weeks | @gostic2020 |
+| Fitted hierarchical seasons | [Seasonal wave](#sec-sim-wave) | Each year's peak has its own timing, width and height, fitted to real counts | @burr2006 |
+| Year types | [Seasonal wave](#sec-sim-wave) | Each season is first given a type, such as normal, high or low, which sets its wave | @thyer2000; @henley2011 |
+| Agent-based model | [Mechanistic](#sec-sim-sir) | People, places and care seeking are simulated | @lewis2013; @carley2006; @ajelli2018 |
+| Renewal equation | [Mechanistic](#sec-sim-sir) | The reproduction number $R_t$ is set directly | @lison2024 |
+| Random model structures | [Mechanistic](#sec-sim-sir) | The model structure, its parameters and the reporting are drawn at random | @liu2025cape; @dudley2025mantis |
+| Transformed real seasons | [Season resampling](#sec-sim-resample) | Each drawn season is shifted, stretched and rescaled | @brooks2015 |
+| Seasons drawn in order | [Season resampling](#sec-sim-resample) | Each season is drawn given the season before | @lall1996; @viboud2003 |
+| Fitted statistical model | [Fitted to data](#sec-sim-fitted) | New series are drawn from a model fitted to real counts | @levin2018; @burr2006; @colongonzalez2018; @gopaluni2025 |
+| Endemic and epidemic parts | [Fitted to data](#sec-sim-fitted) | The counts have a seasonal endemic part and an epidemic part that depends on earlier counts | @held2006 |
+| Fitted transmission model | [Fitted to data](#sec-sim-fitted) | A transmission model is fitted to real counts and run again | @finkenstadt2000; @becker2017; @oidtman2019; @takahashi2016 |
+| Models of whole seasons | [Fitted to data](#sec-sim-fitted) | Each year's curve is a shared curve plus a deviation of its own | @hyndman2007; @pedersen2019 |
+| Deep generative model | [Fitted to data](#sec-sim-fitted) | A neural network learns the distribution of whole series | @yoon2019; @lemaitre2026 |
+
+: Variants of the six designs, and generators fitted to data. Some sources are
+models built for other aims or in other fields; each section says how they were
+used.
+{#tbl-sim-variants}
+
+:::
+
+## Additive injection {#sec-sim-inject}
+
+In additive injection, a baseline series and an outbreak are made separately
+and then added. The truth is every week that received at least one outbreak
+case. The baseline can be a real series, a series drawn from a model fitted to
+real counts (@sec-sim-fitted), or a fully synthetic series. Data with a real
+baseline are called semisynthetic [@mandl2004]. They were the usual choice in
+early syndromic surveillance: in a review of 63 evaluation studies, 8 of the 10
+syndromic or bioterrorism studies that used synthetic data added simulated
+outbreaks to real baselines [@watkins2006]. The most reused fully synthetic
+version is the design of @noufaily2013, which @bedubourg2017 used to compare 21
+methods and @yang2018 used to compare statistical and forecasting methods.
+Following the description of @bedubourg2017, it has five steps:
+
+1. **The mean.** For each week $t$, $\log \mu_t$ is a level, a trend and $m$
+   yearly harmonics, where $m$ is 0, 1 or 2.
+2. **Baseline counts.** $Y_t$ is drawn from a negative binomial distribution
+   with mean $\mu_t$ and variance $\phi\mu_t$, with $\phi \ge 1$; $\phi = 1$
+   gives Poisson counts.
+3. **Outbreak sizes.** An outbreak starts in a random week $s$ and has $N$
+   cases, drawn from a Poisson distribution with mean $k$ times the standard
+   deviation (SD) of the baseline count in week $s$.
+4. **When the cases happen.** The cases are spread in time by a lognormal
+   distribution whose log has mean 0 and SD 0.5. Weeks are whole numbers, so a
+   case with delay $D$ falls in week $s + \lfloor D \rfloor$, as in the
+   surveillance package [@surveillance_pkg]: half the cases stay in week $s$,
+   42% fall in week $s + 1$ and 7% in week $s + 2$.
+5. **What a method sees.** The count a method sees is $X_t = Y_t + O_t$, where
+   $O_t$ is the number of outbreak cases in week $t$. The truth is 1 where
+   $O_t > 0$.
+
+$$
+\begin{aligned}
+\log \mu_t &= \theta + \beta t + \textstyle\sum_{j=1}^{m} s_j(t) \\
+s_j(t) &= \gamma_1 \cos(\omega j t) + \gamma_2 \sin(\omega j t) \\
+\omega &= 2\pi/52 \\
+Y_t &\sim \operatorname{NB}\left(\mu_t,\ \phi\mu_t\right) \\
+N &\sim \operatorname{Poisson}\left(k\sqrt{\phi\,\mu_s}\right) \\
+d_i &= \lfloor D_i \rfloor, \quad \log D_i \sim \mathcal{N}\left(0,\ 0.5^2\right) \\
+X_t &= Y_t + O_t
+\end{aligned}
+$$
+
+::: {#fig-sim-inject}
+```{=html}
+<div id="viz-sim-inject" class="mem-fig sim-fig"></div>
+```
+
+One simulated series, built in the five steps above, one row per step. Each
+row shows its formula, the numbers of the selected week (the blue line) and its
+plot; in rows 3 and 4, each block is one outbreak case. Point at a week, or tap
+it on a phone, to read its numbers in every row, and press **Show how** to
+watch the rows built in order. The figure shows two years (104 weeks) instead
+of 12, and keeps its three outbreaks apart by starting each one in its own
+third of the two years; the published design draws the start weeks
+independently.
+:::
+
+A series of the published design has 624 weeks. Four outbreaks start among the
+earlier weeks, which @yang2018 give as weeks 313 to 575, and one starts among
+the last 49 weeks, where the methods are scored. @bedubourg2017 used $k$ = 0, 2,
+3, 5 or 10 for the four earlier outbreaks and $k$ = 1 to 10 for the last one.
+
+The 42 scenarios combine seven blocks of parameters with three seasonal patterns
+($m$ = 0, 1, 2), without and then with a trend, so each block holds six
+scenarios, numbered in that order (@tbl-sim-noufaily). Each scenario was
+simulated 100 times [@bedubourg2017].
+
+::: {.sim-tight}
+
+| Scenarios | $\theta$ | $\gamma_1$ | $\gamma_2$ | $\phi$ | $\beta$ with a trend |
+|---|---|---|---|---|---|
+| 1 to 6 | 0.1 | 0.6 | 0.6 | 1.5 | 0.0025 |
+| 7 to 12 | −2 | 0.1 | 0.3 | 2 | 0.005 |
+| 13 to 18 | 1.5 | 0.2 | −0.4 | 1 | 0.003 |
+| 19 to 24 | 0.5 | 0.5 | 0.5 | 5 | 0.002 |
+| 25 to 30 | 2.5 | 1 | 0.1 | 3 | 0.001 |
+| 31 to 36 | 3.75 | 0.1 | −0.1 | 1.1 | 0.001 |
+| 37 to 42 | 5 | 0.05 | 0.01 | 1.2 | 0.0001 |
+
+: The parameter blocks of the 42 scenarios of @noufaily2013. The values are from
+the supplementary table of @zacher2022, which lists 14 of the scenarios, and they
+agree with the examples given by @yang2018; the original table was not seen.
+{#tbl-sim-noufaily}
+
+:::
+
+Other studies changed the baseline, the outbreak signal, or both
+(@tbl-sim-inject-studies).
+
+::: {.sim-stack}
+
+| Study | Baseline | Outbreak signal | Question, and why the design fits it |
+|---|---|---|---|
+| @mandl2004 | Real daily respiratory syndrome counts from the emergency departments of two hospitals that share a catchment area | Signals set by a controlled feature set: size, shape and duration, among others | How sensitivity and specificity change with each feature of the outbreak; the designer sets every feature, while the real background brings the noise of a real system |
+| @zhu2005 | Daily respiratory counts at emergency departments, simulated with serially correlated random effects; 100 days, 5,000 runs | The incidence rises to three times the baseline, slowly or suddenly, and is back by day 8 | How the EARS methods work on serially correlated data; the runs were repeated without serial correlation to compare |
+| @hutwagner2005 | Daily negative binomial counts for 6 years, from 56 parameter sets based on the means and SDs of real surveillance series, with effects of the day of the week, holidays, season and trend; 1,000 runs each | Single-day spikes, log-normal outbreaks (a fast rise) and inverted log-normal outbreaks (a slow start), with different sizes and incubation times, in 50 of the 56 sets | Whether methods that need little history (C1, C2, C3) are as sensitive and specific as methods that need 5 years (historical limits and a seasonally adjusted CUSUM); the simulation gives all five methods the same series |
+| @wallstrom2005 | Real daily sales of antidiarrhoeal remedies in Washington, DC, August to December 2003 | The weekly sales of one pharmacy during the waterborne *Cryptosporidium* outbreak in North Battleford, Saskatchewan, in 2001, scaled to outbreaks that affect 0.1% to 10% of the population and to data completeness of 50%, 89% or 100%, and started on every feasible day | How large an outbreak must be to be detected, and how early; a real outbreak keeps the known relation between outbreak size and signal, and the tool can ask whether an outbreak seen elsewhere would be detected at home |
+| @burr2006 | Daily respiratory counts at an emergency department in Albuquerque, 1994 to 2003, and series simulated from two models fitted to them: one season for every year, or a season of its own for each year | Log-normal outbreaks of 1 to 20 days, of 5 to 50 forecast-error SDs, started on a random day of the test year | Whether simulated baselines give the detection probabilities of the real one; the mean was 0.83 on the real baseline, 0.88 when every year had the same season and 0.84 when each year had its own |
+| @jackson2007 | Four real syndromes from emergency departments in King County, daily means 2 to 60 | Five shapes from historical outbreaks, 1 to 32 days, 5 to 50 cases, started on every other day of 2004: 226,920 datasets | Which of six methods works best in their own system; real baselines were kept because it was unknown how well simulated data mimic real counts, and an alert rate was reported because the baselines may hold real outbreaks |
+| @bedubourg2017 | The Noufaily design, 42 scenarios | Five outbreaks per series, 231,000 series | A comparison of 21 methods; a simulation gives the exact timing of every outbreak, a gold standard, and outbreaks in the baseline weeks show how methods cope with past outbreaks |
+| @noufaily2019 | Daily negative binomial counts with day-of-week effects, 16 signals, 100 runs each | Spiked and seasonal outbreaks, size as in the weekly design | Algorithms for daily syndromic surveillance, where counts depend on the day of the week |
+| @colongonzalez2018 | 100 simulated series from fitted models of syndromic indicators in England, daily | Outbreaks from compartmental models (pandemic influenza with $R_0$ = 1.57, 2.25 or 2.93; a point-source cryptosporidiosis outbreak), turned into indicator counts through the shares who consult and are coded | Which events the system can detect; the model sets the size and length of each outbreak, and the authors call single-day outbreaks unlike real epidemics |
+| @gopaluni2025 | Monthly negative binomial counts, with parameters fitted to respiratory infections in 24 facilities in Liberia; seven data-generating mechanisms | One outbreak of 1 to 20 SD in month 49, plus earlier "aberrations" in the training months | How past aberrations in the training data change the accuracy of rolling methods, so the design adds them on purpose |
+| @texier2017 | (signal only) | Outbreak curves resampled from real outbreaks of norovirus, measles, anthrax and dengue | Simple geometric shapes show only the smallest detectable peak; real shapes show how the shape changes detection |
+
+: Studies that used additive injection. {#tbl-sim-inject-studies}
+
+:::
+
+The truth of this design has weak points:
+
+- A Poisson size can be 0. The outbreak is then planned but adds nothing, and no
+  method can detect it.
+- With a small $k$ on a large, noisy baseline, an outbreak may be too small for
+  any method, and all methods look poor in the same way.
+- A real baseline may already hold outbreaks, so a "false" alarm may be a true
+  one [@jackson2007].
+- The seasonal rise is part of the baseline. The design therefore says nothing
+  about the onset or the intensity of a seasonal epidemic.
+- The baseline of the Noufaily design is a negative binomial regression with
+  harmonics, the same kind of model as the Farrington flexible method and BODA,
+  which may favour them. No study found here has tested this.
+- The baseline repeats the same seasonal curve every year, apart from the trend.
+  With a baseline of this kind, @burr2006 found detection probabilities higher
+  than on real data for some methods; a baseline whose season changed from year
+  to year came closer to the real results.
+- Given $\mu_t$, the counts are independent from week to week, while counts of
+  infections often depend on the weeks before [@weiss2015]. @zhu2005 compared
+  runs with and without serial correlation. Count models with serial dependence,
+  such as integer-valued autoregressive (INAR) processes, can replace step 2
+  [@weiss2015].
+- @levin2018 note that a reader must take on trust that the 42 parameter sets
+  reflect the dynamics of real infection counts.
+
+::: {.callout-note collapse="true"}
+## `surveillance::sts_creation()` and the Noufaily design
+
+The surveillance package simulates this design with `sts_creation()`. Its
+source code (version 1.27.0) differs from the description above in three ways
+[@surveillance_pkg]:
+
+- `overdispersion` is the `size` of `rnbinom()`, so the variance is
+  $\mu + \mu^2/\text{size}$, not $\phi\mu$.
+- The mean outbreak size is `sizesOutbreak` times the variance of the baseline
+  count, not its SD, and the variance is taken in the last week of the series,
+  not in the start week.
+- Outbreaks are added only when more than one is given, and weeks without cases
+  inside an outbreak are closed up.
+:::
+
+::: {.callout-tip collapse="true"}
+## R code: one series of the Noufaily design
+
+```r
+library(tidyverse)
+set.seed(2026)
+
+# scenario 29: theta = 2.5, gamma = (1, 0.1), m = 1, phi = 3, trend beta = 0.001
+theta <- 2.5; beta <- 0.001; gamma1 <- 1; gamma2 <- 0.1; m <- 1; phi <- 3
+
+# negative binomial with mean mu and variance phi * mu (Poisson when phi = 1)
+rnb <- function(mu, phi) {
+  if (phi == 1) rpois(length(mu), mu) else rnbinom(length(mu), mu = mu, size = mu / (phi - 1))
+}
+
+# steps 1 and 2: the mean and the baseline counts
+sim <- tibble(t = 1:624) |>
+  mutate(season = map_dbl(t, \(tt) sum(gamma1 * cos(2 * pi * seq_len(m) * tt / 52) +
+                                         gamma2 * sin(2 * pi * seq_len(m) * tt / 52))),
+         mu = exp(theta + beta * t + season),
+         y = rnb(mu, phi),
+         o = 0L)
+
+# steps 3 and 4: an outbreak of N ~ Poisson(k x SD) cases that starts in week s;
+# each case lands floor(D) weeks later, with log D ~ N(0, 0.5^2)
+add_outbreak <- function(sim, s, k) {
+  n <- rpois(1, k * sqrt(phi * sim$mu[s]))
+  weeks <- s + floor(rlnorm(n, meanlog = 0, sdlog = 0.5))
+  weeks <- weeks[weeks <= nrow(sim)]
+  sim |> mutate(o = o + tabulate(weeks, nbins = nrow(sim)))
+}
+for (s in sample(313:575, 4, replace = TRUE)) sim <- add_outbreak(sim, s, k = 3)
+sim <- add_outbreak(sim, sample(576:624, 1), k = 5)
+
+# step 5: what a method sees, and the truth
+sim <- sim |> mutate(x = y + o, truth = o > 0)
+
+ggplot(sim, aes(t, x)) +
+  geom_col(aes(fill = truth), width = 1) +
+  geom_line(aes(y = mu)) +
+  labs(x = "week", y = "count", fill = "outbreak week")
+```
+:::
+
+## Latent state switching {#sec-sim-switch}
+
+Here a hidden chain of states decides which weeks are outbreak weeks, and the
+state changes the distribution of the count. The truth is the hidden state of
+each week. The surveillance package has a generator of this kind,
+`sim.pointSource()`, which the examples of its detection functions use
+[@hoehle2007; @surveillance_pkg]. It has three steps:
+
+1. **The hidden state.** The chain starts without an outbreak, $Z_1 = 0$. Each
+   week, an outbreak starts with probability $1 - p$ if there is none, and goes
+   on with probability $r$ if there is one.
+2. **The mean.** $\log\mu_t = A\sin\left(\omega(t + \varphi)\right) + \alpha$
+   $+\, \beta t + K Z_t$, with $\omega = 2\pi/52$, so an outbreak week has its
+   mean multiplied by $e^{K}$.
+3. **Counts and truth.** $Y_t \sim \operatorname{Poisson}(\mu_t)$, and $Z_t$
+   is the truth.
+
+An outbreak therefore lasts $1/(1 - r)$ weeks on average, and the gap between
+outbreaks is $1/(1 - p)$ weeks on average; both lengths follow geometric
+distributions. The help page of `sim.pointSource()` describes $p$ and $r$ the
+other way round. The meanings above follow the source code (file
+`R/sim_pointSource.R`, version 1.27.0): a run of that code in R gave outbreaks
+of $1/(1 - r)$ weeks on average, as the code implies.
+
+::: {#fig-sim-switch}
+```{=html}
+<div id="viz-sim-switch" class="mem-fig sim-fig"></div>
+```
+
+One series of 208 weeks, built in the three steps above, one row per step. In
+row 1, a week is an outbreak week when its random number $U_t$ (a dot) is below
+the chance of an outbreak (the line); the square-root axis keeps small chances
+visible. Amber marks the outbreak weeks, and the strip under row 3 is the truth.
+Point at a week, or tap it on a phone, to see how each row works out its numbers
+for that week. The sliders change $p$ and $r$ (step 1) and $K$ and $A$ (step 2).
+The starting values are those of the examples in the package's help pages.
+:::
+
+::: {.sim-tight}
+
+| Setting | $p$ | $r$ | $K$ | Weeks |
+|---|---|---|---|---|
+| Defaults of `sim.pointSource()` | 0.99 | 0.01 | must be given | 400 |
+| Examples of `algo.rki()`, `algo.bayes()` and `earsC()` | 0.99 | 0.5 | 1.7 | 208 |
+| Example of `algo.hmm()` | 0.98 | 0.8 | 1.5 | 156 |
+
+: Settings of `sim.pointSource()` in the surveillance package, version 1.27.0;
+all use $A = 1$, $\alpha = 1$, $\beta = 0$, $\varphi = 0$ and a frequency of 1
+[@surveillance_pkg]. With the defaults, an outbreak starts in about 1 week in
+100 and lasts one week: a point source. {#tbl-sim-switch}
+
+:::
+
+@zacher2022 used a chain of this kind on the baselines of 14 Noufaily
+scenarios. For each series they drew the probability of staying without an
+outbreak from a uniform distribution on 0.9 to 1, and the probability of staying
+in an outbreak from 0.4 to 0.6; in outbreak weeks they added a Poisson count with
+mean $2\sqrt{\phi\mu_t}$, plus 2 cases. Their question was whether a supervised
+hidden Markov model detects outbreaks better than an unsupervised one. The
+simulation tested it in a controlled setting, next to real data whose outbreak
+labels cannot be made public for legal reasons.
+
+Two-state hidden Markov models, with an epidemic and a non-epidemic phase, have
+also been fitted to weekly influenza and dengue data. @lestrat1999 used Gaussian
+observations in each state. @martinezbeneito2008 modelled the weekly differences
+of the rates as a first-order autoregressive process in epidemic phases and as
+white noise in other weeks. @nunes2013 let the chance of switching depend on
+covariates: an early observation of the week's rate and the number of positive
+tests. @lim2020 fitted an epidemic and an endemic regime to weekly dengue counts
+in Singapore, 2000 to 2017, each with an autoregression of its own on the weekly
+differences of the counts. On average, an epidemic regime lasted about 20 weeks
+and an endemic one about 66 weeks, so a cycle of the two took about 86 weeks,
+and epidemic regimes started less than once a year. These models were built to
+detect or describe epidemics, but each can also generate series: simulate the
+chain, then the observations. A model of weekly differences with normal noise,
+such as that of @lim2020, has no floor at zero, so its series need a count model
+before they can serve as counts. To give one epidemic per season, the chance of
+switching must change with the time of year, directly or through seasonal
+covariates. No benchmark built in this way was found (December 2026).
+
+The truth of this design has weak points:
+
+- Outbreak lengths are geometric: most outbreaks last a week or two, and none
+  rises and falls like an epidemic.
+- The chain of `sim.pointSource()` does not depend on the season, so its
+  outbreaks are not seasonal epidemics.
+- With a small $K$, outbreak weeks look like any other week, but the truth
+  still counts them.
+- Hidden Markov detection methods share the structure of this generator, which
+  may favour them. No study found here has tested this.
+
+::: {.callout-tip collapse="true"}
+## R code: `sim.pointSource()`
+
+```r
+library(tidyverse)
+library(surveillance)
+set.seed(2026)
+
+# in the source code, p = P(no outbreak -> no outbreak), r = P(outbreak -> outbreak)
+x <- sim.pointSource(p = 0.99, r = 0.5, length = 208, A = 1, alpha = 1,
+                     beta = 0, phi = 0, frequency = 1, state = NULL, K = 1.7)
+
+sim <- tibble(t = 1:208, cases = as.vector(x$observed), state = as.vector(x$state))
+
+ggplot(sim, aes(t, cases, fill = factor(state))) +
+  geom_col(width = 1) +
+  labs(x = "week", y = "count", fill = "hidden state")
+```
+:::
+
+## Change point {#sec-sim-change}
+
+In a change-point design the series is in control until a change week $\tau$,
+and changed from then on. The truth is $\tau$: every week from $\tau$ on is a
+changed week. The design comes from statistical process control, where a method
+is judged by its run length, the time until it signals [@page1954; @frisen2003].
+It has two steps:
+
+1. **The mean.** The mean is $\mu_0$, in control, until the change week
+   $\tau$, which is fixed or drawn at random. From week $\tau$ on, it is
+   multiplied by $g(t - \tau)$: a step, a linear drift or exponential growth.
+2. **Counts and truth.** $Y_t \sim \operatorname{Poisson}(\mu_t)$, and the
+   truth is 1 in every week from $\tau$ on.
+
+::: {#fig-sim-change}
+```{=html}
+<div id="viz-sim-change" class="mem-fig sim-fig"></div>
+```
+
+One series of 80 weeks, built in the two steps above, one row per step: the
+mean, and the counts with the truth under the axis. Point at a week, or tap it
+on a phone, to see how each row works out its numbers for that week. Move
+$\tau$, or change the kind or the size of the change. Counts above the top of
+the axis are cut and drawn paler.
+:::
+
+@frisen2009 studied a change from a constant level to a monotonically increasing
+regression, with a distribution from the regular exponential family, such as the
+Poisson, in a simulation that imitates the influenza outbreaks in Sweden, and
+judged the method by its timeliness and predicted value. For them an outbreak
+is such a change, so the design matches the question. @frisen2009sweden applied
+the method to Swedish data on tularaemia and influenza and evaluated it by
+simulation.
+
+The change can also sit inside a transmission model. @gostic2020 made synthetic
+data from an SEIR model in which $R_0$ was 2.0 at first, 0.8 after control
+measures began and 1.15 after they were partly lifted, with abrupt changes, to
+test how well methods recover $R_t$ and the timing of its changes.
+
+The truth of this design has weak points:
+
+- The change lasts to the end, so the truth has no peak and no end.
+- A later $\tau$ leaves more in-control weeks, so the number of false alarms in a
+  series depends on where $\tau$ is placed.
+- When an epidemic grows slowly, its first changed weeks differ little from
+  in-control weeks, so the delay depends on where the change is said to start.
+
+::: {.callout-tip collapse="true"}
+## R code: one series with a change point
+
+```r
+library(tidyverse)
+set.seed(2026)
+mu0 <- 5; tau <- 40; growth <- 0.15; n_weeks <- 80
+
+sim <- tibble(t = 1:n_weeks) |>
+  mutate(mu = if_else(t < tau, mu0, mu0 * exp(growth * (t - tau + 1))),   # step 1: the mean
+         cases = rpois(n(), mu),                                          # step 2: the counts
+         truth = t >= tau)                                                # and the truth
+
+ggplot(sim, aes(t, cases, fill = truth)) +
+  geom_col(width = 1) +
+  geom_vline(xintercept = tau - 0.5, linetype = "dashed") +
+  labs(x = "week", y = "count", fill = "after the change")
+```
+:::
+
+## Seasonal wave {#sec-sim-wave}
+
+In a seasonal-wave design the seasonal epidemic itself is the signal. Each
+season holds one or more waves, each with its own peak week, width and height.
+The truth of each wave is read from its own curve before any method runs: its
+epidemic weeks, its peak and its level of intensity. This is what MEM and other
+onset and intensity methods aim at, and what additive injection cannot give.
+
+The closest published generator found for this chapter is the hierarchical model
+of @burr2006, fitted to daily respiratory counts at an emergency department:
+each year has a Gaussian seasonal peak with its own timing, width and height, on
+a baseline of its own. They used these seasons as a baseline and added outbreaks
+as the truth. No published benchmark was found that uses such waves as the truth
+for onset or intensity (December 2026). The R package aedseo has a generator of
+seasonal waves, `generate_seasonal_data()`, whose expected count is
+$$
+\text{mean} + \text{amplitude} \left[\frac{(s_t + 1)^c}{2^{c-1}} - 1\right]
+$$
+times an optional trend, with $s_t = \sin(2\pi t/52 + \text{phase})$; it adds
+Poisson or negative binomial noise, and its waves keep the same phase every year
+[@aedseo_pkg]. The design below is therefore a teaching design, built from the
+parts of the other designs:
+
+1. **Timing.** Each season has one wave, or one or two. Each wave's peak week
+   $P_w$ is drawn around a usual week of its season, with SD $\sigma_P$; its
+   width $W_w$ is drawn between 3 and 6 weeks.
+2. **Size.** Its height $H_w$ is lognormal, with an optional cycle of 3 years
+   that makes some years larger. Its level comes from $F(H_w)$, the place of
+   its height in the generator's own distribution of heights, cut at 0.40, 0.90
+   and 0.975. MEM uses the same three numbers as the confidence levels of the
+   intervals that give its intensity thresholds [@vega2015; @lozano_mem].
+3. **The mean.** The waves are added to a baseline $b$.
+4. **The counts.** The counts are negative binomial.
+5. **Truth.** The epidemic weeks of a wave are those in which it adds at least
+   $b$, so that the expected count is at least twice the baseline. With its
+   level from step 2, they are the truth of the wave.
+
+$$
+\begin{aligned}
+\mu_t &= b + \textstyle\sum_{w} g_w(t) \\
+g_w(t) &= H_w \exp\left(-\tfrac{1}{2}\left(\tfrac{t - P_w}{W_w}\right)^2\right) \\
+\log H_w &\sim \mathcal{N}\left(\log \bar{H} + c\, s_y,\ \sigma_H^2\right) \\
+s_y &= \sin(2\pi y/3) \\
+\text{epidemic}_w &= \left\{t : g_w(t) \ge b\right\}
+\end{aligned}
+$$
+
+By construction, 60%, 10% and 2.5% of all waves lie above the three cuts: the
+rates that the WHO guidance asks intensity thresholds to give, as quoted by
+@bracher2025. @fig-sim-wave builds such seasons step by step.
+
+::: {#fig-sim-wave}
+```{=html}
+<div id="viz-sim-wave" class="mem-fig sim-fig"></div>
+```
+
+Four simulated seasons (208 weeks), built in the five steps above, one row per
+step. Row 2 shows the heights on a log axis, with the typical height of each
+season (dotted), the cuts between the levels (amber) and the distribution of
+heights on its side; the blue area is $F(H_w)$ of the wave nearest the selected
+week. In row 5, blue bars are epidemic weeks, the strip under the axis is the
+truth, and the word above a wave gives its level. Point at a week, or tap it on
+a phone, to see how each row works out its numbers for the nearest wave. The
+controls change the number of waves and the timing spread (step 1), the size
+spread and the cycle (step 2), and the dispersion (step 4).
+:::
+
+The truth of this design has weak points:
+
+- The rules for the epidemic weeks and the levels are choices of the designer.
+  Other reasonable rules give another truth, so a benchmark should report how
+  its results change with them.
+- The bell shape is smooth and symmetric, while real waves often rise faster
+  than they fall.
+- There is no feedback: a large wave does not make the next one smaller, as it
+  would in a transmission model.
+- With lognormal heights, methods that work on the log scale, such as MEM, may
+  be favoured. No study found here has tested this.
+
+::: {.callout-tip collapse="true"}
+## R code: seasons with random waves and their truth
+
+```r
+library(tidyverse)
+set.seed(2026)
+b <- 10; h_bar <- 40; sd_h <- 0.5; cyc <- 0.4; sd_p <- 3; phi <- 2; n_years <- 8
+
+waves <- tibble(year = 1:n_years) |>
+  mutate(n_waves = 1 + rbinom(n(), 1, 0.6)) |>
+  uncount(n_waves, .id = "wave") |>
+  mutate(peak = (year - 1) * 52 + c(18, 42)[wave] + rnorm(n(), 0, sd_p),
+         width = runif(n(), 3, 6),
+         height = exp(log(h_bar) + cyc * sin(2 * pi * year / 3) + rnorm(n(), 0, sd_h)))
+
+# the levels: percentiles of the generator's own distribution of heights
+h_all <- exp(log(h_bar) + cyc * sin(2 * pi * sample(1:3, 1e5, replace = TRUE) / 3) +
+               rnorm(1e5, 0, sd_h))
+cuts <- quantile(h_all, c(0.4, 0.9, 0.975))
+
+waves <- waves |>
+  mutate(level = cut(height, c(0, cuts, Inf), labels = c("low", "medium", "high", "very high")),
+         half = width * sqrt(2 * log(pmax(1, height / b))),   # the wave adds >= b within peak +/- half
+         onset = ceiling(peak - half), end = floor(peak + half))
+
+sim <- tibble(t = 1:(n_years * 52)) |>
+  mutate(mu = b + map_dbl(t, \(tt) sum(waves$height * exp(-0.5 * ((tt - waves$peak) / waves$width)^2))),
+         cases = rnbinom(n(), mu = mu, size = mu / (phi - 1)),
+         truth = map_lgl(t, \(tt) any(tt >= waves$onset & tt <= waves$end)))
+```
+:::
+
+### Year types
+
+In a year-type design, each season is first given a type, such as normal, high
+or low, and the type then sets the season's wave. The types can be drawn
+independently, with fixed shares, or from a hidden chain over years: the
+[switching design](#sec-sim-switch) run over seasons instead of weeks. The
+truth is the type of each season, known by construction, and the epidemic weeks
+by a rule fixed in advance, as in the design above. Season resampling
+(@sec-sim-resample) replays the real seasons of each type in their real shares;
+a year-type generator can also make new seasons of each type.
+
+Hydrology has used such designs since at least 2000. @thyer2000 treated each
+year as wet or dry, a hidden state, gave the rainfall of each state its own
+distribution, and simulated long runs of wet and dry years with a hidden Markov
+chain. @henley2011 later found that a Markov chain made wet or dry runs of more
+than 5 years too rare; they drew the run lengths from a gamma distribution
+instead and simulated seasonal rainfall from a model that takes the simulated
+state as an input. In dengue, the types can differ in shape as well as in size:
+in Fortaleza, 2011 to 2015, the seasonal pattern differed between epidemic and
+interepidemic years, with transmission that went on after June in interepidemic
+years [@maccormackgelles2018].
+
+Fitted to a short real series, a year-type generator can be built in five
+steps. They combine methods from other fields; no benchmark found here has used
+them (December 2026).
+
+1. **Normal years.** Choose them by a rule, not by eye. A functional boxplot
+   orders the yearly curves by depth; its central region holds the deepest half
+   of them, and curves that leave that region widened 1.5 times are flagged as
+   outliers [@sun2011]. With 10 years, the central region holds 5.
+   @vencalek2017 took a baseline for acute respiratory infections in the Czech
+   Republic from functional boxplots of 15 seasons.
+2. **Baseline.** Fit the expected weekly count to the normal years only, for
+   example with a cyclic smooth of the week.
+3. **Patterns.** Describe each other year by its ratio to the baseline, summed
+   up in a few numbers, such as its size, the shift of its peak and its width.
+   A curve fitted to each season gives such numbers: Episcanner fits a Richards
+   growth curve to each dengue and chikungunya epidemic year in every Brazilian
+   municipality, 2010 to 2023, and stores its onset, peak week, size and
+   duration [@araujo2024].
+4. **Types.** Fit the distribution of these numbers for each type. With two or
+   three seasons of a type, fit the types together, with a shift for each, so
+   that they share information.
+5. **New series.** Draw the type of each new season, then its numbers, then
+   counts around the baseline times its pattern.
+
+A type is not an intensity level. MEM sets its intensity levels from the
+highest weekly values of past seasons; when the types overlap, a normal season
+can peak above a high one, and its type and its MEM level then disagree. A
+benchmark should say which of the two is its truth.
+
+The truth of this design has weak points:
+
+- With a short series, each type is learned from a few seasons, and the
+  generator mostly repeats them.
+- A few seasons cannot show whether there are distinct types or one skewed
+  distribution of sizes, such as the lognormal heights above.
+- A chain over three types has six free transition probabilities; ten years
+  give only nine transitions to estimate them.
+- Drawn independently, the types lose the small season that lasting immunity
+  can cause after a large one; fitted transmission models keep it
+  (@sec-sim-fitted).
+- A low season may come from a change in reporting or in behaviour, such as
+  restrictions during a pandemic. Such a season marks a break in the series,
+  not a type to draw again.
+
+## Mechanistic {#sec-sim-sir}
+
+In a mechanistic design a transmission model makes the whole series. Nothing is
+placed by hand, and there is no separate baseline: the timing and the size of
+each epidemic come from the model, for example from the build-up and the use of
+susceptible people. The truth is not in the counts. It must be read from a
+hidden quantity of the model, by a rule fixed in advance.
+
+The figure uses an SIR model with one-week generations, births, deaths and a
+seasonal transmission rate, in five steps:
+
+1. **The season.** The transmission rate $\beta_t$ moves with the season around
+   its mean $R_0$.
+2. **The susceptibles.** Births refill the susceptible people $S_t$; deaths and
+   infections remove them.
+3. **The infections.** Each week's infections come from those of the week
+   before. The model first runs for 60 years, a burn-in that is then dropped, so
+   that the starting values do not matter.
+4. **The reports.** Thin the infections to reported cases, $C_t \sim \operatorname{Bin}(I_t, \rho)$.
+5. **Truth.** Read the truth from a hidden quantity by a rule fixed in advance,
+   such as the reproduction number $R_t = \beta_t S_t / N$ or the infections
+   $I_t$.
+
+$$
+\begin{aligned}
+\beta_t &= R_0\left(1 + a\cos\left(2\pi(t - 14)/52\right)\right) \\
+S_{t+1} &= S_t - I_{t+1} + B_t - D_t \\
+p_t &= 1 - e^{-\beta_t (I_t + \iota)/N} \\
+I_{t+1} &\sim \operatorname{Bin}\left(S_t,\ p_t\right) \\
+C_t &\sim \operatorname{Bin}(I_t,\ \rho) \\
+R_t &= \beta_t S_t / N
+\end{aligned}
+$$
+
+Here $B_t \sim \operatorname{Poisson}(\nu N/52)$ are the births of week $t$ and
+$D_t \sim \operatorname{Bin}(S_t - I_{t+1},\ \nu/52)$ the deaths of
+susceptible people, so the population stays near $N$ = 1,000,000; $\iota$ = 1
+imported infection a week keeps the chain from dying out. The model is a
+teaching model: with $R_0$ = 8 it gives yearly epidemics of changing size, in
+which a large epidemic uses up so many susceptible people that the next one is
+often small. It is not fitted to any disease.
+
+::: {#fig-sim-sir}
+```{=html}
+<div id="viz-sim-sir" class="mem-fig sim-fig"></div>
+```
+
+Five years of the model after the burn-in, built in the five steps above, one
+row per step. In row 2, the infections grow where the share of susceptible
+people is above the dashed line $1/\beta_t$, that is, where $R_t > 1$. Under
+row 5, two strips show the epidemic weeks by the growth rule ($R_t > 1$) and by
+the excess rule ($I_t > \bar{I}$, the mean of $I_t$ over the 5 years). Switch
+the **rule**: the growth rule marks the rising weeks and also quiet weeks in
+which few people are infected, while the excess rule marks the weeks around each
+peak. Point at a week, or tap it on a phone, to see how each row works out its
+numbers for that week.
+:::
+
+@brett2018 used a stochastic SIR model with births and deaths, simulated with
+the Gillespie algorithm, with an average population of $10^6$, 1 imported case a
+week, a life expectancy of 70 years and an infectious period of 7 or 30 days. In
+the test scenario $R_0$ rose from 0 to 1 over 20 years. Reported cases were
+binomial with probability $\rho = 2^{-8x}$ for $x$ from 0 to 1, with negative
+binomial error (dispersion 0.01, 1 or 100) and weekly or monthly totals; each
+setting was run 1,000 times. Their question was whether early-warning signals
+of the approach to $R_0 = 1$ still work with imperfect reporting; a transmission
+model gave series in which that approach happens at a known rate. Seven of their
+ten signals performed well with realistic reporting. Their "threshold" is
+$R_0 = 1$, the mathematical one, not the surveillance threshold of this book.
+@colongonzalez2018 used compartmental models only for the outbreak signal and
+added it to a baseline (@tbl-sim-inject-studies).
+
+The truth of this design has weak points:
+
+- It depends on the rule. In @fig-sim-sir the two rules mark different weeks of
+  the same series.
+- The model must be credible for the disease; a poor model gives a poor
+  benchmark, however clean its truth.
+- Methods that follow growth rates may be favoured by models whose epidemics grow
+  exponentially. No study found here has tested this.
+
+::: {.callout-tip collapse="true"}
+## R code: a seasonally forced chain-binomial SIR model
+
+```r
+library(tidyverse)
+set.seed(2026)
+n_pop <- 1e6; r0 <- 8; a <- 0.25; nu <- 0.02; rho <- 0.15; iota <- 1
+n_weeks <- 65 * 52                           # 60 years of burn-in, then 5 years
+
+s <- round(n_pop / r0); i <- 100
+s_t <- i_t <- r_t <- numeric(n_weeks)
+for (t in 1:n_weeks) {
+  beta <- r0 * (1 + a * cos(2 * pi * (t - 14) / 52))
+  s_t[t] <- s; i_t[t] <- i; r_t[t] <- beta * s / n_pop
+  new_i <- rbinom(1, s, 1 - exp(-beta * (i + iota) / n_pop))
+  s <- s - new_i + rpois(1, nu * n_pop / 52) - rbinom(1, s - new_i, nu / 52)
+  i <- new_i
+}
+
+sim <- tibble(t = 1:n_weeks, s = s_t, i = i_t, rt = r_t) |>
+  filter(t > 60 * 52) |>
+  mutate(reported = rbinom(n(), i, rho),
+         growth = rt > 1,            # truth by the growth rule
+         excess = i > mean(i))       # truth by the excess rule
+```
+:::
+
+### Agent-based models
+
+An agent-based model simulates individual people, their places and contacts,
+and, for surveillance, when they seek care. @lewis2013 built a model of the
+Boston area from data on individuals, places and activities, simulated 100
+years of influenza-like illness, and made six surveillance streams from it, with
+different coverage and care seeking. They then inserted test outbreaks into the
+streams, which combines this design with additive injection, and found that the
+share of outbreaks detected ranged from 21% to 95%. BioWar simulates the people
+of a city as agents in social, health and work networks, together with
+bioattacks, and also outputs care seeking, absenteeism and pharmacy purchases
+for syndromic surveillance [@carley2006]. The RAPIDD Ebola forecasting challenge
+of 2015 gave its teams synthetic outbreaks from a detailed spatial agent-based
+model, with data that mimic how cases were collected and reported in the West
+African epidemic of 2014 to 2015 [@ajelli2018].
+
+The detail has a cost: many parameters, and runs of minutes or hours each
+[@ghosh2025]. It also allows a test of the assumptions that a method shares with
+a simpler generator. Methods for $R_t$ are usually tested on data from a simple
+model, often of the same kind as the method; @ghosh2025 tested an SEIR model and
+a renewal model on agent-based epidemics in Northern Ireland instead, and the
+renewal model followed the true $R_t$ more closely when the epidemic was
+spatially uneven.
+
+### Renewal-equation generators
+
+A renewal equation makes each week's infections from those of earlier weeks,
+weighted by the generation interval $w_s$, and from a reproduction number $R_t$
+that the designer sets [@cori2013]:
+
+$$
+I_t \sim \operatorname{Poisson}\left(R_t \textstyle\sum_{s \ge 1} w_s I_{t-s}\right)
+$$
+
+Because $R_t$ is an input, the truth by the growth rule, $R_t > 1$, is known
+exactly. @lison2024 simulated infections in this way, with $R_t$ on a piecewise
+linear path, to compare methods that estimate $R_t$ in real time. There are no
+susceptible people in the equation, so the size of each wave comes only from
+the path chosen for $R_t$.
+
+### Random model structures at scale
+
+Two recent forecasting models were trained mostly on large sets of mechanistic
+simulations whose structure and parameters were drawn at random. CAPE was
+pre-trained first on simulated series and then on real series from Project
+Tycho. Most of its simulated series came from EpiRecipe, which builds
+compartmental models from 3 to 7 of 12 compartment types, with random
+parameters and seasonal forcing in half of the models; a fifth were drawn from
+Gaussian process priors instead [@liu2025cape]. Mantis was trained only on simulated outbreaks: more than 400
+million simulated days of respiratory, vector-borne (dengue-like) and waterborne
+diseases, with interventions and surveillance artefacts such as under-reporting,
+delays and day-of-week effects [@dudley2025mantis]. They were built to train
+forecasters, not to benchmark thresholds, but they show how a mechanistic
+generator can vary the model itself, not only its parameters.
+
+## Season resampling {#sec-sim-resample}
+
+In season resampling, past seasons are drawn again at random, with replacement,
+and nothing is added. No week has a truth: the truth is a level for each season,
+from the place of its peak among all the peaks. Following @bracher2025, the
+design has three steps:
+
+1. **Data.** Weekly influenza-like illness rates from 12 regions of France, 1986
+   to 2019, without the 2009/2010 pandemic season, each region scaled so that
+   its mean season peak is 100: 396 season curves. A check used 209 seasons of
+   weighted influenza-like illness in the United States.
+2. **Draw.** 500 times, draw 15 seasons with replacement, a seasonal block
+   bootstrap, and use the first $m$ of them, for $m$ = 5 to 15. These are the
+   past seasons a method is given.
+3. **Truth.** The peak of every season in the pool is a test case, and its true
+   level is its place among all the peaks.
+
+They used the design for the intensity thresholds of MEM and of the WHO method.
+The thresholds set from each draw were judged by the share of the pool's peaks
+above them, against 60%, 10% and 2.5%, the rates in the WHO guidance, and by the
+true level of each peak. With $m$ = 5, about 15% of peaks were above MEM's very
+high threshold, where 2.5% was intended. They resampled real data instead of
+making synthetic data to mimic the seasonal patterns of influenza realistically:
+the assumptions within a season are then tested on real curves, while the
+assumptions between seasons hold by construction [@bracher2025].
+@fig-sim-resample makes the data of the design from a pool of simulated seasons.
+
+::: {#fig-sim-resample}
+```{=html}
+<div id="viz-sim-resample" class="mem-fig sim-fig"></div>
+```
+
+The three steps above on a pool of 40 seasons, simulated for this figure and
+scaled so that the mean peak is 100, one row per step: the pool, a draw of $m$
+seasons, and the truth. In the figure, the true level of a season comes from the
+place of its peak among the 40 peaks, cut at the 16th, 36th and 39th smallest
+peak, so that 24, 4 and 1 peaks (60%, 10% and 2.5%) are above the three cuts.
+Point at a season in any row, or tap it on a phone, to follow it through the
+rows. **New draw** draws other seasons, and $m$ sets how many.
+:::
+
+The truth of this design has weak points:
+
+- There is no week-level truth, so onset timing and timeliness cannot be tested.
+- It needs many seasons; with few, the bootstrap repeats the same seasons.
+- Seasons are treated as exchangeable, so trends between seasons are lost, and
+  so is the order of high and low seasons.
+- Every season in the pool is a test case, including the seasons drawn as past
+  seasons, so a threshold is partly scored on the seasons it was set from. With
+  the 396 curves of @bracher2025, at most 15 of the test peaks are such seasons;
+  with a pool of 40, as in @fig-sim-resample, up to 15 of the 40 can be.
+
+::: {.callout-tip collapse="true"}
+## R code: a pool of seasons, a draw and the truth
+
+```r
+library(tidyverse)
+set.seed(2026)
+
+# step 1: a pool of 40 seasons of 33 weeks; with real data, use the real seasons here
+seasons <- expand_grid(season = 1:40, week = 1:33) |>
+  group_by(season) |>
+  mutate(rate = (5 + rlnorm(1, log(60), 0.5) * exp(-0.5 * ((week - runif(1, 11, 21)) / runif(1, 2.2, 4.5))^2)) *
+           rlnorm(n(), 0, 0.12)) |>
+  ungroup()
+peaks <- seasons |> group_by(season) |> summarise(peak = max(rate))
+seasons <- seasons |> mutate(rate = rate * 100 / mean(peaks$peak))
+peaks <- peaks |> mutate(peak = peak * 100 / mean(peak))
+
+# step 2: one draw of m past seasons, with replacement, so a season can come twice
+m <- 5
+drawn <- map(sample(peaks$season, m, replace = TRUE), \(j) filter(seasons, season == j)) |>
+  list_rbind(names_to = "draw")
+
+# step 3: the truth, the level of every season from the place of its peak among all the peaks
+cuts <- quantile(peaks$peak, c(0.4, 0.9, 0.975), type = 1)
+peaks <- peaks |>
+  mutate(level = cut(peak, c(-Inf, cuts, Inf), labels = c("low", "medium", "high", "very high")))
+count(peaks, level)                              # 16, 20, 3 and 1 of the 40 seasons
+```
+:::
+
+### Transformed real seasons
+
+@brooks2015 made new influenza seasons from past ones, as a prior for
+forecasting. They picked one smoothed past season at random and drew a new noise
+level from those of past seasons, a new peak height and a new peak week, each
+uniform between bounds set from past seasons, and a pace: a stretch of the curve
+about its peak by a factor between 0.75 and 1.25. Each new season is a real
+shape with known changes, so this variant sits between season resampling and the
+seasonal-wave design. A rule fixed in advance on the smoothed curve, such as the
+wave design's rule of at least twice the baseline, could give such seasons a
+week-level truth; no benchmark was found that does this (December 2026).
+
+### Seasons drawn in order
+
+Resampling can keep the order of the seasons by drawing each season given the
+one before. The nearest-neighbour bootstrap of hydrology finds the past states
+closest to the current state and draws one of the values that followed them, so
+the new series keeps the dependence over time of the old one [@lall1996]. The
+method of analogues forecasts influenza from past stretches of a series that
+resemble the latest weeks [@viboud2003]. Drawn in this way, a large season is
+followed by a season like those that followed large seasons in the data. With
+few seasons, each state has few successors, and the same pairs repeat. No
+benchmark of thresholds was found that resamples seasons in order (December
+2026).
+
+## Generators fitted to data {#sec-sim-fitted}
+
+Some generators are fitted to real series and then draw new ones. Their series
+look like the real data, but they do not define a truth by themselves: a
+benchmark built on them still needs one of the six designs to say which weeks
+are epidemic.
+
+The simplest kind fits a statistical model to real counts and simulates from the
+fit. Project Mimic simulates several series from their means, variances, lag-1
+autocorrelations and covariances, adds weekly, seasonal and holiday effects and
+log-normal or single-day outbreaks, and can estimate these values from a real
+series to make similar ones; it cannot natively make non-stationary series, such
+as series with a trend [@levin2018]. Of the three sources of synthetic data that
+@levin2018 compared, they judged it the most powerful and accurate. @burr2006
+simulated from two models fitted to the same emergency department counts, and
+@colongonzalez2018 and @gopaluni2025 used fitted models as the baselines of
+additive injection (@tbl-sim-inject-studies). A fitted model keeps only the
+features it contains. A model with one seasonal curve makes every simulated year
+alike, even when the real years differ, and its dispersion then also takes up
+the differences between years.
+
+Other fitted models let the years differ. In the two-component model of
+@held2006, the counts have an endemic part with a seasonal pattern and an
+epidemic part that depends on earlier counts, and the strength of the epidemic
+part changes at changepoints whose number is estimated from the data. The
+surveillance package fits endemic-epidemic models of this family with `hhh4()`
+and can simulate from the fit [@surveillance_pkg]. Models of whole seasons
+treat the curve of each year as one observation. The functional data model of
+@hyndman2007, which includes the Lee-Carter model of mortality as a special
+case, describes each year's curve by a mean curve and principal components with
+one score per year, and it is robust to outlying years. A hierarchical
+generalised additive model fits a curve shared by all groups and a curve for
+each group, which a penalty keeps close to the shared one [@pedersen2019]; with
+years as groups, it gives a seasonal curve and a deviation for each year. To
+make new seasons, one draws new scores or new deviations from their fitted
+distributions. These models were built for other aims, and no benchmark of
+thresholds found here simulates from them (December 2026).
+
+Transmission models can also be fitted to counts. The time-series SIR (TSIR)
+model of @finkenstadt2000 reconstructs the number of susceptible people, which
+is not observed, and estimates a seasonal transmission rate; the tsiR package
+fits it and simulates from the fit [@becker2017]. @oidtman2019 fitted a
+stochastic TSIR model to daily dengue counts in Guangzhou, 2005 to 2015, a
+period that includes the epidemic of 2014, about 100 times the historical
+average, and ran simulation experiments with it to find what drove the
+differences in epidemic size between years. @takahashi2016 fitted TSIR models
+with several serotypes to weekly reports of hand, foot and mouth disease from 31
+provinces of mainland China, 2009 to 2013; the models reproduced the observed
+epidemic cycles, which the authors take as a sign that herd immunity drives
+them. In such models a large epidemic leaves fewer susceptible people, so high
+and low years come from the dynamics, not from a drawn type.
+
+Deep generative models learn the distribution of whole series with a neural
+network. TimeGAN, a generative adversarial network for time series, joins
+adversarial training with supervised training on the next step [@yoon2019].
+Influpaint is a denoising diffusion model that stores each influenza season as
+an image of incidence by week and place; it is used for forecasting, and it
+worked best when 70% of its training data were simulated epidemics and 30% were
+surveillance data [@lemaitre2026]. No study was found that used a deep
+generative model to benchmark epidemic thresholds (December 2026).
+
+::: {.callout-tip collapse="true"}
+## R code: new series from a model fitted to counts
+
+```r
+library(tidyverse)
+set.seed(2026)
+
+# a stand-in for real weekly counts, from the seasonal-wave design: 8 years whose
+# waves differ in timing and height; with real data, use your own series (t, y)
+obs <- tibble(t = 1:(8 * 52), year = (t - 1) %/% 52 + 1) |>
+  mutate(peak = (year - 1) * 52 + rnorm(8, 26, 4)[year],
+         height = rlnorm(8, log(60), 0.5)[year],
+         mu = 10 + height * exp(-0.5 * ((t - peak) / 4)^2),
+         y = rnbinom(n(), mu = mu, size = mu))          # variance 2 * mu
+
+# step 1: fit the form of the Noufaily baseline, a trend and two yearly
+# harmonics, by Poisson regression, and the dispersion phi from its residuals
+fit <- glm(y ~ t + cos(2 * pi * t / 52) + sin(2 * pi * t / 52) +
+             cos(4 * pi * t / 52) + sin(4 * pi * t / 52),
+           family = poisson, data = obs)
+phi <- max(1.01, sum(residuals(fit, type = "pearson")^2) / df.residual(fit))
+
+# step 2: draw new series from the fit, negative binomial with variance phi * mu
+sims <- map(1:100, \(i) obs |>
+              mutate(mu_fit = fitted(fit),
+                     y_sim = rnbinom(n(), mu = mu_fit, size = mu_fit / (phi - 1)))) |>
+  list_rbind(names_to = "run")
+
+# the fit repeats one season: its mean peaks in the same week every year, and
+# phi comes out well above 2 because it also takes up the differences between years
+obs |>
+  mutate(week = (t - 1) %% 52 + 1, mu_fit = fitted(fit)) |>
+  group_by(year) |>
+  summarise(real_peak = week[which.max(y)], fitted_peak = week[which.max(mu_fit)])
+phi
+
+# the counts (bars) and one simulated series (line)
+ggplot(filter(sims, run == 1), aes(t)) +
+  geom_col(aes(y = y), width = 1, fill = "grey75") +
+  geom_line(aes(y = y_sim)) +
+  labs(x = "week", y = "count")
+```
+:::
+
+## Using several designs {#sec-sim-several}
+
+Each design answers a different question and may favour the methods that share
+its assumptions. A benchmark that uses several designs of different structure,
+and reports the results of each design separately, reduces this risk. A
+benchmark built on a generator fitted to one place, such as a year-type
+generator fitted to the last 10 years of one city, ranks methods for that
+place's past; designs that are not fitted to the data show whether the ranking
+holds more widely.
+
+## Notes {#sec-sim-notes}
+
+- All data in the figures are simulated in the browser, with a new draw on
+  request. The figures draw Poisson, negative binomial and small binomial counts
+  exactly, and use the normal approximation for binomial counts with a large
+  mean.
+- The data-generating parameters of the figures are set for teaching.
+  @fig-sim-inject (the 42 scenarios) and @fig-sim-switch (the package's examples)
+  start from published values, and @fig-sim-resample uses the published draw: 15
+  seasons with replacement, of which the first $m$, from 5 to 15, are used
+  [@bracher2025]. Its pool of seasons is simulated.
+
+```{=html}
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="js/sim-core.js"></script>
+<script src="js/sim-shared.js"></script>
+<script src="js/mem-explore.js"></script>
+<script src="js/sim-inject.js"></script>
+<script src="js/sim-switch.js"></script>
+<script src="js/sim-change.js"></script>
+<script src="js/sim-wave.js"></script>
+<script src="js/sim-sir.js"></script>
+<script src="js/sim-resample.js"></script>
+<script>
+// On phones, a table in a .sim-stack block shows one block per row
+// (assets/theme.scss); here each cell gets its column name from the header.
+document.querySelectorAll('.sim-stack table').forEach(t => {
+  const names = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (names[i]) td.dataset.label = names[i]; }));
+});
+</script>
+```

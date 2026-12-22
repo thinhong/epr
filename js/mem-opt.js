@@ -1,36 +1,34 @@
 /* Figure 3: step 1, part 2. Smooth the MAP curve, take its increments, stop
    at the first increment below delta, then place the epidemic with k*.
    The curves follow one season; the rows show the result for every season. */
-(function () {
+MEM.figure('#viz-mem-opt', function (mount, keep) {
   'use strict';
-  const mount = document.querySelector('#viz-mem-opt');
-  if (!mount) return;
-  const { seasons, weeks, f1, f2, S, N, periods, sym, niceMax } = MEM;
+  const { seasons, weeks, tr, f1, f2, S, N, periods, sym, niceMax } = MEM;
   const YMAX = niceMax(d3.max(seasons, s => d3.max(s.t)));
-  const state = { j: 1, delta: 2.8, focus: null, probe: null, row: null };
+  const state = keep({ j: 1, delta: 2.8, focus: null, probe: null, row: null }, ['j', 'delta']);
   const sea = () => seasons[state.j - 1];
   const per = s => periods(s || sea(), state.delta);
   const rCur = () => state.probe || per().r;
   const DMAX = Math.ceil(d3.max(seasons, s => d3.max(s.D)) / 5) * 5;
 
-  const card = MEM.card(mount, 'Step 1b: where each epidemic starts and stops');
+  const card = MEM.card(mount, tr('Step 1b: when each epidemic starts and ends', 'Bước 1b: đợt dịch bắt đầu và kết thúc khi nào'));
 
   const T = String.raw;
   const list = fn => seasons.map(s => `${s.tiny} ${fn(s)}`).join(', ');
   const ex = EXPL.create({
     terms: {
-      D: { aria: 'Delta j r, the increment', desc: () => { const s = sea(), r = rCur();
-        return r < S ? `${sym('&Delta;', 'j', String(r))} = ${f1(s.ps[r])} − ${f1(s.ps[r - 1])} = <b>${f2(s.D[r - 1])}</b> points: what week ${r + 1} would add to the smoothed curve of Season ${s.j}. Point at the curves to try other ${sym('r')}.` : 'There is no next week at r = S.'; } },
-      pb: { aria: 'p breve, the smoothed MAP curve', desc: () => `${sym('p&#774;', 'j', 'r')} is the MAP curve smoothed by a kernel regression over ${sym('r')}. The paper selects the smoothing window automatically; here it is chosen by AICc (Season ${state.j}: h = ${f2(sea().h)} weeks). Dots: ${sym('p', 'j', 'r')}. Blue line: ${sym('p&#774;', 'j', 'r')}. Grey lines: the other seasons.` },
-      rstar: { aria: 'r j star, the epidemic length', desc: () => { const p = per();
-        return `${sym('r', 'j', '*')} is the first ${sym('r')} with ${sym('&Delta;', 'j', 'r')} &lt; ${sym('&delta;')}. Season ${state.j}: <b>${p.r} weeks</b>; every earlier week added at least ${state.delta.toFixed(1)} points. All seasons: ${list(s => per(s).r)}.`; } },
-      delta: { aria: 'delta, the stopping value', desc: () => `${sym('&delta;')} = <b>${state.delta.toFixed(1)}%</b>. In the paper, it depends on the country, ranges from 2% to 4% and is chosen to maximise sensitivity and specificity (Vega et al., 2013). The authors' R package uses 2.8% by default.` },
-      Dr: { aria: 'Delta j r in the rule', desc: () => `The rule reads the increments from ${sym('r')} = 1 upward and stops at the first one below the dashed ${sym('&delta;')} line. The small rings mark where each of the other seasons stops.` },
-      kstar: { aria: 'k star, the epidemic start', desc: () => { const p = per();
-        return `${sym('k')}<sup>*</sup> is where the best window of length ${sym('r', 'j', '*')} starts, the same max over ${sym('k')} as in step 1a. Season ${state.j}: ${sym('i')} = <b>${p.k}</b>, week ${weeks[p.k - 1]}. All seasons: ${list(s => 'week ' + weeks[per(s).k - 1])}.`; } },
-      epi: { aria: 'the epidemic period', desc: () => { const s = seasons[(state.row || state.j) - 1], p = per(s);
-        return `Season ${s.j}. Epidemic: weeks ${weeks[p.k - 1]} to ${weeks[p.end - 1]} (${sym('i')} = ${p.k} to ${p.end}, ${p.r} weeks). Before it, <span class="tl">pre-epidemic</span>: ${sym('i')} = 1 to ${p.k - 1}. After it, post-epidemic: ${sym('i')} = ${p.end + 1} to ${S}.`; } },
-      rs2: { aria: 'r j star', desc: () => `${sym('r', 'j', '*')} = ${per().r} weeks for Season ${state.j}, from the rule above.` }
+      D: { aria: tr('Delta j r, the gain', 'Delta j r, mức tăng'), desc: () => { const s = sea(), r = rCur();
+        return r < S ? tr(`${sym('&Delta;', 'j', String(r))} = ${f1(s.ps[r])} − ${f1(s.ps[r - 1])} = <b>${f2(s.D[r - 1])}</b> points: what week ${r + 1} would add to the smoothed curve of Season ${s.j}. Point at the curves to try other ${sym('r')}.`, `${sym('&Delta;', 'j', String(r))} = ${f1(s.ps[r])} − ${f1(s.ps[r - 1])} = <b>${f2(s.D[r - 1])}</b> điểm phần trăm: phần mà tuần thứ ${r + 1} thêm vào đường đã làm trơn của mùa ${s.j}. Di chuột trên các đường để xem ${sym('r')} khác.`) : tr('There is no next week at r = S.', 'Khi r = S thì không còn tuần nào để thêm.'); } },
+      pb: { aria: tr('p breve, the smoothed MAP curve', 'p breve, đường MAP đã làm trơn'), desc: () => tr(`${sym('p&#774;', 'j', 'r')} is the MAP curve smoothed by a kernel regression over ${sym('r')}. The paper selects the smoothing window automatically; here it is chosen by AICc (Season ${state.j}: h = ${f2(sea().h)} weeks). Dots: ${sym('p', 'j', 'r')}. Blue line: ${sym('p&#774;', 'j', 'r')}. Grey lines: the other seasons.`, `${sym('p&#774;', 'j', 'r')} là đường MAP sau khi làm trơn bằng hồi quy hạt nhân (kernel regression) theo ${sym('r')}. Bài báo gốc chọn cửa sổ làm trơn một cách tự động. Ở đây, cửa sổ này được chọn theo AICc (mùa ${state.j}: h = ${f2(sea().h)} tuần). Các chấm: ${sym('p', 'j', 'r')}. Đường màu xanh: ${sym('p&#774;', 'j', 'r')}. Các đường màu xám: các mùa khác.`) },
+      rstar: { aria: tr('r j star, the epidemic length', 'r j sao, độ dài đợt dịch'), desc: () => { const p = per();
+        return tr(`${sym('r', 'j', '*')} is the first ${sym('r')} with ${sym('&Delta;', 'j', 'r')} &lt; ${sym('&delta;')}. Season ${state.j}: <b>${p.r} weeks</b>; every earlier week added at least ${f1(state.delta)} points. All seasons: ${list(s => per(s).r)}.`, `${sym('r', 'j', '*')} là giá trị ${sym('r')} đầu tiên có ${sym('&Delta;', 'j', 'r')} &lt; ${sym('&delta;')}. Mùa ${state.j}: <b>${p.r} tuần</b>. Trước đó, mỗi tuần thêm vào đều tăng ít nhất ${f1(state.delta)} điểm. Tất cả các mùa: ${list(s => per(s).r)}.`); } },
+      delta: { aria: tr('delta, the stopping value', 'delta, tiêu chí dừng'), desc: () => tr(`${sym('&delta;')} = <b>${f1(state.delta)}%</b>. In the paper, it depends on the country, ranges from 2% to 4% and is chosen to maximise sensitivity and specificity (Vega et al., 2013). The R package <code>mem</code> uses 2.8% by default.`, `${sym('&delta;')} = <b>${f1(state.delta)}%</b>. Theo bài báo gốc, ${sym('&delta;')} tùy từng nước, nằm trong khoảng từ 2% đến 4% và được chọn để độ nhạy và độ đặc hiệu cao nhất (Vega và cộng sự 2013). Gói <code>mem</code> mặc định dùng 2,8%.`) },
+      Dr: { aria: tr('Delta j r in the rule', 'Delta j r trong quy tắc'), desc: () => tr(`The rule reads the gains from ${sym('r')} = 1 upward and stops at the first one below the dashed ${sym('&delta;')} line. The small rings mark where each of the other seasons stops.`, `Xét các mức tăng từ ${sym('r')} = 1 trở đi và dừng ở mức đầu tiên nằm dưới đường nét đứt ${sym('&delta;')}. Các vòng tròn nhỏ là chỗ dừng của các mùa khác.`) },
+      kstar: { aria: tr('k star, the epidemic start', 'k sao, tuần bắt đầu đợt dịch'), desc: () => { const p = per();
+        return tr(`${sym('k')}<sup>*</sup> is where the best window of length ${sym('r', 'j', '*')} starts, the same max over ${sym('k')} as in step 1a. Season ${state.j}: ${sym('i')} = <b>${p.k}</b>, week ${weeks[p.k - 1]}. All seasons: ${list(s => 'week ' + weeks[per(s).k - 1])}.`, `${sym('k')}<sup>*</sup> là tuần bắt đầu của cửa sổ tốt nhất có độ dài ${sym('r', 'j', '*')}, tìm giống như ở bước 1a. Mùa ${state.j}: ${sym('i')} = <b>${p.k}</b>, tuần ${weeks[p.k - 1]}. Tất cả các mùa: ${list(s => 'tuần ' + weeks[per(s).k - 1])}.`); } },
+      epi: { aria: tr('the epidemic period', 'đợt dịch'), desc: () => { const s = seasons[(state.row || state.j) - 1], p = per(s);
+        return tr(`Season ${s.j}. Epidemic: weeks ${weeks[p.k - 1]} to ${weeks[p.end - 1]} (${sym('i')} = ${p.k} to ${p.end}, ${p.r} weeks). Before it, <span class="tl">pre-epidemic</span>: ${sym('i')} = 1 to ${p.k - 1}. After it, post-epidemic: ${sym('i')} = ${p.end + 1} to ${S}.`, `Mùa ${s.j}. Đợt dịch: tuần ${weeks[p.k - 1]} đến tuần ${weeks[p.end - 1]} (${sym('i')} = ${p.k} đến ${p.end}, dài ${p.r} tuần). Trước đó là giai đoạn <span class="tl">trước dịch</span>: ${sym('i')} = 1 đến ${p.k - 1}. Sau đó là giai đoạn sau dịch: ${sym('i')} = ${p.end + 1} đến ${S}.`); } },
+      rs2: { aria: tr('r j star', 'r j sao'), desc: () => tr(`${sym('r', 'j', '*')} = ${per().r} weeks for Season ${state.j}, from the rule above.`, `${sym('r', 'j', '*')} = ${per().r} tuần ở mùa ${state.j}, theo quy tắc ở trên.`) }
     },
     onFocus: k => { state.focus = k; drawFocus(); }
   });
@@ -38,29 +36,30 @@
   const colB = lay.append('div').attr('class', 'a-sb'), colC = lay.append('div').attr('class', 'a-sc'), ctlBox = lay.append('div').attr('class', 'a-ctl');
   const pBw = lay.append('div').attr('class', 'a-pb'), pCw = lay.append('div').attr('class', 'a-pc');
   const ctrl = ctlBox.append('div').attr('class', 'ctrl');
-  const chips = ctrl.append('div').attr('class', 'chips').attr('role', 'group').attr('aria-label', 'Season shown in the curves');
-  chips.append('span').attr('class', 'lab').html('season <i>j</i>');
+  const chips = ctrl.append('div').attr('class', 'chips').attr('role', 'group').attr('aria-label', tr('Season shown in the curves', 'Mùa được hiển thị trên các đường'));
+  chips.append('span').attr('class', 'lab').html(tr('season <i>j</i>', 'mùa <i>j</i>'));
   const sBtn = seasons.map(s => chips.append('button').attr('class', 'chip').attr('type', 'button').attr('id', 'f3-season-' + s.j)
     .html(`<span class="lg">${s.short}</span><span class="sm">${s.tiny}</span>`).on('click', () => { state.j = s.j; update(); }));
-  const syncD = MEM.stepper(ctrl, 'δ', 'paper: 2% to 4%', () => state.delta,
-    v => { state.delta = +v.toFixed(1); update(); }, [2, 4], 0.1, v => v.toFixed(1) + '%');
+  const syncD = MEM.stepper(ctrl, 'δ', tr('paper: 2% to 4%', 'bài báo gốc: 2% đến 4%'), () => state.delta,
+    v => { state.delta = +v.toFixed(1); update(); }, [2, 4], 0.1, v => f1(v) + '%');
   ex.strip(colB, [{ tex: T`\class{t-D}{\Delta_j^{\,r}} = \class{t-pb}{\breve{p}_j^{\,r+1}} - \class{t-pb}{\breve{p}_j^{\,r}}` }],
-    () => { const s = sea(), r = rCur(); return r < S ? `Season ${s.j}, ${sym('r')} = ${r}: ${f1(s.ps[r])} − ${f1(s.ps[r - 1])} = <b>${f2(s.D[r - 1])}</b> points. The <span class="am">orange step</span> on the curve is this increment.` : ''; });
+    () => { const s = sea(), r = rCur(); return r < S ? tr(`Season ${s.j}, ${sym('r')} = ${r}: ${f1(s.ps[r])} − ${f1(s.ps[r - 1])} = <b>${f2(s.D[r - 1])}</b> points. The <span class="am">orange step</span> on the curve is this gain.`, `Mùa ${s.j}, ${sym('r')} = ${r}: ${f1(s.ps[r])} − ${f1(s.ps[r - 1])} = <b>${f2(s.D[r - 1])}</b> điểm phần trăm. <span class="am">Bậc màu cam</span> trên đường là mức tăng này.`) : ''; });
   const pB = pBw.append('div').attr('class', 'panel');
   ex.strip(colC, [{ tex: T`\class{t-rstar}{r_j^{*}} = \min_{r = 1, \dots, S - 1} \left\{ r : \class{t-Dr}{\Delta_j^{\,r}} < \class{t-delta}{\delta} \right\}` }],
-    () => { const s = sea(), p = per(); return `Season ${s.j}: the first increment below ${state.delta.toFixed(1)} is at ${sym('r')} = ${p.r} (${f2(s.D[p.r - 1])} points), so ${sym('r', 'j', '*')} = <b>${p.r} weeks</b>.`; });
+    () => { const s = sea(), p = per(); return tr(`Season ${s.j}: the first gain below ${f1(state.delta)} is at ${sym('r')} = ${p.r} (${f2(s.D[p.r - 1])} points), so ${sym('r', 'j', '*')} = <b>${p.r} weeks</b>.`, `Mùa ${s.j}: mức tăng đầu tiên nhỏ hơn ${f1(state.delta)} là ở ${sym('r')} = ${p.r} (${f2(s.D[p.r - 1])} điểm), nên ${sym('r', 'j', '*')} = <b>${p.r} tuần</b>.`); });
   const pC = pCw.append('div').attr('class', 'panel');
   ex.strip(card.root, [
     { tex: T`\class{t-kstar}{k^{*}}:\ \sum_{i=k^{*}}^{k^{*}+r_j^{*}-1} t_{i,j} = \max_{k} \left\{ \sum_{i=k}^{k+r_j^{*}-1} t_{i,j} \right\}` },
-    { tex: T`\class{t-epi}{\text{epidemic}}:\ \text{weeks } \class{t-kstar}{k^{*}} \text{ to } \class{t-kstar}{k^{*}} + \class{t-rs2}{r_j^{*}} - 1` }],
-    () => `Every season now has three periods. Epidemic weeks: ${list(s => { const p = per(s); return weeks[p.k - 1] + ' to ' + weeks[p.end - 1]; })}.`);
+    tr({ tex: T`\class{t-epi}{\text{epidemic}}:\ \text{weeks } \class{t-kstar}{k^{*}} \text{ to } \class{t-kstar}{k^{*}} + \class{t-rs2}{r_j^{*}} - 1` },
+       { html: T`<span class="mx-w t-epi">đợt dịch</span><span class="mx-w">: tuần thứ </span>\(\class{t-kstar}{k^{*}}\)<span class="mx-w"> đến tuần thứ </span>\(\class{t-kstar}{k^{*}} + \class{t-rs2}{r_j^{*}} - 1\)` })],
+    () => tr(`Every season now has three periods. Epidemic weeks: ${list(s => { const p = per(s); return weeks[p.k - 1] + ' to ' + weeks[p.end - 1]; })}.`, `Mỗi mùa giờ được chia thành ba giai đoạn. Các tuần của đợt dịch: ${list(s => { const p = per(s); return weeks[p.k - 1] + ' đến ' + weeks[p.end - 1]; })}.`));
   const pA = card.root.append('div').attr('class', 'panel');
-  card.root.append('div').attr('class', 'hint').html('Point at a <b>blue symbol</b> (tap on a phone). Point at the curves to read other increments. Tap a row to follow that season, and change <b>&delta;</b>.');
+  card.root.append('div').attr('class', 'hint').html(tr('Point at a <b>blue symbol</b> (tap on a phone). Point at the curves to read other gains. Tap a season at the bottom to follow it, and change <b>&delta;</b>.', 'Di chuột vào một <b>ký hiệu màu xanh</b> (chạm trên điện thoại). Di chuột trên các đường để xem mức tăng khác. Bấm vào một mùa ở phía dưới để theo dõi mùa đó, và thử thay đổi <b>&delta;</b>.'));
 
   function update() {
     sBtn.forEach((b, q) => b.attr('aria-pressed', q + 1 === state.j)); syncD();
     const rs = seasons.map(s => per(s).r);
-    card.status(`r* = ${d3.min(rs)} to ${d3.max(rs)} weeks`);
+    card.status(tr(`r* = ${d3.min(rs)} to ${d3.max(rs)} weeks`, `r* = ${d3.min(rs)} đến ${d3.max(rs)} tuần`));
     drawRows(); drawCurves(); ex.refresh();
   }
 
@@ -74,11 +73,11 @@
     const s = sea(), p = per(), r = rCur(), F = frame(pB.node()), { W, small, R, xr } = F, L = F.L;
     const top = 14, h = small ? 104 : 112, H = top + h + 36;
     const xAxis = (svg, y0) => { [1, 10, 20, 30].forEach(v => svg.append('text').attr('class', 'ax ax-mid').attr('x', xr(v)).attr('y', y0 + 17).text(v));
-      svg.append('text').attr('class', 'ax ax-mid').attr('x', (L + W - R) / 2).attr('y', y0 + 33).text('window length r (weeks)'); };
+      svg.append('text').attr('class', 'ax ax-mid').attr('x', (L + W - R) / 2).attr('y', y0 + 33).text(tr('window length r (weeks)', 'độ dài cửa sổ r (tuần)')); };
     /* smoothed MAP curve */
     pB.html('');
     const svgB = pB.append('svg').attr('class', 'svgB').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H)
-      .attr('role', 'img').attr('aria-label', 'The MAP curve of the season and its smoothed version.');
+      .attr('role', 'img').attr('aria-label', tr('The MAP curve of the season and its smoothed version.', 'Đường MAP của mùa và đường đã làm trơn.'));
     const yB = d3.scaleLinear().domain([0, 100]).range([top + h, top]);
     const line = d3.line().x((v, q) => xr(q + 1)).y(v => yB(v));
     [0, 50, 100].forEach(v => svgB.append('text').attr('class', 'ax ax-end').attr('x', L - 6).attr('y', yB(v)).attr('dominant-baseline', 'middle').text(v + '%'));
@@ -94,7 +93,7 @@
     /* increments and delta */
     pC.html('');
     const svgC = pC.append('svg').attr('class', 'svgC').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H)
-      .attr('role', 'img').attr('aria-label', 'Increments of the smoothed MAP curves and the delta line.');
+      .attr('role', 'img').attr('aria-label', tr('Gains of the smoothed MAP curves and the delta line.', 'Mức tăng của các đường MAP đã làm trơn và đường delta.'));
     const yC = d3.scaleLinear().domain([0, DMAX]).range([top + h, top]);
     yC.ticks(3).forEach(v => svgC.append('text').attr('class', 'ax ax-end').attr('x', L - 6).attr('y', yC(v)).attr('dominant-baseline', 'middle').text(v));
     svgC.append('line').attr('class', 'base').attr('x1', L).attr('x2', W - R).attr('y1', yC(0) + .5).attr('y2', yC(0) + .5);
@@ -107,7 +106,7 @@
       g.append('line').attr('x1', xr(rr)).attr('x2', xr(rr)).attr('y1', yC(0)).attr('y2', yC(v)).attr('stroke', col).attr('stroke-width', 1.6);
       g.append('circle').attr('cx', xr(rr)).attr('cy', yC(v)).attr('r', rr === p.r ? 5 : 3).attr('fill', col).attr('stroke', rr === r && rr !== p.r ? 'var(--head)' : '#fff').attr('stroke-width', rr === r ? 1.6 : 1); });
     svgC.append('line').attr('class', 'dimmable dline').attr('x1', L).attr('x2', W - R).attr('y1', yC(state.delta)).attr('y2', yC(state.delta)).attr('stroke', 'var(--amber)').attr('stroke-width', 1.6).attr('stroke-dasharray', '6 4');
-    svgC.append('text').attr('class', 'lab am dimmable dline halo').attr('x', W - R).attr('y', yC(state.delta) - 7).attr('text-anchor', 'end').text(`δ = ${state.delta.toFixed(1)}`);
+    svgC.append('text').attr('class', 'lab am dimmable dline halo').attr('x', W - R).attr('y', yC(state.delta) - 7).attr('text-anchor', 'end').text(`δ = ${f1(state.delta)}`);
     svgC.append('text').attr('class', 'lab am dimmable atrs halo').attr('x', xr(p.r) + 9).attr('y', yC(s.D[p.r - 1]) - 12).text(`r* = ${p.r}`);
     xAxis(svgC, yC(0));
     svgC.append('g').attr('class', 'lyr-focus');
@@ -128,7 +127,7 @@
     const base = j => g.oy(j) + 18 + bh, hy = v => v / YMAX * (bh - 1);
     pA.html('');
     const svgA = pA.append('svg').attr('class', 'svgA').attr('viewBox', `0 0 ${W} ${g.H}`).attr('width', W).attr('height', g.H)
-      .attr('role', 'img').attr('aria-label', 'Every season split into pre-epidemic, epidemic and post-epidemic weeks.');
+      .attr('role', 'img').attr('aria-label', tr('Every season split into pre-epidemic, epidemic and post-epidemic weeks.', 'Mỗi mùa được chia thành các tuần trước dịch, đợt dịch và sau dịch.'));
     seasons.forEach(s => {
       const p = per(s), j = s.j, b = base(j), on = j === state.j;
       svgA.append('rect').attr('class', 'cellbg').attr('x', g.ox(j) - 4).attr('y', g.oy(j) - 2).attr('width', g.cellW + 8).attr('height', g.cellH + 2).attr('rx', 8)
@@ -139,7 +138,7 @@
           .attr('y', b - hy(v)).attr('height', Math.max(0.8, hy(v))).attr('rx', Math.min(1.5, bw / 3))
           .attr('fill', cl === 'epi' ? 'var(--cobalt)' : 'var(--teal)').attr('fill-opacity', cl === 'epi' ? 0.88 : cl === 'pre' ? 0.6 : 0.32); });
       const yb = b + 3;
-      [[1, p.k - 1, ['pre-epidemic', 'pre', ''], 'pre'], [p.k, p.end, [`epidemic, ${p.r} weeks`, `${p.r} weeks`, `${p.r} wk`, `${p.r}`, ''], 'epi'], [p.end + 1, S, ['post-epidemic', 'post', ''], 'post']]
+      [[1, p.k - 1, tr(['pre-epidemic', 'pre', ''], ['trước dịch', 'trước', '']), 'pre'], [p.k, p.end, tr([`epidemic, ${p.r} weeks`, `${p.r} weeks`, `${p.r} wk`, `${p.r}`, ''], [`đợt dịch, ${p.r} tuần`, `dịch, ${p.r} tuần`, `${p.r} tuần`, `${p.r}`, '']), 'epi'], [p.end + 1, S, tr(['post-epidemic', 'post', ''], ['sau dịch', 'sau', '']), 'post']]
         .forEach(([a, z, texts, cl]) => { if (z < a) return;
           const xa = x(j, a) + 0.5, xb = x(j, z) + cw - 0.5, gg = svgA.append('g').attr('class', `dimmable band ${cl} s${j}`);
           gg.append('rect').attr('x', xa).attr('y', yb).attr('width', xb - xa).attr('height', band).attr('rx', 4)
@@ -193,4 +192,4 @@
   update();
   let lastW = 0;
   MEM.watchWidth(pA.node(), w => { if (w !== lastW) { lastW = w; drawRows(); drawCurves(); } });
-})();
+});

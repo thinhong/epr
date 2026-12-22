@@ -1,154 +1,209 @@
 /* ============================================================
-   Figure 2 — Reporting delay
-   A week's count is not finished when the week is. Judge it too
-   early and it sits below a threshold built from complete weeks.
-   The tabs switch between taking the partial count at face value
-   and scaling it back up by the share expected to have arrived.
+   Bayes figure 3: reporting delay (#viz-bayes-delay).
+   At the end of week t some cases of the last weeks are not reported
+   yet. The figure shows the cases reported so far (filled) and still
+   to come (outlined), with the thresholds that
+   surveillance::bodaDelay() gives for these partial counts
+       with delay = TRUE  (adj: for the cases reported so far) and
+       with delay = FALSE (raw: as if every count were complete);
+   b = 4, w = 3, noPeriods = 10, pastWeeksNotIncluded = 26,
+   alpha = 0.05, mc.munu = 1000, mc.y = 100, version 1.22.1.
+   The data are simulated: five earlier years with about 10 cases a
+   week (negative binomial, size 20), an outbreak from week 21, and
+   34, 28, 18, 11, 6 and 3% of cases reported after 0 to 5 weeks.
+   As the weeks pass, the outlined bars fill up and the threshold of
+   each week rises to its final level.
    ============================================================ */
 
 (function () {
-  const MOUNT = '#viz-delay';
-  const el = document.querySelector(MOUNT);
-  if (!el) return;
+  // cases of weeks 10 to 28 by reporting delay, 0 to 5 weeks
+  const W0 = 10, TRI = [
+    [3, 1, 2, 1, 0, 0], [3, 2, 3, 0, 0, 0], [0, 6, 1, 3, 0, 0], [2, 1, 4, 0, 0, 0], [4, 6, 2, 0, 1, 1],
+    [2, 1, 3, 0, 0, 1], [3, 1, 4, 1, 0, 0], [3, 5, 1, 2, 0, 0], [1, 1, 0, 0, 2, 0], [0, 1, 3, 1, 0, 0],
+    [2, 0, 0, 1, 1, 0], [6, 4, 0, 1, 1, 0], [7, 11, 2, 1, 0, 1], [10, 6, 6, 2, 3, 0], [2, 7, 2, 4, 1, 1],
+    [7, 4, 2, 1, 1, 0], [4, 3, 1, 1, 0, 1], [3, 2, 3, 1, 0, 2], [4, 4, 3, 0, 0, 1]];
+  // thresholds of weeks t - 11 to t, worked out at the end of week t
+  const THR = {
+    21: { adj: [14, 14, 14, 15, 17, 16, 17, 17, 17, 16, 13, 8], raw: [14, 14, 14, 15, 16, 16, 17, 17, 18, 19, 19, 19] },
+    22: { adj: [14, 14, 15, 17, 16, 17, 17, 18, 18, 16, 13, 8], raw: [14, 14, 15, 16, 16, 17, 17, 18, 19, 19, 19, 19] },
+    23: { adj: [14, 15, 17, 16, 17, 17, 18, 19, 18, 16, 14, 8], raw: [14, 15, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19] },
+    24: { adj: [15, 17, 16, 17, 17, 18, 19, 19, 18, 17, 13, 9], raw: [15, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 20] },
+    25: { adj: [17, 16, 17, 17, 18, 19, 19, 19, 18, 17, 14, 9], raw: [16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 20, 21] },
+    26: { adj: [16, 17, 17, 18, 19, 19, 19, 20, 18, 18, 14, 9], raw: [16, 17, 17, 18, 19, 19, 19, 19, 19, 20, 21, 21] },
+    27: { adj: [17, 17, 18, 19, 19, 19, 20, 20, 19, 18, 14, 8], raw: [17, 17, 18, 19, 19, 19, 19, 19, 20, 21, 21, 19] },
+    28: { adj: [17, 18, 19, 19, 19, 20, 20, 21, 20, 18, 14, 8], raw: [17, 18, 19, 19, 19, 19, 19, 20, 21, 21, 19, 19] }
+  };
+  const BACK = 11, D = 5, TMIN = 21, TMAX = 28, OPEN = 23, TOP = 29, SUM = TRI.map(r => r.reduce((s, v) => s + v, 0));
 
-  const missing = [];
-  if (typeof d3  === 'undefined') missing.push('d3');
-  if (typeof VIZ === 'undefined') missing.push('viz-kit.js');
-  if (missing.length) {
-    el.innerHTML = '<div class="viz-missing">Figure did not load \u2014 not available: <b>' +
-      missing.join('</b>, <b>') + '</b>. Check that every script is listed at the ' +
-      'bottom of the chapter, in order, and that the .js files sit next to the .qmd.</div>';
-    return;
-  }
+  const got = (s, t) => (s > t ? 0 : TRI[s - W0].slice(0, t - s + 1).reduce((a, v) => a + v, 0));    // cases of week s reported by week t
+  const thr = (key, s, t) => (s > t ? null : THR[t][key][s - t + BACK]);                              // undefined before week t - 11
+  const hits = (key, t) => d3.range(t - BACK, t + 1).filter(s => got(s, t) > thr(key, s, t));
 
-  /* Final counts once every case has been reported. */
-  const FINAL = [7,13,8,5,6,15,15,14,12,17,13,11,9,14,15,9,11,10,12,16,20,9,21,10,
-                 15,16,18,35,32,33,21,19,13,9,12,8,8,13,12,8];
+  const TEXT = {
+    en: {
+      title: 'Thresholds for incomplete counts', cases: 'Weekly cases', made: 'simulated data', unit: 'week',
+      done: 'reported', late: 'not reported yet', thr: v => `threshold of ${v}`, adj: 'allowing for delays', raw: 'ignoring delays',
+      k: t => [`Cases of week ${t}`, 'Threshold ignoring delays', 'Threshold allowing for delays'], u: 'cases', end: 'reported so far',
+      hit: w => (w.length ? `<b>signal</b> in week${w.length > 1 ? 's' : ''} ${w.join(', ')}` : 'no signal'),
+      status: (t, on) => `End of week ${t}: ${on ? 'signal' : 'no signal'}`, say: (t, a, b) => `End of week ${t}. Ignoring delays: ${a}. Allowing for delays: ${b}`,
+      right: 140, hint: 'Press Play, or drag the chart sideways, to let the weeks pass.'
+    },
+    vi: {
+      title: 'Ngưỡng khi số liệu chưa đầy đủ', cases: 'Số ca mỗi tuần', made: 'số liệu mô phỏng', unit: 'tuần',
+      done: 'đã báo cáo', late: 'chưa báo cáo', thr: v => `ngưỡng ${v} ca`, adj: 'có tính độ trễ', raw: 'không tính độ trễ',
+      k: t => [`Số ca của tuần ${t}`, 'Ngưỡng không tính độ trễ', 'Ngưỡng có tính độ trễ'], u: 'ca', end: 'đã báo cáo đến hiện tại',
+      hit: w => (w.length ? `<b>báo động</b> tuần ${w.join(', ')}` : 'không báo động'),
+      status: (t, on) => `Cuối tuần ${t}: ${on ? 'báo động' : 'không báo động'}`, say: (t, a, b) => `Cuối tuần ${t}. Không tính độ trễ: ${a}. Có tính độ trễ: ${b}`,
+      right: 124, hint: 'Bấm nút chạy hoặc kéo ngang biểu đồ để xem các tuần tiếp theo.'
+    }
+  };
 
-  /* Share of a week's cases that has arrived by delay 0, 1, 2, ... weeks. */
-  const PROF = [0.34, 0.28, 0.18, 0.11, 0.06, 0.03];
-  const CUM = PROF.reduce((a, v) => (a.push((a[a.length - 1] || 0) + v), a), []);
+  /* ---- the plot: pos is the week that has just ended, or a point on the way to the next one ---- */
+  function scene(svg, W, o = {}) {
+    const T = TEXT[BAYES.lang()], { bar, mix, ease } = BAYES, small = W < 520;
+    const H = o.H || (small ? 203 : 232), A0 = small ? 60 : 40, A1 = A0 + H, Ht = A1 + 28, unit = H / TOP;
+    const L = 34, Rw = small ? 34 : T.right, shown = small ? 9 : 12, step = (W - L - Rw) / shown, bw = step * 0.7, xr = L + shown * step;
+    const y = v => A1 - v * unit, X = s => (s - W0) * step;
+    svg.attr('width', W).attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`);
+    const g = svg.append('g'), p = BAYES.pen(g);
 
-  const N = FINAL.length, THRESH = 22;
-  const state = { wait: 0, corrected: false };
+    // headings, key and axis
+    p.text('b-head', 0, 13, T.cases);
+    p.text('b-sub', 0, 31, T.made);
+    let kx = small ? 0 : xr, ky = small ? 51 : 13;
+    const key = [['b-key is-week', T.done], ['b-late', T.late]].map(([cls, name]) => ({ cls, t: p.text('b-sub is-key', 0, ky, name) }));
+    key.forEach(k => { k.w = 18 + k.t.node().getComputedTextLength(); });
+    if (!small) kx -= key[0].w + 16 + key[1].w;
+    key.forEach(k => {
+      g.append('rect').attr('class', k.cls).attr('x', kx + 0.5).attr('y', ky - 10.5).attr('width', 11).attr('height', 11).attr('rx', 2.5);
+      k.t.attr('x', kx + 18);
+      kx += k.w + 16;
+    });
+    for (let v = 0; v <= 25; v += 5) {
+      p.line(v ? 'b-grid' : 'b-base', L, xr, y(v), y(v));
+      p.text('b-tick is-y', L - 7, y(v) + 4, v);
+    }
+    p.text('b-tick is-unit', 0, A1 + 19, T.unit);
 
-  const share = d => CUM[Math.min(d, CUM.length - 1)];
-  const known = (i, wait) => Math.round(FINAL[i] * share(wait));
-  const judged = (i, wait, corrected) =>
-    corrected ? Math.round(known(i, wait) / share(wait)) : known(i, wait);
-
-  const handle = VIZ.card(MOUNT, { title: 'Judging a week before its cases have arrived', status: 'As reported' });
-
-  const tabs    = handle.body.append('div').attr('class', 'viz-tabs');
-  const paramBar = handle.body.append('div').attr('class', 'viz-params');
-  const chart   = handle.body.append('div');
-  const readout = handle.body.append('div').attr('class', 'viz-readout');
-
-  VIZ.formula(handle.body, {
-    title: 'reporting profile \u00b7 share arrived by each delay',
-    lines: [
-      'delay      0     1     2     3     4     5',
-      'arrived   34%   62%   80%   91%   97%  100%',
-      'threshold 22 cases, calibrated on complete weeks'
-    ],
-    hint: 'set the wait, then switch tabs to see what the correction recovers'
-  });
-
-  [['As reported', false], ['Delay-corrected', true]].forEach(([label, corrected]) => {
-    tabs.append('button')
-      .attr('class', 'viz-tab').attr('type', 'button')
-      .attr('aria-pressed', state.corrected === corrected)
-      .text(label)
-      .on('click', () => { state.corrected = corrected; render(); });
-  });
-
-  // Declared out here: a named function expression binds its own name only
-  // inside its body, so render() could not reach it otherwise.
-  let syncWait;
-
-  (function () {
-    const row = paramBar.append('div').attr('class', 'viz-param');
-    row.append('span').attr('class', 'k').text('d');
-    const dec = row.append('button').attr('class', 'viz-step').attr('type', 'button')
-      .attr('aria-label', 'fewer weeks').text('\u2212');
-    const val = row.append('span').attr('class', 'v');
-    const inc = row.append('button').attr('class', 'viz-step').attr('type', 'button')
-      .attr('aria-label', 'more weeks').text('+');
-    row.append('span').attr('class', 'd').text('weeks waited before judging a week');
-
-    dec.on('click', () => { state.wait = Math.max(0, state.wait - 1); render(); });
-    inc.on('click', () => { state.wait = Math.min(5, state.wait + 1); render(); });
-
-    syncWait = () => {
-      val.text(state.wait);
-      dec.property('disabled', state.wait <= 0);
-      inc.property('disabled', state.wait >= 5);
+    // one group moves with pos; the names of the two lines stay at their free end
+    const move = g.append('g'), belt = move.append('g'), q = BAYES.pen(belt);
+    BAYES.clip(svg, move, L, xr, Ht);
+    const gap = q.path('b-gap');
+    const weeks = TRI.map((r, k) => {
+      const s = W0 + k, c = belt.append('g').attr('transform', `translate(${X(s)},0)`), e = BAYES.pen(c);
+      return { s, all: SUM[k], late: e.path('b-late'), bar: e.path('b-bar is-week'), n: e.text('b-in', 0, A1 - 6), tick: e.text('b-tick', 0, A1 + 19, s), last: '' };
+    });
+    const raw = q.path('b-raw'), halo = q.path('b-adj is-under'), adj = q.path('b-adj');
+    const tail = { raw: p.line('b-raw', xr, xr + 7, 0, 0), adj: p.line('b-adj', xr, xr + 7, 0, 0) }, xl = xr + (small ? 11 : 14);
+    const names = {}, name = (k, cls, soft) => {
+      names[k] = [p.text('b-label ' + cls + (small ? ' is-big' : ''), xl, 0)];
+      if (!small) names[k].push(p.text('b-label is-soft ' + cls, xl, 0, soft));
     };
-  })();
+    name('raw', 'is-raw', T.raw);
+    name('adj', 'is-thr', T.adj);
 
-  function render() {
-    syncWait();
-    tabs.selectAll('button').attr('aria-pressed', function () {
-      return (d3.select(this).text() === 'Delay-corrected') === state.corrected;
-    });
-    const seen = d3.range(N).map(i => judged(i, state.wait, state.corrected));
-    const trueEx = d3.range(N).filter(i => FINAL[i] > THRESH);
-    const caught = trueEx.filter(i => seen[i] > THRESH);
-    const missed = trueEx.filter(i => seen[i] <= THRESH);
+    function draw(pos) {
+      const i = Math.floor(pos), n = Math.ceil(pos), m = ease(pos - i), from = i - shown + 1;
+      belt.attr('transform', `translate(${xr - step / 2 - X(pos)},0)`);
+      weeks.forEach(d => {
+        const on = d.s >= from && d.s <= n, grow = d.s <= i ? 1 : m, a = mix(got(d.s, i), got(d.s, n), m), all = mix(0, d.all, grow);
+        const sign = on ? `${a.toFixed(3)}|${all.toFixed(3)}` : '';
+        if (sign === d.last) return;
+        d.last = sign;
+        d.bar.attr('d', on ? bar(-bw / 2, y(a), bw, A1, all - a > 0.02 ? 0.01 : 3) : null);
+        d.late.attr('d', on && all - a > 0.02 ? outline(y(a), y(all)) : null);
+        d.n.text(on && a >= 0.5 ? Math.round(a) : '').classed('is-out', y(0) - y(a) < 19).attr('y', y(0) - y(a) < 19 ? y(a) - 5 : A1 - 6);
+      });
 
-    handle.setStatus(`${caught.length} of ${trueEx.length} caught`,
-                     missed.length ? 'alarm' : 'ok');
+      // level of each line in each week: a week that ages moves to its next level, the new week starts where the last one was
+      const at = (key, s) => {
+        const a = s > i ? thr(key, i, i) : thr(key, s, i), b = thr(key, s, n);
+        return a == null ? b : b == null ? a : mix(a, b, m);
+      };
+      const steps = (key, x1) => {
+        let out = '';
+        for (let s = Math.max(W0, Math.floor(x1 + 0.5)); s <= n; s++) {
+          const a = Math.max(X(x1), X(s) - step / 2), v = at(key, s);
+          if (v == null || a > X(s) + step / 2) continue;
+          out += `${out ? 'L' : 'M'}${a},${y(v)}H${X(s) + step / 2}`;
+        }
+        return out;
+      };
+      const cut = pos + 0.5 - D, A = steps('adj', pos + 0.5 - shown), B = steps('raw', cut), C = steps('adj', cut);
+      adj.attr('d', A);
+      halo.attr('d', A);
+      raw.attr('d', B);
+      gap.attr('d', B + turn(C));
+      const yr = y(at('raw', n)), ya = y(at('adj', n));
+      tail.raw.attr('y1', yr).attr('y2', yr);
+      tail.adj.attr('y1', ya).attr('y2', ya);
+      [['raw', yr], ['adj', ya]].forEach(([k, v]) => names[k].forEach((t, j) => t.attr('y', small ? v + 5 : v + (j ? 13 : -4))));
+    }
+    // the open outline of the cases still to come
+    const outline = (y1, y2) => { const a = bw / 2 - 0.6, r = Math.min(3, Math.max(0, y1 - y2)); return `M${-a},${y1}V${y2 + r}Q${-a},${y2} ${-a + r},${y2}H${a - r}Q${a},${y2} ${a},${y2 + r}V${y1}`; };
+    // the same steps from right to left, to close the area between the two lines
+    function turn(d) {
+      const pts = [];
+      d.replace(/[ML]([\d.-]+),([\d.-]+)H([\d.-]+)/g, (z, a, v, b) => { pts.push([a, v], [b, v]); });
+      return pts.length ? pts.reverse().map(q => `L${q[0]},${q[1]}`).join('') + 'Z' : '';
+    }
 
-    chart.html('');
-    const p = VIZ.panel(d3.select(chart.node()), {
-      width: 720, height: 210,
-      margin: { top: 26, right: 84, bottom: 30, left: 38 },
-      desc: 'Weekly counts as judged under the current waiting rule, against their final values.'
-    });
-
-    const x = d3.scaleLinear().domain([0.5, N + 0.5]).range([0, p.w]);
-    const y = d3.scaleLinear().domain([0, d3.max(FINAL) * 1.12]).range([p.h, 0]);
-    const bw = Math.max(4, (p.w / N) * 0.74);
-
-    // Outline: what the week will eventually turn out to be.
-    p.g.selectAll('rect.final').data(d3.range(N)).join('rect')
-      .attr('class', 'final')
-      .attr('x', i => x(i + 1) - bw / 2).attr('y', i => y(FINAL[i]))
-      .attr('width', bw).attr('height', i => p.h - y(FINAL[i]))
-      .attr('fill', 'none').attr('stroke', VIZ.C.grey).attr('stroke-width', 1);
-
-    // Solid: what the week looks like when it is judged.
-    p.g.selectAll('rect.seen').data(d3.range(N)).join('rect')
-      .attr('class', 'seen')
-      .attr('x', i => x(i + 1) - bw / 2).attr('y', i => y(seen[i]))
-      .attr('width', bw).attr('height', i => p.h - y(seen[i]))
-      .attr('fill', i => (seen[i] > THRESH ? VIZ.C.redSoft : VIZ.C.blue));
-
-    // A hollow ring over each exceedance the rule fails to see.
-    missed.forEach(i => {
-      p.g.append('circle')
-        .attr('cx', x(i + 1)).attr('cy', y(FINAL[i]) - 9).attr('r', 4.5)
-        .attr('fill', 'none').attr('stroke', VIZ.C.red).attr('stroke-width', 2);
-    });
-
-    VIZ.refLine(p, { y: y(THRESH), color: VIZ.C.red, label: 'threshold 22' });
-    VIZ.axisY(p, y, 3);
-    VIZ.axisX(p, x, 8);
-
-    const verdict = missed.length === 0
-      ? `<span class="ok">all ${trueEx.length} caught</span>`
-      : `<span class="alarm">${missed.length} of ${trueEx.length} missed</span> (weeks ${missed.map(i => i + 1).join(', ')})`;
-
-    readout.html(
-      `waiting <b>${state.wait}</b> week${state.wait === 1 ? '' : 's'} means judging on ` +
-      `<b>${Math.round(share(state.wait) * 100)}%</b> of each week's eventual cases` +
-      (state.corrected ? ', scaled back up by that share' : ', taken at face value') + '<br>' +
-      `weeks that eventually exceed 22: ${trueEx.map(i => i + 1).join(', ')} \u2014 ${verdict}` +
-      (caught.length && state.wait > 0
-        ? `<br>every alarm arrives <b>${state.wait}</b> week${state.wait === 1 ? '' : 's'} after the week it describes`
-        : '')
-    );
+    function label(t) {
+      const on = hits('adj', t);
+      weeks.forEach(d => {
+        const hot = on.includes(d.s);
+        d.bar.classed('is-alarm', hot);
+        d.n.classed('is-alarm', hot);
+        d.tick.classed('is-now', d.s === t).classed('is-off', d.s > t || d.s < t - shown);
+      });
+      names.raw[0].text(small ? thr('raw', t, t) : T.thr(thr('raw', t, t)));
+      names.adj[0].text(small ? thr('adj', t, t) : T.thr(thr('adj', t, t)));
+    }
+    return { draw, label, step: () => step, weekAt: (px, pos) => Math.round(pos - (xr - step / 2 - px) / step) };
   }
 
-  render();
+  let now = OPEN;
+  BAYES.figure('#viz-bayes-delay', el => {
+    const T = TEXT[BAYES.lang()];
+    const card = VIZ.card(el, { title: T.title, status: ' ' });
+    const strip = BAYES.strip(card.body);
+    const chart = card.body.append('div').attr('class', 'bayes-chart is-drag');
+    const svg = chart.append('svg').attr('role', 'img');
+    const say = t => T.say(t, T.hit(hits('raw', t)), T.hit(hits('adj', t))).replace(/<\/?b>/g, '');
+    let plot = null;
+    const line = BAYES.timeline(card.body, {
+      min: TMIN, max: TMAX, at: now, say,
+      draw: pos => plot && plot.draw(pos),
+      week(t) {
+        const a = hits('raw', t), b = hits('adj', t), k = T.k(t);
+        now = t;
+        if (plot) plot.label(t);
+        strip([
+          { k: k[0], v: String(got(t, t)), u: T.u, s: T.end },
+          { k: k[1], v: String(thr('raw', t, t)), u: T.u, s: T.hit(a), c: a.length ? 'is-hit' : '' },
+          { k: k[2], v: String(thr('adj', t, t)), u: T.u, s: T.hit(b), c: 'is-thr' + (b.length ? ' is-hit' : '') }
+        ]);
+        card.setStatus(T.status(t, b.length), b.length ? 'alarm' : 'ok');
+        svg.attr('aria-label', say(t));
+      }
+    });
+    card.body.append('p').attr('class', 'bayes-hint').text(T.hint);
+    BAYES.drag(svg, line, {
+      step: () => plot.step(),
+      weekAt(px) { const w = plot.weekAt(px, line.pos()); return w >= TMIN && w <= TMAX ? w : null; }
+    });
+    CUSUM.onWidth(chart.node(), w => {
+      if (!w) return;
+      svg.selectAll('*').remove();
+      plot = scene(svg, Math.max(286, w));
+      line.again();
+    });
+    return line.stop;
+  });
+
+  BAYES.frames.delay = (svg, W) => {
+    const s = scene(svg, W, { H: 194 });
+    s.label(OPEN);
+    s.draw(OPEN);
+  };
 })();

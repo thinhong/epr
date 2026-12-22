@@ -1,536 +1,385 @@
 ---
 title: "Serfling"
+title-vi: "Phương pháp Serfling"
+author:
+  - Quan Truong
+  - Thinh Ong
+format: html
 ---
 
-## Overview {#sec-serfl-overview}
+## [Where the Serfling method comes from]{.lang-en}[Nguồn gốc của phương pháp Serfling]{.lang-vi} {#sec-serf-origin}
 
-Every method so far has asked whether this week is unusual for this time of year.
-The Farrington chapter ended on a question that kind of method cannot answer — has
-the epidemic season started? — because a normal seasonal rise is, by construction,
-not unusual for its time of year. Serfling's method models what the year would look
-like with no epidemic in it, and treats anything well above that line as epidemic
-activity. Like a tide table, which predicts the water level from a few regular
-cycles so that a storm surge is whatever it did not predict, Serfling's baseline is a
-slow trend plus a few waves of fixed length, fitted to years with the epidemics taken
-out.
+::: {.lang-en}
+In 1963, Robert Serfling, head of epidemiological statistics at the CDC in the United States, published a way to detect influenza epidemics from the number of deaths from pneumonia and influenza in 108 cities [@serfling1963]. The method was later named after him. He used deaths because the reported numbers of influenza cases were not reliable: mild influenza is hard to tell from other respiratory illnesses. The drawback is that deaths rise about 4 weeks later than cases.
 
-Robert E. Serfling published the method in 1963 at the US Communicable Disease
-Center (CDC), to monitor weekly deaths from pneumonia and influenza (P&I) in 108 US
-cities [@serfling1963]. He chose P&I deaths although they lag influenza cases by
-about four weeks, because case reports and school or work absences were not
-quantitative enough or not available widely. A **parametric periodic regression**
-model, it remains sixty years on one of the foundations of epidemic thresholds
-[@unkel2012].
+Before Serfling, the extra deaths caused by an epidemic were calculated only after it had ended. Serfling calculated in advance how many deaths each week would have if there were no epidemic, so each weekly report could be checked as soon as it arrived.
 
-For a seasonal disease one fixed threshold does not work: low enough to catch an
-epidemic outside the season, it fires all through the peak season; high enough for
-the peak season, it misses epidemics outside it. Serfling lets the threshold move
-with the seasonal baseline.
+The method is still in use. The CDC sets the threshold for the percentage of deaths due to pneumonia and influenza with a regression of this kind [@cdc_fluview_methods]. EuroMOMO, a European network that monitors deaths from all causes, uses a version based on Poisson regression [@euromomo]. In France, the method has been applied to influenza-like illness [@pelat2017].
+:::
+
+::: {.lang-vi}
+Năm 1963, Robert Serfling, trưởng bộ phận thống kê dịch tễ của CDC Hoa Kỳ, công bố một cách phát hiện dịch cúm dựa vào số ca tử vong do viêm phổi và cúm ở 108 thành phố [@serfling1963]. Về sau, phương pháp này được gọi theo tên ông. Ông dùng số ca tử vong vì số ca mắc cúm được báo cáo không đáng tin cậy: cúm nhẹ rất khó phân biệt với các bệnh hô hấp khác. Nhược điểm là số ca tử vong tăng chậm hơn số ca mắc khoảng 4 tuần.
+
+Trước Serfling, số ca tử vong tăng thêm do dịch chỉ được tính sau khi đợt dịch đã kết thúc. Serfling thì tính trước xem mỗi tuần sẽ có bao nhiêu ca tử vong nếu không có dịch, nên báo cáo của tuần nào gửi về là so sánh được ngay.
+
+Đến nay phương pháp này vẫn được sử dụng. CDC dùng một mô hình hồi quy tương tự để đặt ngưỡng cho tỷ lệ tử vong do viêm phổi và cúm [@cdc_fluview_methods]. EuroMOMO, mạng lưới theo dõi tử vong do mọi nguyên nhân ở châu Âu, dùng một phiên bản dựa trên hồi quy Poisson [@euromomo]. Ở Pháp, phương pháp được áp dụng cho hội chứng cúm [@pelat2017].
+:::
+
+## [What is the Serfling method?]{.lang-en}[Phương pháp Serfling là gì?]{.lang-vi} {#sec-serf-idea}
+
+::: {.lang-en}
+The Serfling method estimates how many deaths (or cases) each week would have if there were no epidemic. This number is called the **baseline**. When the deaths of a week are far enough above the baseline, the week is considered unusual.
+
+In a temperate country such as the United States, the baseline is not the same all year: even without an epidemic, more people die of pneumonia in winter than in summer. The baseline can also rise or fall slowly over the years, for example because the population grows. For week $t$, it is therefore the sum of two parts:
+
+$$ \hat{Y}_t = b_0 + b_1 t + b_2 \sin\theta_t + b_3 \cos\theta_t. $$
+
+- The **trend** $b_0 + b_1 t$ is a straight line. It starts at $b_0$ and changes by $b_1$ each week.
+- The **season** $b_2 \sin\theta_t + b_3 \cos\theta_t$ is a wave that repeats every year. Here $\theta_t = 2\pi t/T$, where $T = 52.18$ is the average number of weeks in a year. Together, $b_2$ and $b_3$ set the height of the wave and the week in which it peaks.
+
+The four coefficients are estimated by linear regression on past weeks without an epidemic.
 
 ::: {.callout-note title="Core idea"}
-Epidemic threshold = the expected level with no epidemic + a safety margin for
-random variation. The variants of Serfling differ mainly in how they estimate these
-two components.
+The baseline is the level **without an epidemic**, not the usual level in the epidemic seasons of past years (see the [two meanings of the normal level](epithreshold.qmd#sec-thr-expected)). Epidemic weeks therefore have to be left out before it is estimated. If they are kept, they push the baseline up and make the next epidemic harder to detect.
 :::
 
-## The procedure at a glance {#sec-serfl-glance}
+@fig-serf-baseline shows the two parts with the data used as the example in the whole chapter: the weekly number of deaths from pneumonia and influenza in 122 US cities [@cdc122cities]. The baseline is estimated from 5 years of data, after the epidemic weeks are left out. It is then extended into 1969/70, the year to monitor. In week 1 of 1970, the trend is 449.1 deaths and winter adds 73.7, so the baseline is 522.8 deaths. [Hover over, tap or drag to see the calculation for another week.]{.content-visible when-format="html"}
+:::
 
-The method rests on three ideas: a baseline built from a long-term trend and sine
-and cosine waves (a Fourier series); training data cleaned of past epidemics, so
-that they do not pull the baseline up; and a threshold a margin above the baseline,
-usually 1.64–1.645 standard deviations of the error, that must be crossed two weeks
-in a row [@serfling1963]. In practice that is four steps (@fig-serfl-glance).
-@sec-serfl-math builds the model behind step 2; @sec-serfl-steps details each step
-and works through all four on one data set.
+::: {.lang-vi}
+Phương pháp Serfling ước lượng số ca tử vong (hoặc số ca bệnh) của từng tuần nếu không có dịch. Con số này gọi là **mức nền (baseline)**. Khi số ca của một tuần cao hơn mức nền một khoảng đủ lớn thì tuần đó được coi là bất thường.
 
-::: {#fig-serfl-glance}
+Ở nước ôn đới như Hoa Kỳ, mức nền không giống nhau quanh năm: dù không có dịch, mùa đông vẫn có nhiều người tử vong do viêm phổi hơn mùa hè. Mức nền cũng có thể tăng hoặc giảm dần qua các năm, ví dụ tăng do dân số đông lên. Vì vậy, mức nền của tuần $t$ gồm hai phần:
+
+$$ \hat{Y}_t = b_0 + b_1 t + b_2 \sin\theta_t + b_3 \cos\theta_t. $$
+
+- **Xu hướng** $b_0 + b_1 t$ là một đường thẳng, bắt đầu từ $b_0$ và mỗi tuần thay đổi $b_1$.
+- **Thành phần theo mùa** $b_2 \sin\theta_t + b_3 \cos\theta_t$ là một đường hình sóng lặp lại hằng năm. Trong đó $\theta_t = 2\pi t/T$, với $T = \text{52,18}$ là số tuần trung bình của một năm. Hai hệ số $b_2$ và $b_3$ quyết định sóng cao bao nhiêu và đạt đỉnh vào tuần nào.
+
+Bốn hệ số được ước lượng bằng hồi quy tuyến tính trên những tuần không có dịch trong quá khứ.
+
+::: {.callout-note title="Ý chính"}
+Mức nền của Serfling là mức **khi không có dịch**, không phải mức thường gặp trong mùa dịch của các năm trước (xem [hai cách hiểu mức bình thường](epithreshold.qmd#sec-thr-expected)). Vì vậy, phải loại các tuần có dịch trước khi ước lượng. Nếu giữ lại, các tuần này đẩy mức nền lên cao và làm đợt dịch tiếp theo khó được phát hiện hơn.
+:::
+
+Hình [-@fig-serf-baseline] minh họa hai phần này bằng số liệu được dùng làm ví dụ cho cả chương: số ca tử vong hằng tuần do viêm phổi và cúm ở 122 thành phố của Hoa Kỳ [@cdc122cities]. Mức nền được ước lượng từ số liệu của 5 năm, sau khi loại các tuần có dịch, rồi kéo dài sang năm 1969/70 là năm cần theo dõi. Ở tuần 1 năm 1970, xu hướng là 449,1 ca và mùa đông làm tăng thêm 73,7 ca, nên mức nền là 522,8 ca. [Di chuột, chạm hoặc kéo ngang để xem cách tính ở tuần khác.]{.content-visible when-format="html"}
+:::
+
+::: {#fig-serf-baseline}
 ```{=html}
-<div id="viz-serfl-glance"></div>
+<div id="viz-serfling-baseline"></div>
 ```
 
-Serfling's procedure on simulated weekly data. Click a step to read it in full.
+::: {.content-visible unless-format="html"}
+![](print/figures/serfling-baseline.vi.svg){.lang-vi}
 :::
 
-## Mathematical basis {#sec-serfl-math}
+[Weekly deaths from pneumonia and influenza in 122 US cities and their baseline. Top: the baseline of a week is the sum of the trend (dotted line) and the season. The three small charts have the same scale, so the dark bar in the season chart is as long as the dark bar in the baseline chart. Bottom: the data of the 5 past years, with the weeks left out in amber, and the baseline extended into 1969/70. Data: CDC [@cdc122cities].]{.lang-en}[Số ca tử vong hằng tuần do viêm phổi và cúm ở 122 thành phố của Hoa Kỳ và mức nền. [Phía trên: mức]{.content-visible when-format="html"}[(a) Mức]{.content-visible unless-format="html"} nền của một tuần là tổng của xu hướng (đường chấm) và thành phần theo mùa. Ba đồ thị nhỏ có cùng tỷ lệ, nên vạch đậm ở đồ thị thành phần theo mùa dài bằng vạch đậm ở đồ thị mức nền. [Phía dưới: số]{.content-visible when-format="html"}[(b) Số]{.content-visible unless-format="html"} liệu của 5 năm trước, các tuần bị loại có màu cam, và mức nền kéo dài sang năm 1969/70. Số liệu: CDC [@cdc122cities].]{.lang-vi}
+:::
 
-### The general equation {#sec-serfl-equation}
+## [Computing an epidemic threshold with Serfling]{.lang-en}[Tính ngưỡng dịch bằng Serfling]{.lang-vi} {#sec-serf-threshold}
 
-The Serfling model with $r$ harmonics has the form [@serfling1963]:
+::: {.lang-en}
+The calculation has four steps. The example in each step uses the data in @fig-serf-baseline: the 5 years from week 35 of 1964 to week 34 of 1969 are used to find when the influenza epidemic of the winter of 1969/70 began.
+:::
 
-$$
-E\left(Y_t\right) = \beta_0 + \beta_1 t + \sum_{i=1}^{r}\left[\gamma_i\cos\left(\frac{2\pi i t}{L}\right) + \delta_i\sin\left(\frac{2\pi i t}{L}\right)\right]
-$$ {#eq-serfl-general}
+::: {.lang-vi}
+Cách tính gồm bốn bước. Ví dụ ở mỗi bước dùng số liệu trong Hình [-@fig-serf-baseline]: số liệu của 5 năm, từ tuần 35 năm 1964 đến tuần 34 năm 1969, được dùng để xác định đợt dịch cúm mùa đông 1969/70 bắt đầu khi nào.
+:::
 
-| Symbol | Meaning |
-|---|---|
-| $Y_t$ | Observed value of the surveillance indicator at time $t$ (cases, deaths, a percentage...) |
-| $t$ | Continuous time index, $t = 1, 2, \ldots, n$ |
-| $\beta_0$ | Intercept: the mean baseline level at the time origin |
-| $\beta_1$ | Long-term (secular) trend coefficient, reflecting changes in population or in the reporting system |
-| $L$ | Length of one annual cycle: 52 for weekly data, 13 for four-week periods (as in the original paper), 12 for monthly data |
-| $r$ | Number of harmonics included in the model |
-| $\gamma_i,\ \delta_i$ | Coefficients of the cosine and sine waves of harmonic $i$ |
+::: {.algo-step}
+::: {.lang-en}
+**Step 1. Leave out epidemic weeks.** Take about 5 years of past data [@pelat2007] and leave out the weeks with an epidemic. A common way is to leave out the 15% of weeks with the highest counts. *Example:* the 5 years have 261 weeks. The 39 weeks with more than 638 deaths are left out (amber in @fig-serf-baseline), and 222 weeks are kept.
+:::
+::: {.lang-vi}
+**Bước 1. Loại các tuần có dịch.** Lấy số liệu của khoảng 5 năm trước [@pelat2007], rồi loại các tuần có dịch. Cách thường dùng là loại 15% số tuần có nhiều ca nhất. *Ví dụ:* 5 năm có 261 tuần. Loại 39 tuần có trên 638 ca tử vong (màu cam trong Hình [-@fig-serf-baseline]), còn lại 222 tuần.
+:::
+:::
 
-: Symbols in the Serfling equation. {#tbl-serfl-symbols}
+::: {.algo-step}
+::: {.lang-en}
+**Step 2. Estimate the baseline.** Fit the regression to the weeks that were kept, then use it to calculate the baseline of the weeks to be monitored. *Example:* the coefficients are $b_0 = 480.0$, $b_1 = -0.110$, $b_2 = 10.4$ and $b_3 = -89.0$. Week 1 of 1970 is week $t = 281$ of the series, so its baseline is $\hat{Y}_t = 523$ deaths.
+:::
+::: {.lang-vi}
+**Bước 2. Ước lượng mức nền.** Chạy hồi quy trên các tuần còn lại, rồi dùng kết quả để tính mức nền cho những tuần cần theo dõi. *Ví dụ:* các hệ số là $b_0 = \text{480,0}$, $b_1 = \text{−0,110}$, $b_2 = \text{10,4}$ và $b_3 = \text{−89,0}$. Tuần 1 năm 1970 là tuần thứ $t = 281$ của chuỗi số liệu, nên có mức nền $\hat{Y}_t = 523$ ca.
+:::
+:::
 
-Each parameter has one job (@fig-serfl-equation): $\beta_0$ sets the level,
-$\beta_1$ tilts the curve from year to year, and each pair $\gamma_i,\ \delta_i$ sets
-how tall one seasonal wave is and when it peaks. The trend can also be quadratic or
-cubic when the data change nonlinearly [@pelat2007]. Serfling wrote the equation as
-$\hat{Y} = u + bt + \sum a_i\cos\theta + \sum b_i\sin\theta$, with $\theta$ linear in
-$t$ [@serfling1963]; this lesson uses $\beta$, $\gamma$ and $\delta$ to avoid clashing
-with later notation.
+::: {.algo-step}
+::: {.lang-en}
+**Step 3. Set the threshold.** Even without an epidemic, the deaths of each week vary around the baseline, so a safety margin is added:
 
-::: {#fig-serfl-equation}
+$$ U_t = \hat{Y}_t + 1.645\, s_t, $$
+
+where $s_t$ is the standard deviation of the forecast error. It includes both the random variation from week to week and the error of the baseline itself. If this error follows a normal distribution, 5% of the weeks without an epidemic are above the threshold. *Example:* for week 1 of 1970, $s_t = 50.6$, so $U_t = 523 + 1.645 \times 50.6 = 606$ deaths.
+:::
+::: {.lang-vi}
+**Bước 3. Tính ngưỡng.** Dù không có dịch, số ca tử vong của mỗi tuần vẫn dao động quanh mức nền, nên cần cộng thêm một biên an toàn:
+
+$$ U_t = \hat{Y}_t + \text{1,645}\, s_t, $$
+
+trong đó $s_t$ là độ lệch chuẩn của sai số dự báo, gồm cả dao động ngẫu nhiên giữa các tuần và sai số của chính mức nền. Nếu sai số này theo phân phối chuẩn thì 5% số tuần không có dịch sẽ vượt ngưỡng. *Ví dụ:* với tuần 1 năm 1970, $s_t = \text{50,6}$, nên $U_t = 523 + \text{1,645} \times \text{50,6} = 606$ ca.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 4. Wait for two weeks in a row.** Serfling signals when two weeks in a row are above the threshold. *Example:* week 53, the last week of 1969, has 620 deaths, above its threshold of 599.5. Week 1 of 1970 has 696 deaths, also above the threshold, so Serfling signals in this week. This agrees with the report of the CDC, in which deaths were above the expected level from week 1 to week 9 of 1970 [@cdc1970flu86].
+:::
+::: {.lang-vi}
+**Bước 4. Chờ đủ hai tuần liên tiếp.** Serfling báo động khi có hai tuần liên tiếp vượt ngưỡng. *Ví dụ:* tuần 53, tuần cuối cùng của năm 1969, có 620 ca tử vong, cao hơn ngưỡng 599,5 ca. Tuần 1 năm 1970 có 696 ca, cũng vượt ngưỡng, nên Serfling báo động ở tuần này. Kết quả này khớp với báo cáo của CDC, trong đó số ca tử vong cao hơn mức dự kiến từ tuần 1 đến tuần 9 năm 1970 [@cdc1970flu86].
+:::
+:::
+
+::: {.lang-en}
+Like the thresholds in the chapter [Epidemic threshold](epithreshold.qmd#sec-thr-build), $U_t$ is a normal level plus a safety margin. Because the baseline follows the season, the threshold is higher in winter than in summer.
+
+@fig-serf-watch shows steps 3 and 4. The curve is the distribution of the number of deaths in one week if there were no epidemic. Its peak is at the baseline, 95% of its area is below the threshold and 5% is above it. [Press **Play** to watch the weekly reports come in and to see when Serfling signals.]{.content-visible when-format="html"}
+:::
+
+::: {.lang-vi}
+Giống các ngưỡng trong chương [Ngưỡng dịch](epithreshold.qmd#sec-thr-build), $U_t$ bằng mức bình thường cộng một biên an toàn. Vì mức nền thay đổi theo mùa nên ngưỡng vào mùa đông cao hơn mùa hè.
+
+Hình [-@fig-serf-watch] minh họa bước 3 và bước 4. Đường cong là phân phối của số ca trong một tuần nếu không có dịch. Đỉnh của đường cong nằm ở mức nền, 95% diện tích nằm dưới ngưỡng và 5% nằm trên. [Bấm **Chạy** để xem báo cáo từng tuần gửi về và thời điểm Serfling báo động.]{.content-visible when-format="html"}
+:::
+
+::: {#fig-serf-watch}
 ```{=html}
-<div id="viz-serfl-equation"></div>
+<div id="viz-serfling-watch"></div>
 ```
 
-@eq-serfl-general over three years of weekly data ($L = 52$): the dotted line is the
-trend, the blue curve adds the seasonal waves. The starting values are the true
-baseline of the data in @sec-serfl-walk.
+::: {.content-visible unless-format="html"}
+![](print/figures/serfling-watch.vi.svg){.lang-vi}
 :::
 
-### Fourier series, intuitively {#sec-serfl-fourier}
+[Weekly deaths in 1969/70. The baseline (solid line) and the threshold (dashed line) are calculated in advance for the whole year, and the reports are added week by week. The two lamps above the chart are both on after two weeks in a row above the threshold. The bracket marks weeks 1 to 9 of 1970, when deaths were above the expected level according to the CDC [@cdc1970flu86].]{.lang-en}[[Số ca tử vong hằng tuần trong năm 1969/70. Mức nền (đường liền) và ngưỡng (đường nét đứt) được tính trước cho cả năm, còn số ca được thêm vào theo từng tuần. Hai đèn tròn phía trên biểu đồ cùng sáng khi đã có hai tuần liên tiếp vượt ngưỡng.]{.content-visible when-format="html"}[(a) Phân phối của số ca ở tuần 1 năm 1970 nếu không có dịch, vẽ xoay ngang. Ngưỡng cao hơn mức nền 1,645 độ lệch chuẩn. (b) Số ca tử vong hằng tuần trong năm 1969/70. Tuần vượt ngưỡng có màu đỏ và một dấu chấm.]{.content-visible unless-format="html"} Dấu ngoặc là tuần 1 đến tuần 9 năm 1970, khi số ca tử vong cao hơn mức dự kiến theo báo cáo của CDC [@cdc1970flu86].]{.lang-vi}
+:::
 
-Any curve that repeats every year can be assembled from sine and cosine waves of
-different frequencies, as a chord is built from single notes. **Harmonic 1** has
-period $L$ (52 weeks) and rises and falls once a year; **harmonic 2** has period
-$L/2$ (26 weeks) and rises and falls twice; **harmonic** $i$ rises and falls $i$
-times. At each harmonic, the cosine–sine pair is one wave with an amplitude and a
-phase:
+### [Why two weeks in a row?]{.lang-en}[Vì sao phải chờ hai tuần liên tiếp?]{.lang-vi} {#sec-serf-twoweeks}
 
-$$
-\gamma_i\cos\left(\frac{2\pi i t}{L}\right) + \delta_i\sin\left(\frac{2\pi i t}{L}\right) = A_i\cos\left(\frac{2\pi i t}{L} - \theta_i\right),\qquad A_i = \sqrt{\gamma_i^2 + \delta_i^2}
-$$
+::: {.lang-en}
+With a margin of 1.645 standard deviations (rounded to 1.64 in Serfling's paper), a week without an epidemic still has a 5% chance of being above the threshold. This makes 2 to 3 weeks a year. If one week above the threshold were enough, about 3 winters in 4 would have a false alarm (@tbl-serf-twoweeks). In addition, a single high week is often caused by late reports or by an error in the data [@serfling1963]. Waiting for a second week removes most of these false alarms. In return, an epidemic is detected about 1 week later. A larger margin has a similar effect. For influenza-like illness in France, for example, Pelat and colleagues used 1.96 standard deviations instead of 1.645 [-@pelat2017].
+:::
 
-$A_i$ is how tall the wave is and $\theta_i$ when it peaks. The cosine alone peaks at
-the start of the cycle, the sine alone a quarter of a cycle later; mixing them in
-the ratio $\gamma_i : \delta_i$ puts the peak in any week. And because $\gamma_i$ and
-$\delta_i$ enter the model linearly, ordinary linear regression estimates them; no
-nonlinear fit of the phase is needed. The analyst chooses only $L$ and $r$: the
-frequencies are fixed, and the data decide how tall each wave is and where it peaks.
+::: {.lang-vi}
+Với biên an toàn 1,645 độ lệch chuẩn (Serfling làm tròn thành 1,64), một tuần không có dịch vẫn có 5% khả năng vượt ngưỡng, tức là mỗi năm có 2 đến 3 tuần như vậy. Nếu chỉ cần một tuần vượt ngưỡng đã báo động thì cứ 4 mùa đông có khoảng 3 mùa xảy ra báo động giả (Bảng [-@tbl-serf-twoweeks]). Ngoài ra, khi chỉ có một tuần tăng cao, nguyên nhân thường là báo cáo trễ hoặc số liệu có sai sót [@serfling1963]. Chờ thêm một tuần sẽ tránh được phần lớn báo động giả. Đổi lại, dịch được phát hiện chậm hơn khoảng 1 tuần. Tăng biên an toàn cũng có tác dụng tương tự. Chẳng hạn, với hội chứng cúm ở Pháp, Pelat và cộng sự dùng 1,96 thay cho 1,645 độ lệch chuẩn [-@pelat2017].
+:::
 
-@fig-serfl-fit lets you do the regression's job by hand: set the four coefficients
-until your curve runs through a year of weekly data, then compare with least
-squares, which makes the squared distances as small as possible.
+| [Rule]{.lang-en}[Quy tắc]{.lang-vi} | [False alarm in 26 weeks without an epidemic]{.lang-en}[Có báo động giả trong 26 tuần không có dịch]{.lang-vi} | [Epidemic detected by the end of week 2]{.lang-en}[Phát hiện được dịch khi hết tuần thứ 2]{.lang-vi} | [Epidemic detected by the end of week 3]{.lang-en}[Phát hiện được dịch khi hết tuần thứ 3]{.lang-vi} |
+|:----------------------|---------------:|---------------:|---------------:|
+| [1 week above the threshold]{.lang-en}[1 tuần vượt ngưỡng]{.lang-vi} | 74% | 92% | > 99% |
+| [2 weeks in a row above the threshold]{.lang-en}[2 tuần liên tiếp vượt ngưỡng]{.lang-vi} | 6% | 12% | 91% |
 
-::: {#fig-serfl-fit}
+: [Probabilities under the two rules, calculated for weeks that are independent of each other. The epidemic is the moderate one in Serfling's paper: in its first 3 weeks, deaths are 0.5, 3.0 and 4.5 standard deviations above the baseline. If neighbouring weeks are correlated, as in the example of this chapter (correlation 0.4), the two-week rule gives a false alarm with a probability of 18% instead of 6%.]{.lang-en}[Xác suất theo từng quy tắc, tính với giả định các tuần độc lập với nhau. Đợt dịch ở đây là đợt dịch mức trung bình trong bài báo của Serfling: ba tuần đầu cao hơn mức nền lần lượt 0,5, 3,0 và 4,5 độ lệch chuẩn. Nếu các tuần cạnh nhau có tương quan, như số liệu trong ví dụ của chương này (hệ số tương quan 0,4), xác suất có báo động giả theo quy tắc hai tuần là 18% thay vì 6%.]{.lang-vi} {#tbl-serf-twoweeks}
+
+## [Leaving out epidemic weeks]{.lang-en}[Loại các tuần có dịch]{.lang-vi} {#sec-serf-clean}
+
+::: {.lang-en}
+Step 1 has a large effect on the result. If epidemic weeks are kept, the baseline is too high and the weeks vary more around it, so the threshold is too high. If too many weeks are left out, ordinary winter weeks are left out as well, so the threshold is too low [@unkel2012]. @fig-serf-cut shows both cases with the data of the example. [Drag the slider to change the share of weeks left out.]{.content-visible when-format="html"}
+:::
+
+::: {.lang-vi}
+Bước 1 ảnh hưởng nhiều đến kết quả. Nếu giữ lại các tuần có dịch, mức nền bị đẩy lên cao và số ca dao động mạnh hơn quanh mức nền, nên ngưỡng quá cao. Nếu loại quá nhiều tuần, những tuần mùa đông bình thường cũng bị loại theo, nên ngưỡng quá thấp [@unkel2012]. Hình [-@fig-serf-cut] cho thấy cả hai trường hợp trên số liệu của ví dụ. [Kéo thanh trượt để thay đổi tỷ lệ tuần bị loại.]{.content-visible when-format="html"}
+:::
+
+::: {#fig-serf-cut}
 ```{=html}
-<div id="viz-serfl-fit"></div>
+<div id="viz-serfling-cut"></div>
 ```
 
-Fitting a Fourier series by hand. Amber lines are the distances from each week to
-your curve. A symmetric peak needs only harmonic 1; a lopsided peak, or two peaks a
-year, also needs harmonic 2.
+::: {.content-visible unless-format="html"}
+![](print/figures/serfling-cut.vi.svg){.lang-vi}
 :::
 
-**The first-order model** ($r = 1$) gives exactly one symmetric peak a year:
-
-$$
-Y_t = \beta_0 + \beta_1 t + \gamma_1\cos\left(\frac{2\pi t}{52}\right) + \delta_1\sin\left(\frac{2\pi t}{52}\right) + \varepsilon_t
-$$
-
-**The second-order model** ($r = 2$) adds a semi-annual wave, allowing two peaks a
-year or one asymmetric peak that rises fast and falls slowly:
-
-$$
-Y_t = \beta_0 + \beta_1 t + \gamma_1\cos\left(\frac{2\pi t}{52}\right) + \delta_1\sin\left(\frac{2\pi t}{52}\right) + \gamma_2\cos\left(\frac{2\pi t}{26}\right) + \delta_2\sin\left(\frac{2\pi t}{26}\right) + \varepsilon_t
-$$
-
-A larger $r$ follows more complex shapes, but pushed too far the model fits random
-noise and leftover epidemic peaks as well. So $r$ is chosen by a statistical test,
-not by eye.
-
-### Choosing the number of harmonics: the example in the original paper {#sec-serfl-1963}
-
-Serfling fitted the model to P&I deaths in 108 US cities over three seasons without
-a major epidemic (leaving out the 1957–58 pandemic), in thirteen four-week periods a
-year [@serfling1963]. To decide on a second harmonic he used Bliss's analysis of
-variance, a partial F test: the variance added by harmonic 2 (mean square 8,136) was
-smaller than the residual variance of the second-order model (13,157), so
-$F \approx 0.62 < 1$. Harmonic 2 explained no more than noise, and the first-order
-model was kept:
-
-$$
-\hat{Y}_t = 300.5 + 2.1\, t + 97.6\cos\left(\frac{2\pi t}{13} - 2.67\right)
-$$ {#eq-serfl-1963}
-
-Here $t$ is in four-week periods, from the midpoint of the period ending 24 September
-1955. In this amplitude–phase form the amplitude is 97.6 deaths per week and the peak
-falls at $t = 2.67 \times 13/2\pi \approx 5.5$, around February 1956
-(@fig-serfl-1963). In R the same test is `anova(m1, m2)`; models can also be compared
-by AIC [@pelat2007].
-
-::: {#fig-serfl-1963}
-```{=html}
-<div id="viz-serf-1963"></div>
-```
-
-Reconstructed from Serfling (1963). (a) The baseline from @eq-serfl-1963 and an
-illustrative epidemic threshold, set 1.64 times the weekly standard deviation (27.9
-deaths) reported by Serfling above the baseline; in the original paper the standard
-deviation was also corrected for the extrapolated trend, so this gap widens over
-time. (b) The analysis of variance used to choose the number of harmonics. Hover
-panel (a) to read any period.
+[How the share of weeks left out changes the threshold and the signal. Top: the 5 past years, with the weeks left out in amber. Bottom: the year 1969/70, with the baseline and the threshold that result. The dot on the threshold is week 1 of 1970. The bracket marks the epidemic reported by the CDC, weeks 1 to 9 of 1970 [@cdc1970flu86].]{.lang-en}[Tỷ lệ tuần bị loại làm thay đổi ngưỡng và báo động. [Phía trên:]{.content-visible when-format="html"}[(a)]{.content-visible unless-format="html"} 5 năm trước, các tuần bị loại có màu cam. [Phía dưới: năm]{.content-visible when-format="html"}[(b) Năm]{.content-visible unless-format="html"} 1969/70 với mức nền và ngưỡng tính được. Chấm tròn trên đường ngưỡng là tuần 1 năm 1970. [Dấu ngoặc]{.content-visible when-format="html"}[Nền nhạt]{.content-visible unless-format="html"} là đợt dịch theo báo cáo của CDC, từ tuần 1 đến tuần 9 năm 1970 [@cdc1970flu86].]{.lang-vi}
 :::
 
-## Computing an epidemic threshold with Serfling {#sec-serfl-steps}
+::: {.lang-en}
+- **No weeks left out:** the two large epidemics in the past data push the threshold of week 1 of 1970 up to 956 deaths. No week of that winter is above the threshold, so the epidemic is missed.
+- **5% to 15% of weeks left out:** Serfling signals in week 1 or week 2 of 1970.
+- **20% of weeks or more left out:** Serfling already signals in week 50 of 1969. This is a false alarm, because up to that week the CDC had found no lasting rise in deaths [@mmwr1969].
 
-The four steps of @fig-serfl-glance, in detail. Throughout, the aim is to separate
-ordinary baseline variation from what past epidemics left behind.
+For influenza-like illness in France, leaving out the highest 13% to 16% of weeks gave the best results over 16 seasons [@souty2018]. Leaving out 15% means about 8 weeks a year. If the epidemics of the disease you monitor usually last longer, leave out more weeks.
 
-::: {#serfl-step-1 .algo-step}
-**1. Clean the history.** Remove or downweight past epidemics before fitting, so the
-baseline describes a year without them. Five ways are in use:
-
-- **By calendar.** Drop seasons or weeks known to be epidemic. Serfling used only
-  non-epidemic seasons, replaced isolated high weeks with the trend value when
-  estimating the spread, and, when many years in a row had epidemics, estimated the
-  trend from the low season alone, roughly mid-May to mid-September [@serfling1963].
-  EuroMOMO fits only spring and autumn weeks, least affected by winter influenza and
-  summer heat [@euromomo].
-- **By percentile.** Drop a fixed share of the highest training weeks, typically
-  about 15% [@pelat2007; @pelat2017]; on French influenza-like illness data the best
-  configuration cut at the 86th percentile and used the full history [@souty2018].
-- **Iteratively.** Fit, drop the weeks above the fitted line and refit; then drop
-  weeks above the upper 95% prediction limit and refit, until $R^2$ stops increasing
-  [@wang2015].
-- **Robustly.** Keep every week but fit by iteratively reweighted estimation, such as
-  `MASS::rlm`, so unusual weeks lose weight on their own [@pelat2017]. The CDC's P&I
-  baseline used a robust procedure [@cdc1998].
-- **As censored.** Treat each epidemic week as left-censored — without the epidemic
-  it would have been at most what was observed — and mark weeks as epidemic one at a
-  time, largest positive residual first, up to a set share (about 16% for acute
-  respiratory infection) [@prochazka2016].
+There are other ways to choose the weeks (@tbl-serf-clean). On the same data, they give different results. One winter is not enough to tell which way is best, so try several of them on past years of local data.
 :::
 
-::: {#serfl-step-2 .algo-step}
-**2. Fit and extrapolate.** Estimate the coefficients on the cleaned data (by least
-squares, or a weighted or likelihood variant) and project $\hat Y_t$ over the weeks to
-be monitored. That projection is the **seasonal baseline**, what to expect with no
-epidemic. Five years of training is common [@euromomo; @pelat2017] but worth
-testing: on the French data the full history beat windows of 3, 5 or 10 years
-[@souty2018].
+::: {.lang-vi}
+- **Không loại tuần nào:** hai đợt dịch lớn trong số liệu cũ đẩy ngưỡng của tuần 1 năm 1970 lên đến 956 ca. Cả mùa đông năm đó không có tuần nào vượt ngưỡng, nên đợt dịch bị bỏ sót.
+- **Loại từ 5% đến 15% số tuần:** Serfling báo động ở tuần 1 hoặc tuần 2 năm 1970.
+- **Loại từ 20% số tuần trở lên:** Serfling báo động ngay từ tuần 50 năm 1969. Đây là báo động giả, vì đến tuần đó CDC vẫn chưa ghi nhận số ca tử vong tăng kéo dài [@mmwr1969].
+
+Với hội chứng cúm ở Pháp, loại 13% đến 16% số tuần cao nhất cho kết quả tốt nhất khi thử trên 16 mùa [@souty2018]. Loại 15% tương đương khoảng 8 tuần mỗi năm. Nếu bệnh đang theo dõi thường có đợt dịch kéo dài hơn thì cần loại nhiều hơn.
+
+Ngoài ra còn có những cách khác để chọn các tuần cần loại (Bảng [-@tbl-serf-clean]). Trên cùng một bộ số liệu, mỗi cách cho một kết quả khác nhau. Chỉ một mùa đông thì chưa đủ để biết cách nào tốt nhất, nên cần thử vài cách trên số liệu những năm trước của địa phương.
 :::
 
-::: {#serfl-step-3 .algo-step}
-**3. Set the threshold.** Even with no epidemic the series scatters around the
-baseline, so the threshold sits a multiple of the forecast error above it:
+| [Approach]{.lang-en}[Cách làm]{.lang-vi} | [Used in]{.lang-en}[Tài liệu]{.lang-vi} | [Result for 1969/70]{.lang-en}[Kết quả năm 1969/70]{.lang-vi} |
+|:--------------------------------------|:--------------------------|:----------------------------------|
+| [Leave out the highest 15% of weeks.]{.lang-en}[Loại 15% số tuần có nhiều ca nhất.]{.lang-vi} | [@pelat2007; @pelat2017] | [Signal in week 1 of 1970]{.lang-en}[Báo động ở tuần 1 năm 1970]{.lang-vi} |
+| [Leave out whole years with a large epidemic.]{.lang-en}[Loại cả năm có đợt dịch lớn.]{.lang-vi} | [@serfling1963] | [False alarm from week 36 of 1969: only 3 years are left, and the trend is extended by more than 2 years]{.lang-en}[Báo động giả từ tuần 36 năm 1969, vì chỉ còn 3 năm số liệu và xu hướng phải kéo dài thêm hơn 2 năm]{.lang-vi} |
+| [Use only spring and autumn weeks (16 to 25 and 37 to 44), when influenza and heat have little effect.]{.lang-en}[Chỉ dùng các tuần mùa xuân và mùa thu (tuần 16 đến 25 và 37 đến 44), khi cúm và nắng nóng ít ảnh hưởng.]{.lang-vi} | [@euromomo] | [Signal in week 1 of 1970, and a false alarm in summer 1970]{.lang-en}[Báo động ở tuần 1 năm 1970, thêm một báo động giả vào mùa hè 1970]{.lang-vi} |
+| [Fit the regression, leave out the weeks above the line and fit it again. Repeat with the upper 95% limit for as long as the fit improves.]{.lang-en}[Chạy hồi quy, loại các tuần cao hơn đường hồi quy rồi chạy lại. Lặp lại với giới hạn trên 95% đến khi mô hình không khớp tốt hơn nữa.]{.lang-vi} | [@wang2015] | [Signal in week 2 of 1970, and a false alarm in summer 1970]{.lang-en}[Báo động ở tuần 2 năm 1970, thêm một báo động giả vào mùa hè 1970]{.lang-vi} |
+| [Keep all weeks, but give less weight to those far from the line (robust regression).]{.lang-en}[Giữ mọi tuần nhưng giảm trọng số của những tuần nằm xa đường hồi quy (hồi quy vững, robust regression).]{.lang-vi} | [@cdc_fluview_methods; @pelat2017] | [Signal in week 5 of 1970]{.lang-en}[Báo động ở tuần 5 năm 1970]{.lang-vi} |
 
-$$ \text{Threshold}_t = \hat Y_t + z_\alpha\,\hat\sigma_t, $$
+: [Five ways to handle epidemic weeks, tried on the data of the example. The regression formula and the threshold rule are the same in all five.]{.lang-en}[Năm cách xử lý các tuần có dịch, áp dụng trên số liệu của ví dụ. Công thức hồi quy và cách tính ngưỡng đều giống nhau.]{.lang-vi} {#tbl-serf-clean}
 
-where $\hat\sigma_t$, the standard deviation of the forecast error, combines the
-residual spread with the uncertainty of extrapolating. Serfling and the CDC use
-$z = 1.64$–$1.645$ [@serfling1963; @cdc1998]; Serfling corrected for the extrapolated
-trend but not for the Fourier terms. This is the upper end of a one-sided 95% (or
-two-sided 90%) prediction interval, `level = 0.90` in R's `predict()`
-[@mcconeghy_flumodelr]. Santé publique France uses $z \approx 1.96$, trading
-sensitivity for specificity [@pelat2017]. On a log-normal model the threshold is
-$\exp(\hat\mu_t + z_\alpha\hat\sigma)$, computed on the log scale [@prochazka2016].
+## [Excess deaths]{.lang-en}[Số ca tử vong vượt mức]{.lang-vi} {#sec-serf-excess}
+
+::: {.lang-en}
+The baseline is also used to measure how large an epidemic was. The deaths above the baseline during the epidemic weeks are called **excess deaths**. They are the part of the red bars above the baseline in @fig-serf-watch:
+
+$$ E = \sum_{t} \left( y_t - \hat{Y}_t \right), $$
+
+where $y_t$ is the number of deaths in week $t$ and the sum is over the epidemic weeks. *Example:* from week 53 of 1969 to week 9 of 1970, the 122 cities had 7,361 deaths. The baseline of these 10 weeks adds up to 5,316 deaths, so there were about 2,045 excess deaths.
+
+This number depends on the baseline. If 10% or 20% of the weeks are left out instead of 15%, the result is 1,860 or 2,173 deaths. When you report excess deaths, also say which weeks were left out.
 :::
 
-::: {#serfl-step-4 .algo-step}
-**4. Require two weeks.** A single high week is as often a reporting delay or a data
-error as an epidemic. The onset is declared only when the series stays above the
-threshold **two weeks in a row** [@serfling1963; @wang2015].
+::: {.lang-vi}
+Mức nền còn được dùng để đo quy mô của một đợt dịch. Phần số ca tử vong cao hơn mức nền trong các tuần có dịch gọi là **số ca tử vong vượt mức (excess deaths)**, tức là phần của các cột đỏ nằm trên đường mức nền trong Hình [-@fig-serf-watch]:
+
+$$ E = \sum_{t} \left( y_t - \hat{Y}_t \right), $$
+
+trong đó $y_t$ là số ca tử vong của tuần $t$, và tổng được tính trên các tuần có dịch. *Ví dụ:* từ tuần 53 năm 1969 đến tuần 9 năm 1970, 122 thành phố có 7.361 ca tử vong. Tổng mức nền của 10 tuần này là 5.316 ca, nên có khoảng 2.045 ca tử vong vượt mức.
+
+Con số này phụ thuộc vào mức nền. Nếu loại 10% hoặc 20% số tuần thay vì 15% thì kết quả là 1.860 hoặc 2.173 ca. Vì vậy, khi báo cáo số ca tử vong vượt mức, cần ghi rõ đã loại những tuần nào.
 :::
 
-### Working through the four steps {#sec-serfl-walk}
+## [Running it in R]{.lang-en}[Chạy Serfling trong R]{.lang-vi} {#sec-serf-r}
 
-Step 1 decides the quality of the whole method: fit raw history and every past
-epidemic pulls the baseline up and swells the residual spread, so the threshold lands
-too high and new epidemics are flagged late [@unkel2012]. @fig-serfl-walk simulates
-five training seasons, each with a winter epidemic, and a sixth to monitor. Because
-the data are simulated, the true baseline is known, and so is the real false alarm
-rate of any threshold. Choose a cleaning method, step through, then switch methods at
-any step to compare.
-
-::: {#fig-serfl-walk}
-```{=html}
-<div id="viz-serfl-walk"></div>
-```
-
-The four steps on simulated weekly data (season week 1 is July; noise standard
-deviation 10). Amber rings mark training weeks dropped or downweighted; the grey line
-is the true baseline, which the method never sees. All methods use $z = 1.645$.
+::: {.lang-en}
+No special package is needed, because the regression can be run with `lm()`. The code below carries out all four steps with the data of the example.
 :::
 
-| Cleaning | Weeks used | Residual $s$ | Baseline minus truth, this season | Real weekly false alarm rate | Alarm before the peak |
-|---|---:|---:|---:|---:|---:|
-| None | 260 | 21.9 | −9.3 to +30.6 | 0.05% | 1 week |
-| Calendar, weeks 14–40 | 125 | 9.5 | −2.1 to −0.2 | 6.0% | 4 weeks |
-| Percentile, 15% | 221 | 10.5 | −1.4 to +7.7 | 2.4% | 2 weeks |
-| Percentile, 25% | 197 | 9.4 | −0.4 to +0.4 | 5.8% | 4 weeks |
-| Iterative | 140 | 8.6 | −10.5 to +10.5 | 11.9% | 2 weeks |
-| Robust (Huber) | 260, weighted | 14.4 | −6.1 to +21.5 | 0.8% | 1 week |
-
-: The cleaning methods in @fig-serfl-walk, against a nominal false alarm rate of 5%.
-{#tbl-serfl-trim}
-
-Untrimmed, the threshold barely fires and the epidemic is confirmed one week before
-its peak. Each cleaning method succeeds or fails for its own reason:
-
-- **Calendar** does best here because every epidemic falls inside the window (weeks
-  14–40, roughly October to March); it fails when one does not, and it leaves fewer
-  weeks to fit.
-- **Percentile** is only as good as its share, which should be roughly the share of
-  weeks actually epidemic: a quarter here, while the common 15% was tuned on French
-  influenza-like illness [@souty2018]. Trim 40% and the normal seasonal peak goes too;
-  an ordinary week then crosses the threshold almost one time in five.
-- **Iterative** cleaning drops every week above the first fitted line, here 75
-  ordinary weeks with 45 epidemic ones, so the baseline ends about 10 too low in
-  summer and 10 too high in winter, and $s$ underestimates the noise.
-- **Robust** regression only reduces the weight of large residuals; with a quarter of
-  the weeks epidemic, they still pull the baseline up. On the French data, too, it was
-  less sensitive than periodic regression with trimming [@souty2018].
-
-Cleaning also decides $r$: untrimmed, the test for a second harmonic gives
-$F = 27.8$, because the extra wave chases the epidemic peaks; at 15% trimming it falls
-to 1.6 (step 2 of the figure).
-
-### Why two weeks in a row {#sec-serfl-twoweek}
-
-With $z = 1.645$ an ordinary week still crosses the threshold about 5% of the time,
-two to three weeks a year [@serfling1963]. Over a 26-week winter–spring with no
-epidemic and independent weeks, the chance that at least one crosses is
-$1 - 0.95^{26} = 0.736$. Two weeks in a row leaves 25 adjacent pairs, each crossing
-with probability $0.05^2$, so the chance falls to at most $25 \times 0.0025 = 0.0625$
-— exactly 0.058; Serfling quoted about one in ten.
-
-The price is time. The chance that a genuine rise is still unflagged after its second
-week is 0.9 for a moderate epidemic and 0.7 for a large one; after the third, 0.1 and
-under 0.01 [@serfling1963]. The arithmetic also assumes independent weeks; Serfling
-noted they are slightly correlated, and at a correlation of 0.4 the two-week false
-alarm rate triples, to about 17.5% (@fig-serfl-twoweek).
-
-::: {#fig-serfl-twoweek}
-```{=html}
-<div id="viz-serf-twoweek"></div>
-```
-
-Serfling's argument, simulated. Each bar is one week of a 26-week season, in
-standard deviations from the baseline. Amber weeks cross the line alone; red weeks
-are confirmed by the week before. Simulate many seasons, then raise $\rho$.
+::: {.lang-vi}
+Không cần gói riêng, vì có thể chạy hồi quy bằng hàm `lm()`. Đoạn mã dưới đây thực hiện cả bốn bước trên số liệu của ví dụ.
 :::
-
-### Excess burden {#sec-serfl-excess}
-
-Once the epidemic period is identified, the model also estimates the excess burden,
-in one of two ways:
-
-- **Against the baseline:** $\text{Excess}_t = Y_t - \hat{Y}_t$, summed over the
-  epidemic weeks [@serfling1963].
-- **Against the threshold (more conservative):**
-  $\text{Excess}_t = \max\left(Y_t - \text{Threshold}_t,\ 0\right)$, counting only the
-  part above the threshold [@mcconeghy_flumodelr].
-
-## Variants and practical implementation {#sec-serfl-variants}
-
-### P&I mortality surveillance at the US CDC {#sec-serfl-cdc}
-
-The CDC applied Serfling to the **percentage of all deaths due to pneumonia and
-influenza**; a percentage is less biased than a count when the number of reporting
-units changes from week to week. The baseline came from periodic regression with a
-robust procedure, and the threshold was 1.645 standard deviations above it
-[@cdc1998]. In October 2016 the data source moved from the 122 Cities Mortality
-Reporting System to the mortality surveillance system of the National Center for
-Health Statistics (NCHS) [@cdc2016].
-
-### Serfling–Poisson and EuroMOMO {#sec-serfl-euromomo}
-
-Least squares assumes normal residuals with constant variance: reasonable for large
-counts, poor for small or sparse ones, or counts split by age group and small area
-[@unkel2012]. The remedy is a generalised linear model (GLM) with a log link and a
-Poisson distribution corrected for overdispersion (quasi-Poisson):
-
-$$
-\log\left(\mu_t\right) = \log\left(N_t\right) + \eta_0 + \eta_1 t + \eta_2\sin\left(\frac{2\pi t}{52}\right) + \eta_3\cos\left(\frac{2\pi t}{52}\right)
-$$
-
-where $\mu_t$ is the expected count and $\log\left(N_t\right)$ a population offset,
-included when population data exist so that the model estimates a rate.
-
-This is the structure of **EuroMOMO** (European monitoring of excess mortality): a
-quasi-Poisson GLM with a linear trend and an annual sine wave, fitted on the spring
-and autumn weeks of up to five previous years, with a correction for delays in death
-registration [@euromomo]. **FluMOMO** adds influenza activity and extreme
-temperatures as explanatory variables [@nielsen2018]; **the modulation model** lets
-the trend and the seasonal amplitude change smoothly over time through P-splines
-[@leger2025].
-
-### Implementation in R {#sec-serfl-r}
-
-| Variant | Package / function | Main syntax | Handling past epidemics and the threshold |
-|---|---|---|---|
-| Serfling OLS | `stats::lm`, `predict` | `lm(y ~ t + sin(2*pi*t/52) + cos(2*pi*t/52), data = df_clean)` | Trim before fitting. The threshold is the upper limit of `predict(..., interval = "prediction", level = 0.90)` [@mcconeghy_flumodelr] |
-| Automatic Serfling | `flumodelr::fluserf` | `fluserf(data = df, outc = perc_fludeaths, time = yrweek_dt)` | By default fits only on June–September (treating October–May as the influenza season). Returns the baseline `y0` and the threshold `y0_ul` [@mcconeghy_flumodelr] |
-| Robust Serfling | `MASS::rlm` | Same formula, fitted on a sliding 261-week window (from $w - 261$ to $w - 1$) | No trimming beforehand; the algorithm downweights unusually high weeks automatically [@pelat2017] |
-| Left-censored Serfling | `survival::survreg` | `survreg(Surv(y, d, type = "left") ~ t + sin(2*pi*t/52) + cos(2*pi*t/52), dist = "lognormal")` | `d = 1`: an ordinary week; `d = 0`: an epidemic week. Iterated up to a predefined censoring share [@prochazka2016] |
-
-: Implementing Serfling's method in R. {#tbl-serfl-r}
-
-::: {.callout-warning title="A note on using fluserf"}
-In the current source code, `y0_ul` is computed as `y0 + 1.645 × se.fit`, the standard
-error of the fitted line rather than of the forecast. The threshold is therefore
-narrower than the CDC's definition. Check it before using it in operation.
-:::
-
-A minimal example of the Serfling OLS model with percentile trimming and the two-week
-rule:
 
 ```r
-# df: weekly data with a column y (cases); the first 260 weeks are used for training
-df$t  <- seq_len(nrow(df))
-train <- df[df$t <= 260, ]
-clean <- train[train$y <= quantile(train$y, 0.85), ]   # drop the highest 15% of weeks
+library(tidyverse)
 
-m1 <- lm(y ~ t + cos(2*pi*t/52) + sin(2*pi*t/52), data = clean)
-m2 <- update(m1, . ~ . + cos(4*pi*t/52) + sin(4*pi*t/52))
-anova(m1, m2)                                           # is harmonic 2 needed?
+# one row per week: the first day of the week and the number of deaths
+weekly <- read_csv("https://drthinhong.com/epr/assets/data/us-pi-deaths.csv") |>
+  mutate(t    = row_number(),
+         sin1 = sin(2 * pi * t / 52.18),
+         cos1 = cos(2 * pi * t / 52.18))
 
-new  <- df[df$t > 260, ]
-pred <- predict(m1, newdata = new, interval = "prediction", level = 0.90)
-new$baseline  <- pred[, "fit"]
-new$threshold <- pred[, "upr"]                          # baseline + 1.645 x forecast error
-over          <- new$y > new$threshold
-new$alarm     <- over & c(FALSE, head(over, -1))        # above the threshold 2 weeks running
+start <- as.Date("1969-08-24")             # the first week to monitor
+past  <- weekly |> filter(date < start)    # the 5 past years
+now   <- weekly |> filter(date >= start)   # 1969/70
+
+# step 1: leave out the 15% of weeks with the most deaths
+kept <- past |> filter(deaths <= quantile(deaths, 0.85))
+
+# step 2: the baseline
+fit  <- lm(deaths ~ t + sin1 + cos1, data = kept)
+pred <- predict(fit, newdata = now, se.fit = TRUE)
+
+# steps 3 and 4: the threshold, and two weeks in a row
+out <- now |>
+  mutate(baseline  = pred$fit,
+         s         = sqrt(pred$residual.scale^2 + pred$se.fit^2),
+         threshold = baseline + 1.645 * s,
+         above     = deaths > threshold,
+         signal    = above & lag(above, default = FALSE))
+
+out |> filter(above) |> select(date, week, deaths, baseline, threshold, signal)
+#>    date        week deaths baseline threshold signal
+#>  1 1969-12-28    53    620     516.      600. FALSE
+#>  2 1970-01-04     1    696     523.      606. TRUE
+#>  3 1970-01-11     2    758     528.      612. TRUE
+#>  ...
+#> 10 1970-03-01     9    724     532.      615. TRUE
+
+# excess deaths in these 10 weeks
+out |> filter(above) |> summarise(excess = sum(deaths - baseline))
+#> 2045
+
+ggplot(out, aes(date, deaths)) +
+  geom_col(aes(fill = above)) +
+  geom_line(aes(y = baseline)) +
+  geom_line(aes(y = threshold), linetype = "dashed") +
+  scale_fill_manual(values = c("grey70", "firebrick")) +
+  labs(x = NULL, y = "Deaths", fill = "Above the threshold")
 ```
 
-## Comparison with other methods {#sec-serfl-compare}
+::: {.lang-en}
+To use your own data, replace `weekly` with a table that has one row per week, and set `start` to the first week to monitor.
 
-Serfling works like a Shewhart control chart: each week is compared with the
-threshold on its own. That catches sudden surges well but is less sensitive to slow,
-smouldering rises [@unkel2012]. This section compares it with three commonly used
-groups of methods.
-
-### The Moving Epidemic Method (MEM) {#sec-serfl-mem}
-
-MEM, developed by Vega and colleagues for influenza surveillance in Europe
-[@vega2013], does not fit one wave to the whole year. It splits each past season into
-pre-epidemic, epidemic and post-epidemic periods using the maximum accumulated rate
-percentage (MAP) curve, and sets the threshold for a new season at the upper limit of
-a one-sided confidence interval of the highest pre-epidemic values. On
-influenza-like illness data from the French Sentinelles network, against an
-expert-consensus gold standard, Souty and colleagues found [@souty2018]
-(@fig-serfl-compare):
-
-- Serfling (with percentile trimming) and MEM detected the epidemic start week
-  equally well.
-- Serfling had higher specificity and positive predictive value; MEM had higher
-  sensitivity.
-- Robust regression detected onsets less well and was the only method to split one
-  epidemic season into two waves.
-
-::: {#fig-serfl-compare}
-```{=html}
-<div id="viz-serf-compare"></div>
-```
-
-Performance of four methods in detecting influenza epidemics on French data (figures
-from Souty et al., 2018), each at its best detector. Choose a metric.
+If the disease has two peaks a year, or if cases rise much faster than they fall, one wave may not fit the data well. In this case, add a second pair of sine and cosine with a period of half a year, and use `anova()` to check whether the fit improves:
 :::
 
-### The Farrington algorithm {#sec-serfl-farrington}
+::: {.lang-vi}
+Khi dùng số liệu của địa phương, thay `weekly` bằng bảng có mỗi dòng là một tuần, rồi đổi `start` thành tuần đầu tiên cần theo dõi.
 
-The Farrington algorithm [@farrington1996] and Noufaily's improved version
-[@noufaily2013] are widely used in European routine surveillance and available in R's
-`surveillance` package [@salmon2016]. Farrington handles seasonality **through its
-reference window**: for week $t_0$ it takes only the weeks within $\pm w$ of the same
-time in the $b$ previous years (for example $w = 3$, $b = 5$) and fits a log-linear
-quasi-Poisson model:
+Nếu bệnh có hai đỉnh mỗi năm, hoặc số ca tăng nhanh nhưng giảm chậm, một đường hình sóng có thể chưa khớp với số liệu. Khi đó, thêm một cặp sin, cos nữa có chu kỳ nửa năm, rồi dùng `anova()` để kiểm tra xem mô hình có khớp tốt hơn không:
+:::
 
-$$
-\log\left(\mu_t\right) = \theta_0 + \theta_1 t,\qquad Var\left(y_t\right) = \phi\,\mu_t
-$$
+```r
+fit2 <- update(fit, . ~ . + sin(4 * pi * t / 52.18) + cos(4 * pi * t / 52.18))
+anova(fit, fit2)     # here p = 0.005, but the signal is still in week 1 of 1970
+```
 
-Past epidemics are downweighted by their residuals, and the threshold is computed
-after a 2/3 power transformation that makes even small counts close to normal:
+::: {.lang-en}
+Linear regression suits large counts. With small counts, use a negative binomial regression and take the 95% quantile as the threshold:
+:::
 
-$$
-U_{t_0} = \hat{\mu}_{t_0}\left\{1 + \frac{2}{3}\, z_\alpha\,\frac{\left[\hat{\phi}\,\hat{\mu}_{t_0} + var\left(\hat{\mu}_{t_0}\right)\right]^{1/2}}{\hat{\mu}_{t_0}}\right\}^{3/2}
-$$
+::: {.lang-vi}
+Hồi quy tuyến tính phù hợp khi số ca lớn. Khi số ca ít, nên dùng hồi quy nhị thức âm và lấy phân vị 95% làm ngưỡng:
+:::
 
-With its quasi-Poisson structure and local window, Farrington suits low or sparse
-counts better than classical Serfling. It does not account for serial
-autocorrelation [@unkel2012].
+```r
+fit_nb <- MASS::glm.nb(deaths ~ t + sin1 + cos1, data = kept)
 
-### The cumulative sum control chart (CUSUM) {#sec-serfl-cusum}
+mu <- predict(fit_nb, newdata = now, type = "response")    # the baseline
+threshold <- qnbinom(0.95, mu = mu, size = fit_nb$theta)
+```
 
-CUSUM accumulates the positive standardised deviations over consecutive weeks:
+## [Using Serfling in routine surveillance]{.lang-en}[Lưu ý khi dùng trong giám sát thường quy]{.lang-vi} {#sec-serf-apply}
 
-$$
-z_t = \frac{y_t - \mu_t}{\sigma_t},\qquad C_t = \max\left(0,\ C_{t-1} + z_t - k\right)
-$$
+::: {.lang-en}
+- **Season.** Serfling assumes that the season comes at the same time every year. A study in China used it for 3 northern cities with a clear winter peak, but not for 5 southern cities, where influenza circulates all year [@feng2012]. In Vietnam, the time of the influenza peaks changes a lot from year to year [@servadio2023]. Look at past data before using this method. If the peaks come at different times, use [CUSUM](cusum.qmd) with the expected count calculated from the weeks without an epidemic.
+- **Past data.** Use about 5 years and estimate the baseline again every year, so that it is not extended too far. Leave out 2020 to 2022 [@euromomo], because the COVID-19 pandemic made the numbers of cases and deaths very different from normal. The trend should be a straight line. A curved trend is suitable only for looking back at past data, not for monitoring [@pelat2007].
+- **Small counts.** Linear regression assumes that the variation is the same in every week. This does not hold for small counts, and the baseline can even be negative. For this reason, a study of hand, foot and mouth disease in Dalian, China, used a negative binomial regression [@an2016].
+- **Signals and epidemics.** A signal only shows that the number is higher than expected. It does not show why. In July 1966, the deaths of the example were above the threshold for 3 weeks, at the time of a severe heat wave in the United States [@bridger1968]. Check the data first, then look for the cause.
+- **Compared with MEM.** Both methods are used to find the start of the epidemic season. On influenza-like illness data from France, both gave the start to within 1 week in 14 of 16 seasons [@souty2018]. Serfling detected 87% of the epidemic weeks and [MEM](mem.qmd) 92%. In the weeks without an epidemic, Serfling gave 1.5% false alarms and MEM 2.4%.
+:::
 
-and raises an alarm when $C_t > h$, where $k$ is the reference value and $h$ the
-decision threshold [@unkel2012]. Accumulating over many weeks, CUSUM is more sensitive
-than Serfling to small, sustained shifts. But it does not handle seasonality itself:
-without a baseline model to standardise the data (Serfling's residuals, for example),
-it raises false alarms every time the peak season begins.
+::: {.lang-vi}
+- **Tính mùa.** Serfling giả định mùa dịch đến vào cùng thời điểm mỗi năm. Một nghiên cứu ở Trung Quốc dùng phương pháp này cho 3 thành phố miền Bắc có đỉnh cúm rõ vào mùa đông, nhưng không dùng cho 5 thành phố miền Nam, nơi cúm lưu hành quanh năm [@feng2012]. Ở Việt Nam, thời điểm đỉnh dịch cúm thay đổi nhiều giữa các năm [@servadio2023]. Vì vậy, cần xem lại số liệu các năm trước khi chọn phương pháp này. Nếu đỉnh dịch rơi vào những thời điểm khác nhau, nên dùng [CUSUM](cusum.qmd) với số ca kỳ vọng tính từ các tuần không có dịch.
+- **Số liệu quá khứ.** Nên dùng khoảng 5 năm và ước lượng lại mức nền hằng năm để không phải kéo dài mức nền quá xa. Cần loại giai đoạn 2020 đến 2022 [@euromomo], vì đại dịch COVID-19 làm số ca bệnh và số ca tử vong khác hẳn bình thường. Xu hướng nên là đường thẳng. Xu hướng dạng đường cong chỉ phù hợp khi phân tích lại số liệu cũ, không phù hợp để theo dõi [@pelat2007].
+- **Số ca ít.** Hồi quy tuyến tính giả định mức dao động như nhau ở mọi tuần. Khi số ca ít, giả định này không còn đúng, và mức nền thậm chí có thể âm. Vì lý do này, một nghiên cứu về bệnh tay chân miệng ở Đại Liên (Trung Quốc) đã dùng hồi quy nhị thức âm [@an2016].
+- **Báo động và đợt dịch.** Báo động chỉ cho biết số ca cao hơn dự kiến, không cho biết nguyên nhân. Tháng 7 năm 1966, số ca tử vong trong ví dụ vượt ngưỡng 3 tuần liền, đúng vào lúc Hoa Kỳ có một đợt nắng nóng gay gắt [@bridger1968]. Khi có báo động, trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân.
+- **So với MEM.** Cả hai phương pháp đều dùng để xác định thời điểm mùa dịch bắt đầu. Trên số liệu hội chứng cúm ở Pháp, cả hai xác định đúng thời điểm này ở 14 trong 16 mùa, với sai lệch không quá 1 tuần [@souty2018]. Serfling phát hiện được 87% số tuần có dịch, còn [MEM](mem.qmd) là 92%. Trong các tuần không có dịch, Serfling báo động giả 1,5% và MEM 2,4%.
+:::
 
-### Summary table {#sec-serfl-table}
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {#serfling-key-points .unnumbered}
 
-| Method | Modelling seasonality | Handling past epidemics | Alarm threshold | Strengths | Limitations |
-|---|---|---|---|---|---|
-| Serfling (OLS) | Fourier series over the whole year | Calendar exclusion, percentile trimming, iterative, robust or Tobit | $\hat{Y}_t + 1.645\,\hat{\sigma}_t$, crossed for ≥ 2 consecutive weeks | High specificity; separates trend from seasonality; easy to automate | Poor with small counts; needs regular seasonality |
-| Serfling–Poisson (EuroMOMO) | Fourier series, fitted on spring and autumn weeks | Uses only weeks outside the epidemic season | Prediction interval, z-score | Suited to counts; population offset and delay correction | Assumes no excess mortality in spring and autumn |
-| MEM | Splits the season into pre-, during and post-epidemic | Separates the epidemic period itself using the MAP curve | Upper limit of a one-sided confidence interval of pre-epidemic values | High sensitivity; distinguishes several intensity levels | Designed for single-peak epidemic seasons |
-| Farrington | ±$w$ weeks around the same time in previous years | Downweights by residual | Threshold after a 2/3 power transformation | Suited to small counts; no assumed wave shape | Does not account for serial autocorrelation |
-| CUSUM | Does not handle it alone; needs a baseline model | Resets the cumulative sum after an alarm | $C_t > h$ | Sensitive to small, sustained shifts | False alarms if the baseline model is wrong |
+::: {.lang-en}
+- The Serfling method estimates the number of deaths or cases each week would have without an epidemic. This baseline is the sum of a straight trend and a wave that repeats every year.
+- The threshold is $U_t = \hat{Y}_t + 1.645\, s_t$. Serfling signals when two weeks in a row are above it.
+- Leave out epidemic weeks before estimating the baseline. If too few are left out, epidemics are easily missed. If too many are left out, there are many false alarms. For influenza, start with the highest 15% of weeks.
+- The deaths above the baseline during an epidemic are its excess deaths.
+- Use this method only when the season comes at about the same time every year. With small counts, use a negative binomial regression.
+:::
 
-: Serfling compared with other methods. {#tbl-serfl-compare}
-
-## Points to consider before applying it {#sec-serfl-apply}
-
-Serfling assumes a clear seasonality that repeats steadily from year to year, with a
-low period long enough to anchor the baseline [@unkel2012]. That usually holds for
-influenza in temperate regions, with one winter peak a year, but not everywhere.
-Before applying the method to a disease, indicator or area, check four points.
-
-1. **A low period to anchor the baseline.** If a disease circulates all year,
-   cutting out calendar weeks loses its basis, and what remains may still hold
-   epidemic activity. Feng and colleagues, estimating influenza-associated mortality
-   in China, used Serfling only for northern cities with a clear winter peak; in the
-   subtropical south influenza circulated all year [@feng2012].
-2. **The shape of the season.** Several peaks, asymmetric peaks or patterns that
-   differ between regions may need more than one harmonic, so test $r$ on each area's
-   own data. In northern Vietnam influenza can peak several times a year, in
-   different seasons [@horby2012], and its seasonality in Vietnam is weak overall
-   [@servadio2023].
-3. **A stable peak timing.** The model gives every year the same wave with a fixed
-   phase. If the peak moves a lot between years, an average baseline fits no year
-   well, and last year's timing says little about next year's. In Vietnam the interval
-   between influenza peaks varies much more than in temperate regions
-   [@servadio2023].
-4. **Performance in context.** Figures such as the high specificity in the French
-   study come from one disease, indicator and surveillance system and may not carry
-   over. Re-evaluate the method on the historical series of the disease and area to
-   be monitored before using it in operation.
-
-## Summary {.unnumbered}
-
-- Serfling models the baseline as a long-term trend plus a Fourier series and sets
-  the threshold about 1.645 standard deviations of the forecast error above it.
-- Each harmonic is a cosine–sine pair, equivalent to one wave with an amplitude and a
-  phase. The analyst chooses $r$ by testing; the data decide the coefficients.
-- Cleaning the history is the decisive step: left in, past epidemics push the
-  threshold too high. Each cleaning method fails in its own way, so test it on the
-  series to be monitored.
-- Requiring two consecutive weeks above the threshold reduces false alarms.
-- The Poisson variant (such as EuroMOMO) suits counts; Farrington and CUSUM
-  complement Serfling when counts are small or an epidemic rises slowly.
-- In tropical regions, check the assumptions about seasonality first.
+::: {.lang-vi}
+- Phương pháp Serfling ước lượng số ca của từng tuần nếu không có dịch. Mức nền này gồm một xu hướng dạng đường thẳng và một đường hình sóng lặp lại hằng năm.
+- Ngưỡng là $U_t = \hat{Y}_t + \text{1,645}\, s_t$. Serfling báo động khi hai tuần liên tiếp vượt ngưỡng.
+- Phải loại các tuần có dịch trước khi ước lượng mức nền. Loại quá ít dễ bỏ sót dịch, loại quá nhiều dễ có báo động giả. Với cúm, có thể bắt đầu từ mức 15%.
+- Phần số ca tử vong cao hơn mức nền trong đợt dịch là số ca tử vong vượt mức.
+- Chỉ dùng cho bệnh có mùa ổn định qua các năm. Khi số ca ít, dùng hồi quy nhị thức âm.
+:::
 
 ```{=html}
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
+<script src="js/bayes-core.js"></script>
 <script src="js/serfling-core.js"></script>
-<script src="js/serfling-glance.js"></script>
-<script src="js/serfling-equation.js"></script>
-<script src="js/serfling-fit.js"></script>
-<script src="js/serfling-1963.js"></script>
-<script src="js/serfling-walkthrough.js"></script>
-<script src="js/serfling-twoweek.js"></script>
-<script src="js/serfling-compare.js"></script>
+<script src="js/serfling-plot.js"></script>
+<script src="js/serfling-baseline.js"></script>
+<script src="js/serfling-watch.js"></script>
+<script src="js/serfling-cut.js"></script>
 ```

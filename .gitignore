@@ -22,3 +22,12 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Vietnamese PDF build (quarto render --profile pdf-vi --to typst); CI rebuilds them
+/_print/
+/downloads/
+/nguong-dich.qmd
+
+# Files made by Claude, and pages rendered next to their .qmd
+/Claude outputs/
+/*.html

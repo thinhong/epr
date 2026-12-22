@@ -1,0 +1,33 @@
+# Vietnamese PDF of each bilingual page (see i18n/README.md).
+# Build:  quarto render --profile pdf-vi --to typst
+# Always pass --to typst: without it Quarto also makes an HTML copy in _print/.
+# Output: _print/vi/<page>.pdf, copied to downloads/vi/ by print/copy-pdfs.ts.
+project:
+  type: default
+  output-dir: _print/vi
+  render:
+    - epithreshold.qmd
+    - cusum.qmd
+    - rki.qmd
+    - bayes.qmd
+    - farrington.qmd
+    - mem.qmd
+    - serfling.qmd
+    - nguong-dich.qmd             # the whole set in one file, written by print/make-set.ts
+  pre-render: print/make-set.ts
+  post-render: print/copy-pdfs.ts
+
+lang: vi
+language: i18n/_language-vi.yml
+csl: i18n/chicago-vi.csl        # citations say "và cộng sự", not "và c.s."
+
+format:
+  typst:
+    papersize: a4
+    mainfont: "Source Serif 4"
+    font-paths: fonts
+    citeproc: true
+    link-citations: true          # a citation jumps to its entry in the reference list
+    template-partials:            # book-chapter layout
+      - print/typst-template.typ
+      - print/typst-show.typ

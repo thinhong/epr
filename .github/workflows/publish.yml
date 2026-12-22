@@ -24,6 +24,11 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      # Vietnamese PDFs for the language switch. Typst ships with Quarto, so no R or LaTeX.
+      # Writes downloads/vi/*.pdf; the book render below copies them into the site.
+      - name: Render Vietnamese PDFs
+        run: quarto render --profile pdf-vi --to typst
+
       # Renders from the committed _freeze/ results, so no R is needed in CI.
       - name: Render and publish to gh-pages
         uses: quarto-dev/quarto-actions/publish@v2

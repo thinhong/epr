@@ -1,72 +1,394 @@
 ---
 title: "CUSUM"
+author: Thinh Ong
 format: html
 ---
 
-CUSUM adds up how far each reading strays from its target. Small shifts that no single reading would catch still pile up, so it spots a slow, steady change early, like the start of an outbreak. Click through the vaccine line in @fig-cusum-line: each vial is measured, and the CUSUM climbs until it signals.
+## [Where CUSUM comes from]{.lang-en}[Nguồn gốc của CUSUM]{.lang-vi} {#sec-cusum-origin}
+
+::: {.lang-en}
+CUSUM (short for *cumulative sum*) was first proposed in 1954 by E. S. Page, to check a production process while it was running [@page1954]. Before CUSUM, to know whether something was wrong with a production line, people relied only on the last few measurements, sometimes only on the latest one [@aue2024]. If the machine was only slightly off, each measurement still looked normal, so the fault could go unnoticed for a long time. Page proposed adding up the deviations of all the measurements from the start until now. When the machine runs well, the deviations are sometimes positive and sometimes negative, so they largely cancel out. When something is wrong with it, the deviations lean to one side and the total keeps growing. Once the total reaches a limit set in advance, the machine is stopped and checked.
+
+Disease surveillance has a similar difficulty. When an epidemic is just starting, weekly cases may be only slightly above normal, which is hard to notice when each week is looked at on its own [@salmon2016]. In 1982, Tillett and Spencer used CUSUM to follow influenza in England and Wales [@tillett1982]. They took weekly data, such as deaths, claims for sickness benefit and reports from general practitioners, and plotted them as CUSUM charts. On these charts, small epidemics were easier to see. In 1995, by running CUSUM every week on laboratory data, the CDC in the United States detected a *Salmonella* outbreak early and traced it to contaminated alfalfa sprouts [@hutwagner1997].
+
+At first, CUSUM was mostly used for continuous measurements such as weight or volume, whereas cases are counts. In 1985, Lucas described how to build a CUSUM for counts [@lucas1985]. In 1999, Rossi and colleagues proposed an approximate version for monitoring health events: Poisson counts are first transformed to be close to a normal distribution, then added up [@rossi1999]. The function `algo.cusum` in R's `surveillance` package is based on this method.
+:::
+
+::: {.lang-vi}
+Thuật toán CUSUM (viết tắt của *cumulative sum*, nghĩa là tổng tích lũy) được đề xuất lần đầu vào năm 1954 bởi E. S. Page để kiểm tra theo thời gian thực quy trình sản xuất [@page1954]. Trước khi có CUSUM, để biết dây chuyền sản xuất có trục trặc gì hay không, người ta chỉ dựa vào vài lần đo gần nhất, có khi chỉ một lần đo mới nhất [@aue2024]. Nếu máy chỉ lệch một chút thì từng lần đo vẫn trông bình thường, nên có thể rất lâu sau mới phát hiện ra. Page đề xuất cộng dồn độ lệch của tất cả các lần đo từ đầu đến hiện tại. Khi máy chạy tốt, độ lệch lúc dương lúc âm nên gần như bù trừ cho nhau. Khi máy có trục trặc, độ lệch nghiêng hẳn về một phía và tổng cứ tăng dần. Đến khi tổng chạm một giới hạn đã định trước thì dừng máy để kiểm tra.
+
+Giám sát dịch cũng gặp khó khăn tương tự. Lúc dịch mới bắt đầu, số ca mỗi tuần có thể chỉ cao hơn bình thường một ít, nên nếu chỉ nhìn từng tuần thì khó nhận ra [@salmon2016]. Năm 1982, Tillett và Spencer áp dụng CUSUM để theo dõi dịch cúm ở Anh và xứ Wales [@tillett1982]. Hai tác giả lấy những số liệu hằng tuần như số ca tử vong, số đơn xin trợ cấp ốm đau và báo cáo của bác sĩ gia đình, rồi vẽ thành biểu đồ CUSUM. Trên biểu đồ này, những đợt dịch nhỏ dễ nhận ra hơn. Năm 1995, nhờ chạy CUSUM hằng tuần trên số liệu xét nghiệm, CDC Hoa Kỳ phát hiện sớm một đợt dịch *Salmonella* và tìm ra nguồn lây là rau mầm nhiễm khuẩn [@hutwagner1997].
+
+Ban đầu, CUSUM chủ yếu được dùng cho số đo liên tục như cân nặng hay thể tích, trong khi số ca bệnh là số đếm. Năm 1985, Lucas hướng dẫn cách xây dựng CUSUM cho số đếm [@lucas1985]. Đến năm 1999, Rossi và cộng sự đề xuất một cách tính gần đúng dùng trong giám sát y tế: số ca theo phân phối Poisson được biến đổi cho gần với phân phối chuẩn, rồi mới cộng dồn [@rossi1999]. Hàm `algo.cusum` trong gói `surveillance` của R được viết dựa trên phương pháp này.
+:::
+
+## [What is CUSUM?]{.lang-en}[CUSUM là gì?]{.lang-vi} {#sec-cusum-idea}
+
+::: {.lang-en}
+CUSUM is the running total of the differences between the data and the normal level. Each time a new value arrives, we work out how far it is above the normal level and add that to the total. When the total reaches a limit set in advance, CUSUM signals.
+
+The calculation needs three values:
+
+- The **target** $\mu_0$ is the value when everything is normal. In a vaccine factory, it is the volume that each vial should hold. In surveillance, it is the usual number of cases in a week.
+- The **slack** $K$ is the small variation that can be ignored. Every series goes up and down a little around its target, so $K$ is subtracted each time to keep this ordinary variation from adding up to a false alarm.
+- The **limit** $H$ says how large the total must be before CUSUM signals.
+
+Let $x_t$ be the value of measurement $t$. The total $S_t$ starts from $S_0 = 0$ and is calculated as follows:
+
+$$ S_t = \max\left(0,\: S_{t-1} + (x_t - \mu_0 - K)\right). $$
+
+CUSUM signals when $S_t \ge H$. The max function keeps the total from falling below 0. Without it, the total would be far below 0 after a long normal period, and a real outbreak would need many more weeks to make up for this before CUSUM could signal.
+
+@fig-cusum-line shows this calculation on a vaccine filling line, where each vial should hold 3.0\ mL. [Press **Fill next vial** to fill the vials one at a time.]{.content-visible when-format="html"} At some point, the machine starts to overfill each vial by 0.18\ mL. This is hard to see in any single vial, but the total keeps growing, and when it reaches the limit the line stops.
+:::
+
+::: {.lang-vi}
+CUSUM là tổng tích lũy của phần chênh lệch giữa số liệu và mức bình thường. Mỗi khi có số liệu mới, ta tính xem số liệu đó cao hơn mức bình thường bao nhiêu rồi cộng vào tổng đang có. Khi tổng lớn đến một giới hạn đã định trước thì CUSUM báo động.
+
+Để tính CUSUM, cần xác định ba giá trị:
+
+- **Mục tiêu (target)** $\mu_0$ là giá trị khi mọi thứ bình thường. Trong nhà máy vắc xin, đó là thể tích cần chiết vào mỗi lọ. Trong giám sát dịch, đó là số ca thường gặp trong một tuần.
+- **Độ chênh cho phép (slack)** $K$ là phần dao động nhỏ có thể bỏ qua. Số liệu nào cũng dao động ít nhiều quanh mục tiêu, nên mỗi lần tính cần trừ đi $K$ để những dao động này không bị cộng dồn thành báo động giả.
+- **Giới hạn (limit)** $H$ cho biết tổng phải lớn đến mức nào thì báo động (signal).
+
+Gọi $x_t$ là số liệu ở lần đo thứ $t$. Tổng tích lũy $S_t$ bắt đầu từ $S_0 = 0$ và được tính như sau:
+
+$$ S_t = \max\left(0,\: S_{t-1} + (x_t - \mu_0 - K)\right). $$
+
+CUSUM báo động khi $S_t \ge H$. Hàm max giữ cho tổng không xuống dưới 0. Nếu không có hàm này, sau một thời gian dài bình thường tổng sẽ âm rất nhiều, và khi có dịch thật thì phải mất thêm nhiều tuần để bù hết phần âm rồi mới báo động được.
+
+Hình [-@fig-cusum-line] minh họa cách tính này trên một dây chuyền chiết rót vắc xin, trong đó mỗi lọ cần chứa 3,0\ mL. [Bấm nút **Fill next vial** để chiết từng lọ.]{.content-visible when-format="html"} Đến một lúc nào đó, máy bắt đầu chiết dư 0,18\ mL ở mỗi lọ. Nhìn từng lọ thì khó nhận ra, nhưng tổng tích lũy cứ tăng dần, và khi tổng chạm giới hạn thì dây chuyền dừng lại.
+:::
 
 ::: {#fig-cusum-line}
 ```{=html}
 <div id="viz-cusum-line"></div>
 ```
 
-A vaccine filling line with a target of 3.0 mL. Each vial adds its fill minus 3.05 mL (the target plus a slack $K = 0.05$ mL) to the CUSUM, which never drops below 0, and the line stops once the CUSUM reaches $H = 0.5$. Somewhere after vial 3 the filler starts to overfill by 0.18 mL, too little to stand out in any single vial. The fills are simulated.
+::: {.content-visible unless-format="html"}
+![](print/figures/cusum-line.vi.svg){.lang-vi}
 :::
 
-E.S. Page invented CUSUM in 1954 for factory quality control [@page1954]. Tillett and Spencer brought it into disease surveillance in 1982, with weekly influenza "cusum graphs" for England and Wales [@tillett1982]. Page tracked one parameter of a distribution, usually the mean, and set a rule for when a change was big enough to act on.
+[A vaccine filling line with a target of 3.0\ mL per vial. For each vial, 3.05\ mL (the target plus a slack $K = 0.05$\ mL) is subtracted from the volume filled, and the result is added to the total. The line stops when the total reaches the limit $H = 0.5$\ mL. The machine starts to overfill by 0.18\ mL from the 4th, 5th or 6th vial. The data are simulated.]{.lang-en}[Dây chuyền chiết rót vắc xin với mục tiêu 3,0\ mL mỗi lọ. Với mỗi lọ, lấy thể tích đã chiết trừ đi 3,05\ mL (mục tiêu cộng độ chênh cho phép $K = \text{0,05}$\ mL) rồi cộng vào tổng. Dây chuyền dừng khi tổng chạm giới hạn $H = \text{0,5}$\ mL. Máy bắt đầu chiết dư 0,18\ mL từ lọ thứ 4, thứ 5 hoặc thứ 6. Số liệu được tạo bằng mô phỏng.]{.lang-vi}
+:::
 
-## Computing an epidemic threshold with CUSUM
+::: {.lang-en}
+This formula signals only when the values rise, so it is called a one-sided CUSUM. Surveillance is concerned with rising cases, so this chapter uses only this form.
+:::
 
-For weekly case counts, the standard tool is the CUSUM in R's `surveillance` package ([`algo.cusum`](https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.cusum)) [@rossi1999], building on counted-data CUSUMs [@lucas1985]. It runs in three steps, using the package defaults.
+::: {.lang-vi}
+Công thức trên chỉ báo động khi số liệu tăng, nên được gọi là CUSUM một phía (one-sided CUSUM). Giám sát dịch quan tâm đến số ca tăng, vì vậy chương này chỉ dùng dạng một phía.
+:::
+
+## [Computing an epidemic threshold with CUSUM]{.lang-en}[Tính ngưỡng dịch bằng CUSUM]{.lang-vi} {#computing-an-epidemic-threshold-with-cusum}
+
+::: {.lang-en}
+Weekly cases are handled in the same way, with one extra step: standardising the counts. A rise of 10 cases is worrying in a place that normally has 8 cases a week, but it means little in a place that normally has 800. After standardising, the counts are measured in standard deviations, so the slack and the limit (now written $k$ and $h$) mean the same whether the normal level is 8 cases or 800. The function [`algo.cusum`](https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.cusum) works in three steps.
+:::
+
+::: {.lang-vi}
+Với số ca bệnh theo tuần, cách tính cũng tương tự nhưng có thêm bước chuẩn hóa. Cùng là tăng 10 ca, nhưng ở nơi bình thường có 8 ca mỗi tuần thì rất đáng lo, còn ở nơi bình thường có 800 ca thì không đáng kể. Sau khi chuẩn hóa, số ca được tính theo độ lệch chuẩn, nên độ chênh cho phép và giới hạn (lúc này viết là $k$ và $h$) có cùng ý nghĩa dù bình thường có 8 ca hay 800 ca. Hàm [`algo.cusum`](https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.cusum) tính theo ba bước sau.
+:::
 
 ::: {.algo-step}
-**1. Expected level.** Take the in-control mean $m$, the count you expect in a normal week. By default the package uses the mean of the weeks before monitoring starts.
+::: {.lang-en}
+**Step 1. Find the expected count.** The expected count $m$ is the number of cases expected in a normal week. By default, $m$ is the mean of all the weeks before monitoring starts.
+:::
+::: {.lang-vi}
+**Bước 1. Tính số ca kỳ vọng.** Số ca kỳ vọng (expected count) $m$ là số ca dự kiến trong một tuần bình thường. Mặc định, $m$ là trung bình số ca của tất cả các tuần trước khi bắt đầu theo dõi.
+:::
 :::
 
 ::: {.algo-step}
-**2. Standardise.** Turn each count into a standardised deviation,
+::: {.lang-en}
+**Step 2. Standardise the counts.** Subtract $m$ from the cases of each week and divide by the standard deviation. For Poisson counts the standard deviation is $\sqrt{m}$, so
 
-$$ z_t = \frac{x_t - m}{\sqrt{m}}, $$
+$$ z_t = \frac{x_t - m}{\sqrt{m}}. $$
 
-so a normal week sits near $z_t \approx 0$ whatever the size of $m$.
+The value $z_t$ says how many standard deviations this week is above (or below) normal.
+:::
+::: {.lang-vi}
+**Bước 2. Chuẩn hóa số ca.** Lấy số ca của mỗi tuần trừ đi $m$ rồi chia cho độ lệch chuẩn. Khi số ca theo phân phối Poisson, độ lệch chuẩn bằng $\sqrt{m}$, nên
+
+$$ z_t = \frac{x_t - m}{\sqrt{m}}. $$
+
+Giá trị $z_t$ cho biết số ca tuần này cao hơn (hoặc thấp hơn) bình thường bao nhiêu độ lệch chuẩn.
+:::
 :::
 
 ::: {.algo-step}
-**3. Accumulate.** Add up these deviations minus a reference value $k$, floored at zero, and signal once the sum reaches the boundary $h$:
+::: {.lang-en}
+**Step 3. Add up.** Subtract $k$ from $z_t$ and add the result to last week's total. If this gives a negative number, the total is set to 0:
 
-$$ S_t = \max\!\left(0,\; S_{t-1} + (z_t - k)\right), \qquad \text{signal when } S_t \ge h. $$
+$$ S_t = \max\left(0,\: S_{t-1} + (z_t - k)\right). $$
+
+When the total reaches $h$, that is, when $S_t \ge h$, CUSUM signals.
+:::
+::: {.lang-vi}
+**Bước 3. Cộng dồn.** Lấy $z_t$ trừ đi $k$ rồi cộng vào tổng của tuần trước. Nếu kết quả là số âm thì tính là 0:
+
+$$ S_t = \max\left(0,\: S_{t-1} + (z_t - k)\right). $$
+
+Khi tổng đạt đến $h$, tức là $S_t \ge h$, thì báo động.
+:::
 :::
 
-The defaults are $k = 1.04$ and $h = 2.26$, and $S_t$ is not reset after a signal, so a whole outbreak stays flagged.
+::: {.lang-en}
+Unless other values are given, the `surveillance` package uses $k = 1.04$ and $h = 2.26$. After a signal, the total does not go back to 0 but keeps being updated, so the following weeks also signal until the total falls below $h$.
+:::
 
-The same rule reads as a threshold on the raw count. To see where that threshold comes from, look at the accumulate step at the exact moment a week trips the alarm. At that point $S_t = h$, and the running sum is positive, so the floor does nothing:
+::: {.lang-vi}
+Nếu không khai báo gì thêm, gói `surveillance` dùng $k = \text{1,04}$ và $h = \text{2,26}$. Sau khi báo động, tổng không trở về 0 mà vẫn được tính tiếp, nên các tuần sau vẫn báo động cho đến khi tổng xuống dưới $h$.
+:::
+
+### [How many cases give a signal?]{.lang-en}[Bao nhiêu ca thì báo động?]{.lang-vi} {#sec-cusum-ut}
+
+::: {.lang-en}
+In weekly work, the practical question is how many cases this week would give a signal. This number is the **epidemic threshold** $U_t$, and it can be worked out backwards from step 3.
+
+Week $t$ just reaches the limit when $S_t = h$, that is, when
 
 $$ h = S_{t-1} + (z_t - k). $$
 
-Rearrange for the standardised deviation that just reaches the boundary:
-
-$$ z_t = h + k - S_{t-1}. $$
-
-Now put back $z_t = (x_t - m)/\sqrt{m}$ from step 2:
+Rearrange to find $z_t$, then replace $z_t$ with the formula in step 2:
 
 $$ \frac{x_t - m}{\sqrt{m}} = h + k - S_{t-1}. $$
 
-Multiply through by $\sqrt{m}$ and add $m$ to isolate the count:
+Multiply both sides by $\sqrt{m}$ and add $m$ to get the number of cases:
 
 $$ x_t = m + \sqrt{m}\,(h + k - S_{t-1}). $$
 
-Cases are whole numbers, so the smallest count that reaches the boundary is this value rounded up. A week signals exactly when
+Cases are whole numbers, so the result is rounded up. Week $t$ therefore signals when
 
-$$ x_t \ge U_t = \left\lceil m + \sqrt{m}\,(h + k - S_{t-1}) \right\rceil, $$
+$$ x_t \ge U_t = \left\lceil m + \sqrt{m}\,(h + k - S_{t-1}) \right\rceil. $$
 
-the package's `upperbound`. This $U_t$ is the **epidemic threshold in cases**. It starts high and falls as evidence builds, so a steady rise is caught even when no single week looks extreme. Hover across @fig-cusum-threshold to see each week's numbers.
+In the `surveillance` package, this value is called `upperbound`. Like the thresholds in the chapter [Epidemic threshold](epithreshold.qmd#sec-thr-build), $U_t$ is the normal level $m$ plus a safety margin. The difference is that the margin of CUSUM depends on the total of the previous weeks: the larger the total, the smaller the margin and the lower the threshold.
+
+@fig-cusum-threshold shows how the threshold changes during an outbreak. [Hover over or tap a week to see its calculation.]{.content-visible when-format="html"}
+:::
+
+::: {.lang-vi}
+Trong công việc hằng tuần, điều cần biết là tuần này phải có bao nhiêu ca thì mới báo động. Con số này chính là **ngưỡng dịch** $U_t$ và có thể tính ngược lại từ bước 3.
+
+Tuần $t$ vừa chạm giới hạn khi $S_t = h$, tức là khi
+
+$$ h = S_{t-1} + (z_t - k). $$
+
+Chuyển vế để tìm $z_t$, rồi thay $z_t$ bằng công thức ở bước 2:
+
+$$ \frac{x_t - m}{\sqrt{m}} = h + k - S_{t-1}. $$
+
+Nhân hai vế với $\sqrt{m}$ rồi cộng thêm $m$, ta được số ca cần tìm:
+
+$$ x_t = m + \sqrt{m}\,(h + k - S_{t-1}). $$
+
+Số ca là số nguyên nên kết quả này được làm tròn lên. Như vậy, tuần $t$ báo động khi
+
+$$ x_t \ge U_t = \left\lceil m + \sqrt{m}\,(h + k - S_{t-1}) \right\rceil. $$
+
+Trong gói `surveillance`, giá trị này có tên là `upperbound`. Giống các ngưỡng trong chương [Ngưỡng dịch](epithreshold.qmd#sec-thr-build), $U_t$ bằng mức bình thường $m$ cộng một biên an toàn. Điểm khác là biên an toàn của CUSUM phụ thuộc vào tổng tích lũy của các tuần trước: tổng càng lớn thì biên càng nhỏ và ngưỡng càng thấp.
+
+Hình [-@fig-cusum-threshold] cho thấy ngưỡng thay đổi thế nào khi có dịch. [Di chuột hoặc chạm vào một tuần để xem cách tính.]{.content-visible when-format="html"}
+:::
+
+```{=typst}
+// PDF: let this figure move to the next page while the text fills the space before it
+#[#set figure(placement: auto)
+```
 
 ::: {#fig-cusum-threshold}
 ```{=html}
 <div id="viz-cusum-threshold"></div>
 ```
 
-Simulated weekly cases. Weeks 1 to 13 set the expected count $m = 8$. From week 14 the CUSUM $S_t$ (bottom) builds up during the outbreak, and the case threshold $U_t$ (red dashed step, top) falls as it does. Weeks that signal are red. Hover over or tap a week to see its numbers.
+::: {.content-visible unless-format="html"}
+![](print/figures/cusum-threshold.vi.svg){.lang-vi}
+:::
+
+[Simulated weekly cases. Weeks 1 to 13 are used to calculate the expected count $m = 8$, and monitoring starts in week 14. During the outbreak the total $S_t$ (bottom) grows and the threshold $U_t$ (red dashed line, top) comes down. Weeks that signal are red.]{.lang-en}[Số ca theo tuần (số liệu mô phỏng). Tuần 1 đến tuần 13 được dùng để tính số ca kỳ vọng $m = 8$, và việc theo dõi bắt đầu từ tuần 14. Khi có dịch, tổng tích lũy $S_t$ (phía dưới) tăng lên và ngưỡng $U_t$ (đường đỏ nét đứt, phía trên) hạ xuống. Các tuần báo động có màu đỏ.]{.lang-vi}
+:::
+
+```{=typst}
+]
+```
+
+::: {.lang-en}
+With $m = 8$, if nothing has been added up yet ($S_{t-1} = 0$), it takes 18 cases in one week to give a signal. Each week with 11 cases or more raises the total and pulls the threshold down. So when cases rise only a little but the rise lasts, the threshold keeps coming down until the cases cross it. In @fig-cusum-threshold, the threshold has come down from 18 to 15 cases by week 25, so the 16 cases of that week are enough to give a signal.
+:::
+
+::: {.lang-vi}
+Với $m = 8$, nếu trước đó chưa tích lũy được gì ($S_{t-1} = 0$) thì phải có 18 ca trong một tuần mới báo động. Mỗi tuần có từ 11 ca trở lên sẽ làm tổng tăng thêm và kéo ngưỡng xuống. Vì vậy, khi số ca tăng nhẹ nhưng kéo dài, ngưỡng sẽ hạ dần cho đến lúc số ca vượt qua. Trong Hình [-@fig-cusum-threshold], đến tuần 25 ngưỡng đã hạ từ 18 xuống còn 15 ca, nên 16 ca của tuần này là đủ để báo động.
+:::
+
+## [Choosing $k$ and $h$]{.lang-en}[Chọn $k$ và $h$]{.lang-vi} {#sec-cusum-kh}
+
+::: {.lang-en}
+The value of $k$ is chosen from the size of rise you want to detect. It is usually set to half of that rise, in standard deviations [@nist_cusum]. The default $k = 1.04$ corresponds to a rise of about 2 standard deviations. For example, a place that normally has 8 cases a week has a standard deviation of about 2.8 cases, so this is a rise from 8 to about 14 cases a week. To detect smaller rises, lower $k$, but there will be more false alarms.
+
+The value of $h$ is chosen from the number of false alarms you can accept. A larger $h$ gives fewer false alarms, but outbreaks are also detected later.
+
+To see whether a pair of $k$ and $h$ is suitable, look at how many weeks it takes on average for CUSUM to signal. This number is called the ARL (average run length) and was also introduced by Page [@page1954]. It is calculated for two situations:
+
+- $\text{ARL}_0$ is for a period without an outbreak. It says how long it takes, on average, to get a false alarm. The longer $\text{ARL}_0$ is, the better.
+- $\text{ARL}_1$ is for a period in which cases have already risen. It says how long it takes, on average, to detect the rise. The shorter $\text{ARL}_1$ is, the better.
+
+With the default values and $m = 8$, $\text{ARL}_0$ is about 280 weeks, so there is one false alarm in a little over 5 years. If cases rise to 12 a week, $\text{ARL}_1$ is about 6 weeks. If they double to 16 a week, $\text{ARL}_1$ is only about 2 weeks.
+
+These numbers assume that the counts follow a Poisson distribution, in which the variance equals the mean. Real counts often vary more than this (see the [RKI chapter](rki.qmd#sec-rki-dispersion)), and then there are many more false alarms. As @tbl-cusum-arl shows, if the variance is twice the mean, there is a false alarm about every 32 weeks. In this case, raise $h$. With $h = 6$, it takes about 540 weeks to get a false alarm, but in return a doubling of cases takes about 4 weeks to detect instead of 2.
+:::
+
+::: {.lang-vi}
+Giá trị $k$ được chọn theo mức tăng muốn phát hiện. Thông thường, $k$ bằng một nửa mức tăng này, tính theo độ lệch chuẩn [@nist_cusum]. Giá trị mặc định $k = \text{1,04}$ ứng với mức tăng khoảng 2 độ lệch chuẩn. Ví dụ, nơi bình thường có 8 ca mỗi tuần thì độ lệch chuẩn khoảng 2,8 ca, nên đây là mức tăng từ 8 lên khoảng 14 ca mỗi tuần. Nếu muốn phát hiện mức tăng nhỏ hơn thì giảm $k$, nhưng báo động giả sẽ nhiều hơn.
+
+Giá trị $h$ được chọn theo số báo động giả có thể chấp nhận. Chọn $h$ lớn thì báo động giả ít đi, nhưng dịch cũng được phát hiện muộn hơn.
+
+Muốn biết một cặp $k$ và $h$ có phù hợp hay không, cần xem trung bình sau bao nhiêu tuần thì CUSUM báo động. Con số này gọi là ARL (average run length), cũng do Page đưa ra [@page1954]. ARL được tính cho hai trường hợp:
+
+- $\text{ARL}_0$ tính cho giai đoạn không có dịch, cho biết trung bình bao lâu thì có một báo động giả. $\text{ARL}_0$ càng dài càng tốt.
+- $\text{ARL}_1$ tính cho giai đoạn số ca đã tăng, cho biết trung bình mất bao lâu để phát hiện. $\text{ARL}_1$ càng ngắn càng tốt.
+
+Với giá trị mặc định và $m = 8$, $\text{ARL}_0$ khoảng 280 tuần, tức là hơn 5 năm mới có một báo động giả. Nếu số ca tăng lên 12 ca mỗi tuần thì $\text{ARL}_1$ khoảng 6 tuần. Nếu số ca tăng gấp đôi lên 16 ca thì $\text{ARL}_1$ chỉ khoảng 2 tuần.
+
+Các con số trên được tính với giả định số ca theo phân phối Poisson, trong đó phương sai bằng trung bình. Số ca thực tế thường dao động mạnh hơn (xem [chương RKI](rki.qmd#sec-rki-dispersion)), và khi đó báo động giả sẽ nhiều hơn hẳn. Như trong Bảng [-@tbl-cusum-arl], nếu phương sai gấp đôi trung bình thì cứ khoảng 32 tuần đã có một báo động giả. Trường hợp này nên tăng $h$. Với $h = 6$, khoảng 540 tuần mới có một báo động giả, nhưng đổi lại, khi số ca tăng gấp đôi thì mất khoảng 4 tuần mới phát hiện được, thay vì 2 tuần.
+:::
+
+| [Case]{.lang-en}[Trường hợp]{.lang-vi} | [False alarm (ARL₀)]{.lang-en}[Báo động giả (ARL₀)]{.lang-vi} | [Detecting a rise to 12 cases (ARL₁)]{.lang-en}[Phát hiện mức tăng lên 12 ca (ARL₁)]{.lang-vi} | [Detecting a rise to 16 cases (ARL₁)]{.lang-en}[Phát hiện mức tăng lên 16 ca (ARL₁)]{.lang-vi} |
+|:------------------------------|-----------:|---------------:|---------------:|
+| [Poisson counts]{.lang-en}[Số ca theo phân phối Poisson]{.lang-vi} | 277 | 6 | 2 |
+| [Poisson counts, `trans = "rossi"`]{.lang-en}[Số ca theo phân phối Poisson, `trans = "rossi"`]{.lang-vi} | 515 | 7 | 2 |
+| [Variance twice the mean]{.lang-en}[Phương sai gấp đôi trung bình]{.lang-vi} | 32 | 5 | 2 |
+| [Variance twice the mean, $h = 6$]{.lang-en}[Phương sai gấp đôi trung bình, $h = 6$]{.lang-vi} | 537 | 13 | 4 |
+
+: [Average number of weeks until CUSUM signals when $m = 8$. Unless stated, $k = 1.04$, $h = 2.26$ and the counts are standardised as in step 2; `trans = "rossi"` is explained in the next section. The value of $m$ is assumed to be known exactly. When the variance is twice the mean, the counts follow a negative binomial distribution.]{.lang-en}[Số tuần trung bình đến khi CUSUM báo động, với $m = 8$. Nếu không ghi gì thêm thì $k = \text{1,04}$, $h = \text{2,26}$ và số ca được chuẩn hóa như ở bước 2; `trans = "rossi"` được giải thích ở phần sau. Giá trị $m$ được coi là đã biết chính xác. Khi phương sai gấp đôi trung bình, số ca theo phân phối nhị thức âm.]{.lang-vi} {#tbl-cusum-arl}
+
+## [Running it in R]{.lang-en}[Chạy CUSUM trong R]{.lang-vi} {#sec-cusum-r}
+
+::: {.lang-en}
+The function `cusum()` in the `surveillance` package carries out all three steps. The code below uses the data of @fig-cusum-threshold. As in the figure, CUSUM signals for 5 weeks in a row, from week 25 (22 June) to week 29 (20 July).
+:::
+
+::: {.lang-vi}
+Hàm `cusum()` trong gói `surveillance` thực hiện cả ba bước trên. Đoạn mã dưới đây dùng số liệu của Hình [-@fig-cusum-threshold]. Giống như trong hình, CUSUM báo động 5 tuần liên tiếp, từ tuần 25 (ngày 22/6) đến tuần 29 (ngày 20/7).
+:::
+
+```r
+library(tidyverse)
+library(surveillance)
+
+# one row per week: the first day of the week and the number of cases
+weekly <- tibble(
+  date  = seq(as.Date("2026-01-05"), by = "week", length.out = 40),
+  cases = c(9, 6, 11, 7, 10, 12, 4, 8, 11, 5, 9, 4, 8, 6, 12, 9, 9, 11, 7, 8,
+            10, 12, 8, 14, 16, 12, 13, 10, 8, 5, 10, 5, 6, 4, 5, 6, 7, 5, 7, 8)
+)
+
+# monitor weeks 14 to 40
+res <- sts(observed = weekly$cases, epoch = weekly$date, frequency = 52) |>
+  cusum(control = list(range = 14:40, k = 1.04, h = 2.26))
+
+out <- tidy.sts(res)     # one row per monitored week; upperbound is U_t
+out |> filter(alarm == 1) |> select(date, observed, upperbound)
+#>         date observed upperbound
+#> 1 2026-06-22       16         15
+#> 2 2026-06-29       12         10
+#> 3 2026-07-06       13          9
+#> 4 2026-07-13       10          7
+#> 5 2026-07-20        8          8
+
+ggplot(out, aes(date, observed)) +
+  geom_col(aes(fill = alarm == 1)) +
+  geom_step(aes(y = upperbound), direction = "mid", linetype = "dashed") +
+  scale_fill_manual(values = c("grey70", "firebrick")) +
+  labs(x = NULL, y = "Cases", fill = "Signal")
+```
+
+::: {.lang-en}
+To use your own data, replace the table `weekly` and set `range` to the weeks you want to monitor. The weeks before `range` are used to calculate $m$. Besides $k$ and $h$, three settings in `control` need attention:
+
+- `m` is how the expected count is calculated. By default (`NULL`), every week uses the same mean. With `"glm"`, $m$ changes with the season and is estimated by a Poisson regression with one pair of sine and cosine terms with a period of one year, and no trend over time. You can also calculate the expected count for each week yourself and supply it.
+- `trans` is how the counts are standardised. `"standard"` is the formula in step 2. `"rossi"` is the formula of Rossi and colleagues, which suits small counts better. With $m = 8$, it nearly halves the number of false alarms, while a rise to 12 cases a week is detected only about 1 week later (@tbl-cusum-arl).
+- `reset` says whether the total goes back to 0 after a signal. The default is no (`FALSE`), so that the following weeks still signal while an outbreak goes on. In factories the total is usually set back to 0, because the machine has been repaired and monitoring starts again. This setting is available from version 1.25.0 of the package.
+
+The values in @tbl-cusum-arl are only for $m = 8$. For your own data, $\text{ARL}_0$ can be estimated by simulation:
+:::
+
+::: {.lang-vi}
+Khi dùng số liệu của địa phương, chỉ cần thay bảng `weekly` và chọn lại các tuần cần theo dõi trong `range`. Các tuần đứng trước `range` được dùng để tính $m$. Ngoài $k$ và $h$, có ba tham số trong `control` cần chú ý:
+
+- `m` là cách tính số ca kỳ vọng. Mặc định (`NULL`), mọi tuần dùng chung một giá trị trung bình. Nếu chọn `"glm"`, $m$ thay đổi theo mùa và được ước lượng bằng hồi quy Poisson với một cặp sin, cos có chu kỳ một năm, không có xu hướng theo thời gian. Cũng có thể tự tính số ca kỳ vọng cho từng tuần rồi đưa vào.
+- `trans` là cách chuẩn hóa số ca. `"standard"` là công thức ở bước 2. `"rossi"` là công thức của Rossi và cộng sự, phù hợp hơn khi số ca ít. Với $m = 8$, công thức này làm giảm gần một nửa số báo động giả, trong khi mức tăng lên 12 ca mỗi tuần chỉ được phát hiện chậm hơn khoảng 1 tuần (Bảng [-@tbl-cusum-arl]).
+- `reset` cho biết có đưa tổng về 0 sau khi báo động hay không. Mặc định là không (`FALSE`), để các tuần sau vẫn báo động khi dịch còn kéo dài. Trong nhà máy, tổng thường được đưa về 0, vì máy đã được sửa và việc theo dõi bắt đầu lại từ đầu. Tham số này có từ phiên bản 1.25.0 của gói.
+
+Các giá trị trong Bảng [-@tbl-cusum-arl] chỉ dành cho $m = 8$. Với số liệu của địa phương, có thể ước lượng $\text{ARL}_0$ bằng mô phỏng:
+:::
+
+```r
+# average number of weeks to a false alarm
+# draw() gives the number of cases in one normal week
+arl0 <- function(draw, m, k = 1.04, h = 2.26, runs = 2000) {
+  one_run <- function() {
+    s <- 0
+    weeks <- 0
+    while (s < h) {
+      weeks <- weeks + 1
+      s <- max(0, s + (draw() - m) / sqrt(m) - k)
+    }
+    weeks
+  }
+  mean(replicate(runs, one_run()))
+}
+
+arl0(\() rpois(1, 8), m = 8)                           # about 280
+
+# variance twice the mean
+arl0(\() rnbinom(1, mu = 8, size = 8), m = 8)          # about 32
+arl0(\() rnbinom(1, mu = 8, size = 8), m = 8, h = 6)   # about 540
+```
+
+::: {.lang-en}
+Replace `rpois` or `rnbinom` with a distribution close to your own data, then raise $h$ until $\text{ARL}_0$ is long enough. For the negative binomial distribution, the variance is $m + m^2/\text{size}$. The value of `size` can be estimated from the weeks without outbreaks with the function `MASS::glm.nb()` (the value `theta`).
+:::
+
+::: {.lang-vi}
+Thay `rpois` hoặc `rnbinom` bằng phân phối gần với số liệu của địa phương, rồi tăng $h$ cho đến khi $\text{ARL}_0$ đủ dài. Với phân phối nhị thức âm, phương sai bằng $m + m^2/\text{size}$. Có thể ước lượng `size` từ các tuần không có dịch bằng hàm `MASS::glm.nb()` (giá trị `theta`).
+:::
+
+## [Using CUSUM in routine surveillance]{.lang-en}[Lưu ý khi dùng trong giám sát thường quy]{.lang-vi} {#sec-cusum-apply}
+
+::: {.lang-en}
+- For a seasonal disease such as dengue, calculate $m$ according to the purpose of surveillance (see the [two meanings of the normal level](epithreshold.qmd#sec-thr-expected)). To detect more cases than in other years, calculate $m$ by season, with `m = "glm"` or with your own value for each week. To find when the epidemic season starts, calculate $m$ from the weeks outside the season. Do not use the mean of the whole year as $m$: it is higher than the usual number of cases in the low season, so CUSUM can easily miss an outbreak at that time.
+- Calculate $m$ only from weeks without outbreaks. If the data include an old outbreak, $m$ is pushed up, the threshold goes up with it, and the next outbreak is harder to detect. Unlike Farrington, CUSUM does not reduce the influence of old outbreaks by itself.
+- When CUSUM signals for several weeks in a row, the outbreak was detected in the first of these weeks. In @fig-cusum-threshold, CUSUM signals from week 25 to week 29, but by week 29 cases are back to the normal level of 8. This week still signals only because the total has not yet fallen below the limit.
+- The counts of the last few weeks are often incomplete because of late reports, so CUSUM may signal late.
+- A signal does not always mean that there is an outbreak. Check the data first, then look for the reason why cases have risen.
+- Before using CUSUM officially, try $m$, $k$ and $h$ on past years of local data and on [simulated data](simulation.qmd).
+:::
+
+::: {.lang-vi}
+- Với bệnh có tính mùa như sốt xuất huyết, cần tính $m$ theo mục đích giám sát (xem [hai cách hiểu mức bình thường](epithreshold.qmd#sec-thr-expected)). Muốn phát hiện số ca cao hơn mọi năm thì tính $m$ theo mùa, bằng `m = "glm"` hoặc tự tính cho từng tuần. Muốn biết khi nào mùa dịch bắt đầu thì tính $m$ từ các tuần ngoài mùa dịch. Không nên lấy trung bình của cả năm làm $m$, vì giá trị này cao hơn số ca thường gặp vào mùa thấp điểm, nên dễ bỏ sót đợt dịch xảy ra vào mùa đó.
+- Chỉ nên tính $m$ từ những tuần không có dịch. Nếu số liệu có lẫn một đợt dịch cũ, $m$ sẽ bị đẩy lên cao, ngưỡng cũng cao theo và đợt dịch sau khó được phát hiện hơn. Khác với Farrington, CUSUM không tự giảm ảnh hưởng của các đợt dịch cũ.
+- Khi CUSUM báo động nhiều tuần liền, thời điểm phát hiện dịch là tuần báo động đầu tiên. Trong Hình [-@fig-cusum-threshold], CUSUM báo động từ tuần 25 đến tuần 29, nhưng đến tuần 29 số ca đã trở về mức bình thường là 8 ca. Tuần này vẫn báo động chỉ vì tổng chưa kịp giảm xuống dưới giới hạn.
+- Số ca của vài tuần gần nhất thường chưa đầy đủ do báo cáo trễ, nên CUSUM có thể báo động muộn.
+- Có báo động chưa chắc đã có dịch. Trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân khiến số ca tăng.
+- Trước khi dùng chính thức, nên chạy thử $m$, $k$ và $h$ trên số liệu những năm trước của địa phương và trên [số liệu mô phỏng](simulation.qmd).
+:::
+
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {#cusum-key-points .unnumbered}
+
+::: {.lang-en}
+- CUSUM adds up the cases above normal from week to week and signals when the total reaches its limit. It can therefore detect an epidemic early, while the cases of each week have not yet risen much.
+- In cases, the epidemic threshold is $U_t = \lceil m + \sqrt{m}\,(h + k - S_{t-1}) \rceil$. It comes down when cases stay high for many weeks in a row.
+- Set $k$ to half of the rise you want to detect, in standard deviations. Choose $h$ from the number of false alarms you can accept, then check it by simulation with counts that vary like the real ones.
+- Calculate $m$ only from weeks without outbreaks. For a seasonal disease, calculate $m$ by season if you want to know whether cases are higher than in other years.
+- After a signal, check the data before concluding that there is an outbreak.
+:::
+
+::: {.lang-vi}
+- CUSUM cộng dồn phần số ca cao hơn bình thường qua các tuần và báo động khi tổng đạt đến giới hạn. Nhờ vậy, CUSUM có thể phát hiện dịch từ sớm, khi số ca của từng tuần chưa tăng nhiều.
+- Tính theo số ca, ngưỡng dịch là $U_t = \lceil m + \sqrt{m}\,(h + k - S_{t-1}) \rceil$. Ngưỡng này hạ dần khi số ca ở mức cao trong nhiều tuần liên tiếp.
+- Lấy $k$ bằng một nửa mức tăng muốn phát hiện, tính theo độ lệch chuẩn. Chọn $h$ theo số báo động giả có thể chấp nhận, rồi kiểm tra lại bằng mô phỏng với số ca dao động giống thực tế.
+- Chỉ tính $m$ từ những tuần không có dịch. Với bệnh có tính mùa, cần tính $m$ theo mùa nếu muốn biết số ca có cao hơn mọi năm hay không.
+- Khi có báo động, cần kiểm tra lại số liệu trước khi kết luận là có dịch.
 :::
 
 ```{=html}

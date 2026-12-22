@@ -1,20 +1,19 @@
 project:
   type: book
   resources:
-    - js/
-    - assets/
+    # Leading slashes: copy only these top-level folders (not _print/js etc.)
+    - /js/
+    - /assets/
+    - /downloads/   # Vietnamese PDFs, built by: quarto render --profile pdf-vi --to typst
 
 execute:
   freeze: auto
 
 book:
   title: "Epidemic Preparedness and Response"
-  author:
-    - name: Thinh Ong
-      url: https://drthinhong.com/
-      orcid: 0000-0001-6772-9291
-  date: "26/06/2026"
-  site-url: https://thinhong.github.io/epr/
+  date: 2026-06-26   # year-month-day: Quarto reads 26/06/2026 as month/day/year
+  date-format: "D MMMM YYYY"
+  site-url: https://drthinhong.com/epr/
   repo-url: https://github.com/thinhong/epr
   chapters:
     - index.qmd
@@ -26,9 +25,14 @@ book:
         - farrington.qmd
         - mem.qmd
         - serfling.qmd
+        - simulation.qmd
     - references.qmd
 
 bibliography: references.bib
+
+# English | Tiếng Việt switch on bilingual pages; keeps one language in PDFs (see i18n/README.md)
+filters:
+  - i18n/lang.lua
 
 format:
   html:

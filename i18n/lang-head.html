@@ -1,0 +1,42 @@
+<!-- Added by i18n/lang.lua to bilingual pages only. Chooses the language before the page is drawn, so there is no flash. -->
+<style>
+  html:not([data-lang="vi"]) .lang-vi { display: none !important; }
+  html[data-lang="vi"] .lang-en { display: none !important; }
+  .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .25rem 0 1.75rem; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface, #f1f6fd);
+    border: 1px solid var(--border-strong, #cfe0f2); border-radius: var(--radius-pill, 999px); }
+  .lang-switch button { border: 0; background: transparent; color: var(--ox-blue, #002147); font: inherit;
+    font-size: .9rem; font-weight: 600; line-height: 1; padding: .55rem 1rem; min-height: 38px;
+    border-radius: var(--radius-pill, 999px); cursor: pointer; touch-action: manipulation;
+    transition: background var(--dur-fast, 180ms) var(--ease, ease), color var(--dur-fast, 180ms) var(--ease, ease); }
+  .lang-switch button:hover { background: var(--surface-2, #e6f0fb); }
+  .lang-switch button[aria-pressed="true"] { background: var(--cobalt, #1B4DC7); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--cobalt, #1B4DC7); outline-offset: 2px; }
+  .lang-pdf { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; text-align: left;
+    border-radius: var(--radius-pill, 999px); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 575.98px) { .lang-switch button, .lang-pdf { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lang-switch button { transition: none; } }
+  @media print { .lang-bar { display: none; } }
+  /* Phones: one card per table row, each value under its column name (labels set by lang-switch.html). */
+  @media (max-width: 575.98px) {
+    table.epr-stack thead { display: none; }
+    table.epr-stack, table.epr-stack tbody, table.epr-stack tr, table.epr-stack td { display: block; width: auto !important; }
+    table.epr-stack tr { padding: .55rem .75rem; border-bottom: 1px solid var(--border-strong, #cfe0f2); }
+    table.epr-stack td { padding: .1rem 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    table.epr-stack tbody tr:nth-child(odd) { background: var(--surface, #f1f6fd); }
+    table.epr-stack td:first-child { font-weight: 600; color: var(--ox-blue, #002147); padding-bottom: .25rem !important; }
+    table.epr-stack td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .75rem;
+      font-weight: 600; letter-spacing: .02em; color: var(--ink-3, #647587); margin-top: .2rem; }
+    html[data-lang="vi"] table.epr-stack td[data-label-vi]:not(:first-child)::before { content: attr(data-label-vi); }
+  }
+</style>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('epr-lang'); } catch (e) {}
+    var l = (p === 'vi' || p === 'en') ? p : (s === 'vi' ? 'vi' : 'en');
+    if (p === 'vi' || p === 'en') { try { localStorage.setItem('epr-lang', p); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>

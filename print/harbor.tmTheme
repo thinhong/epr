@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Colours of R code in the PDFs: grey comments, teal strings, cobalt function names, the rest in ink. -->
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Harbor</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict><key>foreground</key><string>#14263b</string><key>background</key><string>#ffffff</string></dict></dict>
+    <dict><key>scope</key><string>comment</string><key>settings</key><dict><key>foreground</key><string>#647587</string></dict></dict>
+    <dict><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#0A6E7D</string></dict></dict>
+    <dict><key>scope</key><string>support.function, variable.function, entity.name.function, keyword.control, storage.type.function</string><key>settings</key><dict><key>foreground</key><string>#1B4DC7</string></dict></dict>
+  </array>
+</dict>
+</plist>

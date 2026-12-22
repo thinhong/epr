@@ -1,0 +1,122 @@
+<!-- Added by i18n/lang.lua to bilingual pages only. Runs the English | Tiếng Việt switch. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'epr-lang';
+    // Labels that Quarto writes once for the page (English), swapped when Vietnamese is chosen.
+    var WORD = { vi: { 'Figure': 'Hình', 'Table': 'Bảng' }, en: { 'Hình': 'Figure', 'Bảng': 'Table' } };
+    var TOC = { en: 'Table of contents', vi: 'Mục lục' };
+    var prefixes = [];
+    document.querySelectorAll('figcaption').forEach(function (c) {
+      var t = c.firstChild;
+      if (t && t.nodeType === 3) prefixes.push(t);
+    });
+    var tocTitle = document.getElementById('toc-title');
+    // The author of a chapter (author: in its YAML) stands under the title, with an English label.
+    // The home page also shows the date of the book: 26 June 2026, or 26/6/2026 in Vietnamese.
+    var META = { 'Author': 'Tác giả', 'Authors': 'Tác giả', 'Published': 'Ngày công bố' };
+    var metaLabels = [].filter.call(document.querySelectorAll('.quarto-title-meta-heading'), function (d) {
+      return META[d.textContent.trim()];
+    }).map(function (d) { return { node: d, en: d.textContent, vi: META[d.textContent.trim()] }; });
+    var date = document.querySelector('.quarto-title-meta .date');
+    var iso = document.querySelector('meta[name="dcterms.date"]');
+    var ymd = date && iso && /^(\d{4})-(\d\d)-(\d\d)/.exec(iso.content);
+    if (ymd) metaLabels.push({ node: date, en: date.textContent, vi: +ymd[3] + '/' + +ymd[2] + '/' + ymd[1] });
+    // Page title: the YAML title is English; title-vi arrives on the language bar.
+    var bar = document.querySelector('.lang-bar[data-title-vi]');
+    var h1 = document.querySelector('h1.title');
+    var titleEl = h1 && (h1.querySelector('.chapter-title') || h1);
+    var TITLE = (bar && titleEl) ? { en: titleEl.textContent, vi: bar.getAttribute('data-title-vi') } : null;
+    var docTitle = document.title;
+    // Phones show the page title again in the top bar (Quarto's breadcrumb).
+    // In a numbered chapter only the title changes, not the number before it.
+    // On the home page it is the heading in the text (Preface), which has both languages.
+    var own = document.querySelector('main h1 > .lang-vi');
+    var CRUMB = TITLE || (own && { en: own.parentNode.querySelector('.lang-en').textContent, vi: own.textContent });
+    var crumbs = CRUMB ? [].map.call(document.querySelectorAll('.breadcrumb-item a'), function (a) {
+      return a.querySelector('.chapter-title') || a;
+    }).filter(function (a) { return a.textContent.trim() === CRUMB.en.trim(); }) : [];
+
+    // Phones: each table row becomes a card (CSS in lang-head.html). Give every cell
+    // its column name in both languages, for the small label shown above it.
+    document.querySelectorAll('main table.table').forEach(function (t) {
+      var head = t.tHead && t.tHead.rows[0];
+      if (!head) return;
+      var labels = [].map.call(head.cells, function (c) {
+        var en = c.querySelector('.lang-en'), vi = c.querySelector('.lang-vi');
+        return { en: (en || c).textContent.trim(), vi: vi ? vi.textContent.trim() : '' };
+      });
+      [].forEach.call(t.tBodies, function (b) {
+        [].forEach.call(b.rows, function (r) {
+          [].forEach.call(r.cells, function (c, j) {
+            var l = labels[j];
+            if (!l) return;
+            if (l.en) c.setAttribute('data-label', l.en);
+            if (l.vi) c.setAttribute('data-label-vi', l.vi);
+          });
+        });
+      });
+      t.classList.add('epr-stack');
+    });
+
+    // Callouts in the Vietnamese text: Quarto writes their screen-reader label in English.
+    var CALLOUT = { 'Note': 'Ghi chú', 'Tip': 'Mẹo', 'Important': 'Quan trọng', 'Warning': 'Lưu ý', 'Caution': 'Thận trọng' };
+    document.querySelectorAll('.lang-vi .callout .screen-reader-only').forEach(function (s) {
+      var w = s.textContent.trim();
+      if (CALLOUT[w]) s.textContent = CALLOUT[w];
+    });
+
+    // Citations are written once, in English. In Vietnamese text "Vega et al." becomes "Vega và cộng sự"
+    // and "Bracher and Littek" becomes "Bracher và Littek". Names of organisations keep their "and".
+    function citeVi(s) {
+      s = s.replace(/\bet\sal\./g, 'và cộng sự');
+      return /\b(for|of)\b/.test(s) ? s : s.replace(/ and (?=\S)/, ' và ');
+    }
+    var cites = [];   // citations outside the language blocks, such as those in table cells
+    document.querySelectorAll('main .citation').forEach(function (c) {
+      if (c.closest('.lang-en')) return;
+      var inVi = c.closest('.lang-vi');
+      var walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t;
+      while ((t = walk.nextNode())) {
+        var en = t.nodeValue, vi = citeVi(en);
+        if (vi === en) continue;
+        if (inVi) t.nodeValue = vi; else cites.push({ node: t, en: en, vi: vi });
+      }
+    });
+
+    function apply(lang, byUser) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      prefixes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/^(\s*)(Figure|Table|Hình|Bảng)/, function (m, sp, w) {
+          return sp + (WORD[lang][w] || w);
+        });
+      });
+      cites.forEach(function (c) { c.node.nodeValue = c[lang]; });
+      if (tocTitle) tocTitle.textContent = TOC[lang];
+      metaLabels.forEach(function (m) { m.node.textContent = m[lang]; });
+      if (TITLE) {
+        titleEl.textContent = TITLE[lang];
+        document.title = docTitle.replace(TITLE.en, TITLE[lang]);
+        h1.setAttribute('data-title-ready', '');
+      }
+      crumbs.forEach(function (a) { a.textContent = CRUMB[lang]; });
+      if (byUser) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u);
+      }
+      // Figures listen for this event to redraw their labels in the chosen language.
+      document.dispatchEvent(new CustomEvent('epr:lang', { detail: { lang: lang } }));
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang'), true); });
+    });
+    apply(root.getAttribute('data-lang') || 'en', false);
+  })();
+</script>

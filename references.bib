@@ -35,7 +35,7 @@
 
 @techreport{who2019,
 	title = {Technical Guidelines for Integrated Disease Surveillance and Response in the African Region: Third edition},
-	author = {WHO, },
+	author = {{World Health Organization}},
 	year = {2019},
 	month = {03},
 	date = {2019-03-25},
@@ -43,11 +43,13 @@
 	langid = {en}
 }
 
-@inbook{centersfordiseasecontrolandprevention2012,
-	title = {Principles of Epidemiology in Public Health Practice},
-	author = {Centers for Disease Control and Prevention, },
+@book{centersfordiseasecontrolandprevention2012,
+	title = {Principles of Epidemiology in Public Health Practice, Third Edition: An Introduction to Applied Epidemiology and Biostatistics},
+	author = {{Centers for Disease Control and Prevention}},
+	publisher = {Centers for Disease Control and Prevention},
+	address = {Atlanta},
 	year = {2012},
-	date = {2012}
+	url = {https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/index.html}
 }
 
 @article{serfling1963,
@@ -106,7 +108,8 @@
   volume  = {8},
   number  = {3},
   pages   = {323--329},
-  year    = {1989}
+  year    = {1989},
+  doi     = {10.1002/sim.4780080312}
 }
 
 @article{hoehle2007,
@@ -116,7 +119,8 @@
   volume  = {22},
   number  = {4},
   pages   = {571--582},
-  year    = {2007}
+  year    = {2007},
+  doi     = {10.1007/s00180-007-0074-8}
 }
 
 @article{salmon2016,
@@ -126,38 +130,49 @@
   volume  = {70},
   number  = {10},
   pages   = {1--35},
-  year    = {2016}
+  year    = {2016},
+  doi     = {10.18637/jss.v070.i10}
 }
 
 @article{faensen2006,
   author  = {Faensen, Daniel and Claus, Hermann and Benzler, Justus and Ammon, Andrea and Pfoch, Thomas and Breuer, Thomas and Krause, Gerard},
-  title   = {{SurvNet@RKI} --- a multistate electronic reporting system for communicable diseases},
+  title   = {{SurvNet@RKI}: a multistate electronic reporting system for communicable diseases},
   journal = {Eurosurveillance},
   volume  = {11},
   number  = {4},
   pages   = {100--103},
-  year    = {2006}
+  year    = {2006},
+  doi     = {10.2807/esm.11.04.00614-en}
 }
 
 @book{sachs1991,
   author    = {Sachs, Lothar},
   title     = {Angewandte Statistik},
-  edition   = {7},
+  edition   = {7. Auflage},
   publisher = {Springer},
   address   = {Berlin},
   year      = {1991}
 }
 
-@misc{rki_practical,
-  author = {{Robert Koch Institute}},
-  title  = {Practical usage of computer-supported outbreak detection in five European countries},
-  url    = {https://edoc.rki.de/bitstream/handle/176904/708/22bTApqx1ow.pdf?sequence=1&isAllowed=y}
+@article{hulth2010,
+  author  = {Hulth, Anette and Andrews, Nick and Ethelberg, Steen and Dreesman, Johannes and Faensen, Daniel and van Pelt, Wilfrid and Schnitzler, Johannes},
+  title   = {Practical usage of computer-supported outbreak detection in five {European} countries},
+  journal = {Eurosurveillance},
+  volume  = {15},
+  number  = {36},
+  pages   = {19658},
+  year    = {2010},
+  doi     = {10.2807/ese.15.36.19658-en}
 }
 
-@misc{hoehle_riebler_surveillance,
-  author = {H\"ohle, Michael and Riebler, Andrea},
-  title  = {The {R}-Package surveillance},
-  url    = {https://epub.ub.uni-muenchen.de/1791/1/paper_422.pdf}
+@techreport{hoehle_riebler_surveillance,
+  author      = {H\"ohle, Michael and Riebler, Andrea},
+  title       = {The {R}-Package surveillance},
+  institution = {Department of Statistics, University of Munich},
+  type        = {SFB 386 Discussion Paper},
+  number      = {422},
+  year        = {2005},
+  url         = {https://epub.ub.uni-muenchen.de/1791/1/paper_422.pdf}
 }
 
 @misc{hoehle2015talk,
@@ -174,7 +189,8 @@
   volume  = {159},
   number  = {3},
   pages   = {547--563},
-  year    = {1996}
+  year    = {1996},
+  doi     = {10.2307/2983331}
 }
 
 @article{noufaily2013,
@@ -185,9 +201,18 @@
   volume  = {32},
   number  = {7},
   pages   = {1206--1222},
-  year    = {2013}
+  year    = {2013},
+  doi     = {10.1002/sim.5595}
 }
 
+@thesis{riebler2004,
+  author      = {Riebler, Andrea},
+  title       = {Empirischer {Vergleich} von statistischen {Methoden} zur {Ausbruchserkennung} bei {Surveillance} {Daten}},
+  type        = {Bachelor's thesis},
+  institution = {Department of Statistics, University of Munich},
+  year        = {2004},
+  langid      = {german}
+}
 @article{manitz2013,
   author  = {Manitz, Juliane and H\"ohle, Michael},
   title   = {Bayesian outbreak detection algorithm for monitoring reported cases of campylobacteriosis in {Germany}},
@@ -206,7 +231,8 @@
   volume  = {57},
   number  = {6},
   pages   = {1051--1067},
-  year    = {2015}
+  year    = {2015},
+  doi     = {10.1002/bimj.201400159}
 }
  
 @article{rue2009,
@@ -284,8 +310,50 @@
   author = {{European Centre for Disease Prevention and Control}},
   title  = {European Respiratory Virus Surveillance Summary ({ERVISS}): weekly data},
   year   = {2026},
-  note   = {Snapshot of 30 October 2026},
+  note   = {Snapshot of 18 December 2026, licensed under the EUPL 1.2},
   url    = {https://github.com/EU-ECDC/Respiratory_viruses_weekly_data}
+}
+
+@article{vega2004,
+  author  = {{Vega Alonso}, Tom\'as and {Lozano Alonso}, Jos\'e E. and {Ortiz de Lejarazu}, Ra\'ul and {Guti\'errez P\'erez}, Marisol},
+  title   = {Modelling influenza epidemic: can we detect the beginning and predict the intensity and duration?},
+  journal = {International Congress Series},
+  volume  = {1263},
+  pages   = {281--283},
+  year    = {2004},
+  doi     = {10.1016/j.ics.2004.02.121}
+}
+
+@misc{dicyt2013,
+  author       = {Pedraz, Cristina G.},
+  title        = {A mathematical model to detect influenza epidemics},
+  howpublished = {DiCYT},
+  year         = {2013},
+  note         = {2 May 2013},
+  url          = {https://www.dicyt.com/news/a-mathematical-model-to-detect-influenza-epidemics}
+}
+
+@article{yang2025,
+  author  = {Yang, Xiaoting and Wang, Long and Gou, Faxiang and Kou, Jianing and Cheng, Yao and Zhang, Xiaoshu},
+  title   = {Threshold estimation and intensity classification of hand, foot and mouth disease in {Gansu} province based on moving epidemic method},
+  journal = {Disease Surveillance},
+  volume  = {40},
+  number  = {7},
+  pages   = {876--882},
+  year    = {2025},
+  note    = {In Chinese},
+  doi     = {10.3784/jbjc.202502050071}
+}
+
+@article{gouveia2025,
+  author  = {Gouveia, Ayrton Sena and Gomes, Marcelo Ferreira da Costa and Almeida, Iasmim Ferreira de and Lana, Raquel Martins and Bastos, Leonardo Soares and Bianchi, Lucas Monteiro and Oliveira, Sara de Souza and Araujo, Eduardo Correa and Ferreira, Danielle Andreza da Cruz and Oliveira, Dalila Machado Botelho and Godinho, Vinicius Barbosa and Vacaro, Lu\~a Bida and Riback, Thais Irene Souza and Cruz, Oswaldo Gon\c{c}alves and Coelho, Fl\'avio Code\c{c}o and Code\c{c}o, Cl\'audia Torres},
+  title   = {Unraveling regional variability in dengue outbreaks in {Brazil}: leveraging the {Moving Epidemics Method} ({MEM}) and climate data to optimize vector control strategies},
+  journal = {PLOS Neglected Tropical Diseases},
+  volume  = {19},
+  number  = {6},
+  pages   = {e0013175},
+  year    = {2025},
+  doi     = {10.1371/journal.pntd.0013175}
 }
 
 @article{pelat2007,
@@ -301,7 +369,7 @@
  
 @article{pelat2017,
   author  = {Pelat, Camille and Bonmarin, Isabelle and Ruello, Marc and Fouillet, Anne
-             and Caserio-Sch\"onemann, C\'ecile and Levy-Bruhl, Daniel and Le Strat, Yann},
+             and Caserio-Sch\"onemann, C\'eline and Levy-Bruhl, Daniel and Le Strat, Yann},
   title   = {Improving regional influenza surveillance through a combination of automated outbreak detection methods: the 2015/16 season in {France}},
   journal = {Eurosurveillance},
   volume  = {22},
@@ -351,7 +419,8 @@
   volume  = {24},
   number  = {3},
   pages   = {199--205},
-  year    = {2016}
+  year    = {2016},
+  doi     = {10.21101/cejph.a4800}
 }
  
 @misc{mcconeghy_flumodelr,
@@ -397,17 +466,6 @@
   url    = {https://arxiv.org/abs/2502.10787}
 }
  
-@article{vega2013,
-  author  = {Vega, Tom\'as and Lozano, Jos\'e Eugenio and Meerhoff, Tamara and others},
-  title   = {Influenza surveillance in {Europe}: establishing epidemic thresholds by the {Moving Epidemic Method}},
-  journal = {Influenza and Other Respiratory Viruses},
-  volume  = {7},
-  number  = {4},
-  pages   = {546--558},
-  year    = {2013},
-  doi     = {10.1111/j.1750-2659.2012.00422.x}
-}
- 
 @article{feng2012,
   author  = {Feng, Luzhao and Shay, David K. and Jiang, Yong and others},
   title   = {Influenza-associated mortality in temperate and subtropical {Chinese} cities, 2003--2008},
@@ -415,7 +473,8 @@
   volume  = {90},
   number  = {4},
   pages   = {279--288B},
-  year    = {2012}
+  year    = {2012},
+  doi     = {10.2471/BLT.11.096958}
 }
  
 @article{horby2012,
@@ -431,7 +490,7 @@
 }
  
 @article{servadio2023,
-  author  = {Servadio, Joseph L. and Thai, Pham Quang and Choisy, Marc and others},
+  author  = {Servadio, Joseph L. and Thai, Pham Quang and Choisy, Marc and Boni, Maciej F.},
   title   = {Repeatability and timing of tropical influenza epidemics},
   journal = {PLOS Computational Biology},
   volume  = {19},
@@ -439,4 +498,955 @@
   pages   = {e1011317},
   year    = {2023},
   doi     = {10.1371/journal.pcbi.1011317}
+}
+
+% ---- Simulated benchmark data (simulation.qmd) ----
+
+@article{morris2019,
+  author  = {Morris, Tim P. and White, Ian R. and Crowther, Michael J.},
+  title   = {Using simulation studies to evaluate statistical methods},
+  journal = {Statistics in Medicine},
+  volume  = {38},
+  number  = {11},
+  pages   = {2074--2102},
+  year    = {2019},
+  doi     = {10.1002/sim.8086}
+}
+
+@article{bedubourg2017,
+  author  = {B\'edubourg, Gabriel and Le Strat, Yann},
+  title   = {Evaluation and comparison of statistical methods for early temporal detection of outbreaks: a simulation-based study},
+  journal = {PLOS ONE},
+  volume  = {12},
+  number  = {7},
+  pages   = {e0181227},
+  year    = {2017},
+  doi     = {10.1371/journal.pone.0181227}
+}
+
+@article{noufaily2019,
+  author  = {Noufaily, Angela and Morbey, Roger A. and Col\'on-Gonz\'alez, Felipe J. and Elliot, Alex J. and Smith, Gillian E. and Lake, Iain R. and McCarthy, Noel},
+  title   = {Comparison of statistical algorithms for daily syndromic surveillance aberration detection},
+  journal = {Bioinformatics},
+  volume  = {35},
+  number  = {17},
+  pages   = {3110--3118},
+  year    = {2019},
+  doi     = {10.1093/bioinformatics/bty997}
+}
+
+@article{yang2018,
+  author  = {Yang, E. and Park, H. W. and Choi, Y. H. and Kim, J. and Munkhdalai, L. and Musa, I. and Ryu, K. H.},
+  title   = {A simulation-based study on the comparison of statistical and time series forecasting methods for early detection of infectious disease outbreaks},
+  journal = {International Journal of Environmental Research and Public Health},
+  volume  = {15},
+  number  = {5},
+  pages   = {966},
+  year    = {2018},
+  doi     = {10.3390/ijerph15050966}
+}
+
+@article{zacher2022,
+  author  = {Zacher, Benedikt and Czogiel, Irina},
+  title   = {Supervised learning using routine surveillance data improves outbreak detection of {Salmonella} and {Campylobacter} infections in {Germany}},
+  journal = {PLOS ONE},
+  volume  = {17},
+  number  = {5},
+  pages   = {e0267510},
+  year    = {2022},
+  doi     = {10.1371/journal.pone.0267510}
+}
+
+@article{jackson2007,
+  author  = {Jackson, Michael L. and Baer, Atar and Painter, Ian and Duchin, Jeff},
+  title   = {A simulation study comparing aberration detection algorithms for syndromic surveillance},
+  journal = {BMC Medical Informatics and Decision Making},
+  volume  = {7},
+  pages   = {6},
+  year    = {2007},
+  doi     = {10.1186/1472-6947-7-6}
+}
+
+@article{colongonzalez2018,
+  author  = {Col\'on-Gonz\'alez, Felipe J. and Lake, Iain R. and Morbey, Roger A. and Elliot, Alex J. and Pebody, Richard and Smith, Gillian E.},
+  title   = {A methodological framework for the evaluation of syndromic surveillance systems: a case study of {England}},
+  journal = {BMC Public Health},
+  volume  = {18},
+  pages   = {544},
+  year    = {2018},
+  doi     = {10.1186/s12889-018-5422-9}
+}
+
+@article{gopaluni2025,
+  author  = {Gopaluni, Anuraag and Link, Nicholas B. and Boley, Emma and Fulcher, Isabel and Semakula, Muhammed and Hedt-Gauthier, Bethany},
+  title   = {Evaluation of rolling surveillance methods in context of prior aberrations: a simulation study with routine data from low- and middle-income countries},
+  journal = {Statistics in Medicine},
+  volume  = {44},
+  number  = {8-9},
+  pages   = {e70075},
+  year    = {2025},
+  doi     = {10.1002/sim.70075}
+}
+
+@article{texier2017,
+  author  = {Texier, Gaetan and Jackson, Michael L. and Siwe, Leonel and Meynard, Jean-Baptiste and Deparis, Xavier and Chaudet, Herve},
+  title   = {Building test data from real outbreaks for evaluating detection algorithms},
+  journal = {PLOS ONE},
+  volume  = {12},
+  number  = {9},
+  pages   = {e0183992},
+  year    = {2017},
+  doi     = {10.1371/journal.pone.0183992}
+}
+
+@article{zhu2005,
+  author  = {Zhu, Yiliang and Wang, W. and Atrubin, D. and Wu, Y.},
+  title   = {Initial evaluation of the {Early Aberration Reporting System}, {Florida}},
+  journal = {MMWR Supplements},
+  volume  = {54},
+  pages   = {123--130},
+  year    = {2005}
+}
+
+@article{frisen2003,
+  author  = {Fris\'en, Marianne},
+  title   = {Statistical surveillance. Optimality and methods},
+  journal = {International Statistical Review},
+  volume  = {71},
+  number  = {2},
+  pages   = {403--434},
+  year    = {2003}
+}
+
+@article{frisen2009,
+  author  = {Fris\'en, Marianne and Andersson, Eva},
+  title   = {Semiparametric surveillance of monotonic changes},
+  journal = {Sequential Analysis},
+  volume  = {28},
+  number  = {4},
+  pages   = {434--454},
+  year    = {2009},
+  doi     = {10.1080/07474940903238029}
+}
+
+@article{frisen2009sweden,
+  author  = {Fris\'en, Marianne and Andersson, Eva and Schi\"oler, Linus},
+  title   = {Robust outbreak surveillance of epidemics in {Sweden}},
+  journal = {Statistics in Medicine},
+  volume  = {28},
+  number  = {3},
+  pages   = {476--493},
+  year    = {2009},
+  doi     = {10.1002/sim.3483}
+}
+
+@article{brett2018,
+  author  = {Brett, T. S. and O'Dea, E. B. and Marty, \'E. and Miller, P. B. and Park, A. W. and Drake, J. M. and Rohani, P.},
+  title   = {Anticipating epidemic transitions with imperfect data},
+  journal = {PLOS Computational Biology},
+  volume  = {14},
+  number  = {6},
+  pages   = {e1006204},
+  year    = {2018},
+  doi     = {10.1371/journal.pcbi.1006204}
+}
+
+@article{bracher2025,
+  author  = {Bracher, Johannes and Littek, Jonas M.},
+  title   = {A statistical assessment of influenza intensity thresholds from the moving epidemic and {WHO} methods},
+  journal = {Journal of the Royal Statistical Society: Series A},
+  volume  = {188},
+  number  = {4},
+  pages   = {1203--1230},
+  year    = {2025},
+  doi     = {10.1093/jrsssa/qnae116}
+}
+
+@misc{surveillance_pkg,
+  author = {H\"ohle, Michael and Meyer, Sebastian and Paul, Michaela},
+  title  = {{surveillance}: Temporal and Spatio-Temporal Modeling and Monitoring of Epidemic Phenomena},
+  note   = {R package version 1.27.0},
+  year   = {2026},
+  url    = {https://CRAN.R-project.org/package=surveillance}
+}
+
+@misc{aedseo_pkg,
+  author = {{Myrup Otero}, Sofia and {Schou Telkamp}, Kasper and Christiansen, Lasse Engbo},
+  title  = {{aedseo}: Automated and Early Detection of Seasonal Epidemic Onset and Burden Levels},
+  note   = {R package version 1.2.0},
+  year   = {2026},
+  url    = {https://CRAN.R-project.org/package=aedseo}
+}
+
+@misc{liu2025cape,
+  author = {Liu, Zewen and Ni, Juntong and Wang, Bohan and Lau, Max S. Y. and Jin, Wei},
+  title  = {Pre-training epidemic time series forecasters with compartmental prototypes},
+  note   = {arXiv:2502.03393, version 6 (23 February 2026)},
+  year   = {2025},
+  url    = {https://arxiv.org/abs/2502.03393}
+}
+
+@misc{dudley2025mantis,
+  author = {Dudley, Carson and Magdaleno, Reiden and Harding, Christopher and Sharma, Ananya and Martin, Emily and Eisenberg, Marisa},
+  title  = {{Mantis}: a foundation model for mechanistic disease forecasting},
+  note   = {arXiv:2508.12260},
+  year   = {2025},
+  url    = {https://arxiv.org/abs/2508.12260}
+}
+
+@article{debin2013,
+  author  = {Debin, Marion and Souty, C\'ecile and Turbelin, Cl\'ement and Blanchon, Thierry and Bo\"elle, Pierre-Yves and Hanslik, Thomas and Hejblum, Gilles and {Le Strat}, Yann and Quintus, Flavien and Falchi, Alessandra},
+  title   = {Determination of {French} influenza outbreaks periods between 1985 and 2011 through a web-based {Delphi} method},
+  journal = {BMC Medical Informatics and Decision Making},
+  volume  = {13},
+  pages   = {138},
+  year    = {2013},
+  doi     = {10.1186/1472-6947-13-138}
+}
+
+@article{kulldorff2003,
+  author  = {Kulldorff, Martin and Tango, Toshiro and Park, Peter J.},
+  title   = {Power comparisons for disease clustering tests},
+  journal = {Computational Statistics \& Data Analysis},
+  volume  = {42},
+  number  = {4},
+  pages   = {665--684},
+  year    = {2003}
+}
+
+@techreport{levin2018,
+  author      = {Levin, Drew and Finley, Patrick D.},
+  title       = {Synthetic data generators for the evaluation of biosurveillance outbreak detection algorithms},
+  institution = {Sandia National Laboratories},
+  number      = {SAND2018-11533},
+  year        = {2018},
+  url         = {https://www.osti.gov/servlets/purl/1481598}
+}
+
+@article{watkins2006,
+  author  = {Watkins, Rochelle E. and Eagleson, Serryn and Hall, Robert G. and Dailey, Lynne and Plant, Aileen J.},
+  title   = {Approaches to the evaluation of outbreak detection methods},
+  journal = {BMC Public Health},
+  volume  = {6},
+  pages   = {263},
+  year    = {2006},
+  doi     = {10.1186/1471-2458-6-263}
+}
+
+@article{mandl2004,
+  author  = {Mandl, Kenneth D. and Reis, B. and Cassa, C.},
+  title   = {Measuring outbreak-detection performance by using controlled feature set simulations},
+  journal = {MMWR. Morbidity and Mortality Weekly Report},
+  volume  = {53},
+  number  = {Suppl},
+  pages   = {130--136},
+  year    = {2004}
+}
+
+@article{hutwagner2005,
+  author  = {Hutwagner, Lori and Browne, Timothy and Seeman, G. Matthew and Fleischauer, Aaron T.},
+  title   = {Comparing aberration detection methods with simulated data},
+  journal = {Emerging Infectious Diseases},
+  volume  = {11},
+  number  = {2},
+  pages   = {314--316},
+  year    = {2005},
+  doi     = {10.3201/eid1102.040587}
+}
+
+@article{burr2006,
+  author  = {Burr, Tom and Graves, Todd and Klamann, Richard and Michalak, Sarah and Picard, Richard and Hengartner, Nicolas},
+  title   = {Accounting for seasonal patterns in syndromic surveillance data for outbreak detection},
+  journal = {BMC Medical Informatics and Decision Making},
+  volume  = {6},
+  pages   = {40},
+  year    = {2006},
+  doi     = {10.1186/1472-6947-6-40}
+}
+
+@article{weiss2015,
+  author  = {Wei{\ss}, Christian H.},
+  title   = {{SPC} methods for time-dependent processes of counts: a literature review},
+  journal = {Cogent Mathematics},
+  volume  = {2},
+  number  = {1},
+  pages   = {1111116},
+  year    = {2015},
+  doi     = {10.1080/23311835.2015.1111116}
+}
+
+@article{lestrat1999,
+  author  = {{Le Strat}, Yann and Carrat, Fabrice},
+  title   = {Monitoring epidemiologic surveillance data using hidden {Markov} models},
+  journal = {Statistics in Medicine},
+  volume  = {18},
+  number  = {24},
+  pages   = {3463--3478},
+  year    = {1999}
+}
+
+@article{martinezbeneito2008,
+  author  = {Mart\'inez-Beneito, Miguel A. and Conesa, David and L\'opez-Qu\'ilez, Antonio and L\'opez-Maside, Aurora},
+  title   = {Bayesian {Markov} switching models for the early detection of influenza epidemics},
+  journal = {Statistics in Medicine},
+  volume  = {27},
+  number  = {22},
+  pages   = {4455--4468},
+  year    = {2008},
+  doi     = {10.1002/sim.3320}
+}
+
+@article{nunes2013,
+  author  = {Nunes, Baltazar and Nat\'ario, Isabel and Carvalho, M. Luc\'ilia},
+  title   = {Nowcasting influenza epidemics using non-homogeneous hidden {Markov} models},
+  journal = {Statistics in Medicine},
+  volume  = {32},
+  number  = {15},
+  pages   = {2643--2660},
+  year    = {2013},
+  doi     = {10.1002/sim.5670}
+}
+
+@article{gostic2020,
+  author  = {Gostic, Katelyn M. and McGough, Lauren and Baskerville, Edward B. and Abbott, Sam and others},
+  title   = {Practical considerations for measuring the effective reproductive number, {Rt}},
+  journal = {PLoS Computational Biology},
+  volume  = {16},
+  number  = {12},
+  pages   = {e1008409},
+  year    = {2020},
+  doi     = {10.1371/journal.pcbi.1008409}
+}
+
+@article{lewis2013,
+  author  = {Lewis, Bryan and Eubank, Stephen and Abrams, Allyson M. and Kleinman, Ken},
+  title   = {{in silico} surveillance: evaluating outbreak detection with simulation models},
+  journal = {BMC Medical Informatics and Decision Making},
+  volume  = {13},
+  pages   = {12},
+  year    = {2013},
+  doi     = {10.1186/1472-6947-13-12}
+}
+
+@article{carley2006,
+  author  = {Carley, Kathleen M. and Fridsma, Douglas B. and Casman, Elizabeth and Yahja, Alex and Altman, Neal and Chen, Li-Chiou and Kaminsky, Boris and Nave, D\'emian},
+  title   = {{BioWar}: scalable agent-based model of bioattacks},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics, Part A: Systems and Humans},
+  volume  = {36},
+  number  = {2},
+  pages   = {252--265},
+  year    = {2006},
+  doi     = {10.1109/TSMCA.2005.851291}
+}
+
+@article{ajelli2018,
+  author  = {Ajelli, Marco and Zhang, Qian and Sun, Kaiyuan and Merler, Stefano and Fumanelli, Laura and Chowell, Gerardo and Simonsen, Lone and Viboud, C\'ecile and Vespignani, Alessandro},
+  title   = {The {RAPIDD} {Ebola} forecasting challenge: model description and synthetic data generation},
+  journal = {Epidemics},
+  volume  = {22},
+  pages   = {3--12},
+  year    = {2018},
+  doi     = {10.1016/j.epidem.2017.09.001}
+}
+
+@misc{ghosh2025,
+  author = {Ghosh, Matthew and Qi, Yunli and Evans, Abbie and Reed, Tom and Herriott, Lara and Bouros, Ioana and Lambert, Ben and Gavaghan, David J. and Shepherd, Katherine M. and Creswell, Richard and Gallagher, Kit},
+  title  = {Assessing the performance of compartmental and renewal models for learning {Rt} using spatially heterogeneous epidemic simulations on real geographies},
+  note   = {arXiv:2503.04648},
+  year   = {2025},
+  url    = {https://arxiv.org/abs/2503.04648}
+}
+
+@article{cori2013,
+  author  = {Cori, Anne and Ferguson, Neil M. and Fraser, Christophe and Cauchemez, Simon},
+  title   = {A new framework and software to estimate time-varying reproduction numbers during epidemics},
+  journal = {American Journal of Epidemiology},
+  volume  = {178},
+  number  = {9},
+  pages   = {1505--1512},
+  year    = {2013},
+  doi     = {10.1093/aje/kwt133}
+}
+
+@article{lison2024,
+  author  = {Lison, Adrian and Abbott, Sam and Huisman, Jana S. and Stadler, Tanja},
+  title   = {Generative {Bayesian} modeling to nowcast the effective reproduction number from line list data with missing symptom onset dates},
+  journal = {PLoS Computational Biology},
+  volume  = {20},
+  number  = {4},
+  pages   = {e1012021},
+  year    = {2024},
+  doi     = {10.1371/journal.pcbi.1012021}
+}
+
+@article{brooks2015,
+  author  = {Brooks, Logan C. and Farrow, David C. and Hyun, Sangwon and Tibshirani, Ryan J. and Rosenfeld, Roni},
+  title   = {Flexible modeling of epidemics with an empirical {Bayes} framework},
+  journal = {PLoS Computational Biology},
+  volume  = {11},
+  number  = {8},
+  pages   = {e1004382},
+  year    = {2015},
+  doi     = {10.1371/journal.pcbi.1004382}
+}
+
+@inproceedings{yoon2019,
+  author    = {Yoon, Jinsung and Jarrett, Daniel and {van der Schaar}, Mihaela},
+  title     = {Time-series generative adversarial networks},
+  booktitle = {Advances in Neural Information Processing Systems 32 ({NeurIPS} 2019)},
+  pages     = {5508--5518},
+  year      = {2019}
+}
+
+@misc{lemaitre2026,
+  author = {Lemaitre, Joseph and Lessler, Justin},
+  title  = {Generative diffusion models for spatiotemporal influenza forecasting},
+  note   = {arXiv:2604.24913},
+  year   = {2026},
+  url    = {https://arxiv.org/abs/2604.24913}
+}
+
+@article{thyer2000,
+  author  = {Thyer, Mark and Kuczera, George},
+  title   = {Modeling long-term persistence in hydroclimatic time series using a hidden state {Markov} model},
+  journal = {Water Resources Research},
+  volume  = {36},
+  number  = {11},
+  pages   = {3301--3310},
+  year    = {2000},
+  doi     = {10.1029/2000WR900157}
+}
+
+@article{henley2011,
+  author  = {Henley, Benjamin J. and Thyer, Mark A. and Kuczera, George and Franks, Stewart W.},
+  title   = {Climate-informed stochastic hydrological modeling: incorporating decadal-scale variability using paleo data},
+  journal = {Water Resources Research},
+  volume  = {47},
+  number  = {11},
+  pages   = {W11509},
+  year    = {2011},
+  doi     = {10.1029/2010WR010034}
+}
+
+@article{maccormackgelles2018,
+  author  = {MacCormack-Gelles, Benjamin and Lima Neto, Antonio S. and Sousa, Geziel S. and Nascimento, Osmar J. and Machado, Marcia M. T. and Wilson, Mary E. and Castro, Marcia C.},
+  title   = {Epidemiological characteristics and determinants of dengue transmission during epidemic and non-epidemic years in {Fortaleza, Brazil}: 2011-2015},
+  journal = {PLOS Neglected Tropical Diseases},
+  volume  = {12},
+  number  = {12},
+  pages   = {e0006990},
+  year    = {2018},
+  doi     = {10.1371/journal.pntd.0006990}
+}
+
+@article{sun2011,
+  author  = {Sun, Ying and Genton, Marc G.},
+  title   = {Functional boxplots},
+  journal = {Journal of Computational and Graphical Statistics},
+  volume  = {20},
+  number  = {2},
+  pages   = {316--334},
+  year    = {2011},
+  doi     = {10.1198/jcgs.2011.09224}
+}
+
+@article{vencalek2017,
+  author  = {Vencalek, Ondrej and Kyncl, Jan},
+  title   = {Analysis of the seasonal incidence of acute respiratory infections including influenza ({ARI}) in the {Czech Republic}: possible contribution of the functional data boxplot in epidemiology},
+  journal = {Biomedical Papers},
+  volume  = {161},
+  number  = {4},
+  pages   = {381--388},
+  year    = {2017},
+  doi     = {10.5507/bp.2017.042}
+}
+
+@misc{araujo2024,
+  author = {Araujo, Eduardo C. and Code{\c{c}}o, Claudia T. and Loch, Sandro and Vacaro, Lu{\~a} B. and Freitas, La\'is P. and Lana, Raquel M. and Bastos, Leonardo S. and de Almeida, Iasmim F. and Valente, Fernanda and Carvalho, Luiz M. and Coelho, Fl\'avio C.},
+  title  = {Large-scale epidemiological modeling: scanning for mosquito-borne diseases: spatio-temporal patterns in {Brazil}},
+  note   = {arXiv:2407.21286},
+  year   = {2024},
+  url    = {https://arxiv.org/abs/2407.21286}
+}
+
+@article{lall1996,
+  author  = {Lall, Upmanu and Sharma, Ashish},
+  title   = {A nearest neighbor bootstrap for resampling hydrologic time series},
+  journal = {Water Resources Research},
+  volume  = {32},
+  number  = {3},
+  pages   = {679--693},
+  year    = {1996},
+  doi     = {10.1029/95WR02966}
+}
+
+@article{viboud2003,
+  author  = {Viboud, C\'ecile and Bo\"elle, Pierre-Yves and Carrat, Fabrice and Valleron, Alain-Jacques and Flahault, Antoine},
+  title   = {Prediction of the spread of influenza epidemics by the method of analogues},
+  journal = {American Journal of Epidemiology},
+  volume  = {158},
+  number  = {10},
+  pages   = {996--1006},
+  year    = {2003},
+  doi     = {10.1093/aje/kwg239}
+}
+
+@article{held2006,
+  author  = {Held, Leonhard and Hofmann, Mathias and H\"ohle, Michael and Schmid, Volker},
+  title   = {A two-component model for counts of infectious diseases},
+  journal = {Biostatistics},
+  volume  = {7},
+  number  = {3},
+  pages   = {422--437},
+  year    = {2006},
+  doi     = {10.1093/biostatistics/kxj016}
+}
+
+@article{hyndman2007,
+  author  = {Hyndman, Rob J. and Ullah, Md Shahid},
+  title   = {Robust forecasting of mortality and fertility rates: a functional data approach},
+  journal = {Computational Statistics \& Data Analysis},
+  volume  = {51},
+  number  = {10},
+  pages   = {4942--4956},
+  year    = {2007},
+  url     = {https://ideas.repec.org/a/eee/csdana/v51y2007i10p4942-4956.html}
+}
+
+@article{pedersen2019,
+  author  = {Pedersen, Eric J. and Miller, David L. and Simpson, Gavin L. and Ross, Noam},
+  title   = {Hierarchical generalized additive models in ecology: an introduction with {mgcv}},
+  journal = {PeerJ},
+  volume  = {7},
+  pages   = {e6876},
+  year    = {2019},
+  doi     = {10.7717/peerj.6876}
+}
+
+@article{finkenstadt2000,
+  author  = {Finkenst\"adt, B\"arbel F. and Grenfell, Bryan T.},
+  title   = {Time series modelling of childhood diseases: a dynamical systems approach},
+  journal = {Journal of the Royal Statistical Society: Series C (Applied Statistics)},
+  volume  = {49},
+  number  = {2},
+  pages   = {187--205},
+  year    = {2000},
+  doi     = {10.1111/1467-9876.00187}
+}
+
+@article{becker2017,
+  author  = {Becker, Alexander D. and Grenfell, Bryan T.},
+  title   = {{tsiR}: an {R} package for time-series {Susceptible-Infected-Recovered} models of epidemics},
+  journal = {PLOS ONE},
+  volume  = {12},
+  number  = {9},
+  pages   = {e0185528},
+  year    = {2017},
+  doi     = {10.1371/journal.pone.0185528}
+}
+
+@article{oidtman2019,
+  author  = {Oidtman, Rachel J. and Lai, Shengjie and Huang, Zhoujie and Yang, Juan and Siraj, Amir S. and Reiner, Robert C. and Tatem, Andrew J. and Perkins, T. Alex and Yu, Hongjie},
+  title   = {Inter-annual variation in seasonal dengue epidemics driven by multiple interacting factors in {Guangzhou, China}},
+  journal = {Nature Communications},
+  volume  = {10},
+  pages   = {1148},
+  year    = {2019},
+  doi     = {10.1038/s41467-019-09035-x}
+}
+
+@article{takahashi2016,
+  author  = {Takahashi, Saki and Liao, Qiaohong and Van Boeckel, Thomas P. and Xing, Weijia and Sun, Junling and Hsiao, Victor Y. and Metcalf, C. Jessica E. and Chang, Zhaorui and Liu, Fengfeng and Zhang, Jing and Wu, Joseph T. and Cowling, Benjamin J. and Leung, Gabriel M. and Farrar, Jeremy J. and van Doorn, H. Rogier and Grenfell, Bryan T. and Yu, Hongjie},
+  title   = {Hand, foot, and mouth disease in {China}: modeling epidemic dynamics of enterovirus serotypes and implications for vaccination},
+  journal = {PLOS Medicine},
+  volume  = {13},
+  number  = {2},
+  pages   = {e1001958},
+  year    = {2016},
+  doi     = {10.1371/journal.pmed.1001958}
+}
+
+@article{lim2020,
+  author  = {Lim, Jue Tao and Dickens, Borame Sue and {Sun Haoyang} and {Ng Lee Ching} and Cook, Alex R.},
+  title   = {Inference on dengue epidemics with {Bayesian} regime switching models},
+  journal = {PLOS Computational Biology},
+  volume  = {16},
+  number  = {5},
+  pages   = {e1007839},
+  year    = {2020},
+  doi     = {10.1371/journal.pcbi.1007839}
+}
+
+@article{wallstrom2005,
+  author  = {Wallstrom, Garrick L. and Wagner, M. and Hogan, W.},
+  title   = {High-fidelity injection detectability experiments: a tool for evaluating syndromic surveillance systems},
+  journal = {Morbidity and Mortality Weekly Report},
+  volume  = {54},
+  number  = {Suppl},
+  pages   = {85--91},
+  year    = {2005},
+  url     = {https://pmc.ncbi.nlm.nih.gov/articles/PMC3586808}
+}
+
+@misc{bracher2021,
+  author = {Bracher, Johannes and Littek, Jonas M.},
+  title  = {An empirical assessment of influenza intensity thresholds obtained from the moving epidemic and {WHO} methods},
+  year   = {2021},
+  note   = {medRxiv preprint 2021.06.22.21259305},
+  doi    = {10.1101/2021.06.22.21259305}
+}
+
+@book{who2025pisa,
+  author    = {{World Health Organization}},
+  title     = {Pandemic influenza severity assessment ({PISA}): a {WHO} guide to assess the severity of influenza in seasonal epidemics and pandemics, second edition},
+  publisher = {World Health Organization},
+  address   = {Geneva},
+  year      = {2025},
+  isbn      = {978-92-4-009388-1},
+  url       = {https://www.who.int/publications/i/item/9789240093881}
+}
+
+@article{fluwatch2023,
+  author  = {{FluWatch Team}},
+  title   = {Establishing {Pandemic Influenza Severity Assessment} ({PISA}) parameters and thresholds for {Canada's} {FluWatch} program},
+  journal = {Canada Communicable Disease Report},
+  volume  = {49},
+  number  = {11/12},
+  pages   = {487--493},
+  year    = {2023},
+  doi     = {10.14745/ccdr.v49i1112a04}
+}
+
+@book{who2013gess,
+  author    = {{World Health Organization}},
+  title     = {Global epidemiological surveillance standards for influenza},
+  publisher = {World Health Organization},
+  address   = {Geneva},
+  year      = {2013},
+  isbn      = {978-92-4-150660-1},
+  url       = {https://www.who.int/publications/i/item/9789241506601}
+}
+
+@article{biggerstaff2018,
+  author  = {Biggerstaff, Matthew and Kniss, Krista and Jernigan, Daniel B. and Brammer, Lynnette and Bresee, Joseph and Garg, Shikha and Burns, Erin and Reed, Carrie},
+  title   = {Systematic assessment of multiple routine and near real-time indicators to classify the severity of influenza seasons and pandemics in the {United States}, 2003--2004 through 2015--2016},
+  journal = {American Journal of Epidemiology},
+  volume  = {187},
+  number  = {5},
+  pages   = {1040--1050},
+  year    = {2018},
+  doi     = {10.1093/aje/kwx334}
+}
+
+@misc{cdc_severity,
+  author  = {{Centers for Disease Control and Prevention}},
+  title   = {How {CDC} classifies flu severity each season in the {United States}},
+  year    = {2026},
+  note    = {Accessed 21 December 2026},
+  url     = {https://www.cdc.gov/flu-burden/php/surveillance/index.html}
+}
+
+@article{brammer2013,
+  author  = {Brammer, Lynnette and Kniss, Krista and Epperson, Scott and Blanton, Lenee and Mustaquim, Desiree and Steffens, Craig and others},
+  title   = {Influenza activity: {United States}, 2012--13 season and composition of the 2013--14 influenza vaccine},
+  journal = {Morbidity and Mortality Weekly Report},
+  volume  = {62},
+  number  = {23},
+  pages   = {473--479},
+  year    = {2013}
+}
+
+@article{bortman1999,
+  author  = {Bortman, Marcelo},
+  title   = {Elaboración de corredores o canales endémicos mediante planillas de cálculo},
+  journal = {Revista Panamericana de Salud Pública},
+  volume  = {5},
+  number  = {1},
+  pages   = {1--8},
+  year    = {1999},
+  langid  = {spanish}
+}
+
+@article{cullen1984,
+  author  = {Cullen, J. R. and Chitprarop, U. and Doberstyn, E. B. and Sombatwattanangkul, K.},
+  title   = {An epidemiological early warning system for malaria control in northern {Thailand}},
+  journal = {Bulletin of the World Health Organization},
+  volume  = {62},
+  number  = {1},
+  pages   = {107--114},
+  year    = {1984}
+}
+
+@article{hay2002,
+  author  = {Hay, Simon I. and Simba, Milka and Busolo, Millie and Noor, Abdisalan M. and Guyatt, Helen L. and Ochola, Sam A. and Snow, Robert W.},
+  title   = {Defining and detecting malaria epidemics in the highlands of western {Kenya}},
+  journal = {Emerging Infectious Diseases},
+  volume  = {8},
+  number  = {6},
+  pages   = {555--562},
+  year    = {2002},
+  doi     = {10.3201/eid0806.010310}
+}
+
+@article{teklehaimanot2004,
+  author  = {Teklehaimanot, Hailay D. and Schwartz, Joel and Teklehaimanot, Awash and Lipsitch, Marc},
+  title   = {Alert threshold algorithms and malaria epidemic detection},
+  journal = {Emerging Infectious Diseases},
+  volume  = {10},
+  number  = {7},
+  pages   = {1220--1226},
+  year    = {2004},
+  doi     = {10.3201/eid1007.030722}
+}
+
+@article{brady2015,
+  author  = {Brady, Oliver J. and Smith, David L. and Scott, Thomas W. and Hay, Simon I.},
+  title   = {Dengue disease outbreak definitions are implicitly variable},
+  journal = {Epidemics},
+  volume  = {11},
+  pages   = {92--102},
+  year    = {2015},
+  doi     = {10.1016/j.epidem.2015.03.002}
+}
+
+@article{rguig2020,
+  author  = {Rguig, A. and Cherkaoui, I. and McCarron, M. and others},
+  title   = {Establishing seasonal and alert influenza thresholds in {Morocco}},
+  journal = {BMC Public Health},
+  volume  = {20},
+  pages   = {1029},
+  year    = {2020},
+  doi     = {10.1186/s12889-020-09145-y}
+}
+
+@article{dong2023,
+  author  = {Dong, Shuai Bing and Wang, Yu and Huo, Da and Zhao, Hao and Liu, Bai Wei and Li, Ren Qing and Gao, Zhi Yong and Wang, Xiao Li and Zhang, Dai Tao and Wang, Quan Yi and Jia, Lei and Yang, Peng},
+  title   = {Moving epidemic method for surveillance and early warning of hand, foot, and mouth disease in {Beijing}, {China}},
+  journal = {Biomedical and Environmental Sciences},
+  volume  = {36},
+  number  = {12},
+  pages   = {1162--1166},
+  year    = {2023},
+  doi     = {10.3967/bes2023.151}
+}
+
+@misc{vn_luat_phongbenh2025,
+  author = {{Quốc hội}},
+  title  = {Luật Phòng bệnh, số 114/2025/{QH15}},
+  year   = {2025},
+  note   = {Thông qua ngày 10/12/2025, có hiệu lực từ ngày 01/7/2026},
+  url    = {https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat114-2025.pdf},
+  langid = {vietnamese}
+}
+
+@misc{vn_tt15_2026,
+  author = {{Bộ Y tế}},
+  title  = {Thông tư 15/2026/{TT-BYT} quy định chi tiết một số điều của Luật Phòng bệnh},
+  year   = {2026},
+  note   = {Ban hành ngày 17/5/2026, có hiệu lực từ ngày 01/7/2026},
+  langid = {vietnamese}
+}
+
+@misc{vn_qd02_2016,
+  author = {{Thủ tướng Chính phủ}},
+  title  = {Quyết định 02/2016/{QĐ-TTg} quy định điều kiện công bố dịch, công bố hết dịch bệnh truyền nhiễm},
+  year   = {2016},
+  note   = {Ngày 28/01/2016; văn bản hợp nhất 15/{VBHN-BYT} ngày 20/11/2023},
+  langid = {vietnamese}
+}
+
+@misc{vn_qd1266_2006,
+  author = {{Bộ Y tế}},
+  title  = {Quyết định 1266/{QĐ-BYT} về việc sửa đổi, bổ sung và ban hành "Hướng dẫn giám sát và phòng chống bệnh sốt Dengue/sốt xuất huyết Dengue"},
+  year   = {2006},
+  note   = {Ngày 14/4/2006},
+  langid = {vietnamese}
+}
+
+@misc{ktsg2025,
+  author = {{Kinh tế Sài Gòn Online}},
+  title  = {Cả nước còn 3.321 đơn vị hành chính cấp xã},
+  year   = {2025},
+  url    = {https://thesaigontimes.vn/saigontimes/ca-nuoc-con-3-321-don-vi-hanh-chinh-cap-xa/},
+  langid = {vietnamese}
+}
+
+@misc{nist_cusum,
+  author       = {{NIST/SEMATECH}},
+  title        = {{e-Handbook of Statistical Methods}, section 6.3.2.3: {CUSUM} control charts},
+  note         = {NIST Handbook 151},
+  year         = {2012},
+  url          = {https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm},
+  urldate      = {2026-12-22}
+}
+
+@article{aue2024,
+  author  = {Aue, Alexander and Kirch, Claudia},
+  title   = {The state of cumulative sum sequential changepoint testing 70 years after {Page}},
+  journal = {Biometrika},
+  volume  = {111},
+  number  = {2},
+  pages   = {367--391},
+  year    = {2024},
+  doi     = {10.1093/biomet/asad079}
+}
+
+@article{hutwagner1997,
+  author  = {Hutwagner, L. C. and Maloney, E. K. and Bean, N. H. and Slutsker, L. and Martin, S. M.},
+  title   = {Using laboratory-based surveillance data for prevention: An algorithm for detecting {Salmonella} outbreaks},
+  journal = {Emerging Infectious Diseases},
+  volume  = {3},
+  number  = {3},
+  pages   = {395--400},
+  year    = {1997},
+  doi     = {10.3201/eid0303.970322}
+}
+
+@article{straetemans2008,
+  author  = {Straetemans, Masja and Altmann, Doris and Eckmanns, Tim and Krause, G\'erard},
+  title   = {Automatic outbreak detection algorithm versus electronic reporting system},
+  journal = {Emerging Infectious Diseases},
+  volume  = {14},
+  number  = {10},
+  pages   = {1610--1612},
+  year    = {2008},
+  doi     = {10.3201/eid1410.071354}
+}
+
+@article{salmon2016system,
+  author  = {Salmon, Ma\"elle and Schumacher, Dirk and Burmann, Hendrik and Frank, Christina and Claus, Hermann and H\"ohle, Michael},
+  title   = {A system for automated outbreak detection of communicable diseases in {Germany}},
+  journal = {Eurosurveillance},
+  volume  = {21},
+  number  = {13},
+  pages   = {30180},
+  year    = {2016},
+  doi     = {10.2807/1560-7917.ES.2016.21.13.30180}
+}
+
+@article{frank2007,
+  author  = {Frank, Christina and Walter, Jan and Muehlen, Marion and Jansen, Andreas and {van Treeck}, Ulrich and Hauri, Anja M. and Zoellner, Iris and Rakha, Magda and Hoehne, Marina and Hamouda, Osamah and Schreier, Eckart and Stark, Klaus},
+  title   = {Major outbreak of hepatitis {A} associated with orange juice among tourists, {Egypt}, 2004},
+  journal = {Emerging Infectious Diseases},
+  volume  = {13},
+  number  = {1},
+  pages   = {156--158},
+  year    = {2007},
+  doi     = {10.3201/eid1301.060487}
+}
+
+@article{schenkel2006,
+  author  = {Schenkel, K. and Bremer, V. and Grabe, C. and {van Treeck}, U. and Schreier, E. and H\"ohne, M. and Ammon, A. and Alpers, K.},
+  title   = {Outbreak of hepatitis {A} in two federal states of {Germany}: bakery products as vehicle of infection},
+  journal = {Epidemiology and Infection},
+  volume  = {134},
+  number  = {6},
+  pages   = {1292--1298},
+  year    = {2006},
+  doi     = {10.1017/S0950268806006212}
+}
+
+@article{crow1959,
+  author  = {Crow, Edwin L. and Gardner, Robert S.},
+  title   = {Confidence intervals for the expectation of a {Poisson} variable},
+  journal = {Biometrika},
+  volume  = {46},
+  number  = {3/4},
+  pages   = {441--453},
+  year    = {1959},
+  doi     = {10.2307/2333541}
+}
+
+@article{enki2013,
+  author  = {Enki, Doyo G. and Noufaily, Angela and Garthwaite, Paul H. and Andrews, Nick J. and Charlett, Andr\'e and Lane, Chris and Farrington, C. Paddy},
+  title   = {Automated biosurveillance data from {England} and {Wales}, 1991--2011},
+  journal = {Emerging Infectious Diseases},
+  volume  = {19},
+  number  = {1},
+  pages   = {35--42},
+  year    = {2013},
+  doi     = {10.3201/eid1901.120493}
+}
+
+@article{an2016,
+  author  = {An, Qingyu and Wu, Jun and Fan, Xuesong and Pan, Liyang and Sun, Wei},
+  title   = {Using a negative binomial regression model for early warning at the start of a hand foot mouth disease epidemic in {Dalian}, {Liaoning Province}, {China}},
+  journal = {PLOS ONE},
+  volume  = {11},
+  number  = {6},
+  pages   = {e0157815},
+  year    = {2016},
+  doi     = {10.1371/journal.pone.0157815}
+}
+
+@article{bridger1968,
+  author  = {Bridger, C. A. and Helfand, L. A.},
+  title   = {Mortality from heat during {July} 1966 in {Illinois}},
+  journal = {International Journal of Biometeorology},
+  volume  = {12},
+  number  = {1},
+  pages   = {51--70},
+  year    = {1968},
+  doi     = {10.1007/BF01552978}
+}
+
+@article{mmwr1969,
+  author  = {{National Communicable Disease Center}},
+  title   = {Influenza: {United States}},
+  journal = {Morbidity and Mortality Weekly Report},
+  volume  = {18},
+  number  = {50},
+  pages   = {434},
+  year    = {1969},
+  url     = {https://stacks.cdc.gov/view/cdc/829}
+}
+
+@misc{cdc1970flu86,
+  author = {{Center for Disease Control}},
+  title  = {Influenza-respiratory disease surveillance report no. 86},
+  year   = {1970},
+  url    = {https://stacks.cdc.gov/view/cdc/282}
+}
+
+@misc{cdc122cities,
+  author = {{Centers for Disease Control and Prevention}},
+  title  = {Deaths in 122 {U.S.} cities, 1962--2016: 122 {Cities} {Mortality} {Reporting} {System}},
+  note   = {Data from the copy in the {R} package flumodelr},
+  url    = {https://data.cdc.gov/d/mr8w-325u}
+}
+
+@misc{cdc_fluview_methods,
+  author = {{Centers for Disease Control and Prevention}},
+  title  = {{U.S.} influenza surveillance: purpose and methods},
+  year   = {2025},
+  note   = {Accessed 22 December 2026},
+  url    = {https://www.cdc.gov/fluview/overview/index.html}
+}
+
+@article{simms2025,
+  author  = {Simms, Ian and Charlett, Andr\'e and Col\'on-Gonz\'alez, Felipe J. and Blomquist, Paula B. and Lake, Iain R. and Zaidi, Asad and Shadwell, Stephanie and Sedgwick, James and Paranthaman, Karthik and Vivancos, Roberto},
+  title   = {Adapting the {Flexible} {Farrington} {Algorithm} for daily situational awareness and alert system to support public health decision-making during the {SARS-CoV-2} epidemic in {England}},
+  journal = {Epidemiology and Infection},
+  volume  = {153},
+  pages   = {e28},
+  year    = {2025},
+  doi     = {10.1017/S0950268825000160}
+}
+
+@article{bayer2014,
+  author  = {Bayer, C. and Bernard, H. and Prager, R. and Rabsch, W. and Hiller, P. and Malorny, B. and Pfefferkorn, B. and Frank, C. and {de Jong}, A. and Friesema, I. and Stark, K. and Rosner, B. M.},
+  title   = {An outbreak of {Salmonella} {Newport} associated with mung bean sprouts in {Germany} and the {Netherlands}, {October} to {November} 2011},
+  journal = {Eurosurveillance},
+  volume  = {19},
+  number  = {1},
+  pages   = {20665},
+  year    = {2014},
+  doi     = {10.2807/1560-7917.ES2014.19.1.20665}
+}
+
+@misc{bfr2006,
+  author = {{German Federal Institute for Risk Assessment}},
+  title  = {Observe hygiene rules when preparing poultry meat! {Press} release 26/2006},
+  year   = {2006},
+  url    = {https://bfr.bund.de/cd/8347}
 }

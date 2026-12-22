@@ -1,7 +1,9 @@
 ---
 title: "Moving Epidemic Method"
-# MathJax SVG output, as in the figures' prototype: the formula strips stay
-# narrow enough for a phone (CHTML sets the same formulas about 25% wider)
+title-vi: "Phương pháp MEM"
+author: Thinh Ong
+# MathJax SVG output: the formula strips of the figures stay narrow enough for
+# a phone (CHTML sets the same formulas about 25% wider)
 format:
   html:
     html-math-method:
@@ -9,167 +11,238 @@ format:
       url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"
 ---
 
-The Moving Epidemic Method (MEM) sets thresholds for weekly influenza-like
-illness (ILI) or acute respiratory infection (ARI) rates from past seasons
-[@vega2013]. This chapter follows its steps one by one, with a figure for each
-step. The data are weekly ILI consultation rates per 100,000 in Croatia, week 26
-of 2022 to week 43 of 2026, from ECDC's European Respiratory Virus Surveillance
-Summary (ERVISS) [@ecdc_erviss]. In each figure, point at a blue symbol in a
-formula to see where it is in the chart.
+## [Where MEM comes from]{.lang-en}[Nguồn gốc của MEM]{.lang-vi} {#sec-mem-origin}
 
-## The method in brief {#sec-mem-brief}
+::: {.lang-en}
+MEM (the Moving Epidemic Method) was developed in Castilla y León, Spain, for influenza surveillance [@vega2004], and has been used in Spain since 2003 [@vega2013]. The name comes from the idea of moving the epidemics of different seasons to the same position so that they can be compared [@dicyt2013].
 
-MEM uses past seasons to set thresholds for the next season. It works in three
-steps.
+Before MEM, setting an epidemic threshold often depended on subjective choices. For example, analysts had to decide what percentage of samples must test positive for influenza before a week counted as epidemic, or remove the epidemic peaks from the data by hand [@vega2013]. Each place did this in its own way, so it was hard to have one method for all. MEM replaces these choices with a calculation that is the same for every season and every place, and it needs only the weekly data of past seasons.
 
-1. **Find the epidemic weeks.** For each past season, the MAP curve gives the
-   length and the timing of the epidemic. This splits the season into three
-   periods: pre-epidemic, epidemic and post-epidemic.
-2. **Set the epidemic threshold.** From each pre-epidemic period, take the $n$
-   highest weekly rates, where $n = 30 / \text{number of seasons}$. Pool these
-   values from all seasons. The epidemic threshold is their mean plus
-   $z_{0.05}$ standard deviations, where $z_{0.05} = 1.645$. A post-epidemic
-   threshold comes from the post-epidemic periods in the same way.
-3. **Set the intensity thresholds.** From each epidemic period, take the $n$
-   highest weekly rates and pool them. Their geometric mean and upper limits
-   give the thresholds for the levels of intensity.
+In 2013, Vega and colleagues applied MEM to data from 19 European countries [@vega2013]. The weekly influenza reports of the European Centre for Disease Prevention and Control (ECDC) have used MEM since the 2011/12 season, and those of the WHO Regional Office for Europe since the 2012/13 season [@vega2015]. Today, MEM is also used to grade the intensity of influenza seasons in WHO's PISA framework and at the CDC in the United States (see the chapter [Epidemic threshold](epithreshold.qmd#sec-thr-intensity)).
+:::
 
-In a new season, the first weekly rate above the epidemic threshold signals the
-start of the epidemic. The intensity thresholds then give the level of each
-week.
+::: {.lang-vi}
+MEM (Moving Epidemic Method) được xây dựng ở vùng Castilla y León, Tây Ban Nha, để giám sát cúm [@vega2004] và đã được dùng ở nước này từ năm 2003 [@vega2013]. Tên gọi của phương pháp xuất phát từ ý tưởng dịch chuyển (move) các đợt dịch của nhiều mùa về cùng một vị trí để so sánh với nhau [@dicyt2013].
 
-> The purpose of the MEM is to model influenza epidemics based upon historical
-> data from a specific country or region. The method has three main steps:
-> First, the length, start and the end of the annual epidemics are determined,
-> splitting the season in three periods: a pre-epidemic, an epidemic and a
-> post-epidemic period. Secondly, the baseline and the epidemic thresholds are
-> calculated using the pre-epidemic and post-epidemic values of historical
-> seasons. Finally, thresholds for different levels of intensity are computed.
-> [@vega2013]
+Trước khi có MEM, việc đặt ngưỡng dịch thường phụ thuộc vào lựa chọn chủ quan của người phân tích. Chẳng hạn, họ phải tự quyết định tỷ lệ mẫu dương tính với cúm từ bao nhiêu phần trăm trở lên thì coi là có dịch, hoặc phải tự tay bỏ các đỉnh dịch ra khỏi số liệu [@vega2013]. Mỗi nơi làm một kiểu nên khó có một cách tính chung. MEM thay những lựa chọn này bằng một cách tính giống nhau cho mọi mùa và mọi nơi, và chỉ cần số liệu hằng tuần của các mùa trước.
 
-## The data: one row per season {#sec-mem-data}
+Năm 2013, Vega và cộng sự áp dụng MEM trên số liệu của 19 nước châu Âu [@vega2013]. Báo cáo cúm hằng tuần của Trung tâm Phòng ngừa và Kiểm soát dịch bệnh châu Âu (ECDC) dùng MEM từ mùa 2011/12, còn báo cáo của Văn phòng WHO khu vực châu Âu dùng từ mùa 2012/13 [@vega2015]. Hiện nay, MEM cũng được dùng để đánh giá cường độ mùa cúm trong khung PISA của WHO và ở CDC Hoa Kỳ (xem chương [Ngưỡng dịch](epithreshold.qmd#sec-thr-intensity)).
+:::
 
-> Weekly rates were estimated at least for 33 weeks in every season, from week
-> 40 of 1 year to the week 20 of the following year. [@vega2013]
+## [What is MEM?]{.lang-en}[MEM là gì?]{.lang-vi} {#sec-mem-brief}
 
-> Missing values in weekly rates at the beginning or at the end of the
-> surveillance period did not affect the method and were excluded from
-> calculations. Missing weekly data during the surveillance period were imputed
-> with a smooth regression over the full season's data using a small window
-> parameter. [@vega2013]
+::: {.lang-en}
+MEM uses the weekly rates of past seasons (cases or consultations per 100,000 population) to calculate thresholds for the season to come. While a season is being watched, three questions need an answer, and MEM has one kind of threshold for each:
 
-A real series needs this preparation. Some weeks were never reported, some
-weeks fall between seasons, and the current season is not finished. The paper
-used countries with five or more seasons of data [@vega2013]. ERVISS has four
-complete seasons for Croatia, so the numbers in this chapter are a worked
-example, not Croatia's official thresholds.
+- **When does the epidemic start?** When the rate of a week goes above the **epidemic threshold**.
+- **How large is the epidemic?** Each week is compared with three **intensity thresholds** and graded as low, medium, high or very high.
+- **When does the epidemic end?** When the rate falls below the **post-epidemic threshold**.
+
+These thresholds are calculated in three steps:
+
+1. **Find the epidemic in each past season.** This splits the season into three periods: pre-epidemic, epidemic and post-epidemic.
+2. **Calculate the epidemic threshold** from the highest weeks of the pre-epidemic periods. The post-epidemic threshold is calculated in the same way from the post-epidemic periods.
+3. **Calculate the intensity thresholds** from the highest weeks of the epidemics.
+
+::: {.callout-note title="Core idea"}
+The epidemic threshold of MEM shows how high the rate can get while there is no epidemic. When a week goes above that level, an epidemic has probably started.
+:::
+
+MEM compares the data with the level without an epidemic, so it suits finding when the epidemic season starts and ends. To know whether cases are higher than at the same time in other years, use another method, such as Farrington (see the [two meanings of the normal level](epithreshold.qmd#sec-thr-expected)).
+:::
+
+::: {.lang-vi}
+MEM dùng tỷ suất hằng tuần của các mùa trước (số ca hoặc số lượt khám trên 100.000 dân) để tính ngưỡng cho mùa sắp tới. Khi theo dõi một mùa dịch, có ba câu hỏi cần trả lời, và MEM có một loại ngưỡng cho mỗi câu hỏi:
+
+- **Dịch bắt đầu khi nào?** Khi tỷ suất của một tuần vượt **ngưỡng dịch** (epidemic threshold).
+- **Đợt dịch lớn đến mức nào?** Mỗi tuần được so với ba **ngưỡng cường độ** (intensity thresholds) để xếp vào mức thấp, trung bình, cao hoặc rất cao.
+- **Dịch kết thúc khi nào?** Khi tỷ suất xuống dưới **ngưỡng sau dịch** (post-epidemic threshold).
+
+Các ngưỡng này được tính qua ba bước:
+
+1. **Tìm đợt dịch của từng mùa trước.** Kết quả là mỗi mùa được chia thành ba giai đoạn: trước dịch, đợt dịch và sau dịch.
+2. **Tính ngưỡng dịch** từ các tuần cao nhất của giai đoạn trước dịch. Ngưỡng sau dịch được tính tương tự từ giai đoạn sau dịch.
+3. **Tính ngưỡng cường độ** từ các tuần cao nhất của các đợt dịch.
+
+::: {.callout-note title="Ý chính"}
+Ngưỡng dịch của MEM cho biết tỷ suất có thể lên cao đến mức nào khi chưa có dịch. Tuần nào vượt quá mức đó thì nhiều khả năng dịch đã bắt đầu.
+:::
+
+MEM so số liệu với mức khi không có dịch, nên phù hợp để xác định khi nào mùa dịch bắt đầu và kết thúc. Nếu muốn biết số ca có cao hơn cùng kỳ mọi năm hay không thì cần phương pháp khác, ví dụ Farrington (xem [hai cách hiểu mức bình thường](epithreshold.qmd#sec-thr-expected)).
+:::
+
+## [Preparing the data]{.lang-en}[Chuẩn bị số liệu]{.lang-vi} {#sec-mem-data}
+
+::: {.lang-en}
+MEM needs the weekly data of at least five seasons [@vega2015]. Rates are better than counts, because seasons can then be compared even if the population or the number of reporting sites has changed. The data are prepared as follows:
+
+1. **Cut the series into seasons.** For influenza in the northern hemisphere, a season has 33 weeks, from week 40 to week 20 of the next year [@vega2013]. The weeks between two seasons are not used.
+2. **Leave out the current season**, because it has not finished.
+3. **Deal with weeks that have no data.** A week without data is not the same as a week with zero cases, so do not fill it with 0. If it is at the start or the end of the season, leave it out. If it is inside the season, estimate it from the other weeks of that season with a smoothing regression [@vega2013].
+
+This chapter uses data on influenza-like illness (ILI) in Croatia from ECDC's ERVISS system [@ecdc_erviss], as the number of consultations per 100,000 population each week (@fig-mem-series). Croatia has four complete seasons, from 2022/23 to 2025/26, and the 2026/27 season is under way. Because there are fewer than five seasons, the thresholds in this chapter only show how the calculation works. They are not Croatia's official thresholds. In the four seasons, only week 19 of 2025 has no data. The regression gives a negative value for it (−0.5). A rate cannot be negative, so the R package `mem`, written by one of the authors of the method, uses 0 instead [@lozano_mem].
+
+[In every figure of this chapter, point at a blue symbol in a formula (or tap it on a phone) to see where it is in the chart.]{.content-visible when-format="html"}
+:::
+
+::: {.lang-vi}
+MEM cần số liệu hằng tuần của ít nhất 5 mùa [@vega2015]. Nên dùng tỷ suất thay cho số ca để vẫn so sánh được giữa các mùa khi dân số hoặc số điểm báo cáo thay đổi. Số liệu được chuẩn bị như sau:
+
+1. **Cắt chuỗi số liệu thành từng mùa.** Với cúm ở Bắc bán cầu, mỗi mùa có 33 tuần, từ tuần 40 đến tuần 20 năm sau [@vega2013]. Các tuần nằm giữa hai mùa không được dùng.
+2. **Bỏ mùa hiện tại**, vì mùa này chưa kết thúc.
+3. **Xử lý tuần thiếu số liệu.** Tuần không có số liệu khác với tuần có 0 ca, nên không được điền số 0. Nếu tuần thiếu nằm ở đầu hoặc cuối mùa thì bỏ qua. Nếu nằm giữa mùa thì ước lượng từ các tuần khác của mùa đó bằng hồi quy làm trơn (smoothing regression) [@vega2013].
+
+Chương này dùng số liệu hội chứng cúm (influenza-like illness, ILI) của Croatia, lấy từ hệ thống ERVISS của ECDC [@ecdc_erviss], tính bằng số lượt khám trên 100.000 dân mỗi tuần (Hình [-@fig-mem-series]). Croatia có bốn mùa đầy đủ, từ 2022/23 đến 2025/26, và mùa 2026/27 đang diễn ra. Vì chưa đủ 5 mùa nên các ngưỡng trong chương chỉ nhằm minh họa cách tính, không phải là ngưỡng chính thức của Croatia. Trong bốn mùa, chỉ có tuần 19 năm 2025 thiếu số liệu. Hồi quy cho tuần này một giá trị âm (−0,5). Tỷ suất không thể âm, nên gói `mem` trong R, do một trong các tác giả của phương pháp viết, lấy giá trị 0 [@lozano_mem].
+
+[Trong các hình của chương này, di chuột vào một ký hiệu màu xanh trong công thức (hoặc chạm trên điện thoại) để xem ký hiệu đó nằm ở đâu trên biểu đồ.]{.content-visible when-format="html"}
+:::
 
 ::: {#fig-mem-series}
 ```{=html}
 <div id="viz-mem-series" class="mem-fig"></div>
 ```
 
-Weekly ILI rates in Croatia as reported to ERVISS. Hatching marks weeks with no
-data; a week with no data is not a week with zero cases. Brackets mark the four
-complete seasons. Press **Cut into seasons**: the weeks between seasons and the
-unfinished current season are left out. One week inside a season has no data,
-week 19 of 2025. It is filled with a smoothing regression over the season, as
-in the authors' R package [@lozano_mem]; the regression gives a value below 0,
-so the week is set to 0.
+::: {.content-visible unless-format="html"}
+![](print/figures/mem-series.vi.svg){.lang-vi}
 :::
 
-## Step 1: the epidemic period of each season {#sec-mem-step1}
+[Weekly ILI rates in Croatia. Hatching marks weeks without data, and brackets mark the seasons. Press **Cut into seasons** to see the four seasons used to calculate the thresholds. Source: ERVISS, snapshot of 18 December 2026, EUPL 1.2 licence.]{.lang-en}[Tỷ suất ILI hằng tuần ở Croatia. Phần gạch chéo là các tuần không có số liệu, dấu ngoặc đánh dấu từng mùa. [Bấm **Cắt thành từng mùa** để xem bốn mùa được dùng để tính ngưỡng.]{.content-visible when-format="html"}[(a) Toàn bộ số liệu. (b) Bốn mùa được dùng để tính ngưỡng, sau khi bỏ các tuần giữa hai mùa và mùa hiện tại.]{.content-visible unless-format="html"} Nguồn: ERVISS, bản ngày 18/12/2026, giấy phép EUPL 1.2.]{.lang-vi}
+:::
 
-> In the first step, for each season separately, the length of the epidemic
-> period is estimated as the minimum number of consecutive weeks with the
-> maximum accumulated rates percentage (MAP). [@vega2013]
+## [Step 1: find the epidemic in each season]{.lang-en}[Bước 1: tìm đợt dịch của từng mùa]{.lang-vi} {#sec-mem-step1}
 
-> The MAP curve draws the maximum cumulated rate for a period of a given length
-> $r$, expressed as percentage of the total rate of the $j$th season.
-> [@vega2013]
+::: {.lang-en}
+In each season, most cases fall in a run of consecutive weeks. The epidemic is the shortest run that holds most of the cases. To find it, MEM tries every length and looks at how much is gained each time the run becomes one week longer. When one more week adds only a few cases, the run already covers the whole epidemic.
+:::
+
+::: {.lang-vi}
+Trong mỗi mùa, phần lớn số ca dồn vào một số tuần liền nhau. Đợt dịch là khoảng tuần ngắn nhất chứa được phần lớn số ca đó. Để tìm khoảng tuần này, MEM thử mọi độ dài và xem mỗi khi kéo dài thêm một tuần thì được thêm bao nhiêu ca. Đến khi thêm một tuần mà chỉ được thêm rất ít ca thì khoảng tuần đã bao trọn đợt dịch.
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 1a. Find the best window for each length.** Let $t_{i,j}$ be the rate in week $i$ of season $j$ ($i = 1$ is week 40), and let $S = 33$ be the number of weeks in a season. For each length $r$, look at every window of $r$ consecutive weeks and keep the one with the largest total:
+
+$$ t_j^{\,r} = \max_{k = 1, \dots, S - r + 1} \left\{ \sum_{i=k}^{k+r-1} t_{i,j} \right\}. $$
+
+Then divide this total by the total of the whole season to see what percentage the window holds: $p_j^{\,r} = t_j^{\,r} / t_j^{\,S}$. Plotted against $r$, these percentages form the **MAP curve** (maximum accumulated rates percentage).
+:::
+::: {.lang-vi}
+**Bước 1a. Tìm cửa sổ tốt nhất cho từng độ dài.** Gọi $t_{i,j}$ là tỷ suất ở tuần thứ $i$ của mùa $j$ ($i = 1$ là tuần 40), và $S = 33$ là số tuần của một mùa. Với mỗi độ dài $r$, xét tất cả các cửa sổ gồm $r$ tuần liên tiếp và giữ lại cửa sổ có tổng tỷ suất lớn nhất:
+
+$$ t_j^{\,r} = \max_{k = 1, \dots, S - r + 1} \left\{ \sum_{i=k}^{k+r-1} t_{i,j} \right\}. $$
+
+Sau đó, chia tổng này cho tổng của cả mùa để biết cửa sổ chiếm bao nhiêu phần trăm: $p_j^{\,r} = t_j^{\,r} / t_j^{\,S}$. Vẽ các tỷ lệ này theo $r$, ta được **đường MAP** (maximum accumulated rates percentage).
+:::
+:::
+
+::: {.lang-en}
+@fig-mem-map shows this step. In season 1, the best 3-week window (weeks 3 to 5) holds 31.8% of the season's total, the best 7-week window 67.9% and the best 11-week window 88.1%. At first the MAP curve rises quickly, because each added week is still an epidemic week. Later it is almost flat, because the added weeks have very few cases.
+:::
+
+::: {.lang-vi}
+Hình [-@fig-mem-map] minh họa bước này. Ở mùa 1, cửa sổ 3 tuần tốt nhất (tuần 3 đến tuần 5) chiếm 31,8% tổng tỷ suất của cả mùa, cửa sổ 7 tuần chiếm 67,9% và cửa sổ 11 tuần chiếm 88,1%. Lúc đầu, đường MAP tăng nhanh vì mỗi tuần thêm vào vẫn là tuần có dịch. Về sau, đường này gần như nằm ngang vì các tuần thêm vào có rất ít ca.
+:::
 
 ::: {#fig-mem-map}
 ```{=html}
 <div id="viz-mem-map" class="mem-fig"></div>
 ```
 
-The best window of $r$ weeks in every season, beside the MAP curves. For each
-number of weeks $r$, the window of $r$ consecutive weeks is placed where its total is largest, so it can be in a
-different place in each season.
+::: {.content-visible unless-format="html"}
+![](print/figures/mem-map.vi.svg){.lang-vi}
 :::
 
-> Then the MAP curve is smoothed, using a smoothing regression (over $r$),
-> selecting automatically the window parameter. The optimum number of weeks for
-> each season is determined calculating the increment in the percentage from
-> one number of weeks to the next one. &hellip; When this increment is lower
-> than the predefined criteria, the optimum is found. [@vega2013]
+[The window of $r$ weeks with the largest total in every season, beside the MAP curves. Drag the slider to change $r$. The window can be in a different place in each season.]{.lang-en}[[Cửa sổ $r$ tuần có tổng lớn nhất trong mỗi mùa và đường MAP của các mùa. Kéo thanh trượt để thay đổi $r$. Vị trí của cửa sổ có thể khác nhau giữa các mùa.]{.content-visible when-format="html"}[(a) Cửa sổ có tổng lớn nhất trong mùa 1, với bốn độ dài khác nhau. (b) Đường MAP của bốn mùa. Bốn điểm trên đường của mùa 1 ứng với bốn cửa sổ ở phần (a).]{.content-visible unless-format="html"}]{.lang-vi}
+:::
 
-The criterion is $\delta$. It depends on the country, ranges from 2% to 4% and
-is chosen to maximise sensitivity and specificity [@vega2013]. Once the optimum
-number of weeks $r^*$ is found, the epidemic starts at week $k^*$, the first
-week of the window of $r^*$ weeks with the largest total. The weeks before the
-epidemic are the pre-epidemic period, and the weeks after it are the
-post-epidemic period [@vega2013].
+::: {.algo-step}
+::: {.lang-en}
+**Step 1b. Find how long the epidemic is, and when it starts and ends.** First, smooth the MAP curve with a smoothing regression to get $\breve{p}_j^{\,r}$. The gain from one more week is
+
+$$ \Delta_j^{\,r} = \breve{p}_j^{\,r+1} - \breve{p}_j^{\,r}. $$
+
+The length of the epidemic is the first $r$ with a gain smaller than $\delta$:
+
+$$ r_j^{*} = \min \left\{ r : \Delta_j^{\,r} < \delta \right\}. $$
+
+The epidemic is the best window of this length, already found in step 1a. If this window starts in week $k^{*}$ of the season, the epidemic ends in week $k^{*} + r_j^{*} - 1$. The weeks before it are the pre-epidemic period, and the weeks after it are the post-epidemic period.
+:::
+::: {.lang-vi}
+**Bước 1b. Tìm độ dài, tuần bắt đầu và tuần kết thúc của đợt dịch.** Trước hết, làm trơn đường MAP bằng hồi quy làm trơn để có $\breve{p}_j^{\,r}$. Mức tăng khi thêm một tuần là
+
+$$ \Delta_j^{\,r} = \breve{p}_j^{\,r+1} - \breve{p}_j^{\,r}. $$
+
+Độ dài của đợt dịch là giá trị $r$ đầu tiên có mức tăng nhỏ hơn $\delta$:
+
+$$ r_j^{*} = \min \left\{ r : \Delta_j^{\,r} < \delta \right\}. $$
+
+Đợt dịch chính là cửa sổ tốt nhất có độ dài này, đã tìm được ở bước 1a. Nếu cửa sổ bắt đầu ở tuần thứ $k^{*}$ của mùa thì đợt dịch kết thúc ở tuần thứ $k^{*} + r_j^{*} - 1$. Các tuần đứng trước là giai đoạn trước dịch, các tuần đứng sau là giai đoạn sau dịch.
+:::
+:::
+
+::: {.lang-en}
+The value of $\delta$ is chosen by the user, usually between 2% and 4% [@vega2013]. This chapter uses 2.8%, the default of the `mem` package. The section on [choosing $\delta$](#sec-mem-delta) explains how to choose it.
+
+In season 1, the gain first falls below 2.8 at $r = 11$: a 12th week would add only 2.7 percentage points (@fig-mem-opt). This epidemic therefore lasted 11 weeks, from week 52 to week 10. The epidemics of the other three seasons lasted 9, 10 and 8 weeks.
+:::
+
+::: {.lang-vi}
+Giá trị $\delta$ do người dùng chọn, thường từ 2% đến 4% [@vega2013]. Chương này dùng 2,8%, là giá trị mặc định của gói `mem`. Cách chọn được trình bày ở phần [Chọn $\delta$](#sec-mem-delta).
+
+Ở mùa 1, mức tăng nhỏ hơn 2,8 lần đầu tiên khi $r = 11$: thêm tuần thứ 12 chỉ tăng được 2,7 điểm phần trăm (Hình [-@fig-mem-opt]). Vì vậy, đợt dịch của mùa này dài 11 tuần, từ tuần 52 đến tuần 10. Đợt dịch của ba mùa còn lại dài 9, 10 và 8 tuần.
+:::
 
 ::: {#fig-mem-opt}
 ```{=html}
 <div id="viz-mem-opt" class="mem-fig"></div>
 ```
 
-Left: the MAP curve of one season and its smoothed version. Right: the
-increment in the percentage from one number of weeks to the next. When the
-increment is lower than $\delta$, the optimum length $r^*$ is found. Bottom:
-the best window of $r^*$ weeks starts at week $k^*$; the epidemic runs from
-week $k^*$ to week $k^* + r^* - 1$, and this splits every season into three
-periods.
+::: {.content-visible unless-format="html"}
+![](print/figures/mem-opt.vi.svg){.lang-vi}
 :::
 
-## Step 2: the epidemic threshold {#sec-mem-step2}
+[The smoothed MAP curve of one season, the gain from each extra week, and the four seasons split into three periods. The epidemic is as long as the first $r$ with a gain below the dashed line $\delta$. Change $\delta$ to see the epidemics get longer or shorter.]{.lang-en}[[Đường MAP đã làm trơn của một mùa, mức tăng khi thêm từng tuần, và bốn mùa được chia thành ba giai đoạn. Độ dài đợt dịch là giá trị $r$ đầu tiên có mức tăng nằm dưới đường nét đứt $\delta$. Thay đổi $\delta$ để xem đợt dịch dài ra hoặc ngắn lại.]{.content-visible when-format="html"}[(a) Mức tăng của đường MAP đã làm trơn khi thêm một tuần, ở mùa 1. (b) Bốn mùa được chia thành ba giai đoạn theo kết quả của bước 1.]{.content-visible unless-format="html"}]{.lang-vi}
+:::
 
-> In the second step, the baseline and threshold using pre-epidemic values of
-> historical seasons are calculated. The baseline is the arithmetic mean of all
-> pre-epidemic rates of all historical seasons (pooled together as a single
-> sample). [@vega2013]
+## [Step 2: calculate the epidemic threshold]{.lang-en}[Bước 2: tính ngưỡng dịch]{.lang-vi} {#sec-mem-step2}
 
-> To calculate the threshold, only a set of pre-epidemic values is considered.
-> For each season, the highest $n$ values from the pre-epidemic period are
-> taken, where $n$ = 30/number of seasons. [@vega2013]
+::: {.lang-en}
+The epidemic threshold has to be higher than almost all weeks without an epidemic. So MEM looks only at the pre-epidemic period and takes only its highest weeks.
+:::
 
-> With all these $n \times N$ values, a one-tailed point 95% confidence
-> interval is calculated. &hellip; The upper limit of the confidence interval is
-> the epidemic threshold. Additionally, a post-epidemic threshold is calculated
-> using the same procedure. [@vega2013]
+::: {.lang-vi}
+Ngưỡng dịch phải cao hơn hầu hết các tuần chưa có dịch. Vì vậy, MEM chỉ xét giai đoạn trước dịch và chỉ lấy những tuần cao nhất trong giai đoạn này.
+:::
 
-So the epidemic threshold is $t^* = \bar{t} + z_{0.05} \times S_t$, where
-$\bar{t}$ and $S_t$ are the mean and the standard deviation of the
-$n \times N$ values, and $z_{0.05} = 1.645$. With four seasons,
-$n = 30 / 4 = 7.5$, which the authors' R package rounds to 8 [@lozano_mem], so
-32 values are pooled.
+::: {.algo-step}
+::: {.lang-en}
+**Step 2a. Take the highest pre-epidemic weeks.** From the pre-epidemic period of each season, take the $n$ highest weekly rates, with $n = 30/N$, where $N$ is the number of seasons. In this way there are about 30 values in all, whether there are few seasons or many.
+:::
+::: {.lang-vi}
+**Bước 2a. Lấy các tuần cao nhất trước dịch.** Từ giai đoạn trước dịch của mỗi mùa, lấy $n$ tuần có tỷ suất cao nhất, với $n = 30/N$, trong đó $N$ là số mùa. Như vậy, dù có ít hay nhiều mùa thì tổng cộng vẫn có khoảng 30 giá trị.
+:::
+:::
 
-::: {.callout-note}
-## What is $z_{0.05}$?
+::: {.algo-step}
+::: {.lang-en}
+**Step 2b. Calculate the threshold.** Calculate the mean $\bar{t}$ and the standard deviation $S_t$ of these values. The epidemic threshold is
 
-```{=html}
-<svg class="mem-bell" viewBox="0 0 320 112" role="img" aria-label="A normal curve: 95% of its area lies below the mean plus z 0.05 standard deviations, where z 0.05 is 1.645, and 5% lies above it."><path d="M14.0,80L14.0,79.6L16.3,79.6L18.6,79.5L20.8,79.4L23.1,79.3L25.4,79.2L27.7,79.0L30.0,78.9L32.2,78.7L34.5,78.5L36.8,78.3L39.1,78.1L41.4,77.8L43.7,77.5L45.9,77.2L48.2,76.8L50.5,76.4L52.8,76.0L55.1,75.5L57.3,74.9L59.6,74.3L61.9,73.7L64.2,72.9L66.5,72.2L68.7,71.3L71.0,70.4L73.3,69.5L75.6,68.4L77.9,67.3L80.2,66.2L82.4,64.9L84.7,63.6L87.0,62.2L89.3,60.7L91.6,59.2L93.8,57.6L96.1,56.0L98.4,54.3L100.7,52.5L103.0,50.7L105.2,48.8L107.5,47.0L109.8,45.1L112.1,43.1L114.4,41.2L116.7,39.2L118.9,37.3L121.2,35.4L123.5,33.5L125.8,31.7L128.1,29.9L130.3,28.2L132.6,26.5L134.9,25.0L137.2,23.5L139.5,22.2L141.7,20.9L144.0,19.8L146.3,18.8L148.6,18.0L150.9,17.3L153.2,16.7L155.4,16.3L157.7,16.1L160.0,16.0L162.3,16.1L164.6,16.3L166.8,16.7L169.1,17.3L171.4,18.0L173.7,18.8L176.0,19.8L178.2,20.9L180.5,22.2L182.8,23.5L185.1,25.0L187.4,26.5L189.7,28.2L191.9,29.9L194.2,31.7L196.5,33.5L198.8,35.4L201.1,37.3L203.3,39.2L205.6,41.2L207.9,43.1L210.2,45.1L212.5,47.0L214.7,48.8L217.0,50.7L219.3,52.5L221.6,54.3L223.9,56.0L226.2,57.6L228.4,59.2L230.7,60.7L233.0,62.2L235.0,63.5L235.0,80Z" fill="var(--tealSoft)"/><path d="M235.0,80L235.0,63.5L237.3,64.8L239.6,66.0L241.9,67.2L244.2,68.3L246.5,69.4L248.7,70.3L251.0,71.2L253.3,72.1L255.6,72.9L257.9,73.6L260.1,74.2L262.4,74.8L264.7,75.4L267.0,75.9L269.3,76.4L271.5,76.8L273.8,77.2L276.1,77.5L278.4,77.8L280.7,78.1L283.0,78.3L285.2,78.5L287.5,78.7L289.8,78.9L292.1,79.0L294.4,79.2L296.6,79.3L298.9,79.4L301.2,79.5L303.5,79.5L305.8,79.6L306.0,79.6L306.0,80Z" fill="var(--red)" fill-opacity=".35"/><path d="M14.0,79.6L16.3,79.6L18.6,79.5L20.8,79.4L23.1,79.3L25.4,79.2L27.7,79.0L30.0,78.9L32.2,78.7L34.5,78.5L36.8,78.3L39.1,78.1L41.4,77.8L43.7,77.5L45.9,77.2L48.2,76.8L50.5,76.4L52.8,76.0L55.1,75.5L57.3,74.9L59.6,74.3L61.9,73.7L64.2,72.9L66.5,72.2L68.7,71.3L71.0,70.4L73.3,69.5L75.6,68.4L77.9,67.3L80.2,66.2L82.4,64.9L84.7,63.6L87.0,62.2L89.3,60.7L91.6,59.2L93.8,57.6L96.1,56.0L98.4,54.3L100.7,52.5L103.0,50.7L105.2,48.8L107.5,47.0L109.8,45.1L112.1,43.1L114.4,41.2L116.7,39.2L118.9,37.3L121.2,35.4L123.5,33.5L125.8,31.7L128.1,29.9L130.3,28.2L132.6,26.5L134.9,25.0L137.2,23.5L139.5,22.2L141.7,20.9L144.0,19.8L146.3,18.8L148.6,18.0L150.9,17.3L153.2,16.7L155.4,16.3L157.7,16.1L160.0,16.0L162.3,16.1L164.6,16.3L166.8,16.7L169.1,17.3L171.4,18.0L173.7,18.8L176.0,19.8L178.2,20.9L180.5,22.2L182.8,23.5L185.1,25.0L187.4,26.5L189.7,28.2L191.9,29.9L194.2,31.7L196.5,33.5L198.8,35.4L201.1,37.3L203.3,39.2L205.6,41.2L207.9,43.1L210.2,45.1L212.5,47.0L214.7,48.8L217.0,50.7L219.3,52.5L221.6,54.3L223.9,56.0L226.2,57.6L228.4,59.2L230.7,60.7L233.0,62.2L235.3,63.6L237.6,64.9L239.8,66.2L242.1,67.3L244.4,68.4L246.7,69.5L249.0,70.4L251.2,71.3L253.5,72.2L255.8,72.9L258.1,73.7L260.4,74.3L262.7,74.9L264.9,75.5L267.2,76.0L269.5,76.4L271.8,76.8L274.1,77.2L276.3,77.5L278.6,77.8L280.9,78.1L283.2,78.3L285.5,78.5L287.7,78.7L290.0,78.9L292.3,79.0L294.6,79.2L296.9,79.3L299.2,79.4L301.4,79.5L303.7,79.6L306.0,79.6L306.0,79.6" fill="none" stroke="var(--ink2)" stroke-width="1.5"/><line x1="14" x2="306" y1="80.5" y2="80.5" stroke="var(--ink2)" stroke-width="1"/><line x1="160.0" x2="160.0" y1="14.0" y2="84" stroke="var(--tealInk)" stroke-width="1.2"/><line x1="235.0" x2="235.0" y1="14.0" y2="84" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 3"/><text x="118.9" y="67" text-anchor="middle" fill="var(--tealInk)" font-size="13" font-weight="600">95%</text><text x="241.0" y="62.0" fill="var(--redInk)" font-size="12.5" font-weight="600">5%</text><text x="160.0" y="97" text-anchor="middle" fill="var(--ink2)" font-size="12">mean</text><text x="235.0" y="97" text-anchor="middle" fill="var(--redInk)" font-size="12" font-weight="600">mean + z<tspan dy="3" font-size="10.5">0.05</tspan><tspan dy="-3"> SD</tspan></text></svg>
-```
+$$ t^{*} = \bar{t} + z_{0.05} \times S_t, \qquad z_{0.05} = 1.645. $$
+:::
+::: {.lang-vi}
+**Bước 2b. Tính ngưỡng.** Tính trung bình $\bar{t}$ và độ lệch chuẩn $S_t$ của các giá trị này. Ngưỡng dịch là
 
-$z_{0.05}$ is the point of the standard normal curve with 5% of the area above
-it. Its value is 1.645.
+$$ t^{*} = \bar{t} + z_{\text{0,05}} \times S_t, \qquad z_{\text{0,05}} = \text{1,645.} $$
+:::
+:::
 
-The calculation assumes that the pooled values come from a normal distribution
-with their mean and standard deviation. In any normal distribution, 95% of the
-values lie below the mean plus $z_{0.05}$ standard deviations, and 5% lie above
-it.
+::: {.lang-en}
+With four seasons, $n = 30/4 = 7.5$. The `mem` package rounds this to 8, so there are $8 \times 4 = 32$ values (@fig-mem-threshold). The epidemic threshold is $t^{*} = 4.47 + 1.645 \times 5.62 = 13.7$ consultations per 100,000 population.
+:::
 
-The interval is one-tailed because only high rates matter for an alarm, so all
-of the 5% is in the upper tail. A two-tailed 95% interval would put 2.5% in
-each tail and use $z_{0.025} = 1.96$ instead.
-
-The interval is a *point* interval: it is for one weekly value, not for the
-mean. So it uses the standard deviation, not the standard error. In plain
-words, if the highest pre-epidemic weeks of a new season follow the same
-distribution as in past seasons, about 1 in 20 of them would still be above the
-threshold.
+::: {.lang-vi}
+Với bốn mùa, $n = 30/4 = \text{7,5}$. Gói `mem` làm tròn thành 8, nên có $8 \times 4 = 32$ giá trị (Hình [-@fig-mem-threshold]). Ngưỡng dịch là $t^{*} = \text{4,47} + \text{1,645} \times \text{5,62} = \text{13,7}$ lượt khám trên 100.000 dân.
 :::
 
 ::: {#fig-mem-threshold}
@@ -177,105 +250,336 @@ threshold.
 <div id="viz-mem-threshold" class="mem-fig"></div>
 ```
 
-Top: every season, zoomed in on its pre-epidemic weeks; its $n$ highest weeks
-are dark teal, with their rates per 100,000. Bottom left: the same $n \times N$
-values side by side. Bottom right: their histogram on its side, so that it
-shares the rate axis with the bars, with the normal curve of the same mean,
-standard deviation and area. The $z$ axis on the right counts standard
-deviations from the mean. The threshold $t^*$ is one horizontal line across
-both panels, at $z_{0.05}$ on the $z$ axis, with 5% of the curve's area above
-it. Press **Show how** to watch the steps in order, and **t\* on the seasons**
-to draw the threshold on every season.
+::: {.content-visible unless-format="html"}
+![](print/figures/mem-threshold.vi.svg){.lang-vi}
 :::
 
-## Step 3: the intensity thresholds {#sec-mem-step3}
+[Top: the pre-epidemic weeks of the four seasons, with the eight highest of each season in dark colour. Bottom: these 32 values side by side, and their histogram turned on its side so that both share the rate axis. The threshold $t^{*}$ is one horizontal line across both. Press **Show how** to watch the calculation step by step.]{.lang-en}[[Phía trên: các tuần trước dịch của bốn mùa, tám tuần cao nhất của mỗi mùa có màu đậm. Phía dưới: 32 giá trị này xếp cạnh nhau, và biểu đồ tần số của chúng được xoay ngang để dùng chung trục tỷ suất. Ngưỡng $t^{*}$ là một đường ngang chung cho cả hai biểu đồ. Bấm **Xem từng bước** để xem cách tính.]{.content-visible when-format="html"}[(a) Các tuần trước dịch của bốn mùa. Tám tuần cao nhất của mỗi mùa có màu đậm và được ghi tỷ suất. (b) Phân phối chuẩn có cùng trung bình và độ lệch chuẩn với 32 giá trị này, vẽ xoay ngang để dùng chung trục tỷ suất. Mỗi vạch ngắn là một giá trị. Phần đường cong dưới 0 không được vẽ.]{.content-visible unless-format="html"}]{.lang-vi}
+:::
 
-> Thresholds for different levels of intensity are calculated using the $n$
-> highest values of each epidemic period to build a sample of $n \times N$
-> rates. With the sample, the geometric mean and 50%, 90% and 95% one-sided
-> confidence intervals are calculated. These upper limits are the threshold for
-> the different levels of intensity of the epidemic. [@vega2013]
+### [Why 1.645?]{.lang-en}[Vì sao lại là 1,645?]{.lang-vi} {#sec-mem-z}
 
-As in step 2, $z_\alpha$ is the point of the standard normal curve with
-$\alpha$ of the area above it. Step 3 uses it on the logarithms of the rates:
-$z_{0.50} = 0$ for the 50% limit, which is the geometric mean itself,
-$z_{0.10} = 1.282$ for the 90% limit and $z_{0.05} = 1.645$ for the 95% limit.
-The three thresholds split the weekly rates into five levels: baseline, low,
-medium, high and very high [@vega2015]. The paper says countries may change
-these percentages [@vega2013]. @vega2015 and the authors' R package
-[@lozano_mem] use 40%, 90% and 97.5%.
+::: {.lang-en}
+MEM treats the values from step 2a as if they followed a normal distribution. In a normal distribution, 95% of the values are below the mean plus 1.645 standard deviations, and 5% are above it. Only high rates are a reason for an alarm, so the whole 5% is placed on the upper side. If it were split into 2.5% on each side, the multiplier would be 1.96. The formula uses the standard deviation, not the standard error, because the threshold is compared with the rate of a single week, not with the mean of many weeks.
+
+The normal distribution is only an approximation. Real rates are right-skewed: most pre-epidemic weeks are very low, and only the few weeks just before the epidemic are high. In Croatia, 3 of the 32 values (9%) are above the threshold, more than the 5% expected. All three fall in the last two weeks before an epidemic, so there the threshold was crossed one or two weeks before the start found in step 1.
+
+The **post-epidemic threshold** is calculated with the same formula from the $n$ highest weeks after each epidemic. For Croatia, it is $6.50 + 1.645 \times 7.50 = 18.8$. Vega and colleagues also calculate a **baseline**, the mean of all pre-epidemic weeks (3.1 for Croatia). It shows the usual rate before an epidemic and is not used to calculate the threshold [@vega2013].
+:::
+
+::: {.lang-vi}
+MEM coi các giá trị ở bước 2a như có phân phối chuẩn. Với phân phối chuẩn, nếu lấy trung bình rồi cộng thêm 1,645 lần độ lệch chuẩn thì 95% giá trị nằm dưới mức này và 5% nằm trên. Chỉ tỷ suất cao mới đáng báo động, nên cả 5% được đặt ở phía trên. Nếu chia 2,5% cho mỗi phía thì hệ số sẽ là 1,96. Công thức dùng độ lệch chuẩn (standard deviation) chứ không dùng sai số chuẩn (standard error), vì ngưỡng được so với tỷ suất của từng tuần, không phải với trung bình của nhiều tuần.
+
+Phân phối chuẩn chỉ là gần đúng. Tỷ suất thực tế lệch phải (right-skewed): phần lớn các tuần trước dịch rất thấp, chỉ vài tuần sát đợt dịch là cao. Ở Croatia, 3 trong 32 giá trị (9%) vượt ngưỡng, nhiều hơn mức 5% dự kiến. Cả ba đều rơi vào hai tuần cuối trước đợt dịch, tức là ngưỡng bị vượt sớm hơn một đến hai tuần so với lúc đợt dịch bắt đầu theo bước 1.
+
+**Ngưỡng sau dịch** được tính bằng cùng công thức, từ $n$ tuần cao nhất sau mỗi đợt dịch. Ở Croatia, ngưỡng này là $\text{6,50} + \text{1,645} \times \text{7,50} = \text{18,8}$. Vega và cộng sự còn tính **mức nền** (baseline), là trung bình của tất cả các tuần trước dịch (ở Croatia là 3,1). Mức nền cho biết tỷ suất thường gặp khi chưa có dịch và không được dùng để tính ngưỡng [@vega2013].
+:::
+
+## [Step 3: calculate the intensity thresholds]{.lang-en}[Bước 3: tính ngưỡng cường độ]{.lang-vi} {#sec-mem-step3}
+
+::: {.lang-en}
+The epidemic threshold only shows that an epidemic has started. To see how large it is, compare it with the highest weeks of past epidemics. The calculation is similar to step 2, but it uses the weeks inside the epidemics and works on the logarithms of the rates.
+:::
+
+::: {.lang-vi}
+Ngưỡng dịch chỉ cho biết dịch đã bắt đầu. Muốn biết đợt dịch lớn đến mức nào, cần so với các tuần cao nhất của những đợt dịch trước. Cách tính tương tự bước 2, nhưng dùng các tuần trong đợt dịch và tính trên logarit của tỷ suất.
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 3a. Take the highest epidemic weeks.** From the epidemic of each season, take the $n$ highest weekly rates, with the same $n$ as in step 2.
+:::
+::: {.lang-vi}
+**Bước 3a. Lấy các tuần cao nhất trong đợt dịch.** Từ đợt dịch của mỗi mùa, lấy $n$ tuần có tỷ suất cao nhất, với $n$ như ở bước 2.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 3b. Calculate the thresholds on the log scale.** Take the natural logarithm of each value. Let $\ln \bar{g}$ be the mean of these logarithms and $s$ their standard deviation. The three thresholds, converted back to rates, are
+
+$$
+\begin{aligned}
+I_{50} &= \bar{g}, \\
+I_{90} &= \exp\left(\ln \bar{g} + 1.282\,s\right), \\
+I_{95} &= \exp\left(\ln \bar{g} + 1.645\,s\right).
+\end{aligned}
+$$
+:::
+::: {.lang-vi}
+**Bước 3b. Tính ngưỡng trên thang logarit.** Lấy logarit tự nhiên của từng giá trị. Gọi $\ln \bar{g}$ là trung bình của các logarit này và $s$ là độ lệch chuẩn của chúng. Ba ngưỡng, sau khi đổi ngược về tỷ suất, là
+
+$$
+\begin{aligned}
+I_{50} &= \bar{g}, \\
+I_{90} &= \exp\left(\ln \bar{g} + \text{1,282}\,s\right), \\
+I_{95} &= \exp\left(\ln \bar{g} + \text{1,645}\,s\right).
+\end{aligned}
+$$
+:::
+:::
+
+::: {.lang-en}
+Here $\bar{g}$ is the geometric mean of the values. Rates during an epidemic differ a lot: in Croatia, the 32 values range from 18.3 to 260.4 (@fig-mem-intensity). Taking logarithms reduces the effect of a few very high weeks. The original paper describes this step only in words [@vega2013], and the formulas above follow the `mem` package [@lozano_mem].
+:::
+
+::: {.lang-vi}
+Trong đó, $\bar{g}$ là trung bình nhân (geometric mean) của các giá trị. Tỷ suất trong đợt dịch chênh nhau rất nhiều: ở Croatia, 32 giá trị này nằm trong khoảng từ 18,3 đến 260,4 (Hình [-@fig-mem-intensity]). Lấy logarit giúp giảm ảnh hưởng của vài tuần rất cao. Bài báo gốc chỉ mô tả bước này bằng lời [@vega2013], còn công thức ở trên là cách tính của gói `mem` [@lozano_mem].
+:::
 
 ::: {#fig-mem-intensity}
 ```{=html}
 <div id="viz-mem-intensity" class="mem-fig"></div>
 ```
 
-Top: every season, zoomed in on its epidemic weeks; its $n$ highest weeks are
-dark blue, with their rates. Bottom: the same values side by side, and their
-histogram on its side, on a log axis. The normal curve of the logs is centred
-on the geometric mean ($z = 0$); the 90% and 95% limits are at $z_{0.10}$ and
-$z_{0.05}$ on the $z$ axis. So the three thresholds split the curve's area into
-50%, 40%, 5% and 5%. Switch to the rate scale to see the same values and the
-same curve on the rates. Press **I50, I90, I95 on the seasons** to draw the
-thresholds on every season.
+::: {.content-visible unless-format="html"}
+![](print/figures/mem-intensity.vi.svg){.lang-vi}
 :::
 
-## Step 4: watching a new season {#sec-mem-step4}
+[Top: the epidemic weeks of the four seasons, with the eight highest of each season in dark colour. Bottom: these 32 values side by side and their histogram turned on its side, on a log axis. The three thresholds split the area of the normal curve into 50%, 40%, 5% and 5%. Press **Show how** to watch the calculation step by step.]{.lang-en}[[Phía trên: các tuần trong đợt dịch của bốn mùa, tám tuần cao nhất của mỗi mùa có màu đậm. Phía dưới: 32 giá trị này xếp cạnh nhau và biểu đồ tần số của chúng được xoay ngang, trên trục logarit. Ba ngưỡng chia diện tích dưới đường cong chuẩn thành 50%, 40%, 5% và 5%. Bấm **Xem từng bước** để xem cách tính.]{.content-visible when-format="html"}[(a) Các tuần trong đợt dịch của bốn mùa, trên thang logarit. Tám tuần cao nhất của mỗi mùa có màu đậm và được ghi tỷ suất. (b) Phân phối chuẩn của logarit tỷ suất, vẽ xoay ngang. Ba ngưỡng chia diện tích dưới đường cong thành 50%, 40%, 5% và 5%.]{.content-visible unless-format="html"}]{.lang-vi}
+:::
 
-> The main purpose of the method is to define the baseline influenza activity
-> in historical data and to establish an epidemic threshold above which the
-> weekly rates are considered to be in the epidemic period. [@vega2013]
+::: {.lang-en}
+$I_{50}$, $I_{90}$ and $I_{95}$ are the thresholds of the medium, high and very high levels. Together with the epidemic threshold, they divide the weekly rates into five levels (@tbl-mem-levels). The baseline level in the table is for weeks that are not above the epidemic threshold. The baseline in step 2 is something else: the mean of all pre-epidemic weeks.
+:::
 
-> Rates in the pre-epidemic period were expected to be lower than the
-> pre-epidemic threshold rate, while rates within the epidemic period are
-> expected to be higher. Finally, rates in the post-epidemic period were
-> expected to be lower than the post-epidemic threshold rate. [@vega2013]
+::: {.lang-vi}
+$I_{50}$, $I_{90}$ và $I_{95}$ lần lượt là ngưỡng của mức trung bình, cao và rất cao. Cùng với ngưỡng dịch, ba ngưỡng này chia tỷ suất hằng tuần thành năm mức (Bảng [-@tbl-mem-levels]). Mức nền trong bảng là mức của những tuần không vượt ngưỡng dịch, khác với mức nền ở bước 2 là trung bình của các tuần trước dịch.
+:::
 
-The paper calls the first week with a rate above the epidemic threshold the
-alert week [@vega2013]. During the epidemic, the intensity thresholds give the
-level of each week. The paper gives no rule for the end of the epidemic in a
-new season; the authors' R package ends it at the first week after the peak
-with a rate below the post-epidemic threshold [@lozano_mem].
+| [Level]{.lang-en}[Mức]{.lang-vi} | [Rate of the week]{.lang-en}[Tỷ suất của tuần]{.lang-vi} | [Croatia, 2026/27 season]{.lang-en}[Croatia, mùa 2026/27]{.lang-vi} |
+|:-----------------------|:---------------------------|:-----------------------|
+| [Baseline]{.lang-en}[Mức nền (baseline)]{.lang-vi} | [Not above $t^{*}$]{.lang-en}[Không vượt $t^{*}$]{.lang-vi} | [Up to 13.7]{.lang-en}[Đến 13,7]{.lang-vi} |
+| [Low]{.lang-en}[Thấp (low)]{.lang-vi} | [Above $t^{*}$, not above $I_{50}$]{.lang-en}[Vượt $t^{*}$, không vượt $I_{50}$]{.lang-vi} | [Above 13.7, up to 78.2]{.lang-en}[Trên 13,7 đến 78,2]{.lang-vi} |
+| [Medium]{.lang-en}[Trung bình (medium)]{.lang-vi} | [Above $I_{50}$, not above $I_{90}$]{.lang-en}[Vượt $I_{50}$, không vượt $I_{90}$]{.lang-vi} | [Above 78.2, up to 169.9]{.lang-en}[Trên 78,2 đến 169,9]{.lang-vi} |
+| [High]{.lang-en}[Cao (high)]{.lang-vi} | [Above $I_{90}$, not above $I_{95}$]{.lang-en}[Vượt $I_{90}$, không vượt $I_{95}$]{.lang-vi} | [Above 169.9, up to 211.7]{.lang-en}[Trên 169,9 đến 211,7]{.lang-vi} |
+| [Very high]{.lang-en}[Rất cao (very high)]{.lang-vi} | [Above $I_{95}$]{.lang-en}[Vượt $I_{95}$]{.lang-vi} | [Above 211.7]{.lang-en}[Trên 211,7]{.lang-vi} |
 
-> If influenza weekly epidemiological data are accompanied by timely virological
-> data, virus circulation should be taken into account to make appropriate
-> public health decisions. [@vega2013]
+: [The five levels of MEM [@vega2015], and the thresholds for the 2026/27 season in Croatia (consultations per 100,000 population per week).]{.lang-en}[Năm mức của MEM [@vega2015] và các ngưỡng cho mùa 2026/27 ở Croatia (số lượt khám trên 100.000 dân mỗi tuần).]{.lang-vi} {#tbl-mem-levels}
 
-@fig-mem-monitor starts with the current season, 2026/27, and the thresholds
-from all four past seasons. The data end in week 43 of 2026. To show how a
-season reaches the threshold, the weeks after that are illustrative, not data:
-each one is the average rate of the four past seasons in the same week.
+::: {.lang-en}
+The percentages can be changed to suit the purpose [@vega2013]. For Europe, Vega and colleagues used 40%, 90% and 97.5% [@vega2015], which are also the defaults of the `mem` package. With these percentages, the three thresholds for Croatia would be 67.1, 169.9 and 256.2.
+:::
+
+::: {.lang-vi}
+Các mức phần trăm này có thể thay đổi tùy mục đích [@vega2013]. Với các nước châu Âu, Vega và cộng sự dùng 40%, 90% và 97,5% [@vega2015]. Đây cũng là giá trị mặc định của gói `mem`. Khi đó, ba ngưỡng của Croatia sẽ là 67,1; 169,9 và 256,2.
+:::
+
+## [Watching a new season]{.lang-en}[Theo dõi một mùa mới]{.lang-vi} {#sec-mem-step4}
+
+::: {.lang-en}
+When a new season begins, compare the rate of each week with the thresholds:
+
+1. **Before the epidemic**, compare it with the epidemic threshold. The first week above $t^{*}$ is the **alert week** [@vega2013], and the epidemic is considered to have started in this week.
+2. **During the epidemic**, compare it with the intensity thresholds to see which level the week is at.
+3. **After the peak**, compare it with the post-epidemic threshold. The first week below this threshold is considered the end of the epidemic. The original paper gives no rule for the end, so this rule follows the `mem` package [@lozano_mem].
+
+@fig-mem-monitor applies these thresholds to two seasons in Croatia.
+
+For the 2025/26 season, the thresholds come from the three seasons before it. Week 45 is the alert week, because its rate (10.3) is above the threshold (10.2). The epidemic peaked in week 51 at 260.4 consultations per 100,000 population, a very high level, and ended in week 6. With the data of the whole season, step 1 finds that the epidemic started in week 48, so the alert came 3 weeks earlier.
+
+For the 2026/27 season, the thresholds come from all four past seasons. Week 49 (30 November to 6 December 2026) is the alert week, because its rate (18.0) is above the threshold (13.7). In week 50 the rate is 45.5, which is still at the low level.
+:::
+
+::: {.lang-vi}
+Khi mùa mới bắt đầu, so tỷ suất của từng tuần với các ngưỡng:
+
+1. **Khi chưa có dịch**, so với ngưỡng dịch. Tuần đầu tiên có tỷ suất vượt $t^{*}$ gọi là **tuần báo động** (alert week) [@vega2013], và dịch được coi là bắt đầu từ tuần này.
+2. **Khi đang có dịch**, so với các ngưỡng cường độ để biết tuần đó ở mức nào.
+3. **Khi đã qua đỉnh dịch**, so với ngưỡng sau dịch. Tuần đầu tiên có tỷ suất dưới ngưỡng này được coi là lúc dịch kết thúc. Bài báo gốc không nêu quy tắc cho lúc kết thúc, nên quy tắc này lấy theo gói `mem` [@lozano_mem].
+
+Hình [-@fig-mem-monitor] áp dụng các ngưỡng này cho hai mùa ở Croatia.
+
+Với mùa 2025/26, các ngưỡng được tính từ ba mùa trước đó. Tuần 45 là tuần báo động vì tỷ suất (10,3) vượt ngưỡng dịch (10,2). Dịch lên đến đỉnh ở tuần 51 với 260,4 lượt khám trên 100.000 dân, thuộc mức rất cao, và kết thúc ở tuần 6. Khi đã có số liệu của cả mùa, bước 1 cho thấy đợt dịch bắt đầu từ tuần 48, tức là ngưỡng đã báo động sớm hơn 3 tuần.
+
+Với mùa 2026/27, các ngưỡng được tính từ cả bốn mùa trước. Tuần 49 (30/11 đến 6/12/2026) là tuần báo động vì tỷ suất (18,0) vượt ngưỡng dịch (13,7). Đến tuần 50, tỷ suất là 45,5, vẫn ở mức thấp.
+:::
 
 ::: {#fig-mem-monitor}
 ```{=html}
 <div id="viz-mem-monitor" class="mem-fig"></div>
 ```
 
-Press **Play** to add the weeks one by one. Solid bars are data and outlined
-bars are illustrative; the colour of a bar gives its level. At the right, step
-3's curve of past epidemic weeks stands on its side, cut at the intensity
-thresholds. Choose a past season to replay it, as in the paper's
-cross-validation below.
+::: {.content-visible unless-format="html"}
+![](print/figures/mem-monitor.vi.svg){.lang-vi}
 :::
 
-> For each country, each single season was extracted from the historical
-> records to be used as the target season. MEM calculated the beginning and the
-> end of the epidemic period of the target season. On the basis of the
-> remaining seasons, excluding the target season, MEM calculated the pre- and
-> post-epidemic thresholds. [@vega2013]
+[Watching a season week by week. The colour of a bar shows its level. The figure opens on the 2026/27 season, with data up to week 50. The outlined bars after that are illustrative, not data: each is the average of the past seasons at the same time of the season. Press **Play** to add the weeks one by one, or choose a past season to replay it with thresholds from the other seasons.]{.lang-en}[[Theo dõi một mùa theo từng tuần. Màu của cột cho biết mức của tuần đó. Hình mở ra ở mùa 2026/27, có số liệu đến tuần 50. Các cột có viền sau đó chỉ để minh họa, không phải số liệu thật: mỗi cột là trung bình của các mùa trước ở cùng thời điểm trong mùa. Bấm **Chạy** để thêm từng tuần, hoặc chọn một mùa trước để xem lại mùa đó với ngưỡng tính từ các mùa còn lại.]{.content-visible when-format="html"}[Theo dõi hai mùa ở Croatia bằng ngưỡng tính từ các mùa trước. Màu của cột cho biết mức của tuần đó, tên mức được ghi bên phải. Ở phần (a), các cột màu nhạt sau tuần 5 là giai đoạn sau dịch. Ở phần (b), số liệu mới có đến tuần 50.]{.content-visible unless-format="html"}]{.lang-vi}
+:::
 
-In a replay, the band under the chart is the epidemic period that step 1 finds
-for the target season, and the reading scores the alert with the paper's
-timeliness, detection lag and false alerts.
+## [Choosing $\delta$ and judging the thresholds]{.lang-en}[Chọn $\delta$ và đánh giá ngưỡng]{.lang-vi} {#sec-mem-delta}
 
-## Notes {#sec-mem-notes}
+::: {.lang-en}
+The value of $\delta$ decides how long the epidemics found in step 1 are, so it affects every threshold. With a larger $\delta$, the epidemics are shorter and more weeks with high rates are counted as pre-epidemic, so the epidemic threshold is usually higher (@tbl-mem-delta).
+:::
 
-- The paper gives step 3 in words. The formulas in @fig-mem-intensity are how
-  the authors' R package computes it [@lozano_mem].
-- The MAP curve is smoothed by a local linear kernel regression with the window
-  chosen by AICc. The results were checked against R's `sm` package.
-- The data are the ERVISS snapshot of 30 October 2026, released under the EUPL
-  1.2 licence [@ecdc_erviss].
+::: {.lang-vi}
+Giá trị $\delta$ quyết định đợt dịch tìm được ở bước 1 dài hay ngắn, nên ảnh hưởng đến mọi ngưỡng. Khi tăng $\delta$, đợt dịch ngắn lại và có thêm những tuần tỷ suất cao bị xếp vào giai đoạn trước dịch, nên ngưỡng dịch thường cao hơn (Bảng [-@tbl-mem-delta]).
+:::
+
+| $\delta$ | [Length of the epidemics in seasons 1, 2, 3, 4 (weeks)]{.lang-en}[Độ dài đợt dịch của mùa 1, 2, 3, 4 (tuần)]{.lang-vi} | [Epidemic threshold]{.lang-en}[Ngưỡng dịch]{.lang-vi} |
+|:--------------|:------------------------------|:------------------------|
+| [2.0%]{.lang-en}[2,0%]{.lang-vi} | 13, 10, 11, 10 | [11.5]{.lang-en}[11,5]{.lang-vi} |
+| [2.4%]{.lang-en}[2,4%]{.lang-vi} | 12, 9, 10, 9 | [13.7]{.lang-en}[13,7]{.lang-vi} |
+| [2.8%]{.lang-en}[2,8%]{.lang-vi} | 11, 9, 10, 8 | [13.7]{.lang-en}[13,7]{.lang-vi} |
+| [3.2%]{.lang-en}[3,2%]{.lang-vi} | 11, 8, 9, 8 | [18.9]{.lang-en}[18,9]{.lang-vi} |
+| [3.6%]{.lang-en}[3,6%]{.lang-vi} | 11, 8, 9, 7 | [21.8]{.lang-en}[21,8]{.lang-vi} |
+
+: [The epidemics and the epidemic threshold in Croatia for several values of $\delta$.]{.lang-en}[Đợt dịch và ngưỡng dịch ở Croatia với các giá trị $\delta$ khác nhau.]{.lang-vi} {#tbl-mem-delta}
+
+::: {.lang-en}
+Choose $\delta$ so that both sensitivity and specificity are high [@vega2013]. The two are measured by **cross-validation**: set each season aside in turn, calculate the thresholds from the other seasons, then compare them with the epidemic that step 1 finds in the season set aside. Usually, a smaller $\delta$ makes the thresholds more sensitive, and a larger $\delta$ makes them more specific. For example, on eight seasons of data from Castilla y León, raising $\delta$ from 2% to 4% lowers sensitivity from 94% to 74% and raises specificity from 89% to 98% (the R code is in the next section). By default, the `mem` package needs at least six seasons for this check. With fewer seasons, keep the default of 2.8%.
+
+Keep two things in mind when reading these measures:
+
+- In the 19 European countries, specificity (95.5%) and positive predictive value (91.3%) were high, but sensitivity was only 71.8% [@vega2013]. So when MEM gives an alert it is usually right, but some epidemic weeks are still below the threshold.
+- The epidemic used for comparison is also found by MEM, in step 1. The measures therefore show only whether the thresholds agree with step 1. To know whether there really was an epidemic, compare with laboratory results, or try MEM on [simulated data](simulation.qmd).
+:::
+
+::: {.lang-vi}
+Nên chọn $\delta$ sao cho cả độ nhạy và độ đặc hiệu đều cao [@vega2013]. Hai chỉ số này được tính bằng **kiểm chứng chéo** (cross-validation): lần lượt để riêng từng mùa, tính ngưỡng từ các mùa còn lại, rồi so với đợt dịch mà bước 1 tìm được ở mùa để riêng. Thường thì $\delta$ nhỏ cho ngưỡng nhạy hơn, còn $\delta$ lớn cho ngưỡng đặc hiệu hơn. Ví dụ, trên số liệu 8 mùa ở Castilla y León, khi tăng $\delta$ từ 2% lên 4%, độ nhạy giảm từ 94% xuống 74%, còn độ đặc hiệu tăng từ 89% lên 98% (mã R ở phần sau). Mặc định, gói `mem` cần ít nhất 6 mùa để làm bước đánh giá này. Nếu có ít mùa hơn, nên giữ giá trị mặc định 2,8%.
+
+Khi đọc các chỉ số này, cần lưu ý hai điểm:
+
+- Ở 19 nước châu Âu, độ đặc hiệu (95,5%) và giá trị dự báo dương tính (91,3%) đều cao, nhưng độ nhạy chỉ đạt 71,8% [@vega2013]. Nghĩa là khi MEM báo động thì thường đúng, nhưng vẫn có những tuần dịch nằm dưới ngưỡng.
+- Đợt dịch dùng để đối chiếu cũng do MEM tìm ra ở bước 1. Vì vậy, các chỉ số này chỉ cho biết ngưỡng có khớp với bước 1 hay không. Muốn biết có dịch thật hay không, cần đối chiếu với kết quả xét nghiệm, hoặc thử MEM trên [số liệu mô phỏng](simulation.qmd).
+:::
+
+## [Running it in R]{.lang-en}[Chạy MEM trong R]{.lang-vi} {#sec-mem-r}
+
+::: {.lang-en}
+The function `memmodel()` in the `mem` package carries out all three steps. The data are a table with one row per week and one column per season, with the week numbers as row names. The code below uses the data of Croatia and gives the thresholds calculated above.
+:::
+
+::: {.lang-vi}
+Hàm `memmodel()` trong gói `mem` thực hiện cả ba bước trên. Số liệu được xếp thành bảng, mỗi dòng là một tuần, mỗi cột là một mùa, và tên dòng là số tuần. Đoạn mã dưới đây dùng số liệu của Croatia và cho ra đúng các ngưỡng đã tính ở trên.
+:::
+
+```r
+library(tidyverse)
+library(mem)
+
+# ILI consultations per 100,000 people in Croatia, weeks 40 to 52 and 1 to 20
+s2022 <- c(0, 0.1, 0.1, 0, 0.1, 0.2, 0.1, 0.5, 1, 2.8, 10.5,
+           17.9, 52.5, 52.5, 92.8, 101.9, 100.4, 102.1, 90.7, 89.4, 72.8, 57.1,
+           31.9, 24, 19.7, 12.6, 9.2, 6.8, 4.4, 1.5, 1.7, 0.5, 0.3)
+s2023 <- c(0.2, 0.2, 0.2, 0.3, 0.2, 0.2, 0.2, 0.3, 0.4, 0.9, 2.7,
+           8, 10.6, 18.3, 28.2, 54.3, 75.9, 86.7, 85.5, 46, 22.4, 11.1,
+           5, 4.2, 0.6, 1.1, 0.5, 0.5, 0.5, 0.6, 0.6, 0.5, 0.3)
+s2024 <- c(0.2, 0.5, 0.5, 0.5, 0.6, 0.4, 0.4, 0.7, 0.6, 0.9, 1.7,
+           3.6, 4.9, 12.5, 37.7, 75.5, 152.7, 171.4, 138.8, 130.5, 120.2, 92.9,
+           56.1, 39.3, 20.4, 12.3, 6.8, 3.6, 2.7, 1.9, 0.4, NA, 0.4)
+s2025 <- c(1, 1.2, 2.7, 4.4, 6.9, 10.3, 14.3, 20.2, 31.9, 85.4, 182.5,
+           260.4, 122, 97.1, 54.4, 38.3, 26.2, 17.1, 10.1, 6, 2.9, 2.1,
+           1.5, 0.5, 0.2, 0.3, 0.3, 0.3, 0.3, 0.2, 0, 0.1, 0)
+
+# one row per week, one column per season
+ili <- data.frame(`2022/2023` = s2022, `2023/2024` = s2023,
+                  `2024/2025` = s2024, `2025/2026` = s2025,
+                  row.names = c(40:52, 1:20), check.names = FALSE)
+
+model <- memmodel(ili, i.param = 2.8, i.level.intensity = c(0.50, 0.90, 0.95))
+model$epidemic.thresholds      # epidemic, post-epidemic
+#> [1] 13.71260 18.83066
+model$intensity.thresholds     # medium, high, very high
+#> [1]  78.18604 169.88914 211.69507
+
+# the 2026/27 season up to week 50, compared with these thresholds
+limits <- c(model$epidemic.thresholds[1], model$intensity.thresholds)
+now <- tibble(week = 40:50,
+              rate = c(1, 1.8, 1.9, 2.2, 3.1, 5.1, 8.5, 6.4, 8.8, 18, 45.5)) |>
+  mutate(level = cut(rate, c(-Inf, limits, Inf),
+                     labels = c("baseline", "low", "medium", "high", "very high")))
+now |> filter(rate > limits[1])     # the first row is the alert week
+#> # A tibble: 2 × 3
+#>    week  rate level
+#>   <int> <dbl> <fct>
+#> 1    49  18   low
+#> 2    50  45.5 low
+
+ggplot(now, aes(week, rate)) +
+  geom_col(aes(fill = level)) +
+  geom_hline(yintercept = limits[1], linetype = "dashed") +
+  labs(x = "Week", y = "Rate per 100,000", fill = "Level")
+```
+
+::: {.lang-en}
+To use your own data, replace the table `ili`. If the data have three columns, `year`, `week` and `rates`, the function `transformdata()` puts them in this form. Three settings need attention:
+
+- `i.param` is the value of $\delta$. The default is 2.8.
+- `i.level.intensity` holds the percentages of the intensity thresholds. The default is `c(0.40, 0.90, 0.975)`.
+- `i.seasons` is the number of most recent seasons used. The default is 10.
+
+With at least six seasons, the function `roc.analysis()` tries several values of $\delta$ and gives the sensitivity and specificity of each one. The example below uses `flucyl`, a data set in the package with eight influenza seasons from Castilla y León.
+:::
+
+::: {.lang-vi}
+Khi dùng số liệu của địa phương, chỉ cần thay bảng `ili`. Nếu số liệu có ba cột `year`, `week` và `rates`, hàm `transformdata()` sẽ chuyển sang dạng bảng này. Có ba tham số cần chú ý:
+
+- `i.param` là giá trị $\delta$, mặc định là 2,8.
+- `i.level.intensity` là các mức phần trăm của ngưỡng cường độ, mặc định là `c(0.40, 0.90, 0.975)`.
+- `i.seasons` là số mùa gần nhất được dùng để tính, mặc định là 10.
+
+Khi có từ 6 mùa trở lên, hàm `roc.analysis()` thử nhiều giá trị $\delta$ và cho biết độ nhạy, độ đặc hiệu của từng giá trị. Ví dụ dưới đây dùng `flucyl`, bộ số liệu có sẵn trong gói, gồm 8 mùa cúm ở Castilla y León.
+:::
+
+```r
+data(flucyl)      # load the data set
+roc <- roc.analysis(flucyl, i.param.values = seq(2, 4, 0.5))
+roc$roc.data |> select(value, sensitivity, specificity)
+#>   value sensitivity specificity
+#> 1   2.0   0.9440581   0.8917121
+#> 2   2.5   0.8899305   0.9333511
+#> 3   3.0   0.8379196   0.9595583
+#> 4   3.5   0.8058663   0.9672742
+#> 5   4.0   0.7432718   0.9833710
+```
+
+::: {.lang-en}
+Those who do not write code can use the web interface in the package [`memapp`](https://github.com/lozalojo/memapp), by the same author.
+:::
+
+::: {.lang-vi}
+Người không quen viết mã có thể dùng giao diện web trong gói [`memapp`](https://github.com/lozalojo/memapp) của cùng tác giả.
+:::
+
+## [Using MEM in routine surveillance]{.lang-en}[Lưu ý khi dùng trong giám sát thường quy]{.lang-vi} {#sec-mem-apply}
+
+::: {.lang-en}
+- Use the last 5 to 10 seasons and calculate the thresholds again every year [@vega2015]. With more than 10 seasons, long-term changes in the data can bias the result [@vega2013].
+- Leave out unusual seasons, such as a pandemic season [@vega2015]. For hand, foot and mouth disease in Gansu, China, thresholds based on 2015 to 2019 gave better warnings than thresholds based on 2015 to 2023. The authors conclude that leaving out years with unusual case numbers gives better results [@yang2025].
+- Be careful with the "very high" level when there are few seasons. In a test on ILI data from France with 5 seasons, 15% of the seasonal peaks were above the 97.5% threshold, although the method intends 2.5% [@bracher2025]. The authors advise using only the highest week of each season for the intensity thresholds. In this way, with 10 or more seasons, the percentage is close to the intended one. In R, run `memmodel()` again with `i.n.max = 1` and take only the intensity thresholds.
+- MEM suits seasons with a single epidemic, because step 1 finds only one per season. The method is limited when a season has two peaks [@vega2013]. For a disease with two epidemics a year, the year can be split into two seasons and MEM run on each. This has been done for hand, foot and mouth disease in Gansu [@yang2025].
+- For diseases other than influenza, set the weeks of the season and $\delta$ again. For hand, foot and mouth disease in Beijing, for example, the season ran from week 5 to week 36 and $\delta$ was 2.0% [@dong2023]. For dengue in Brazil, the authors left out about 20% of the seasons, those with unusually high or low peaks, and noted that MEM needs adapting where there are few cases [@gouveia2025].
+- An alert does not prove that there is an epidemic. MEM uses only rates, without laboratory results. Check the data first. If there are virological results, also see whether the virus is circulating [@vega2013].
+:::
+
+::: {.lang-vi}
+- Nên dùng 5 đến 10 mùa gần nhất và tính lại ngưỡng hằng năm [@vega2015]. Nếu dùng hơn 10 mùa, những thay đổi dài hạn của số liệu có thể làm kết quả sai lệch [@vega2013].
+- Loại các mùa bất thường, ví dụ mùa đại dịch [@vega2015]. Với bệnh tay chân miệng ở tỉnh Cam Túc, Trung Quốc, ngưỡng tính từ số liệu 2015 đến 2019 cảnh báo tốt hơn ngưỡng tính từ số liệu 2015 đến 2023. Các tác giả kết luận rằng bỏ những năm có số ca bất thường thì kết quả tốt hơn [@yang2025].
+- Thận trọng với mức "rất cao" khi có ít mùa. Khi thử trên số liệu ILI của Pháp với 5 mùa, có đến 15% đỉnh dịch vượt ngưỡng 97,5%, trong khi theo thiết kế chỉ là 2,5% [@bracher2025]. Các tác giả khuyên chỉ lấy tuần cao nhất của mỗi mùa để tính ngưỡng cường độ. Với cách này, từ 10 mùa trở lên thì tỷ lệ đó gần đúng như thiết kế. Trong R, chạy thêm `memmodel()` với `i.n.max = 1` và chỉ lấy ngưỡng cường độ.
+- MEM phù hợp khi mỗi mùa chỉ có một đợt dịch, vì bước 1 chỉ tìm một đợt dịch trong mỗi mùa. Khi một mùa có hai đỉnh, phương pháp này bị hạn chế [@vega2013]. Với bệnh có hai đợt dịch mỗi năm, có thể chia năm thành hai mùa rồi tính riêng từng mùa, như đã làm với bệnh tay chân miệng ở Cam Túc [@yang2025].
+- Với bệnh khác cúm, cần xác định lại các tuần của mùa và chọn lại $\delta$. Ví dụ, với bệnh tay chân miệng ở Bắc Kinh, mùa được tính từ tuần 5 đến tuần 36 và $\delta$ là 2,0% [@dong2023]. Với sốt xuất huyết ở Brazil, nhóm tác giả bỏ khoảng 20% số mùa có đỉnh dịch quá cao hoặc quá thấp, và lưu ý rằng MEM cần được điều chỉnh khi số ca ít [@gouveia2025].
+- Có báo động chưa chắc đã có dịch, vì MEM chỉ dùng tỷ suất, không dùng kết quả xét nghiệm. Trước hết cần kiểm tra lại số liệu. Nếu có kết quả xét nghiệm vi rút, cần xem thêm vi rút có đang lưu hành hay không [@vega2013].
+:::
+
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {#mem-key-points .unnumbered}
+
+::: {.lang-en}
+- MEM calculates the thresholds of a new season from the weekly rates of past seasons, to answer three questions: when the epidemic starts, how large it is and when it ends.
+- The epidemic of a season is the shortest run of weeks that holds most of the cases: one more week would add less than $\delta$ (2.8% by default) of the season's total.
+- The epidemic threshold is $t^{*} = \bar{t} + 1.645\,S_t$, calculated from the $30/N$ highest pre-epidemic weeks of each season. The first week above $t^{*}$ is the alert week.
+- The intensity thresholds are calculated in a similar way from the highest weeks of the epidemics, on the log scale.
+- MEM suits a disease with one clear epidemic each season. Use the last 5 to 10 seasons, leave out unusual ones and calculate the thresholds again every year.
+:::
+
+::: {.lang-vi}
+- MEM tính ngưỡng của mùa mới từ tỷ suất hằng tuần của các mùa trước, để trả lời ba câu hỏi: dịch bắt đầu khi nào, lớn đến mức nào và kết thúc khi nào.
+- Đợt dịch của một mùa là khoảng tuần ngắn nhất chứa phần lớn số ca: kéo dài thêm một tuần thì chỉ thêm được chưa đến $\delta$ (mặc định là 2,8%) tổng tỷ suất của mùa.
+- Ngưỡng dịch là $t^{*} = \bar{t} + \text{1,645}\,S_t$, tính từ $30/N$ tuần cao nhất trước dịch của mỗi mùa. Tuần đầu tiên vượt $t^{*}$ là tuần báo động.
+- Ngưỡng cường độ được tính tương tự từ các tuần cao nhất trong đợt dịch, trên thang logarit.
+- MEM phù hợp với bệnh có một đợt dịch rõ rệt mỗi mùa. Nên dùng 5 đến 10 mùa gần nhất, loại các mùa bất thường và tính lại ngưỡng hằng năm.
+:::
 
 ```{=html}
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>

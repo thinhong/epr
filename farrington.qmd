@@ -1,219 +1,306 @@
 ---
 title: "Farrington"
+author:
+  - Quan Truong
+  - Thinh Ong
+format: html
 ---
 
-Farrington asks the same question as RKI: is this week high *for this time of
-year*? RKI averages comparable weeks from past years. Farrington fits a
-regression line through them instead, so the expected count can follow a trend,
-and the scatter of ordinary weeks is measured, not assumed. It was built in
-England and Wales to screen weekly laboratory reports [@farrington1996], and
-@salmon2016 call it the method of choice at European public health institutes.
+## [Where the Farrington method comes from]{.lang-en}[Nguồn gốc của phương pháp Farrington]{.lang-vi} {#sec-farr-origin}
 
-## Computing an epidemic threshold with Farrington {#sec-farr-threshold}
+::: {.lang-en}
+In the early 1990s, the disease surveillance centre of England and Wales received laboratory reports every week for several hundred kinds of organisms [@enki2013]. No one could go through that many series to look for outbreaks, so the centre needed an algorithm that runs by itself and works for both rare and common diseases. Farrington and colleagues published this algorithm in 1996 [@farrington1996]. It does not have to be tuned for each organism, so many other public health institutes in Europe use it as well [@hulth2010; @salmon2016].
 
-The method runs in four steps, and each one has a figure to play with.
-
-### Step 1: choose comparable weeks {#sec-farr-reference}
-
-Counts rise and fall with the seasons, so this week is compared only with the
-same time of year in past years. If this is week $x$ of year $y$, the
-**baseline** is weeks $x-w$ to $x+w$ of the years $y-b$ to $y-1$: $b$ years
-back, $w$ weeks either side. That gives
-
-$$ n = b\,(2w+1) $$
-
-baseline weeks. Farrington and colleagues used $b = 5$ and $w = 3$, so $n = 35$.
-
-::: {#fig-farr-reference}
-```{=html}
-<div id="viz-farr-reference"></div>
-```
-
-The baseline for week 25 of 2026. Each row is one year of weekly counts, and the
-teal bars are the baseline weeks. Change $b$ and $w$. The counts are simulated.
+The main weakness of the original version is that it gives too many false alarms. In 2013, Noufaily and colleagues proposed an improved version to correct this [@noufaily2013]. The Robert Koch Institute in Germany and the UK Health Security Agency (UKHSA) now use the improved version [@salmon2016; @simms2025].
 :::
 
-This choice of weeks is how the method handles seasonality, so the model needs
-no seasonal term. A wider window, or more years, gives more weeks to learn from.
-But a wide window reaches into another part of the season, and old years may
-reflect old reporting habits or laboratory methods [@farrington1996]. The
-current year is never used, so an outbreak in progress cannot raise its own
-baseline.
+::: {.lang-vi}
+Đầu thập niên 1990, mỗi tuần trung tâm giám sát bệnh truyền nhiễm của Anh và xứ Wales nhận báo cáo xét nghiệm của hàng trăm loại mầm bệnh [@enki2013]. Không ai có thể xem hết từng ấy chuỗi số liệu để tìm dịch, nên trung tâm cần một thuật toán chạy tự động, dùng chung được cho cả bệnh hiếm lẫn bệnh thường gặp. Năm 1996, Farrington và cộng sự công bố thuật toán này [@farrington1996]. Thuật toán không cần chỉnh riêng cho từng mầm bệnh, nên nhiều viện y tế công cộng khác ở châu Âu cũng sử dụng [@hulth2010; @salmon2016].
 
-### Step 2: fit a line through the windows {#sec-farr-model}
-
-Each baseline count $y_i$, in week $t_i$, has mean $\mu_i$ and variance
-$\varphi\mu_i$. This is a quasi-Poisson model: a Poisson model in which the
-variance may be larger than the mean. The only systematic effect is a
-straight-line trend on the log scale:
-
-$$ \log \mu_i = \alpha + \beta\, t_i. $$
-
-Weeks are counted from the first baseline week, so the baseline weeks are
-$t = 1$ to $7$, $53$ to $59$, and so on, and this week is $t_0 = 264$. The line
-carried forward to $t_0$ gives the **expected count**,
-$\hat\mu_0 = \exp(\hat\alpha + \hat\beta\, t_0)$. The scatter around the line
-gives the **dispersion**, with Poisson scatter as the floor
-(@sec-rki-dispersion):
-
-$$ \hat\varphi = \max\left\{1,\ \frac{1}{n-p}\sum_{i=1}^{n} \omega_i\,
-\frac{(y_i - \hat\mu_i)^2}{\hat\mu_i}\right\}, $$
-
-where $p$ is 2 with the trend and 1 without. Every weight $\omega_i$ is 1 until
-step 4.
-
-::: {#fig-farr-fit}
-```{=html}
-<div id="viz-farr-fit"></div>
-```
-
-The 35 baseline weeks of @fig-farr-reference on the time axis, with the fitted
-line carried forward to this week. Drag a year up or down: the line,
-$\hat\varphi$ and the three trend checks update. The red dashed mark is the
-threshold $U$ from step 3.
+Nhược điểm chính của bản gốc là có quá nhiều báo động giả. Năm 2013, Noufaily và cộng sự đề xuất một bản cải tiến để khắc phục điều này [@noufaily2013]. Hiện nay, Viện Robert Koch của Đức và Cơ quan An ninh Y tế Vương quốc Anh (UKHSA) đều dùng bản cải tiến [@salmon2016; @simms2025].
 :::
 
-The trend is kept only if all three checks pass [@farrington1996]:
+## [What is the Farrington method?]{.lang-en}[Phương pháp Farrington là gì?]{.lang-vi} {#sec-farr-idea}
 
-1. the baseline spans at least 3 years;
-2. $\beta$ is significant at the 5% level;
-3. $\hat\mu_0$ is no larger than the largest baseline count.
+::: {.lang-en}
+Like [RKI](rki.qmd#sec-rki-size), Farrington compares this week with **reference weeks**, the weeks at the same time of year in past years. The two methods differ in how they get the normal level from these weeks.
 
-The third check stops a steep line from running away when it is carried a year
-past the data. If any check fails, the model is fitted again as a flat line.
+RKI takes the mean of the reference weeks. This works well when the years are much alike. But if cases have been falling from year to year, the mean is higher than what is normal this year, and an outbreak is hard to detect. If cases have been rising, the mean is too low and gives many false alarms.
 
-### Step 3: set the threshold {#sec-farr-upper}
+Farrington therefore fits a **regression line** through the reference weeks and extends it to this week. The line ends at the **expected count**, which is the normal level with the rise or fall over the years taken into account. In @fig-farr-line, *Salmonella* Hadar cases in Germany tended to fall from 2001 to 2005, so the mean of the reference weeks (5.0 cases) is much higher than the expected count for 2006 (1.8 cases). [Press **Show how** to see the working.]{.content-visible when-format="html"}
 
-The threshold $U$ is the top of a prediction interval: the range this week's
-count should fall in if nothing unusual is happening. It allows for the scatter
-of the count ($\hat\varphi\hat\mu_0$) and for the uncertainty in $\hat\mu_0$.
-It is built on the $2/3$ power scale, where counts are close to symmetric:
-
-$$ U = \hat\mu_0\left(1 + \frac{2}{3}\, z\,
-\sqrt{\frac{\hat\varphi\hat\mu_0 + \operatorname{Var}(\hat\mu_0)}{\hat\mu_0^{2}}}\,\right)^{3/2}. $$
-
-By default `farrington()` uses $z = 1.96$, the top of a two-sided 95% interval
-[@salmon2016]. The week raises an alarm when its count is above $U$, unless
-fewer than 5 cases were reported in the last 4 weeks [@farrington1996].
-
-### Step 4: discount old outbreaks {#sec-farr-reweight}
-
-An old outbreak in the baseline pulls the line up and inflates $\hat\varphi$,
-so the threshold rises and the next outbreak is harder to see. Farrington
-therefore fits the model again, with less weight on weeks far above the line.
-Each week gets a standardised residual $s_i$ (an Anscombe residual: its distance
-from the line on the $2/3$ power scale, divided by its standard deviation), and
-
-$$
-\omega_i =
-\begin{cases}
-\gamma\, s_i^{-2}, & s_i > c,\\
-\gamma, & s_i \le c,
-\end{cases}
-$$
-
-where $\gamma$ makes the weights add up to $n$. Only weeks above the line can
-lose weight. In the package, this refit comes straight after the first fit,
-before the trend checks and the threshold.
-
-::: {#fig-farr-reweight}
-```{=html}
-<div id="viz-farr-reweight"></div>
-```
-
-The baseline of @fig-farr-fit with an outbreak added to 2023. Hollow circles have
-lost weight, and the paler the circle, the smaller its weight. The grey dashed
-line is the fit with every week at full weight. Hover over or tap a circle to see
-$s_i$ and its weight.
+Farrington also reduces the influence of old outbreaks by itself, which RKI does not do.
 :::
 
-The cut-off $c$ decides how much of the past is believed. For ordinary weeks
-$s_i$ is roughly standard normal, so the 1996 cut-off $c = 1$ also shrinks about
-1 ordinary week in 6. Those weeks carry the ordinary scatter, so $\hat\varphi$
-and the threshold fall: choose *No outbreak* and *c = 1* to see it.
-@noufaily2013 raised the cut-off to $c = 2.58$, which touches about 1 ordinary
-week in 200. In a 35-week baseline, though, 2.58 can miss much of an old
-outbreak: the outbreak inflates $\hat\varphi$, and a larger $\hat\varphi$
-shrinks every residual, including its own. Noufaily and colleagues paired the
-higher cut-off with a much longer baseline.
+::: {.lang-vi}
+Giống [RKI](rki.qmd#sec-rki-size), Farrington so số ca của tuần đang xét với các **tuần tham chiếu (reference weeks)**, tức là những tuần cùng thời điểm của các năm trước. Hai phương pháp khác nhau ở cách tính mức bình thường từ những tuần này.
 
-## The 2013 revision {#sec-farr-2013}
+RKI lấy trung bình của các tuần tham chiếu. Cách này phù hợp khi số ca của các năm gần giống nhau. Nhưng nếu số ca đang giảm dần qua các năm, trung bình sẽ cao hơn mức bình thường của năm nay, nên có dịch cũng khó phát hiện. Ngược lại, nếu số ca đang tăng dần, trung bình sẽ quá thấp và gây nhiều báo động giả.
 
-@noufaily2013 kept the four steps and changed the settings to reduce false
-alarms.
+Vì vậy, Farrington vẽ một **đường hồi quy (regression line)** qua các tuần tham chiếu rồi kéo dài đến tuần đang xét. Điểm cuối của đường này là **số ca kỳ vọng (expected count)**, tức là mức bình thường đã tính đến xu hướng tăng hoặc giảm qua các năm. Trong Hình [-@fig-farr-line], số ca nhiễm *Salmonella* Hadar ở Đức có xu hướng giảm từ năm 2001 đến năm 2005, nên trung bình của các tuần tham chiếu (5,0 ca) cao hơn nhiều so với số ca kỳ vọng của năm 2006 (1,8 ca). [Bấm **Xem từng bước** để xem cách tính.]{.content-visible when-format="html"}
 
-| | 1996 | 2013 |
-|---|---|---|
-| Baseline weeks | 35 | 237 |
-| Seasonality | the windows only | the windows, plus a 10-level seasonal factor for the weeks between them |
-| Weeks just before this one | not used | used, except the last 26 |
-| Trend | kept if all three checks pass | kept if checks 1 and 3 pass |
-| Cut-off $c$ | 1 | 2.58 |
-| Threshold | the formula in step 3 | a negative binomial quantile |
+Farrington còn tự giảm ảnh hưởng của những đợt dịch cũ, điều mà RKI không làm được.
+:::
 
-: The two versions of the method, with $b = 5$ and $w = 3$. {#tbl-farr-versions}
+::: {#fig-farr-line}
+```{=html}
+<div id="viz-farr-line"></div>
+```
 
-In a test on weekly counts of more than 2000 diseases, the false alarm rate fell
-from 1.63% to below 0.9%. The share of outbreaks detected also fell, from 57% to
-51% (negative binomial) and 53% (quasi-Poisson) [@enki2016]. Public Health
-England replaced the original algorithm with the negative binomial version.
+::: {.content-visible unless-format="html"}
+![](print/figures/farrington-line.vi.svg){.lang-vi}
+:::
 
-## Running it in R {#sec-farr-package}
+[The normal level of one week in 2006, found in two ways: the mean of the 35 reference weeks (dotted), and the regression line through them, extended to that week (dashed). The bars are the weekly *Salmonella* Hadar cases in Germany. Data: SurvStat@RKI, from the `surveillance` package.]{.lang-en}[Mức bình thường của một tuần năm 2006 tính theo hai cách: trung bình của 35 tuần tham chiếu (đường chấm) và đường hồi quy qua các tuần này, kéo dài đến tuần đang xét (đoạn nét đứt). Các cột là số ca nhiễm *Salmonella* Hadar hằng tuần ở Đức. Số liệu: SurvStat@RKI, lấy từ gói `surveillance`.]{.lang-vi}
+:::
 
-Both versions are in R's `surveillance` package [@salmon2016].
+## [Computing an epidemic threshold with Farrington]{.lang-en}[Tính ngưỡng dịch bằng Farrington]{.lang-vi} {#sec-farr-threshold}
+
+::: {.lang-en}
+The original version of 1996 works in five steps. The example in each step is week 26 of 2006 in @fig-farr-line, which has 13 cases.
+:::
+
+::: {.lang-vi}
+Bản gốc năm 1996 tính ngưỡng theo năm bước. Ví dụ ở mỗi bước là tuần 26 năm 2006 trong Hình [-@fig-farr-line], tuần này có 13 ca.
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 1. Choose the reference weeks.** In each of the $b$ previous years, take the week with the same number as this week, together with the $w$ weeks before it and the $w$ weeks after it. This gives $n = b\,(2w + 1)$ reference weeks. *Example:* with $b = 5$ and $w = 3$, these are weeks 23 to 29 of the 5 years from 2001 to 2005, 35 weeks in all.
+:::
+::: {.lang-vi}
+**Bước 1. Chọn các tuần tham chiếu.** Trong mỗi năm của $b$ năm trước, lấy tuần có cùng số thứ tự với tuần đang xét, thêm $w$ tuần đứng trước và $w$ tuần đứng sau. Số tuần tham chiếu là $n = b\,(2w + 1)$. *Ví dụ:* với $b = 5$ và $w = 3$, các tuần tham chiếu là tuần 23 đến tuần 29 của 5 năm từ 2001 đến 2005, tổng cộng 35 tuần.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 2. Fit the regression line.** Let $\mu_i$ be the expected count of reference week $t_i$. Its logarithm is assumed to rise or fall steadily over time:
+
+$$ \log \mu_i = \beta_0 + \beta_1 t_i. $$
+
+The number of cases of each week varies around $\mu_i$ with the variance $\varphi\mu_i$. The coefficient $\varphi$ tells how many times larger this variance is than for Poisson counts (see the [RKI chapter](rki.qmd#sec-rki-dispersion)). It is estimated from the data, and values below 1 are replaced by 1. *Example:* $\hat\varphi = 1.5$.
+:::
+::: {.lang-vi}
+**Bước 2. Vẽ đường hồi quy.** Gọi $\mu_i$ là số ca kỳ vọng của tuần tham chiếu $t_i$. Logarit của $\mu_i$ được giả định là tăng hoặc giảm đều theo thời gian:
+
+$$ \log \mu_i = \beta_0 + \beta_1 t_i. $$
+
+Số ca của mỗi tuần dao động quanh $\mu_i$ với phương sai $\varphi\mu_i$. Hệ số $\varphi$ cho biết phương sai này lớn gấp mấy lần so với phân phối Poisson (xem [chương RKI](rki.qmd#sec-rki-dispersion)). Hệ số này được ước lượng từ số liệu, nếu nhỏ hơn 1 thì lấy bằng 1. *Ví dụ:* $\hat\varphi = \text{1,5}$.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 3. Reduce the influence of unusually high weeks.** A week far above the regression line may belong to an old outbreak. The Anscombe residual $s_i$ tells about how many standard deviations a week is above the line. If $s_i > 1$, the weight of the week drops from 1 to $1/s_i^2$, so the higher the week, the less it affects the result. The weights are then scaled to add up to $n$, and the line is fitted again. *Example:* week 28 of 2001 has 20 cases and $s = 2.9$, so its weight is only about 0.12. After the second fit, $\hat\varphi = 1.05$.
+:::
+::: {.lang-vi}
+**Bước 3. Giảm ảnh hưởng của những tuần cao bất thường.** Tuần nào có số ca cao hơn hẳn đường hồi quy thì có thể nằm trong một đợt dịch cũ. Phần dư Anscombe $s_i$ cho biết mỗi tuần cao hơn đường hồi quy khoảng bao nhiêu độ lệch chuẩn. Nếu $s_i > 1$, trọng số của tuần giảm từ 1 xuống $1/s_i^2$, nên tuần càng cao thì càng ít ảnh hưởng đến kết quả. Sau đó, chỉnh các trọng số để có tổng bằng $n$ rồi vẽ lại đường hồi quy. *Ví dụ:* tuần 28 năm 2001 có 20 ca và $s = \text{2,9}$, nên trọng số chỉ còn khoảng 0,12. Sau khi vẽ lại, $\hat\varphi = \text{1,05}$.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 4. Find the expected count.** Extend the line to this week, week $t$, to get the expected count $\hat\mu_t$. To avoid extending a trend that is only due to chance, the trend is kept only if it is significant at the 5% level, there are at least 3 past years, and $\hat\mu_t$ is not above the highest count of the reference weeks. If one of these fails, set $\beta_1 = 0$, which makes the line flat, and repeat steps 2 and 3. *Example:* cases fall by 25% a year, and this trend is significant ($p < 0.001$), so it is kept and $\hat\mu_t = 1.8$ cases.
+:::
+::: {.lang-vi}
+**Bước 4. Tính số ca kỳ vọng.** Kéo dài đường hồi quy đến tuần đang xét, tức tuần $t$, để có số ca kỳ vọng $\hat\mu_t$. Để không kéo dài một xu hướng chỉ do ngẫu nhiên, Farrington chỉ giữ xu hướng khi nó có ý nghĩa thống kê ở mức 5%, có số liệu của ít nhất 3 năm trước và $\hat\mu_t$ không vượt quá số ca cao nhất của các tuần tham chiếu. Nếu thiếu một điều kiện thì cho $\beta_1 = 0$ để có đường nằm ngang, rồi làm lại bước 2 và bước 3. *Ví dụ:* số ca giảm 25% mỗi năm, xu hướng này có ý nghĩa thống kê ($p < \text{0,001}$) nên được giữ, và $\hat\mu_t = \text{1,8}$ ca.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 5. Calculate the threshold.** Like the thresholds in the chapter [Epidemic threshold](epithreshold.qmd#sec-thr-build), $U_t$ is the expected count plus a safety margin:
+
+$$ U_t = \hat\mu_t \left(1 + \frac{2}{3}\, z\, \frac{\sqrt{V}}{\hat\mu_t}\right)^{3/2} \approx \hat\mu_t + z\sqrt{V}, $$
+
+where $V = \hat\varphi\hat\mu_t + \mathrm{Var}(\hat\mu_t)$ includes the random variation of the cases and the error of the expected count itself. When there are few cases, their distribution is right-skewed, so the full formula gives a slightly higher threshold than the short one on the right. With $z = 1.96$, in theory only about 2.5% of the weeks without an outbreak are above the threshold.
+
+Week $t$ signals when its number of cases is above $U_t$ and the last 4 weeks, including week $t$, have at least 5 cases in total. The second condition avoids signals from one or two cases of a rare disease. *Example:* $V = 2.0$ and $U_t = 5.2$ cases. Week 26 has 13 cases, so Farrington signals.
+:::
+::: {.lang-vi}
+**Bước 5. Tính ngưỡng.** Giống các ngưỡng trong chương [Ngưỡng dịch](epithreshold.qmd#sec-thr-build), $U_t$ bằng số ca kỳ vọng cộng một biên an toàn:
+
+$$ U_t = \hat\mu_t \left(1 + \frac{2}{3}\, z\, \frac{\sqrt{V}}{\hat\mu_t}\right)^{3/2} \approx \hat\mu_t + z\sqrt{V}, $$
+
+trong đó $V = \hat\varphi\hat\mu_t + \mathrm{Var}(\hat\mu_t)$, gồm dao động ngẫu nhiên của số ca và sai số của chính số ca kỳ vọng. Khi có ít ca, phân phối của số ca lệch phải, nên công thức đầy đủ cho ngưỡng cao hơn một chút so với công thức rút gọn ở vế phải. Với $z = \text{1,96}$, theo lý thuyết chỉ có khoảng 2,5% số tuần không có dịch vượt ngưỡng.
+
+Tuần $t$ báo động khi số ca lớn hơn $U_t$ và 4 tuần gần nhất, tính cả tuần $t$, có tổng cộng ít nhất 5 ca. Điều kiện thứ hai giúp tránh báo động chỉ vì một hai ca bệnh hiếm. *Ví dụ:* $V = \text{2,0}$ và $U_t = \text{5,2}$ ca. Tuần 26 có 13 ca nên Farrington báo động.
+:::
+:::
+
+::: {.lang-en}
+These five steps are repeated every week, as soon as the new count is in (@fig-farr-watch). In 2006, Farrington signals for the first time in week 20, in the middle of May, and then every week until week 32. This was a real outbreak: by September, more than 100 cases since May had been reported to the Robert Koch Institute [@bfr2006].
+:::
+
+::: {.lang-vi}
+Mỗi khi có số ca của tuần mới, ta làm lại năm bước này (Hình [-@fig-farr-watch]). Trong năm 2006, Farrington báo động lần đầu ở tuần 20, tức giữa tháng 5, rồi báo động liên tục đến tuần 32. Đây là một đợt dịch có thật: đến tháng 9, Viện Robert Koch đã nhận báo cáo hơn 100 ca tính từ tháng 5 [@bfr2006].
+:::
+
+::: {#fig-farr-watch}
+```{=html}
+<div id="viz-farr-watch"></div>
+```
+
+::: {.content-visible unless-format="html"}
+![](print/figures/farrington-watch.vi.svg){.lang-vi}
+:::
+
+[*Salmonella* Hadar cases in Germany in 2006, with the expected count and the threshold of each week. The curve beside the week being checked is the distribution of its number of cases if there is no outbreak, with 97.5% of it below the threshold. Data: SurvStat@RKI, from the `surveillance` package.]{.lang-en}[[Số ca nhiễm *Salmonella* Hadar ở Đức năm 2006, cùng số ca kỳ vọng và ngưỡng của từng tuần. Đường cong bên cạnh tuần đang xét là phân phối của số ca nếu không có dịch, trong đó 97,5% nằm dưới ngưỡng.]{.content-visible when-format="html"}[(a) Ngưỡng của tuần 26. Đường cong là phân phối của số ca nếu không có dịch, trong đó 97,5% nằm dưới ngưỡng. (b) Số ca nhiễm *Salmonella* Hadar ở Đức năm 2006, cùng số ca kỳ vọng và ngưỡng của từng tuần. Cột có dấu chấm là tuần báo động.]{.content-visible unless-format="html"} Số liệu: SurvStat@RKI, lấy từ gói `surveillance`.]{.lang-vi}
+:::
+
+## [Old outbreaks and the improved version of 2013]{.lang-en}[Đợt dịch cũ và bản cải tiến năm 2013]{.lang-vi} {#sec-farr-2013}
+
+::: {.lang-en}
+@fig-farr-outbreak shows why step 3 is needed. In October and November 2011, Germany had a large outbreak of *Salmonella* Newport linked to bean sprouts [@bayer2014]. One year later, the weeks of this outbreak become reference weeks. With their full weight, they push the threshold up to 51 to 54 cases, above even the highest week of the outbreak (45 cases), so the same outbreak could come back without a single signal. With the reduced weights of step 3, the threshold of the original version is only 17 to 18 cases, and 2 of the 4 weeks signal.
+:::
+
+::: {.lang-vi}
+Hình [-@fig-farr-outbreak] cho thấy vì sao cần bước 3. Tháng 10 và tháng 11 năm 2011, Đức có một đợt dịch *Salmonella* Newport lớn, liên quan đến giá đỗ [@bayer2014]. Một năm sau, những tuần có dịch này trở thành tuần tham chiếu. Nếu giữ nguyên trọng số, chúng đẩy ngưỡng lên 51 đến 54 ca, cao hơn cả tuần nhiều ca nhất của đợt dịch (45 ca), nên dịch có quay lại y như cũ cũng không tuần nào báo động. Nhờ giảm trọng số ở bước 3, ngưỡng của bản gốc chỉ còn 17 đến 18 ca và có 2 trong 4 tuần báo động.
+:::
+
+::: {#fig-farr-outbreak}
+```{=html}
+<div id="viz-farr-outbreak"></div>
+```
+
+::: {.content-visible unless-format="html"}
+![](print/figures/farrington-outbreak.vi.svg){.lang-vi}
+:::
+
+[Left: the 4 peak weeks of the *Salmonella* Newport outbreak in Germany in 2011, with the threshold of the original version. Right: the same 4 weeks of 2012, if the outbreak came back with the same number of cases. Solid bars are weeks that signal, hollow bars are weeks that do not. Data: SurvStat@RKI, from the `surveillance` package.]{.lang-en}[Bên trái: 4 tuần cao điểm của đợt dịch *Salmonella* Newport ở Đức năm 2011 và ngưỡng theo bản gốc. Bên phải: cũng 4 tuần này của năm 2012, giả sử dịch quay lại với số ca như cũ. Cột tô kín là tuần báo động, cột rỗng là tuần không báo động. Số liệu: SurvStat@RKI, lấy từ gói `surveillance`.]{.lang-vi}
+:::
+
+::: {.lang-en}
+The original version still gives many false alarms, for two reasons [@enki2016]. First, it reduces the weight of too many weeks. Even without an outbreak, about 1 week in 7 has $s_i > 1$ just by chance, and less weight on these weeks makes the threshold too low. Second, 35 reference weeks are too few. The improved version of 2013 changes both points, and a few others (@tbl-farr-versions).
+:::
+
+::: {.lang-vi}
+Tuy vậy, bản gốc vẫn có nhiều báo động giả vì hai lý do [@enki2016]. Thứ nhất, quá nhiều tuần bị giảm trọng số. Ngay cả khi không có dịch, khoảng 1/7 số tuần vẫn có $s_i > 1$ do ngẫu nhiên, và khi những tuần này bị giảm trọng số thì ngưỡng trở nên quá thấp. Thứ hai, 35 tuần tham chiếu là quá ít. Bản cải tiến năm 2013 thay đổi cả hai điểm này, cùng vài điểm khác (Bảng [-@tbl-farr-versions]).
+:::
+
+| [Setting]{.lang-en}[Nội dung]{.lang-vi} | [Original version (1996)]{.lang-en}[Bản gốc (1996)]{.lang-vi} | [Improved version (2013)]{.lang-en}[Bản cải tiến (2013)]{.lang-vi} |
+|:-----------------|:----------------------|:---------------------------------|
+| [Reference weeks]{.lang-en}[Tuần tham chiếu]{.lang-vi} | [35 weeks: the same time of year in the past 5 years]{.lang-en}[35 tuần: cùng thời điểm của 5 năm trước]{.lang-vi} | [237 weeks: all weeks of the past 5 years, except the last 26]{.lang-en}[237 tuần: mọi tuần của 5 năm trước, trừ 26 tuần gần nhất]{.lang-vi} |
+| [Season]{.lang-en}[Tính mùa]{.lang-vi} | [Not in the regression]{.lang-en}[Không đưa vào hồi quy]{.lang-vi} | [In the regression, with 10 periods in a year]{.lang-en}[Đưa vào hồi quy, chia năm thành 10 giai đoạn]{.lang-vi} |
+| [Trend]{.lang-en}[Xu hướng]{.lang-vi} | [Kept only under the conditions of step 4]{.lang-en}[Chỉ giữ khi đủ điều kiện ở bước 4]{.lang-vi} | [Always kept]{.lang-en}[Luôn giữ]{.lang-vi} |
+| [Reduced weight]{.lang-en}[Giảm trọng số]{.lang-vi} | [When $s_i > 1$]{.lang-en}[Khi $s_i > 1$]{.lang-vi} | [When $s_i > 2.58$]{.lang-en}[Khi $s_i > \text{2,58}$]{.lang-vi} |
+| [Threshold]{.lang-en}[Ngưỡng]{.lang-vi} | [Formula in step 5]{.lang-en}[Công thức ở bước 5]{.lang-vi} | [97.5% negative binomial quantile]{.lang-en}[Phân vị 97,5% của phân phối nhị thức âm]{.lang-vi} |
+
+: [The two versions of the Farrington method.]{.lang-en}[Hai bản của phương pháp Farrington.]{.lang-vi} {#tbl-farr-versions}
+
+::: {.lang-en}
+The improved version leaves out the last 26 weeks so that an outbreak that has just begun does not raise the threshold, and always keeps the trend so that the threshold does not jump. In @fig-farr-watch, the original version drops the trend in week 31, and its threshold jumps from 7.8 to 10.2 cases.
+
+On data from England and Wales, where the threshold is usually set at the 0.5% level instead of 2.5%, the improved version lowered false alarms from 1.63% to below 0.9% of the weeks. In return, it detected slightly fewer outbreaks: 51% to 53%, compared with 57% [@enki2016].
+:::
+
+::: {.lang-vi}
+Bản cải tiến bỏ 26 tuần gần nhất để đợt dịch vừa bắt đầu không làm ngưỡng tăng theo, và luôn giữ xu hướng để ngưỡng không thay đổi đột ngột. Trong Hình [-@fig-farr-watch], bản gốc bỏ xu hướng ở tuần 31 nên ngưỡng tăng vọt từ 7,8 lên 10,2 ca.
+
+Trên số liệu của Anh và xứ Wales, nơi ngưỡng thường được đặt ở mức 0,5% thay vì 2,5%, bản cải tiến giảm tỷ lệ tuần báo động giả từ 1,63% xuống dưới 0,9%. Đổi lại, bản này phát hiện được ít đợt dịch hơn một chút: 51% đến 53%, so với 57% của bản gốc [@enki2016].
+:::
+
+## [Running it in R]{.lang-en}[Chạy Farrington trong R]{.lang-vi} {#sec-farr-r}
+
+::: {.lang-en}
+The `surveillance` package has both versions: `farrington()` is the original one and `farringtonFlexible()` the improved one. The code below runs them on the data of @fig-farr-watch.
+:::
+
+::: {.lang-vi}
+Gói `surveillance` có sẵn cả hai bản: hàm `farrington()` là bản gốc, còn `farringtonFlexible()` là bản cải tiến. Đoạn mã dưới đây chạy hai hàm này trên số liệu của Hình [-@fig-farr-watch].
+:::
 
 ```r
 library(tidyverse)
 library(surveillance)
 
-# weekly: one row per week, with columns date (a Date) and cases
-cases <- sts(observed = weekly$cases, epoch = weekly$date, frequency = 52)
+# weekly Salmonella Hadar cases in Germany, week 1 of 2001 to week 35 of 2006
+data("shadar")
+hadar <- disProg2sts(shadar)
+weeks <- 280:295                      # weeks 20 to 35 of 2006
 
-res96 <- cases |> farrington(control = list(b = 5, w = 3, alpha = 0.05))
+# original version: alpha is two-sided here, so 2.5% above the threshold
+original <- hadar |>
+  farrington(control = list(range = weeks, b = 5, w = 3, alpha = 0.05))
 
-res13 <- cases |> farringtonFlexible(control = list(
-  b = 5, w = 3,
-  noPeriods = 10,               # 10-level seasonal factor
-  pastWeeksNotIncluded = 26,
-  pThresholdTrend = 1,          # no significance test for the trend
-  weightsThreshold = 2.58,
-  thresholdMethod = "nbPlugin",
-  alpha = 0.05                  # one-sided in this function
-))
+# improved version: alpha is one-sided here
+improved <- hadar |>
+  farringtonFlexible(control = list(
+    range = weeks, b = 5, w = 3, alpha = 0.025,
+    noPeriods = 10,                   # 10 periods in a year
+    pastWeeksNotIncluded = 26,        # leave out the last 26 weeks
+    pThresholdTrend = 1,              # keep the trend for any p value
+    weightsThreshold = 2.58,          # reduce the weight when s > 2.58
+    thresholdMethod = "nbPlugin"      # negative binomial quantile
+  ))
 
-autoplot(res13)                 # counts, threshold and alarms (ggplot2)
+tibble(week = 20:35, cases = observed(hadar)[weeks],
+       original = upperbound(original)[, 1],
+       improved = upperbound(improved)[, 1]) |>
+  filter(week %in% c(20, 26, 31))
+#> # A tibble: 3 × 4
+#>    week cases original improved
+#>   <int> <dbl>    <dbl>    <dbl>
+#> 1    20    13     8.31        5
+#> 2    26    13     5.21        6
+#> 3    31    16    10.2         7
 ```
 
-Two things catch people out:
+::: {.lang-en}
+To use your own data, replace `hadar` with `sts(observed = weekly$cases, epoch = weekly$date, frequency = 52)`. The table `weekly` has one row for each week, with its Monday (`date`) and its number of cases (`cases`). There must be 5 years and 3 weeks of data before the first week you want to check.
 
-- `alpha` is two-sided in `farrington()` but one-sided in
-  `farringtonFlexible()`, so the same value gives a lower threshold, and more
-  alarms, in the newer function.
-- The defaults of `farringtonFlexible()` are neither version: the 1996 baseline,
-  trend test and threshold, with the 2013 cut-off of 2.58. A misspelled name in
-  `control` is ignored without a warning, so copy the names exactly.
+Set every value of `farringtonFlexible()` as above. Its defaults are not the improved version, and if a name in `control` is misspelled, the function still runs without a warning.
+:::
 
-## What an alarm means {#sec-farr-interpretation}
+::: {.lang-vi}
+Để dùng số liệu của địa phương, thay `hadar` bằng `sts(observed = weekly$cases, epoch = weekly$date, frequency = 52)`. Trong đó, `weekly` là bảng có mỗi dòng là một tuần, gồm ngày thứ Hai của tuần (`date`) và số ca (`cases`). Trước tuần đầu tiên cần xét, phải có đủ 5 năm và 3 tuần số liệu.
 
-An alarm means this week's count is higher than the model predicted for this
-time of year, at the chosen error rate. It is a prompt to check, not a confirmed
-outbreak: at a one-sided 5% level, 100 series give about 5 chance alarms every
-week. The design also has limits:
+Với `farringtonFlexible()`, cần khai báo đủ các tham số như trên. Giá trị mặc định của hàm không phải là bản cải tiến, và nếu viết sai tên một tham số trong `control` thì hàm vẫn chạy mà không cảnh báo gì.
+:::
 
-- It judges each week alone, so a slow, sustained rise can slip through.
-  [CUSUM](cusum.qmd) adds up that evidence.
-- It assumes the season comes at the same time every year. An early or late
-  season is compared with the wrong weeks.
-- It has no place for covariates (other drivers of the counts, such as
-  rainfall). BODA adds them (@sec-bayes-threshold).
+## [Using it in routine surveillance]{.lang-en}[Lưu ý khi dùng trong giám sát thường quy]{.lang-vi} {#sec-farr-apply}
+
+::: {.lang-en}
+- **Years with unusual data.** Even with less weight, an old outbreak still raises the threshold a little. Years with unusually few cases, for example during the COVID-19 pandemic, make it too low. Replace the cases of these weeks with `NA` and run `farringtonFlexible()`. In @fig-farr-outbreak, this brings the threshold down to 7 cases, and all 4 weeks signal.
+- **Early seasons.** Farrington assumes that the season comes at the same time every year. For a disease whose timing changes, such as dengue [@brady2015], an early season signals even if it is no larger than usual.
+- **Slow rises and late reports.** Farrington looks at each week on its own, so it can miss an outbreak that grows slowly. Use [CUSUM](cusum.qmd) as well. If the reports of the latest weeks are not complete, use [`bodaDelay`](bayes.qmd#sec-bayes-delay).
+- **Many diseases at once.** At the 2.5% level, 100 series give about 2 or 3 false alarms every week. UKHSA uses 0.5%, so it gets fewer [@simms2025]. When many series signal together, start with the highest exceedance score, which is $(y_t - \hat\mu_t)/(U_t - \hat\mu_t)$ for a week with $y_t$ cases [@enki2013; @enki2016].
+- **Signals and outbreaks.** A signal does not always mean that there is an outbreak. Check the data first, then look for the reason why cases have risen.
+:::
+
+::: {.lang-vi}
+- **Những năm có số liệu bất thường.** Dù đã được giảm trọng số, đợt dịch cũ vẫn làm ngưỡng tăng ít nhiều. Ngược lại, những năm ít ca bất thường, ví dụ trong đại dịch COVID-19, làm ngưỡng quá thấp. Nên thay số ca của những tuần này bằng `NA` rồi chạy `farringtonFlexible()`. Trong Hình [-@fig-farr-outbreak], cách này đưa ngưỡng xuống còn 7 ca và cả 4 tuần đều báo động.
+- **Mùa dịch đến sớm.** Farrington giả định mùa dịch đến vào cùng thời điểm mỗi năm. Với bệnh có thời điểm này thay đổi qua các năm, như sốt xuất huyết [@brady2015], mùa dịch đến sớm sẽ gây báo động dù số ca không nhiều hơn mọi năm.
+- **Dịch tăng chậm và báo cáo trễ.** Farrington xét riêng từng tuần nên có thể bỏ sót những đợt dịch tăng chậm, vì vậy nên dùng thêm [CUSUM](cusum.qmd). Nếu báo cáo của các tuần gần nhất chưa về đủ, nên dùng [`bodaDelay`](bayes.qmd#sec-bayes-delay).
+- **Theo dõi nhiều bệnh cùng lúc.** Với mức 2,5%, cứ 100 chuỗi số liệu thì mỗi tuần có khoảng 2 đến 3 báo động giả. UKHSA dùng mức 0,5% nên ít báo động giả hơn [@simms2025]. Khi nhiều chuỗi cùng báo động, nên xem trước chuỗi có điểm vượt ngưỡng (exceedance score) cao nhất. Với tuần có $y_t$ ca, điểm này bằng $(y_t - \hat\mu_t)/(U_t - \hat\mu_t)$ [@enki2013; @enki2016].
+- **Báo động và đợt dịch.** Có báo động chưa chắc đã có dịch. Trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân khiến số ca tăng.
+:::
+
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {#farr-key-points .unnumbered}
+
+::: {.lang-en}
+- Farrington compares this week with the same time of year in the past 5 years. The expected count comes from a regression line, so it follows the rise or fall over the years.
+- The threshold is the expected count plus a safety margin. A week above its threshold signals.
+- Old outbreaks raise the threshold. Farrington reduces their weight by itself, but if you know which weeks they are, replace their cases with `NA`.
+- Use the improved version of 2013, because it gives fewer false alarms.
+:::
+
+::: {.lang-vi}
+- Farrington so số ca của tuần đang xét với cùng thời điểm của 5 năm trước. Số ca kỳ vọng lấy từ đường hồi quy nên theo được xu hướng tăng hoặc giảm qua các năm.
+- Ngưỡng bằng số ca kỳ vọng cộng một biên an toàn. Tuần nào có số ca vượt ngưỡng thì báo động.
+- Đợt dịch cũ làm ngưỡng tăng cao. Farrington tự giảm trọng số của những tuần này, nhưng nếu đã biết đó là những tuần nào thì nên thay số ca bằng `NA`.
+- Nên dùng bản cải tiến năm 2013 vì ít báo động giả hơn.
+:::
 
 ```{=html}
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
+<script src="js/bayes-core.js"></script>
 <script src="js/farrington-core.js"></script>
-<script src="js/farrington-data.js"></script>
 <script src="js/farrington-plot.js"></script>
-<script src="js/farrington-reference.js"></script>
-<script src="js/farrington-fit.js"></script>
-<script src="js/farrington-reweight.js"></script>
+<script src="js/farrington-line.js"></script>
+<script src="js/farrington-watch.js"></script>
+<script src="js/farrington-outbreak.js"></script>
 ```

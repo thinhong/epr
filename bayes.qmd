@@ -1,299 +1,333 @@
 ---
 title: "Bayesian"
+title-vi: "Phương pháp Bayes"
+author:
+  - Quan Truong
+  - Thinh Ong
+format: html
 ---
 
-Every method so far has answered "how high is too high" by looking up comparable
-weeks and asking how far above them this week sits. This one answers it
-differently. It writes down a full probability distribution for what next week's
-count could be, then cuts that distribution at a high quantile and calls
-everything above the cut a signal.
+## [Where the Bayesian method comes from]{.lang-en}[Nguồn gốc của phương pháp Bayes]{.lang-vi} {#sec-bayes-origin}
 
-The difference lives entirely in the tail. A distribution built from parameters
-you pretend to know is narrower than one built from parameters you admit you had
-to estimate, and a narrower distribution puts the threshold lower than it should
-be. Raise the uncertainty slider below and watch the two thresholds come apart.
+::: {.lang-en}
+To judge whether the cases of a week are unusual, we need to know how many cases a normal week would have. [CUSUM](cusum.qmd) and [RKI](rki.qmd) estimate this number from past weeks but do not allow for the error of the estimate, although an estimate from a few weeks can be quite far off. Bayesian statistics describes this unknown value with a probability distribution, so the uncertainty of the estimate is included in the epidemic threshold.
 
-::: {#fig-predictive}
+In 2004, Riebler used this idea to build a simple method for disease surveillance [@riebler2004], now the function `bayes` in R's `surveillance` package [@hoehle2007]. In 2013, Manitz and Höhle proposed BODA (Bayesian outbreak detection algorithm), which also handles trend, season and outside factors such as humidity [@manitz2013]. In 2015, Salmon and colleagues developed a version for data that are reported late [@salmon2015].
+:::
+
+::: {.lang-vi}
+Muốn biết số ca của một tuần có bất thường hay không, cần biết một tuần bình thường có bao nhiêu ca. [CUSUM](cusum.qmd) và [RKI](rki.qmd) ước lượng con số này từ những tuần đã qua nhưng không tính đến sai số của ước lượng, dù ước lượng từ vài tuần có thể lệch khá nhiều so với mức thật. Thống kê Bayes mô tả giá trị chưa biết này bằng một phân phối xác suất, nhờ đó phần chưa chắc chắn của ước lượng cũng được tính vào ngưỡng dịch.
+
+Năm 2004, Riebler dùng ý tưởng này để xây dựng một phương pháp đơn giản cho giám sát dịch [@riebler2004], nay là hàm `bayes` trong gói `surveillance` của R [@hoehle2007]. Năm 2013, Manitz và Höhle đề xuất BODA (Bayesian outbreak detection algorithm), tính thêm được xu hướng, mùa và các yếu tố bên ngoài như độ ẩm không khí [@manitz2013]. Năm 2015, Salmon và cộng sự phát triển một phiên bản cho số liệu báo cáo trễ [@salmon2015].
+:::
+
+## [What is the predictive distribution?]{.lang-en}[Phân phối dự báo là gì?]{.lang-vi} {#sec-bayes-idea}
+
+::: {.lang-en}
+Based on past data, the **predictive distribution** gives the probability of every number of cases that a coming week could have if nothing unusual happens: how likely 7 cases are, how likely 8 cases are, and so on. Two things are uncertain:
+
+- **Random variation.** Even if the average is 8 cases, some weeks have more and some have fewer.
+- **The expected count is only an estimate.** The number of cases expected in a normal week is calculated from past data, and the fewer data there are, the less certain it is.
+
+In a Bayesian method, the expected count has a probability distribution of its own, and the predictive distribution is an average over all its possible values.
+
+The Bayesian method takes a high quantile of the predictive distribution, usually the 95% quantile, as the **epidemic threshold**. If the assumptions of the model hold, a normal week exceeds it with a probability of at most 5%. This 5% is written $\alpha$.
+
+@fig-bayes-predictive draws the predictive distribution upright beside the weekly cases, so the cases of a week can be compared directly with the threshold. The distribution is drawn as 100 dots. Think of them as the cases of 100 normal weeks, one dot for each week: at most 5 of these weeks are above the threshold.
+:::
+
+::: {.lang-vi}
+Dựa trên số liệu đã có, **phân phối dự báo (predictive distribution)** cho biết xác suất của từng số ca có thể xảy ra trong một tuần sắp tới nếu không có gì bất thường: xác suất có 7 ca là bao nhiêu, có 8 ca là bao nhiêu, v.v. Có hai điều chưa chắc chắn cần tính đến:
+
+- **Dao động ngẫu nhiên.** Dù trung bình là 8 ca, vẫn có tuần nhiều hơn, có tuần ít hơn.
+- **Số ca kỳ vọng chỉ là ước lượng.** Số ca dự kiến trong một tuần bình thường được tính từ số liệu quá khứ, càng ít số liệu thì càng kém chắc chắn.
+
+Trong phương pháp Bayes, số ca kỳ vọng có phân phối xác suất riêng, và phân phối dự báo là trung bình trên mọi giá trị có thể của số ca kỳ vọng.
+
+Phương pháp Bayes lấy một phân vị cao của phân phối dự báo, thường là phân vị 95%, làm **ngưỡng dịch**. Nếu các giả định của mô hình đúng, xác suất để một tuần bình thường vượt ngưỡng không quá 5%. Mức 5% này được ký hiệu là $\alpha$.
+
+Hình [-@fig-bayes-predictive] vẽ phân phối dự báo theo chiều dọc, ngay bên cạnh số ca hằng tuần, nên có thể so trực tiếp số ca của một tuần với ngưỡng. Phân phối được vẽ bằng 100 chấm. Có thể hình dung đó là số ca của 100 tuần bình thường, mỗi chấm là một tuần, và không quá 5 tuần trong số này vượt ngưỡng.
+:::
+
+::: {#fig-bayes-predictive}
 ```{=html}
-<div id="viz-predictive"></div>
+<div id="viz-bayes-predictive"></div>
 ```
 
-Two predictive distributions for the same week. The grey outline fixes the
-parameters at their estimates; the blue one averages over what they might be. The
-shaded band is the gap between the thresholds they produce.
+::: {.content-visible unless-format="html"}
+![](print/figures/bayes-predictive.vi.svg){.lang-vi}
 :::
 
-The algorithm is BODA, the Bayesian Outbreak Detection Algorithm of Manitz and
-Höhle [@manitz2013], implemented in R's `surveillance` package as `boda()`
-[@salmon2016]. Salmon and colleagues later extended it to handle reporting delay
-[@salmon2015], which is `bodaDelay()`.
+[Weekly cases (simulated data) and the predictive distribution of week 21. Each dot is 1% of the probability, and the red dots are above the threshold. The teal bar next to week 21 is the 95% range of the expected count, calculated from the 6 weeks before. Week 21 has 17 cases, above the threshold of 13, so it signals.]{.lang-en}[Số ca theo tuần (số liệu mô phỏng) và phân phối dự báo của tuần 21. Mỗi chấm ứng với 1% xác suất, các chấm đỏ là những số ca vượt ngưỡng. Vạch đứng màu xanh ngọc cạnh tuần 21 là khoảng 95% của số ca kỳ vọng, tính từ 6 tuần trước đó. Tuần 21 có 17 ca, cao hơn ngưỡng 13 ca, nên báo động.]{.lang-vi}
+:::
 
-## What a reference set leaves behind {#sec-bayes-limits}
+## [Computing an epidemic threshold with a Bayesian method]{.lang-en}[Tính ngưỡng dịch bằng phương pháp Bayes]{.lang-vi} {#sec-bayes-threshold}
 
-Before the method, the complaint it answers. Reference-value methods — the CUSUM
-and RKI chapters both belong here — pay for their simplicity in four ways.
+::: {.lang-en}
+The function `bayes` works in three steps. The numbers below are for week 21 in @fig-bayes-predictive.
+:::
 
-::: {.algo-step}
-**They use a sliver of the data.** A handful of weeks from a handful of years
-decides the threshold. The rest of the series still carries information about
-trend and seasonality, and none of it is read.
+::: {.lang-vi}
+Hàm `bayes` tính theo ba bước sau. Các con số minh họa là của tuần 21 trong Hình [-@fig-bayes-predictive].
 :::
 
 ::: {.algo-step}
-**The answer depends on a window you chose.** How many years back, how many weeks
-either side. @sec-rki-size showed those choices fixing the size of the comparison
-before any data is read, and nothing in the method tells you which choice is right.
+::: {.lang-en}
+**Step 1. Choose the reference weeks.** These are weeks considered normal, by default the 6 weeks just before the week being checked, as in [RKI 1](rki.qmd#sec-rki-size). For a seasonal disease, use the same time of year in past years, as in RKI 3. Let $n$ be the number of reference weeks and $S$ their total number of cases. For week 21, $n = 6$ and $S = 9 + 6 + 5 + 11 + 8 + 9 = 48$.
+:::
+::: {.lang-vi}
+**Bước 1. Chọn các tuần tham chiếu.** Đây là những tuần được coi là bình thường, mặc định là 6 tuần ngay trước tuần đang xét, giống [RKI 1](rki.qmd#sec-rki-size). Với bệnh có tính mùa, nên chọn các tuần cùng thời điểm của những năm trước, giống RKI 3. Gọi $n$ là số tuần tham chiếu và $S$ là tổng số ca của các tuần này. Với tuần 21, $n = 6$ và $S = 9 + 6 + 5 + 11 + 8 + 9 = 48$.
+:::
 :::
 
 ::: {.algo-step}
-**They act as though the estimate were the truth.** The reference mean is
-substituted straight into the predictive distribution, as if it were known rather
-than estimated. This is the plug-in step, and it is what narrows the distribution
-and drops the threshold.
+::: {.lang-en}
+**Step 2. Estimate the expected count.** The cases of each week are assumed to follow a Poisson distribution with mean $\lambda$, the expected count. Before the data are seen, $\lambda$ has a prior distribution that carries almost no information. With the data of the reference weeks, it is updated to a posterior distribution with mean
+
+$$ \hat\lambda = \frac{S + 1/2}{n}. $$
+
+Here $\hat\lambda = 48.5/6 \approx 8.1$ cases, and $\lambda$ lies between 6.0 and 10.5 cases with a probability of 95%.
+:::
+::: {.lang-vi}
+**Bước 2. Ước lượng số ca kỳ vọng.** Số ca mỗi tuần được giả định theo phân phối Poisson với trung bình $\lambda$, chính là số ca kỳ vọng. Khi chưa xem số liệu, $\lambda$ có phân phối tiên nghiệm (prior) gần như không mang thông tin. Sau khi có số liệu của các tuần tham chiếu, phân phối này được cập nhật thành phân phối hậu nghiệm (posterior) với trung bình
+
+$$ \hat\lambda = \frac{S + 1/2}{n}. $$
+
+Ở đây $\hat\lambda = \text{48,5/6} \approx \text{8,1}$ ca, và xác suất $\lambda$ nằm trong khoảng từ 6,0 đến 10,5 ca là 95%.
+:::
 :::
 
 ::: {.algo-step}
-**There is nowhere to put a cause.** Cases rise for reasons — weather, population
-movement, a change in who gets tested. A reference set has no slot for any of them.
+::: {.lang-en}
+**Step 3. Calculate the threshold.** Let $y_t$ be the number of cases in the week being checked. Its predictive distribution is a negative binomial distribution with mean $\hat\lambda$ and variance
+
+$$ \mathrm{Var}(y_t) = \hat\lambda + \frac{\hat\lambda}{n}. $$
+
+The first part is random variation. The second part is there because the expected count is only an estimate, and it shrinks as $n$ grows. The threshold $U_t$ is the smallest number of cases for which $P(y_t \le U_t) \ge 1 - \alpha$. Week $t$ signals when $y_t > U_t$. Here $P(y_t \le 12)$ = 91.7% and $P(y_t \le 13)$ = 95.1%, so $U_t = 13$. Week 21 has 17 cases, so it signals.
+:::
+::: {.lang-vi}
+**Bước 3. Tính ngưỡng.** Gọi $y_t$ là số ca của tuần đang xét. Phân phối dự báo của $y_t$ là phân phối nhị thức âm (negative binomial) với trung bình $\hat\lambda$ và phương sai
+
+$$ \mathrm{Var}(y_t) = \hat\lambda + \frac{\hat\lambda}{n}. $$
+
+Phần thứ nhất là dao động ngẫu nhiên. Phần thứ hai là do số ca kỳ vọng chỉ là ước lượng, và giảm dần khi $n$ tăng. Ngưỡng $U_t$ là số ca nhỏ nhất sao cho $P(y_t \le U_t) \ge 1 - \alpha$. Tuần $t$ báo động khi $y_t > U_t$. Ở đây $P(y_t \le 12)$ = 91,7% và $P(y_t \le 13)$ = 95,1% nên $U_t = 13$. Tuần 21 có 17 ca nên báo động.
+:::
 :::
 
-One clarification is worth making before going further, because the chapter title
-invites the wrong reading. The line that separates these two families is not
-frequentist against Bayesian. It is **reference values against a regression
-model**. The Bayesian framework by itself fixes only the third complaint, the
-plug-in step. The other three fall only because the method moves to a full
-regression on the whole series.
-
-The package makes the point for you. `surveillance` also ships `algo.bayes`, which
-is Bayesian and still reference-value based — and still has all three of the other
-problems.
-
-## Computing an epidemic threshold with BODA {#sec-bayes-threshold}
-
-`boda()` runs in six steps. The first three build a model, the fourth fits it, and
-the last two turn the fit into a number you can compare a count against.
-
-::: {.algo-step}
-**1. Choose the distribution.** Case counts almost always vary more than their own
-mean, because transmission clusters and so the observations are not independent.
-@sec-rki-dispersion made that case in full; BODA takes it as the starting point and
-uses a negative binomial throughout:
-
-$$ y_t \mid \mu_t, \nu \;\sim\; \mathrm{NB}(\mu_t, \nu), \qquad \operatorname{Var}(y_t) = \mu_t + \frac{\mu_t^2}{\nu}. $$
-
-Watch the direction of $\nu$, which is easy to read backwards. A **larger** $\nu$
-means **less** spread; as $\nu \to \infty$ the distribution collapses to Poisson.
-It measures the inverse of overdispersion.
+::: {.lang-en}
+In R, step 3 is `qnbinom(0.95, size = 48.5, prob = 6/7)`, where `size` is $S + 1/2$ and `prob` is $n/(n + 1)$. Like the thresholds in the chapter [Epidemic threshold](epithreshold.qmd#sec-thr-build), $U_t$ is the normal level plus a safety margin, but this margin also covers the uncertainty in the normal level itself.
 :::
 
-::: {.algo-step}
-**2. Model the expected count.** Everything that should move the expectation goes
-into a linear predictor on the log scale:
-
-$$ \log \mu_t \;=\; \log P_t + \alpha_{0t} + \beta t + \gamma_t + X_t^{\!\top}\delta + \zeta z_t. $$
-
-Each term has one job. $\log P_t$ is a population offset, so the model works on
-rates rather than raw counts and districts of different sizes can be compared.
-$\alpha_{0t}$ is an intercept free to drift, smoothing the baseline level. $\beta t$
-is long-run trend. $\gamma_t$ is the seasonal cycle, period 52 for weekly data.
-$X_t^{\!\top}\delta$ is where covariates enter — temperature, absolute humidity,
-rainfall, usually lagged. And $\zeta z_t$ marks weeks already flagged as
-aberrant, so that old epidemic peaks are not learned as ordinary baseline.
+::: {.lang-vi}
+Trong R, bước 3 là `qnbinom(0.95, size = 48.5, prob = 6/7)`, với `size` là $S + 1/2$ và `prob` là $n/(n + 1)$. Giống các ngưỡng trong chương [Ngưỡng dịch](epithreshold.qmd#sec-thr-build), $U_t$ bằng mức bình thường cộng một biên an toàn. Điểm khác là biên an toàn này tính cả phần chưa chắc chắn của chính mức bình thường.
 :::
 
-That last term deserves a second look, because it sounds like the objection raised
-against reference methods: doesn't somebody have to decide in advance which weeks
-were epidemic? No. In the implementation `z_t` is not supplied by the user. With
-`pastAberrations = TRUE`, it is read from the alarms the algorithm itself raised at
-earlier time points. The loop closes on its own.
+### [BODA: adding trend, season and outside factors]{.lang-en}[BODA: thêm xu hướng, mùa và yếu tố bên ngoài]{.lang-vi} {#sec-bayes-boda}
 
-::: {.algo-step}
-**3. Put a prior on everything.** In a Bayesian model every parameter is a random
-variable and needs a distribution before the data arrives. This model is a **latent
-Gaussian model**, which splits the parameters into two tiers: a latent field
-$x = (\alpha_{0t}, \beta, \gamma_t, \delta, \zeta)$ of regression coefficients and
-random effects, assumed jointly Gaussian; and a small set of hyperparameters
-$\theta = (\nu, \tau)$ controlling dispersion and how smooth each effect is.
+::: {.lang-en}
+The function `bayes` ignores the trend and adjusts poorly for season [@salmon2016]. BODA replaces the average in step 2 with a regression model fitted to all earlier weeks [@manitz2013; @salmon2016]:
 
-The split is not bookkeeping. Keeping the hyperparameters few — under about
-fifteen — is the condition that makes step 4 possible [@rue2009].
+$$
+\begin{aligned}
+y_t &\sim \mathrm{NB}(\mu_t, \nu), \\
+\log \mu_t &= \alpha_{0t} + \beta t + \gamma_t + x_t^\top \delta + \xi z_t.
+\end{aligned}
+$$
+
+- $\alpha_{0t}$ is the baseline level, which may change over time.
+- $\beta t$ is the long-term trend, and $\gamma_t$ is the seasonal component.
+- $x_t^\top \delta$ is the effect of outside factors (covariates), such as humidity or the weeks around New Year.
+- $\xi z_t$ is the effect of past outbreaks: $z_t$ is 1 in an outbreak week and 0 in the others. It keeps old outbreaks from raising the baseline.
+
+The counts follow a negative binomial distribution (NB), so they may vary more than Poisson counts (see the [RKI chapter](rki.qmd#sec-rki-dispersion)). The threshold no longer has a simple formula: the function `boda` generates many counts from the predictive distribution and takes their $1 - \alpha$ quantile.
+
+@fig-bayes-boda shows BODA on real data. The threshold follows the season, so the high counts of summer are not treated as unusual. There are 8 signals in 261 weeks. With $\alpha = 0.025$, random variation alone gives about 6 or 7, so a signal is not always an outbreak. For example, the two signals in late May 2011 came during the *E. coli* O104:H4 outbreak in Germany, when more patients were tested for gut infections. More *Campylobacter* cases were found, possibly without more people being infected [@salmon2016].
 :::
 
-In practice: the drifting intercept is declared through `f(time, model = ...)`,
-where `rw1` (a first-order random walk, a slowly wandering baseline) is a sensible
-default for weekly data, with `iid` and `rw2` as the looser and smoother
-alternatives. Setting `season = TRUE` gives the seasonal term a cyclic spline, so
-the end of one year joins the start of the next. Fixed coefficients get vague
-Gaussian priors and let the data speak. For the hyperparameters INLA defaults to
-log-Gamma; on short series or thin ward-level counts, a PC prior is less sensitive
-to how you set it. Run the whole thing under at least two prior choices and check
-the answer does not move.
+::: {.lang-vi}
+Hàm `bayes` không tính đến xu hướng và điều chỉnh theo mùa chưa tốt [@salmon2016]. BODA thay số trung bình ở bước 2 bằng một mô hình hồi quy, ước lượng từ tất cả các tuần trước đó [@manitz2013; @salmon2016]:
 
-::: {.algo-step}
-**4. Fit it.** With weeks $1$ to $T-1$ in hand, Bayes' theorem gives
+$$
+\begin{aligned}
+y_t &\sim \mathrm{NB}(\mu_t, \nu), \\
+\log \mu_t &= \alpha_{0t} + \beta t + \gamma_t + x_t^\top \delta + \xi z_t.
+\end{aligned}
+$$
 
-$$ p(x, \theta \mid y_{1:T-1}) \;\propto\; p(y_{1:T-1} \mid x, \theta)\, p(x \mid \theta)\, p(\theta). $$
+- $\alpha_{0t}$ là mức nền, có thể thay đổi theo thời gian.
+- $\beta t$ là xu hướng dài hạn, còn $\gamma_t$ là thành phần theo mùa.
+- $x_t^\top \delta$ là ảnh hưởng của các yếu tố bên ngoài (hiệp biến), ví dụ độ ẩm không khí hoặc những tuần nghỉ lễ cuối năm.
+- $\xi z_t$ là ảnh hưởng của các đợt dịch cũ: $z_t$ bằng 1 ở tuần có dịch và bằng 0 ở các tuần khác. Nhờ vậy, dịch cũ không làm tăng mức nền.
 
-The normalising constant is an integral with no closed form. MCMC would sample it
-accurately and take hours for one series — impossible for a system that runs weekly
-across hundreds of units. BODA uses INLA instead [@rue2009], a deterministic
-approximation built for exactly this class of model, which matches MCMC closely and
-runs orders of magnitude faster.
+Số ca theo phân phối nhị thức âm (NB) nên có thể dao động mạnh hơn phân phối Poisson (xem [chương RKI](rki.qmd#sec-rki-dispersion)). Ngưỡng của mô hình này không có công thức đơn giản, nên hàm `boda` tạo ngẫu nhiên nhiều số ca từ phân phối dự báo rồi lấy phân vị $1 - \alpha$.
+
+Hình [-@fig-bayes-boda] là kết quả của BODA trên số liệu thật. Ngưỡng tăng giảm theo mùa nên số ca cao vào mùa hè không bị coi là bất thường. Trong 261 tuần có 8 tuần báo động. Với $\alpha = \text{0,025}$, chỉ riêng dao động ngẫu nhiên đã gây ra khoảng 6 đến 7 báo động, nên có báo động chưa chắc đã có dịch. Ví dụ, hai tuần báo động cuối tháng 5/2011 rơi vào lúc đang có dịch *E. coli* O104:H4 ở Đức. Khi đó, nhiều bệnh nhân được xét nghiệm tìm tác nhân gây bệnh đường ruột hơn nên số ca *Campylobacter* được phát hiện cũng tăng, dù có thể số người nhiễm không tăng [@salmon2016].
 :::
 
-::: {.algo-step}
-**5. Average over what you do not know.** The parameters were never the point. What
-is wanted is $y_T$, and the distribution for it integrates the model away:
-
-$$ p(y_T \mid y_{1:T-1}) \;=\; \int p(y_T \mid x, \theta)\, p(x, \theta \mid y_{1:T-1})\, \mathrm{d}x\, \mathrm{d}\theta. $$
-
-This single line is the whole argument of the chapter. It folds together two
-different uncertainties: counts bounce around even when the parameters are known
-exactly, **and** the parameters are not known exactly. Plug-in methods carry only
-the first.
-:::
-
-One implementation detail follows directly from step 4 and is easy to get wrong.
-INLA returns the **marginal** posterior of each parameter, not their joint
-distribution. `boda()` therefore takes a `samplingMethod` argument, and it should be
-set to `'joint'`. Sampling each marginal independently discards the correlations
-between parameters and narrows the predictive distribution — reintroducing, by the
-back door, the exact defect the method exists to remove.
-
-::: {.algo-step}
-**6. Cut the tail.** The threshold is the $(1-\alpha)$ quantile of that predictive
-distribution. Counts are whole numbers, so the honest definition is the smallest
-integer whose cumulative probability reaches $1-\alpha$:
-
-$$ \xi_{1-\alpha} \;=\; \min\Bigl\{ k \in \{0,1,2,\dots\} \;:\; \textstyle\sum_{j=0}^{k} p(y_T = j \mid y_{1:T-1}) \;\ge\; 1-\alpha \Bigr\}. $$
-
-A week signals when $y_T^{\text{obs}} > \xi_{1-\alpha}$.
-:::
-
-### Why the Bayesian threshold sits higher {#sec-bayes-variance}
-
-The claim that the predictive distribution is wider can be made exact. Split its
-variance by conditioning on the parameters first:
-
-$$ \operatorname{Var}(y_T \mid \text{data}) \;=\; \operatorname{E}\!\bigl[\operatorname{Var}(y_T \mid \mu)\bigr] \;+\; \operatorname{Var}\!\bigl(\operatorname{E}[y_T \mid \mu]\bigr). $$
-
-The first term is how much the counts would scatter if you knew where they were
-centred. The second is how much the centre itself could move.
-
-Substitute the negative binomial, for which $\operatorname{Var}(y \mid \mu) = \mu +
-\mu^2/\nu$ and $\operatorname{E}[y \mid \mu] = \mu$:
-
-$$ \operatorname{Var}(y_T \mid \text{data}) \;=\; \operatorname{E}[\mu] + \frac{\operatorname{E}[\mu^2]}{\nu} + \operatorname{Var}(\mu). $$
-
-Write $\hat\mu = \operatorname{E}[\mu]$ and $s^2 = \operatorname{Var}(\mu)$, and use
-$\operatorname{E}[\mu^2] = \hat\mu^2 + s^2$:
-
-$$ \operatorname{Var}(y_T \mid \text{data}) \;=\; \underbrace{\hat\mu + \frac{\hat\mu^2}{\nu}}_{\text{plug-in}} \;+\; s^2\Bigl(1 + \frac{1}{\nu}\Bigr). $$
-
-The brace is exactly what a plug-in method computes. Everything after it is what a
-plug-in method discards, and it has a shape worth reading. The penalty grows with
-the **square** of how uncertain the expected count is, so it stays negligible until
-the estimate is genuinely shaky and then grows fast. And it is **larger when $\nu$
-is small**: the more overdispersed the counts already are, the more parameter
-uncertainty piles on top.
-
-@fig-predictive opens at $\hat\mu = 15$, $\nu = 6$ and 30% uncertainty. The
-plug-in variance is 52.50, the formula adds about 24.7, and the total is 77.17. In
-cases, the plug-in threshold is 28 and the Bayesian one is 32 — and a threshold of
-28 that advertises a 5% false alarm rate delivers 7.6%.
-
-## When this week's count is not yet this week's count {#sec-bayes-delay}
-
-For ward-level surveillance this is not a refinement. It is the main problem.
-
-A week's count is never finished when the week is. Cases have to present, be
-tested, be confirmed and be entered, and all of that takes time. So at the moment
-the algorithm runs, the current week is **under-reported** — while the threshold it
-is compared against was calibrated on historical weeks that have long since filled
-in. The comparison is between an incomplete number and a complete-number threshold,
-and it fails in the worst possible direction: outbreaks are missed precisely when
-detecting them matters most.
-
-::: {#fig-delay}
+::: {#fig-bayes-boda}
 ```{=html}
-<div id="viz-delay"></div>
+<div id="viz-bayes-boda"></div>
 ```
 
-The same forty weeks under two rules. Hollow outlines are the counts once every
-case has arrived; solid bars are what is visible when the week is judged. Rings
-mark exceedances the rule fails to see.
+::: {.content-visible unless-format="html"}
+![](print/figures/bayes-boda.vi.svg){.lang-vi}
 :::
 
-Set the wait to zero and read the figure as reported: only about a third of each
-week's cases exist yet, and all three genuine exceedances slip under the threshold.
-Wait two weeks and all three are caught — but every alarm now arrives two weeks
-after the week it describes, which for a vector-borne outbreak is most of the window
-in which a response would have helped.
+[*Campylobacter* cases reported each week in Germany from 2007 to 2011, one row for each year, and the threshold of BODA (red line) with trend, season and $\alpha = 0.025$. Weeks that signal are red, with a dot on top. The data and the thresholds come from the `surveillance` package [@salmon2016].]{.lang-en}[Số ca nhiễm *Campylobacter* được báo cáo mỗi tuần ở Đức từ năm 2007 đến năm 2011, mỗi hàng là một năm, và ngưỡng của BODA (đường đỏ) khi mô hình có xu hướng, có mùa và $\alpha = \text{0,025}$. Các tuần báo động có màu đỏ, với dấu chấm ở trên. Số liệu và ngưỡng lấy từ gói `surveillance` [@salmon2016].]{.lang-vi}
+:::
 
-The second tab is the way out. If you know what share of a week's cases has usually
-arrived by a given delay, you can scale the partial count back up and judge the week
-immediately. That is what delay correction does, and at a wait of zero it recovers
-all three.
+## [When reports are late]{.lang-en}[Khi báo cáo bị trễ]{.lang-vi} {#sec-bayes-delay}
 
-Salmon and colleagues built this into the model rather than bolting it on
-[@salmon2015]. The data are treated as a two-way table — week of onset against
-reporting delay — with the lower right corner missing, and that table is modelled
-with negative binomial regression. The implementation is `bodaDelay()`, and using it
-means preparing a **reporting triangle** rather than a plain weekly series.
+::: {.lang-en}
+The counts of the latest weeks are usually incomplete, because it takes time for a case to be reported. If these counts are compared with a threshold for complete counts, an outbreak is easily missed. The function `bodaDelay` calculates a separate threshold for the cases reported so far [@salmon2015]. From past data, it estimates the share of cases reported in the same week, 1 week later, 2 weeks later, and so on. The more recent the week, the fewer cases have been reported, and the lower the threshold.
 
-Worth knowing before you plan around it: `bodaDelay()` combines the Manitz–Höhle
-algorithm with Noufaily's [@noufaily2013], and so it still takes reference-window
-arguments `b` and `w`. The dependence on a chosen window, the second complaint in
-@sec-bayes-limits, is therefore **not** fully removed. That is a deliberate trade of
-theoretical tidiness for something that runs.
+In @fig-bayes-delay, only 10 cases of week 23 have been reported by the end of that week, far below 19, the threshold for complete counts. In a normal week, however, only about 4 cases would have been reported by then. The threshold that allows for the delay is therefore 8, and week 23 signals. If the delay is ignored, the first signal comes one week later.
 
-## Practical notes {#sec-bayes-practice}
+In the simulations of Salmon and colleagues, this adjustment shortened the median time to the first signal from 2 weeks to 1 week, but gave more false alarms in the latest weeks [@salmon2015].
+:::
 
-**The software is experimental.** `boda()` says so in its own documentation. It
-depends on INLA, which is not on CRAN and installs from its own repository:
+::: {.lang-vi}
+Số ca của những tuần gần nhất thường chưa đầy đủ, vì từ lúc mắc bệnh đến lúc được báo cáo phải mất một thời gian. Nếu so số ca này với ngưỡng dành cho số liệu đầy đủ thì dễ bỏ sót dịch. Hàm `bodaDelay` tính ngưỡng riêng cho số ca đã báo cáo đến hiện tại [@salmon2015]. Từ số liệu quá khứ, hàm này ước lượng tỷ lệ số ca được báo cáo ngay trong tuần, sau 1 tuần, sau 2 tuần, v.v. Tuần càng mới thì số ca đã báo cáo càng ít và ngưỡng càng thấp.
+
+Trong Hình [-@fig-bayes-delay], đến cuối tuần 23 mới có 10 ca của tuần này được báo cáo, thấp hơn nhiều so với ngưỡng 19 ca dành cho số liệu đầy đủ. Tuy nhiên, ở một tuần bình thường, đến lúc này chỉ có khoảng 4 ca được báo cáo. Vì vậy, ngưỡng có tính độ trễ là 8 ca và tuần 23 báo động. Nếu không tính độ trễ thì một tuần sau mới có báo động đầu tiên.
+
+Trong mô phỏng của Salmon và cộng sự, cách tính này rút ngắn thời gian trung vị đến khi báo động từ 2 tuần xuống 1 tuần, nhưng có nhiều báo động giả hơn ở những tuần mới nhất [@salmon2015].
+:::
+
+::: {#fig-bayes-delay}
+```{=html}
+<div id="viz-bayes-delay"></div>
+```
+
+::: {.content-visible unless-format="html"}
+![](print/figures/bayes-delay.vi.svg){.lang-vi}
+:::
+
+[Weekly cases at the end of week 23 (simulated data). The threshold allowing for delays (solid red line) is for the cases reported so far, and the threshold ignoring delays (dashed grey line) is for complete counts. The two lines differ only in the last few weeks. Weeks above the red line are red. The outbreak starts in week 21.]{.lang-en}[Số ca theo tuần vào cuối tuần 23 (số liệu mô phỏng). Ngưỡng có tính độ trễ (đường liền màu đỏ) dành cho số ca đã báo cáo, ngưỡng không tính độ trễ (đường đứt màu xám) dành cho số liệu đầy đủ. Hai đường chỉ khác nhau ở vài tuần cuối. Các tuần vượt đường đỏ có màu đỏ. Dịch bắt đầu từ tuần 21.]{.lang-vi}
+:::
+
+## [Running it in R]{.lang-en}[Chạy phương pháp Bayes trong R]{.lang-vi} {#sec-bayes-r}
+
+::: {.lang-en}
+The `surveillance` package has three functions that use a Bayesian method. Choose by purpose:
+
+- `bayes` is for a quick check, or when there are few past data.
+- `boda` is for a detailed study of a few important series. It is slow and needs the [INLA](https://www.r-inla.org/download-install) package [@rue2009]. The code for @fig-bayes-boda is in the document that comes with the package: `vignette("monitoringCounts")`.
+- `bodaDelay` is for weekly work, when the latest counts are incomplete.
+
+The code below runs `bayes` on the data of @fig-bayes-predictive:
+:::
+
+::: {.lang-vi}
+Gói `surveillance` có ba hàm dùng phương pháp Bayes. Nên chọn hàm theo mục đích:
+
+- `bayes` dùng khi cần kiểm tra nhanh, hoặc khi có ít số liệu quá khứ.
+- `boda` dùng khi cần phân tích kỹ một vài chuỗi số liệu quan trọng. Hàm này chạy chậm và cần gói [INLA](https://www.r-inla.org/download-install) [@rue2009]. Đoạn mã cho Hình [-@fig-bayes-boda] có trong tài liệu kèm theo gói: `vignette("monitoringCounts")`.
+- `bodaDelay` dùng khi theo dõi hằng tuần mà số liệu các tuần gần nhất chưa đầy đủ.
+
+Đoạn mã dưới đây chạy hàm `bayes` với số liệu của Hình [-@fig-bayes-predictive]:
+:::
 
 ```r
-install.packages("INLA", repos = "https://inla.r-inla-download.org/R/stable")
+library(tidyverse)
+library(surveillance)
+
+cases <- c(5, 9, 6, 7, 8, 8, 6, 10, 9, 7, 9, 7, 6, 12, 9, 6, 5, 11, 8, 9,
+           17, 20, 18, 15, 13, 5, 9, 6, 7, 6)
+weeks <- 7:30                         # weeks to check
+
+# reference weeks: the 6 weeks just before (b = 0, w = 6, actY = TRUE)
+# same time of year in the past 2 years, as in RKI 3: b = 2, w = 4, actY = FALSE
+res <- sts(observed = cases, frequency = 52) |>
+  bayes(control = list(range = weeks, b = 0, w = 6, actY = TRUE, alpha = 0.05))
+
+tidy.sts(res) |>
+  mutate(week = weeks) |>
+  filter(alarm == 1) |>
+  select(week, observed, upperbound)
+#>   week observed upperbound
+#> 1   21       17         13
+#> 2   22       20         15
 ```
 
-It is slow, because a Bayesian model is fitted at every time point. And results are
-not reproducible under INLA's default parallelism; for a reproducible run, set
-`INLA::inla.setOption(num.threads = "1:1")` before `set.seed()`.
+::: {.lang-en}
+The function `bodaDelay` needs a **reporting triangle**: a table with one row per week of onset and one column per week of delay. The code below makes it from a list of cases, `linelist`, then calculates the thresholds of the last 3 weeks. The list has one row per case and two dates: the Monday of the week of onset (`onset_week`) and of the week of report (`report_week`). The result shown is for the data of @fig-bayes-delay.
+:::
 
-**Many units at once is a different problem.** This is the easiest thing to overlook
-when moving from one series to a whole city. Run the algorithm across $N$ units at
-level $\alpha$ and, with no outbreak anywhere, the expected number of false alarms
-per week is $N\alpha$. For 168 units at $\alpha = 0.05$ that is about **eight false
-alarms every week** — enough to exhaust a response team's trust within a few months.
-The options are to lower $\alpha$ and accept the loss of sensitivity, to control a
-false discovery rate rather than each alarm separately, or to require a signal to
-repeat across weeks or cluster in space before it triggers fieldwork. Whichever you
-pick, write down why.
+::: {.lang-vi}
+Hàm `bodaDelay` cần có **tam giác báo cáo (reporting triangle)**, là bảng số ca với mỗi hàng là một tuần mắc bệnh và mỗi cột là một số tuần trễ. Đoạn mã dưới đây tạo bảng này từ danh sách ca bệnh `linelist`, rồi tính ngưỡng cho 3 tuần gần nhất. Mỗi hàng của danh sách là một ca, với hai ngày là thứ Hai của tuần mắc bệnh (`onset_week`) và thứ Hai của tuần báo cáo (`report_week`). Kết quả in ra là của số liệu trong Hình [-@fig-bayes-delay].
+:::
 
-**Use the population offset.** When units differ greatly in size, $\log P_t$ has to
-enter the model as an offset. Without it, dense wards carry permanently high
-thresholds and sparse ones alarm constantly, and neither reflects real risk. Check
-whether the version of `boda()` you are running accepts an offset, since its `X`
-argument takes covariates as fixed effects only.
+```r
+weeks <- seq(min(linelist$onset_week), max(linelist$report_week), by = "week")
 
-## Measuring whether it works {#sec-bayes-evaluation}
+triangle <- linelist |>
+  mutate(week  = factor(as.character(onset_week), as.character(weeks)),
+         delay = factor((report_week - onset_week) / 7, 0:5)) |>  # 0 to 5 weeks
+  with(table(week, delay)) |>
+  unclass()
 
-A detection algorithm is worth only what it can be shown to do. The minimum set:
-**sensitivity** (the share of real outbreaks detected), **specificity** and the
-false alarm rate, and **timeliness** — an algorithm that detects everything four
-weeks late detects nothing useful. Because the output here is a whole distribution
-rather than a yes-or-no verdict, add a **proper scoring rule**, which grades the
-probability forecast itself.
+# reports that are still to come are unknown (NA), not 0
+triangle[row(triangle) + col(triangle) - 1 > length(weeks)] <- NA
 
-Evaluate on both simulated data, where the true outbreaks are known by
-construction, and on real historical series, which is how Manitz and Höhle assessed
-BODA [@manitz2013]. Unkel and colleagues give a fuller comparison framework
-[@unkel2012].
+weekly <- sts(observed = rowSums(triangle, na.rm = TRUE), epoch = weeks)
+weekly@control$reportingTriangle <- list(n = triangle)
+
+res <- bodaDelay(weekly, control = list(
+  range = length(weeks) - 2:0,        # the last 3 weeks
+  delay = TRUE, alpha = 0.05,
+  b = 4, w = 3, noPeriods = 10,       # past 4 years, 10-level season
+  pastWeeksNotIncluded = 26,          # leave out the last 26 weeks
+  mc.munu = 1000, mc.y = 100          # 1000 x 100 simulated counts
+))
+
+tidy.sts(res) |> select(date, observed, upperbound, alarm)
+#>         date observed upperbound alarm
+#> 1 2026-05-18       10         16 FALSE
+#> 2 2026-05-25       18         14  TRUE
+#> 3 2026-06-01       10          8  TRUE
+```
+
+## [Using it in routine surveillance]{.lang-en}[Lưu ý khi dùng trong giám sát thường quy]{.lang-vi} {#sec-bayes-practice}
+
+::: {.lang-en}
+- `bayes` assumes Poisson counts. If the variance is twice the mean, about 10% of normal weeks exceed the threshold, instead of at most 5%. In a simulation study of 21 methods, `bayes` was among the methods that detected the most outbreaks (about 80%), but it gave false alarms in 9% to 11% of the weeks without an outbreak [@bedubourg2017]. For such counts, use `boda` or `bodaDelay`, which are based on the negative binomial distribution.
+- By default, `bayes` and `bodaDelay` do not leave out outbreak weeks. In @fig-bayes-predictive, weeks 21 and 22 are among the reference weeks of week 23 and raise its threshold to 18 cases, so week 23, with 18 cases, does not signal. If the counts of these two weeks are replaced with `NA`, the threshold is 14 cases and week 23 signals. With `boda`, mark outbreak weeks in `state`.
+- These functions look at each week on its own, so an outbreak that grows slowly is easily missed. On the data of the [CUSUM chapter](cusum.qmd#sec-cusum-ut), `bayes` with its default settings never signals, while CUSUM signals from week 25.
+- The authors of the package still describe `boda` as experimental. Before using it officially, try several choices of `prior` and outside factors on past years of local data and on [simulated data](simulation.qmd).
+:::
+
+::: {.lang-vi}
+- `bayes` giả định số ca theo phân phối Poisson. Nếu phương sai gấp đôi trung bình thì khoảng 10% số tuần bình thường vượt ngưỡng, thay vì không quá 5%. Trong một nghiên cứu mô phỏng so sánh 21 phương pháp, `bayes` thuộc nhóm phát hiện được nhiều đợt dịch nhất (khoảng 80%), nhưng báo động giả ở 9% đến 11% số tuần không có dịch [@bedubourg2017]. Với số liệu như vậy, nên dùng `boda` hoặc `bodaDelay`, là hai hàm dựa trên phân phối nhị thức âm.
+- Mặc định, `bayes` và `bodaDelay` không loại các tuần có dịch. Trong Hình [-@fig-bayes-predictive], tuần 21 và 22 nằm trong các tuần tham chiếu của tuần 23 và làm ngưỡng tăng lên 18 ca, nên tuần 23 có 18 ca mà không báo động. Nếu thay số ca của hai tuần này bằng `NA` thì ngưỡng là 14 ca và tuần 23 báo động. Với `boda`, cần đánh dấu các tuần có dịch trong `state`.
+- Các hàm này xét từng tuần riêng lẻ nên dễ bỏ sót đợt dịch tăng chậm. Với số liệu của [chương CUSUM](cusum.qmd#sec-cusum-ut), `bayes` ở cài đặt mặc định không báo động tuần nào, còn CUSUM báo động từ tuần 25.
+- Nhóm tác giả của gói vẫn coi `boda` là hàm thử nghiệm. Trước khi dùng chính thức, nên thử vài lựa chọn `prior` và yếu tố bên ngoài trên số liệu những năm trước của địa phương và trên [số liệu mô phỏng](simulation.qmd).
+:::
+
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {#bayes-key-points .unnumbered}
+
+::: {.lang-en}
+- The predictive distribution gives the probability of every number of cases in a coming week. The Bayesian method takes a high quantile of this distribution as the epidemic threshold.
+- A Bayesian threshold covers both the random variation of the counts and the uncertainty in the expected count. The second matters most when there are few past data.
+- `bayes` is simple and fast, but it assumes Poisson counts and no trend. `boda` adds trend, season and outside factors, but it is slow and needs INLA.
+- When the latest counts are incomplete, use `bodaDelay` to compare the cases reported so far with their own threshold.
+- Use CUSUM as well to detect outbreaks that grow slowly.
+:::
+
+::: {.lang-vi}
+- Phân phối dự báo cho biết xác suất của từng số ca có thể xảy ra trong một tuần sắp tới. Phương pháp Bayes lấy một phân vị cao của phân phối này làm ngưỡng dịch.
+- Ngưỡng của phương pháp Bayes tính cả dao động ngẫu nhiên của số ca lẫn phần chưa chắc chắn của số ca kỳ vọng. Phần sau đáng kể nhất khi có ít số liệu quá khứ.
+- `bayes` đơn giản và nhanh, nhưng giả định số ca theo phân phối Poisson và không có xu hướng. `boda` tính thêm xu hướng, mùa và các yếu tố bên ngoài, nhưng chạy chậm và cần gói INLA.
+- Khi số liệu các tuần gần nhất chưa đầy đủ, dùng `bodaDelay` để so số ca đã báo cáo với ngưỡng dành riêng cho số ca này.
+- Nên dùng thêm CUSUM để phát hiện những đợt dịch tăng chậm.
+:::
 
 ```{=html}
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
 <script src="js/bayes-core.js"></script>
 <script src="js/bayes-predictive.js"></script>
+<script src="js/bayes-boda.js"></script>
 <script src="js/bayes-delay.js"></script>
 ```

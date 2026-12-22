@@ -1,321 +1,313 @@
 ---
 title: "RKI"
+author:
+  - Quan Truong
+  - Thinh Ong
+format: html
 ---
 
-The RKI method asks a narrower question than a control chart does. Not "is this
-week high?", but "is this week high *for this week of the year*?" It gathers a
-handful of comparable weeks — the same week in earlier years, and the weeks just
-gone — and treats what happened in them as what should happen now. It is the
-instinct behind judging a June electricity bill against last June rather than
-against the yearly average. Set the three parameters below and watch which weeks
-get pulled into the comparison.
+## [Where the RKI method comes from]{.lang-en}[Nguồn gốc của phương pháp RKI]{.lang-vi} {#sec-rki-origin}
 
-::: {#fig-refset}
+::: {.lang-en}
+RKI stands for the Robert Koch Institute, the national public health institute of Germany. In the 2000s, the institute ran an algorithm every week on the cases reported to it, to find weeks with cases above a threshold [@straetemans2008]. This algorithm was a slightly modified version of the method of Stroup and colleagues at the CDC in the United States [@hulth2010], which compares the cases of the last 4 weeks with the same time of year in the previous 5 years [@stroup1989].
+
+The details of the algorithm have not been published in an article [@salmon2016]. The authors of the `surveillance` package in R programmed it from information that the institute gave them directly in 2003 [@hoehle2007], so this chapter follows their function [`algo.rki`](https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.rki). In 2013, the institute moved to a new system [@salmon2016system] that uses the improved [Farrington](farrington.qmd) algorithm [@salmon2016]. The RKI method is still worth learning, because it is simple, needs little data and uses the same main idea as Farrington: comparing with the same time of year in past years.
+:::
+
+::: {.lang-vi}
+RKI là tên viết tắt của Viện Robert Koch (Robert Koch Institute), viện y tế công cộng quốc gia của Đức. Trong thập niên 2000, hằng tuần viện chạy một thuật toán trên số ca bệnh được báo cáo về để tìm những tuần có số ca vượt ngưỡng [@straetemans2008]. Thuật toán này được sửa đổi đôi chút từ phương pháp của Stroup và cộng sự ở CDC Hoa Kỳ [@hulth2010]. Phương pháp gốc so số ca của 4 tuần gần nhất với số ca cùng thời điểm của 5 năm trước đó [@stroup1989].
+
+Chi tiết của thuật toán chưa được công bố trong bài báo nào [@salmon2016]. Nhóm tác giả gói `surveillance` của R lập trình lại thuật toán từ thông tin mà viện trao đổi trực tiếp năm 2003 [@hoehle2007], nên chương này trình bày theo hàm [`algo.rki`](https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.rki) của gói. Từ năm 2013, viện đã chuyển sang một hệ thống mới [@salmon2016system], dùng thuật toán [Farrington](farrington.qmd) cải tiến [@salmon2016]. Dù vậy, phương pháp RKI vẫn đáng tìm hiểu, vì cách tính đơn giản, cần ít số liệu và có cùng ý tưởng chính với Farrington: so với cùng thời điểm của các năm trước.
+:::
+
+## [What is the RKI method?]{.lang-en}[Phương pháp RKI là gì?]{.lang-vi} {#sec-rki-size}
+
+::: {.lang-en}
+To know whether this week has many cases, we compare it with a normal level. The RKI method takes this level from a group of past weeks, called **reference weeks**. The normal level is the mean number of cases in the reference weeks. When this week is far enough above it, RKI signals.
+
+Reference weeks come from two sources:
+
+- **The weeks just before this week.** The number of weeks taken from here is $w_0$.
+- **The same time of year in past years.** In each of the $b$ previous years, take the week with the same number as this week, together with the $w$ weeks before it and the $w$ weeks after it.
+
+The number of reference weeks is therefore
+
+$$ n = w_0 + b\,(2w + 1). $$
+
+The `surveillance` package has three versions, RKI 1, RKI 2 and RKI 3, which differ only in their reference weeks (@tbl-rki-versions). The default is RKI 3.
+:::
+
+::: {.lang-vi}
+Muốn biết tuần này có nhiều ca hay không, cần so với một mức bình thường. Phương pháp RKI lấy mức này từ một nhóm tuần trong quá khứ, gọi là các **tuần tham chiếu (reference weeks)**. Mức bình thường là trung bình số ca của các tuần tham chiếu. Nếu số ca tuần này cao hơn mức bình thường một khoảng đủ lớn thì RKI báo động.
+
+Các tuần tham chiếu được lấy từ hai nguồn:
+
+- **Những tuần ngay trước tuần đang xét.** Số tuần lấy từ nguồn này là $w_0$.
+- **Cùng thời điểm của các năm trước.** Trong mỗi năm của $b$ năm trước, lấy tuần có cùng số thứ tự với tuần đang xét, thêm $w$ tuần đứng trước và $w$ tuần đứng sau.
+
+Như vậy, số tuần tham chiếu là
+
+$$ n = w_0 + b\,(2w + 1). $$
+
+Gói `surveillance` có ba phiên bản là RKI 1, RKI 2 và RKI 3, chỉ khác nhau ở cách chọn tuần tham chiếu (Bảng [-@tbl-rki-versions]). Nếu không khai báo gì thêm, gói dùng RKI 3.
+:::
+
+| [Version]{.lang-en}[Phiên bản]{.lang-vi} | [Reference weeks]{.lang-en}[Tuần tham chiếu]{.lang-vi} | [Settings]{.lang-en}[Tham số]{.lang-vi} | [Weeks]{.lang-en}[Số tuần]{.lang-vi} | [Data needed]{.lang-en}[Số liệu cần có]{.lang-vi} |
+|:--------------|:--------------------------------------|:-------------------|:------------|:--------------------|
+| RKI 1 | [The 6 weeks just before]{.lang-en}[6 tuần ngay trước]{.lang-vi} | $w_0 = 6,$ $b = 0$ | 6 | [6 weeks]{.lang-en}[6 tuần]{.lang-vi} |
+| RKI 2 | [The 6 weeks just before, and 13 weeks around the same week of last year]{.lang-en}[6 tuần ngay trước và 13 tuần quanh cùng tuần của năm trước]{.lang-vi} | $w_0 = 6,$ $b = 1,$ $w = 6$ | 19 | [1 year and 6 weeks]{.lang-en}[1 năm và 6 tuần]{.lang-vi} |
+| RKI 3 | [9 weeks around the same week in each of the last 2 years]{.lang-en}[9 tuần quanh cùng tuần của mỗi năm trong 2 năm trước]{.lang-vi} | $w_0 = 0,$ $b = 2,$ $w = 4$ | 18 | [2 years and 4 weeks]{.lang-en}[2 năm và 4 tuần]{.lang-vi} |
+
+: [The three versions of the RKI method in the `surveillance` package.]{.lang-en}[Ba phiên bản của phương pháp RKI trong gói `surveillance`.]{.lang-vi} {#tbl-rki-versions}
+
+## [Computing an epidemic threshold with RKI]{.lang-en}[Tính ngưỡng dịch bằng RKI]{.lang-vi} {#sec-rki-threshold}
+
+::: {.lang-en}
+The function `algo.rki` works in three steps. The example in each step uses RKI 3 and the weekly hepatitis A cases in Germany, a data set that comes with the package. The week to check is week 33 of 2004 (mid-August), when cases rose sharply because of an outbreak among tourists returning from Egypt [@frank2007].
+:::
+
+::: {.lang-vi}
+Hàm `algo.rki` tính theo ba bước. Ví dụ ở mỗi bước dùng RKI\ 3 và số ca viêm gan A hằng tuần ở Đức, có sẵn trong gói `surveillance`. Tuần đang xét là tuần 33 năm 2004 (giữa tháng 8), khi số ca tăng vọt do một đợt dịch ở khách du lịch trở về từ Ai Cập [@frank2007].
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 1. Collect the reference weeks.** Take the number of cases in each of the $n$ reference weeks. *Example:* weeks 29 to 37 of 2003 and of 2002, 18 weeks in all.
+:::
+::: {.lang-vi}
+**Bước 1. Lấy các tuần tham chiếu.** Lấy số ca của $n$ tuần tham chiếu. *Ví dụ:* tuần 29 đến tuần 37 của năm 2003 và của năm 2002, tổng cộng 18 tuần.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 2. Find the normal level.** The normal level $m$ is the mean of these counts. *Example:* the 18 weeks have 374 cases, so $m = 374/18 = 20.8$ cases.
+:::
+::: {.lang-vi}
+**Bước 2. Tính mức bình thường.** Mức bình thường $m$ là trung bình của các số ca này. *Ví dụ:* 18 tuần có tổng cộng 374 ca, nên $m = 374/18 = \text{20,8}$ ca.
+:::
+:::
+
+::: {.algo-step}
+::: {.lang-en}
+**Step 3. Set the threshold.** The formula depends on $m$:
+
+- When $m > 20$, the threshold is $U_t = m + 2s$, where $s$ is the standard deviation of the reference weeks.
+- When $m \le 20$, round $m$ down to a whole number and look up $U_t$ in the table at the bottom of @fig-rki-steps.
+
+Week $t$ signals when its number of cases is above the threshold, that is, when $x_t > U_t$. *Example:* $m$ is above 20 and $s = 10.0$, so $U_t = 20.8 + 2 \times 10.0 = 40.8$. Week 33 has 54 cases, so RKI signals.
+:::
+::: {.lang-vi}
+**Bước 3. Tính ngưỡng.** Cách tính tùy thuộc vào $m$:
+
+- Khi $m > 20$, ngưỡng là $U_t = m + 2s$, trong đó $s$ là độ lệch chuẩn của các tuần tham chiếu.
+- Khi $m \le 20$, làm tròn $m$ xuống số nguyên rồi tra $U_t$ trong bảng ở cuối Hình [-@fig-rki-steps].
+
+Tuần $t$ báo động khi số ca lớn hơn ngưỡng, tức là $x_t > U_t$. *Ví dụ:* $m$ lớn hơn 20 và $s = \text{10,0}$, nên $U_t = \text{20,8} + 2 \times \text{10,0} = \text{40,8}$. Tuần 33 có 54 ca nên RKI báo động.
+:::
+:::
+
+::: {.lang-en}
+@fig-rki-steps shows the three steps on the data. [Press **Show each step** to follow them one by one, or move the slider to check another week. Choose RKI 1 or RKI 2 to see which weeks these versions use.]{.content-visible when-format="html"}
+:::
+
+::: {.lang-vi}
+Hình [-@fig-rki-steps] minh họa ba bước này. [Bấm **Xem từng bước** để xem lần lượt cách tính, hoặc kéo thanh trượt để xét tuần khác. Chọn RKI\ 1 hoặc RKI\ 2 để xem hai phiên bản này lấy những tuần nào.]{.content-visible when-format="html"}
+:::
+
+::: {#fig-rki-steps}
 ```{=html}
-<div id="viz-refset"></div>
+<div id="viz-rki-steps"></div>
 ```
 
-Building the reference set for one week. Selected weeks are shaded; the week
-under assessment is outlined.
+::: {.content-visible unless-format="html"}
+![](print/figures/rki-steps.vi.svg){.lang-vi}
 :::
 
-The Robert Koch Institute built this into SurvNet, Germany's national electronic
-notification system, in 2001 [@faensen2006; @rki_practical]. It follows the CDC method of Stroup
-and colleagues [@stroup1989], which introduced the idea of judging a week
-against the equivalent weeks of earlier years rather than against one overall
-average. Höhle's `surveillance` package implements it as `algo.rki`
-[@hoehle2007; @hoehle_riebler_surveillance].
-
-## Computing an epidemic threshold with RKI {#sec-rki-threshold}
-
-For weekly case counts the tool is `algo.rki` in R's `surveillance` package,
-with `algo.rki1`, `algo.rki2` and `algo.rki3` as named presets [@salmon2016]. It
-runs in three steps.
-
-::: {.algo-step}
-**1. Reference set.** Collect the weeks that count as comparable to week $t$.
-They come from two places: a window of width $2w+1$ centred on the equivalent
-week in each of the $b$ previous years, and the $w_0$ weeks immediately before
-$t$ in the current year.
-
-$$
-R_{w,w_0,b} \;=\; \left(\bigcup_{i=1}^{b}\ \bigcup_{j=-w}^{w} y_{\,t-52i+j}\right)
-\;\cup\; \left(\bigcup_{k=1}^{w_0} y_{\,t-k}\right)
-$$
-
-Here $y_t$ is the number of cases notified in week $t$, and 52 is the number of
-weeks the package assumes in a year.
+[The three steps of RKI 3 for week 33 of 2004. Top: weekly hepatitis A cases in Germany, one row a year. The box marks the reference weeks. Bottom: the reference weeks next to week 33, on one case axis. The solid line is their mean, each shaded band is one standard deviation, and the dashed line is the threshold. Data: SurvStat@RKI, from the `surveillance` package.]{.lang-en}[Ba bước của RKI\ 3 cho tuần 33 năm 2004. Phía trên: số ca viêm gan A hằng tuần ở Đức, mỗi hàng là một năm, các tuần tham chiếu nằm trong khung. Phía dưới: các tuần tham chiếu xếp cạnh tuần 33, trên cùng một trục số ca. Đường liền là trung bình của các tuần tham chiếu, mỗi dải màu ứng với một độ lệch chuẩn, đường nét đứt là ngưỡng. Số liệu: SurvStat@RKI, lấy từ gói `surveillance`.]{.lang-vi}
 :::
 
-::: {.algo-step}
-**2. Expected level.** Average them.
-
-$$ \hat\mu = \frac{1}{n}\sum_{y \,\in\, R_{w,w_0,b}} y, \qquad n = \bigl|R_{w,w_0,b}\bigr|. $$
-
-There is no fitted curve and no trend term. The reference weeks *are* the model.
+::: {.lang-en}
+Like the thresholds in the chapter [Epidemic threshold](epithreshold.qmd#sec-thr-build), $U_t$ is the normal level plus a safety margin. For large counts, the margin is 2 standard deviations. Small counts have a skewed distribution, so this rule does not fit them well and the table is used instead. It gives the upper limit of the 95% confidence interval for a Poisson mean [@sachs1991; @crow1959]. For example, if the mean is 5, 10 or 15 cases, a signal takes at least 12, 18 or 24 cases. If the mean is below 1 case, it takes at least 4.
 :::
 
-::: {.algo-step}
-**3. Threshold.** Take the upper limit of a two-sided 95% interval for a count
-of that size. `algo.rki` picks the interval two different ways, depending on how
-large $\hat\mu$ is:
-
-$$
-U_t \;=\;
-\begin{cases}
-\hat\mu + 2\hat\sigma, & \hat\mu > 20,\\[4pt]
-\tfrac{1}{2}\,\chi^2_{0.975}\bigl(2(\lfloor\hat\mu\rfloor+1)\bigr), & \hat\mu \le 20,
-\end{cases}
-$$
-
-with $\hat\sigma$ the sample standard deviation of the reference values. A week
-signals when $N_t > U_t$.
+::: {.lang-vi}
+Giống các ngưỡng trong chương [Ngưỡng dịch](epithreshold.qmd#sec-thr-build), $U_t$ bằng mức bình thường cộng một biên an toàn. Khi số ca nhiều, biên này là 2 độ lệch chuẩn. Khi số ca ít, phân phối của số ca lệch phải nên quy tắc này không còn phù hợp, và phải tra bảng. Bảng này ghi giới hạn trên của khoảng tin cậy 95% cho trung bình của phân phối Poisson [@sachs1991; @crow1959]. Ví dụ, nếu trung bình là 5, 10 hoặc 15 ca thì phải có ít nhất 12, 18 hoặc 24 ca mới báo động. Nếu trung bình dưới 1 ca thì phải có ít nhất 4 ca.
 :::
 
-The defaults are $b=2$, $w=4$ and `actY = FALSE` — the RKI 3 system — the
-comparison is strict, so a week that exactly meets the threshold stays quiet,
-and $U_t$ is never rounded to a whole case, so 24 notifications against a
-threshold of 23.49 is a signal.
+## [How do RKI 1, RKI 2 and RKI 3 differ?]{.lang-en}[RKI 1, RKI 2 và RKI 3 khác nhau thế nào?]{.lang-vi} {#sec-rki-variants}
 
-### How many weeks the comparison uses {#sec-rki-size}
-
-The two sources of reference weeks never overlap, provided $w_0 < 52 - w$, so
-the size of the set is just the two pieces added together. Count each one.
-
-The current year contributes a single week for each $k$ from 1 to $w_0$:
-
-$$ n_{\text{current}} = w_0. $$
-
-Each past year contributes a single week for each $j$ from $-w$ to $w$, which is
-$2w+1$ weeks, and there are $b$ such years:
-
-$$ n_{\text{past}} = b\,(2w+1). $$
-
-Add them:
-
-$$ n = w_0 + b\,(2w+1). $$
-
-Nothing here depends on the case counts. The **size of the comparison is fixed
-by the calendar alone**, decided before any data is read, which is what makes
-the three published systems directly comparable.
-
-One implementation detail matters when you go to run it. In `algo.rki` the two
-widths are not independent: the current-year window is switched on by `actY` and
-reuses the same $w$, so
-
-$$ w_0 = w \cdot \mathbf{1}\{\texttt{actY}\}, $$
-
-and the package labels its output `rki(w, w0, b)` accordingly. A setting like
-$w=1$ with $w_0=2$ is expressible in the definition above but not through
-`algo.rki`; it needs a hand-rolled reference set.
-
-### Where the two branches come from {#sec-rki-branches}
-
-Both branches answer one question: how large can a count get before it stops
-looking like a draw from the reference level?
-
-When the expected count is large, the reference values are roughly symmetric
-about their mean, and the upper limit of a two-sided 95% interval sits about two
-standard deviations above it. The package rounds 1.96 to 2 and takes
-
-$$ U_t = \hat\mu + 2\hat\sigma. $$
-
-When the expected count is small that approximation fails: counts are discrete,
-the distribution is skewed, and a symmetric interval can reach below zero. So
-the package uses the exact Poisson limit instead. For an observation $x$, the
-upper limit is the rate at which $x$ or fewer cases would be seen only 2.5% of
-the time:
-
-$$ \Pr\bigl(X \le x \mid \lambda = U\bigr) = 0.025, $$
-
-which has a closed form in terms of the chi-square quantile,
-
-$$ U = \tfrac{1}{2}\,\chi^2_{0.975}\bigl(2(x+1)\bigr). $$
-
-`algo.rki` reads this out of a stored table (`CIdata`, tabulated by Sachs
-[@sachs1991]) at $x = \lfloor\hat\mu\rfloor$, the reference mean rounded down to
-a whole case. That floor is why $U_t$ is a **step function**: it holds still
-while the reference mean drifts, then jumps the moment the mean crosses an
-integer.
-
-A quicker approximation is sometimes quoted for this step, $\hat\mu +
-1.96\sqrt{\hat\mu}$, which treats the reference mean as a Poisson rate. It lands
-close, but it is not what the package computes, and it is the more permissive of
-the two — on the example below it gives 23.16 where the table gives 24.74.
-
-### The example in @fig-refset {#sec-rki-example}
-
-The figure opens on a worked case. Week 25 of 2026 is assessed with $b=3$, $w=1$
-and $w_0=2$, so the reference set is the three weeks around week 25 in each of
-2025, 2024 and 2023, plus weeks 23 and 24 of 2026 — eleven weeks in all, from
-the formula $n = 2 + 3(2\cdot 1 + 1) = 11$. They average 15.45 cases. That is
-below 20, so the Poisson branch applies: $\lfloor 15.45 \rfloor = 15$, and the
-table gives $U = 24.74$. Twenty-one notifications would pass; twenty-six would
-signal.
-
-Raising $w_0$ pulls more of the current year into the comparison, and lowering
-it pushes the method back onto earlier years. That single trade is what
-separates the three published systems.
-
-## RKI 1, RKI 2 and RKI 3 {#sec-rki-variants}
-
-::: {.algo-step}
-**RKI 1** — $b=0$, $w=6$, `actY = TRUE`, six reference weeks. The six weeks just
-gone, and nothing else. It has no memory of previous years, so it cannot know
-what time of year it is; what it can do is react within six weeks of a change.
+::: {.lang-en}
+Repeating the three steps for every week gives a threshold line. @fig-rki-versions shows this line for the three versions in 2003 and 2004. In 2003, cases rose in late summer and autumn, as in the two years before. There were two outbreaks in 2004. The first was linked to contaminated pastries and was noticed in April [@schenkel2006]; cases jumped in week 14. The second was the outbreak among tourists; cases jumped in week 33. [Choose one of the four situations above the plot to see why the versions differ.]{.content-visible when-format="html"}
 :::
 
-::: {.algo-step}
-**RKI 2** — $b=1$, $w=6$, `actY = TRUE`, nineteen reference weeks. The same six
-recent weeks, plus the thirteen weeks centred on the equivalent week one year
-ago. Roughly half recent, half seasonal.
+::: {.lang-vi}
+Lặp lại ba bước trên cho từng tuần thì được một đường ngưỡng. Hình [-@fig-rki-versions] cho thấy đường ngưỡng của ba phiên bản trong năm 2003 và 2004. Năm 2003, số ca tăng vào cuối mùa hè và mùa thu, giống hai năm trước đó. Năm 2004 có hai đợt dịch. Đợt đầu liên quan đến bánh nhiễm virus, được phát hiện trong tháng 4 [@schenkel2006], với số ca tăng vọt ở tuần 14. Đợt sau là đợt dịch ở khách du lịch, với số ca tăng vọt từ tuần 33. [Chọn từng tình huống ở phía trên hình để xem vì sao ba phiên bản khác nhau.]{.content-visible when-format="html"}
 :::
 
-::: {.algo-step}
-**RKI 3** — $b=2$, $w=4$, `actY = FALSE`, eighteen reference weeks. The current
-year is dropped entirely; nine weeks are taken around the equivalent week in
-each of the two previous years. Every reference week is seasonal.
-:::
-
-::: {#fig-series}
+::: {#fig-rki-versions}
 ```{=html}
-<div id="viz-series"></div>
+<div id="viz-rki-versions"></div>
 ```
 
-The same simulated series under all three systems. Hover a week to see the
-reference weeks behind it.
+::: {.content-visible unless-format="html"}
+![](print/figures/rki-versions.vi.svg){.lang-vi}
 :::
 
-The consequence is visible in @fig-series. Because RKI 1 and RKI 2 include the
-weeks immediately before $t$, a rise that lasts more than a few weeks **enters
-its own reference set** and lifts its own threshold behind it. The simulated
-rise in the fourth year of the figure spans weeks 14 to 25 of 2025: RKI 1 flags
-two of those weeks, RKI 2 flags four, and RKI 3 — which never looks at the
-current year — flags six.
+[Weekly hepatitis A cases in Germany and the threshold of each version (red line) in 2003 and 2004. Weeks that signal are red with a dot. The boxes show the reference weeks of the week being checked, and the horizontal line is their mean. The dotted amber lines mark the weeks in which the cases of the two outbreaks first jumped. RKI 3 needs 2 years and 4 weeks of data, so it starts in week 5 of 2003. Data: SurvStat@RKI, from the `surveillance` package.]{.lang-en}[Số ca viêm gan A hằng tuần ở Đức và ngưỡng của từng phiên bản (đường màu đỏ) trong năm 2003 và 2004. Tuần báo động có màu đỏ và dấu chấm. Khung cho biết các tuần tham chiếu của tuần đang xét[\ (tuần 35 năm 2004)]{.content-visible unless-format="html"}, đường ngang là trung bình của các tuần này. Vạch chấm màu cam là tuần số ca tăng vọt của mỗi đợt dịch. RKI\ 3 cần 2 năm và 4 tuần số liệu nên bắt đầu từ tuần 5 năm 2003. Số liệu: SurvStat@RKI, lấy từ gói `surveillance`.]{.lang-vi}
+:::
 
-That is not a ranking. It is a trade, and it runs in both directions. RKI 3
-keeps a baseline no ongoing outbreak can inflate, but it cannot report at all
-until two full years of history exist behind it; in the figure it stays silent
-until week 5 of 2024, while RKI 1 is running by week 7 of 2022. A short memory
-buys speed and a short warm-up and pays for it in seasonal blindness. A long one
-buys a seasonal baseline and pays for it in start-up time and in slower
-recognition that the baseline itself has shifted.
+::: {.lang-en}
+All three versions signal as soon as cases jump, in weeks 14 and 33. They differ in the other weeks:
 
-The series in @fig-series is simulated, not observed. It is there to show how
-the threshold behaves, not how dengue behaves.
+- **RKI 1** also signals during an ordinary seasonal rise: 6 of its 7 signals in 2003 fall in this rise. During a long outbreak, the outbreak weeks become reference weeks themselves and raise the threshold. Week 35 of 2004 has 86 cases, more than 3 times the mean of the same time in the two previous years, but RKI 1 does not signal because its threshold has risen from 36 to 103 cases.
+- **RKI 3** uses only past years, so it avoids both problems. It gives no signal in 2003. However, it needs more than 2 years of data, and it signals often when the whole year is higher than the two years before, as in 2004 (15 weeks).
+- **RKI 2** uses both sources. In this example, its number of signals lies between the other two.
 
-## Poisson or negative binomial {#sec-rki-dispersion}
+In a simulation study of 21 methods [@bedubourg2017], RKI 1, RKI 2 and RKI 3 gave false alarms in 8.3%, 5.5% and 7.0% of the weeks without an outbreak, and detected 68%, 68% and 71% of the outbreaks. The improved Farrington algorithm gave false alarms in only 1.0% of the weeks, but it also detected only 43% of the outbreaks.
 
-Every threshold so far has assumed that a week's count varies about as
-much as its own average. That is what lets $\sqrt{\hat\mu}$ carry the
-whole of step 3: Poisson counts have variance equal to their mean, so
-the mean alone fixes the spread, and no separate variance has to be
-estimated.
+For a seasonal disease, use RKI 2 (which needs a little more than 1 year of data) or RKI 3 (a little more than 2 years). Use RKI 1 only when there are no data from past years. With 5 years of data or more, use the improved Farrington algorithm, which the authors of the `surveillance` package recommend over RKI [@salmon2016].
+:::
 
-The choice between the two distributions is not a choice about which
-disease you are watching. It comes down to one question about the
-reference weeks: do they vary more than their own mean?
+::: {.lang-vi}
+Cả ba phiên bản đều báo động ngay khi số ca tăng vọt, ở tuần 14 và tuần 33. Điểm khác nhau nằm ở những tuần còn lại:
 
-Poisson says no. It holds when cases arrive independently, at a rate
-that does not move across the reference weeks. Three things break that,
-and any one is enough:
+- **RKI 1** báo động cả khi số ca chỉ tăng theo mùa: 6 trong 7 tuần báo động của năm 2003 nằm trong đợt tăng này. Khi dịch kéo dài, chính các tuần có dịch lại trở thành tuần tham chiếu và làm ngưỡng tăng theo. Tuần 35 năm 2004 có 86 ca, gấp hơn 3 lần trung bình cùng thời điểm của hai năm trước, nhưng RKI 1 không báo động vì ngưỡng đã tăng từ 36 lên 103 ca.
+- **RKI 3** chỉ dùng số liệu của các năm trước nên tránh được cả hai vấn đề này. Năm 2003, RKI 3 không báo động tuần nào. Đổi lại, RKI 3 cần hơn 2 năm số liệu, và báo động nhiều khi số ca của cả năm cao hơn hai năm trước, như năm 2004 (15 tuần).
+- **RKI 2** dùng cả hai nguồn. Trong ví dụ này, số tuần báo động của RKI 2 nằm giữa hai phiên bản trên.
 
--   **Cases are not independent.** One case produces others, so they
-    arrive in lumps rather than one at a time.
--   **The rate itself moves.** Whatever drives transmission changes
-    across the reference weeks, so they are not draws from a single
-    distribution.
--   **Reporting is uneven.** A delayed week followed by a double week
-    adds variance that has nothing to do with transmission.
+Trong một nghiên cứu mô phỏng so sánh 21 phương pháp [@bedubourg2017], RKI 1, RKI 2 và RKI 3 báo động giả lần lượt ở 8,3%, 5,5% và 7,0% số tuần không có dịch, và phát hiện được 68%, 68% và 71% số đợt dịch. Farrington cải tiến chỉ báo động giả ở 1,0% số tuần, nhưng cũng chỉ phát hiện được 43% số đợt dịch.
 
-All three inflate the variance and leave the mean alone — the one
-failure Poisson cannot express, because it has no parameter for it.
+Với bệnh có tính mùa, nên dùng RKI 2 (cần hơn 1 năm số liệu) hoặc RKI 3 (cần hơn 2 năm). Chỉ dùng RKI 1 khi chưa có số liệu của các năm trước. Khi có từ 5 năm số liệu trở lên, nên dùng Farrington cải tiến, phương pháp mà nhóm tác giả gói `surveillance` khuyên dùng thay cho RKI [@salmon2016].
+:::
 
-### What it costs to get this wrong {#sec-rki-inflation}
+## [When counts vary more than Poisson counts]{.lang-en}[Khi số ca dao động mạnh hơn phân phối Poisson]{.lang-vi} {#sec-rki-dispersion}
 
-Write the excess as a dispersion factor
-$\varphi = \operatorname{Var}(y) /
-\operatorname{E}(y)$, so $\varphi = 1$ under Poisson. A negative
-binomial with mean $\mu$ and dispersion $\varphi$ has variance
-$\varphi\mu$, so its standard deviation is
+::: {.lang-en}
+The table in step 3 assumes a Poisson distribution, in which the variance equals the mean. Real counts often vary more than this [@enki2013], because one patient can infect several others and cases tend to come in clusters. This is called **overdispersion**, and it is measured by $\varphi$, the ratio of the variance to the mean. A Poisson distribution has $\varphi = 1$. For the hepatitis A cases of 2001 to 2003, $\varphi$ is about 3.5 after allowing for season and trend.
 
-$$ \sqrt{\varphi\mu} \;=\; \sqrt{\varphi}\,\sqrt{\mu}. $$
+When $m$ is 20 or less, the threshold depends only on the mean, so false alarms increase quickly with $\varphi$ (@tbl-rki-dispersion). For example, with a mean of 10 cases and $\varphi = 3$, 11.7% of normal weeks are above the threshold, which is about 6 false alarms a year. For Poisson counts, it is only a little more than 1 a year. When $m$ is above 20, the threshold uses the standard deviation of the reference weeks. This already includes the extra variation, so false alarms stay at about 4% to 5% of the weeks.
 
-The distance from the mean up to any quantile is a multiple of the
-standard deviation, so it widens by $\sqrt{\varphi}$, not by $\varphi$.
-Doubling the variance moves the threshold out by about 41%.
+If cases are usually 20 a week or fewer and $\varphi$ is clearly above 1, use [Farrington](farrington.qmd) or the Bayesian method [BODA](bayes.qmd). Both estimate the variation from the data.
+:::
 
-Small in the threshold, large in the alarm rate. The `algo.rki` Poisson
-branch starts out conservative — a confidence limit read from a table,
-not a predictive quantile — so on true Poisson counts it fires on about
-one normal week in a hundred, not the one in twenty its 95% label
-suggests. Hold that threshold fixed and let the counts be overdispersed:
+::: {.lang-vi}
+Bảng tra ở bước 3 giả định số ca theo phân phối Poisson, trong đó phương sai bằng trung bình. Số ca thực tế thường dao động mạnh hơn [@enki2013], vì một người bệnh có thể lây cho nhiều người khác và ca bệnh hay xuất hiện theo chùm. Hiện tượng này gọi là **quá phân tán (overdispersion)** và được đo bằng tỷ số giữa phương sai và trung bình, ký hiệu là $\varphi$. Phân phối Poisson có $\varphi = 1$. Với số ca viêm gan A từ năm 2001 đến năm 2003, $\varphi$ vào khoảng 3,5 sau khi đã tính đến mùa và xu hướng.
 
-| Reference mean $\hat\mu$ | Threshold $U_t$ | Poisson | $\varphi = 2$ | $\varphi = 3$ | $\varphi = 5$ |
-|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
-|                        5 |           11.67 |    0.6% |          3.8% |          6.7% |         10.2% |
-|                       10 |           18.39 |    0.7% |          4.4% |          7.6% |         11.7% |
-|                       15 |           24.74 |    1.1% |          5.4% |          9.0% |         13.4% |
-|                       20 |           30.89 |    1.4% |          6.0% |          9.7% |         14.4% |
+Khi $m$ không quá 20, ngưỡng chỉ phụ thuộc vào trung bình, nên báo động giả tăng nhanh theo $\varphi$ (Bảng [-@tbl-rki-dispersion]). Ví dụ, với trung bình 10 ca và $\varphi = 3$, có 11,7% số tuần bình thường vượt ngưỡng, tức là mỗi năm có khoảng 6 báo động giả. Nếu số ca theo phân phối Poisson thì mỗi năm chỉ có hơn 1 lần. Khi $m$ lớn hơn 20, ngưỡng được tính từ độ lệch chuẩn của chính các tuần tham chiếu, trong đó đã có phần dao động thêm này, nên báo động giả chỉ khoảng 4% đến 5% số tuần.
 
-: Chance that one ordinary week trips the alarm, holding the RKI
-threshold fixed and varying only the dispersion of the counts underneath
-it. {#tbl-rki-dispersion}
+Nếu số ca thường không quá 20 mỗi tuần và $\varphi$ lớn hơn 1 rõ rệt, nên dùng [Farrington](farrington.qmd) hoặc phương pháp Bayes [BODA](bayes.qmd). Cả hai đều ước lượng mức dao động từ số liệu.
+:::
 
-At $\varphi = 3$, a threshold meant to fire on about 1% of normal weeks
-fires on 9%: a false alarm every eleven weeks in place of one every two
-years. In cases, the worked example's threshold of 24.74 would have to
-sit at 33.
+| [Mean cases per week]{.lang-en}[Trung bình số ca mỗi tuần]{.lang-vi} | φ = 1 (Poisson) | φ = 2 | φ = 3 | φ = 5 |
+|:-----------------------|------------:|--------:|--------:|--------:|
+| [5 cases]{.lang-en}[5 ca]{.lang-vi} | [1.9%]{.lang-en}[1,9%]{.lang-vi} | [6.6%]{.lang-en}[6,6%]{.lang-vi} | [9.8%]{.lang-en}[9,8%]{.lang-vi} | [13.3%]{.lang-en}[13,3%]{.lang-vi} |
+| [10 cases]{.lang-en}[10 ca]{.lang-vi} | [2.4%]{.lang-en}[2,4%]{.lang-vi} | [8.0%]{.lang-en}[8,0%]{.lang-vi} | [11.7%]{.lang-en}[11,7%]{.lang-vi} | [15.8%]{.lang-en}[15,8%]{.lang-vi} |
+| [15 cases]{.lang-en}[15 ca]{.lang-vi} | [2.7%]{.lang-en}[2,7%]{.lang-vi} | [8.3%]{.lang-en}[8,3%]{.lang-vi} | [12.1%]{.lang-en}[12,1%]{.lang-vi} | [16.4%]{.lang-en}[16,4%]{.lang-vi} |
+| [30 cases]{.lang-en}[30 ca]{.lang-vi} | [3.9%]{.lang-en}[3,9%]{.lang-vi} | [4.5%]{.lang-en}[4,5%]{.lang-vi} | [4.8%]{.lang-en}[4,8%]{.lang-vi} | [5.3%]{.lang-en}[5,3%]{.lang-vi} |
 
-The error runs one way only. Assuming Poisson when $\varphi > 1$ costs
-specificity, never sensitivity.
+: [Share of normal weeks in which RKI 3 gives a false alarm, from a simulation with a constant normal level and no outbreak in the reference weeks. When $\varphi > 1$, the counts follow a negative binomial distribution.]{.lang-en}[Tỷ lệ tuần bình thường bị RKI 3 báo động giả, tính bằng mô phỏng với mức bình thường không đổi và không có dịch trong các tuần tham chiếu. Khi $\varphi > 1$, số ca theo phân phối nhị thức âm.]{.lang-vi} {#tbl-rki-dispersion}
 
-### Choosing {#sec-rki-phi}
+## [Running it in R]{.lang-en}[Chạy RKI trong R]{.lang-vi} {#sec-rki-r}
 
-$\varphi$ is estimated, not assumed. Estimate it from a long stretch of
-non-epidemic weeks — **not** from the reference set, whose 18 or 19
-values are far too few. The usual estimator is the Pearson dispersion of
-a quasi-Poisson fit with the seasonality left in:
+::: {.lang-en}
+The function `rki()` in the `surveillance` package carries out all three steps. The code below runs RKI 3 for the 52 weeks of 2004, which are weeks 157 to 208 of the series.
+:::
 
-``` r
-fit <- glm(cases ~ t + sin(2*pi*week/52) + cos(2*pi*week/52),
-           family = quasipoisson, data = baseline)
+::: {.lang-vi}
+Hàm `rki()` trong gói `surveillance` thực hiện cả ba bước trên. Đoạn mã dưới đây chạy RKI\ 3 cho 52 tuần của năm 2004, tức là tuần 157 đến tuần 208 của chuỗi số liệu.
+:::
+
+```r
+library(tidyverse)
+library(surveillance)
+
+# weekly hepatitis A cases in Germany, 2001 to 2004 (208 weeks)
+data("hepatitisA")
+hepA <- disProg2sts(hepatitisA)
+
+# RKI 3
+res <- rki(hepA, control = list(range = 157:208, b = 2, w = 4, actY = FALSE))
+
+out <- tidy.sts(res)     # one row per week; upperbound is U_t
+out |>
+  filter(alarm == 1, epochInYear >= 33) |>
+  select(year, epochInYear, observed, upperbound)
+#>   year epochInYear observed upperbound
+#> 1 2004          33       54   40.76078
+#> 2 2004          34       99   44.19933
+#> 3 2004          35       86   52.21087
+#> 4 2004          36       99   53.63122
+#> 5 2004          38       82   64.38026
+#> 6 2004          40       69   61.09647
+```
+
+::: {.lang-en}
+The setting `actY` says whether the weeks just before are used. If it is `TRUE`, their number $w_0$ is equal to `w`. For RKI 1, use `b = 0, w = 6, actY = TRUE`. For RKI 2, use `b = 1, w = 6, actY = TRUE`.
+
+For your own data, prepare a table `weekly` with one row per week and replace `hepA` with `sts(observed = weekly$cases, start = c(2022, 1), frequency = 52)`, where `start` is the year and the week of the first row. The function goes back exactly 52 weeks for each year. After a year with 53 weeks, such as 2026, the reference weeks are therefore shifted by one week.
+
+The value of $\varphi$ can be estimated from weeks without outbreaks, with a quasi-Poisson regression that has a trend and a seasonal term:
+:::
+
+::: {.lang-vi}
+Tham số `actY` cho biết có dùng những tuần ngay trước hay không. Nếu là `TRUE` thì số tuần $w_0$ bằng `w`. Muốn chạy RKI 1 thì khai báo `b = 0, w = 6, actY = TRUE`. Muốn chạy RKI 2 thì khai báo `b = 1, w = 6, actY = TRUE`.
+
+Khi dùng số liệu của địa phương, chuẩn bị bảng `weekly` có mỗi dòng là một tuần, rồi thay `hepA` bằng `sts(observed = weekly$cases, start = c(2022, 1), frequency = 52)`, trong đó `start` là năm và số thứ tự tuần của dòng đầu tiên. Hàm luôn lùi đúng 52 tuần cho mỗi năm. Vì vậy, sau một năm có 53 tuần, ví dụ năm 2026, các tuần tham chiếu bị lệch 1 tuần.
+
+Có thể ước lượng $\varphi$ từ các tuần không có dịch, bằng hồi quy quasi-Poisson có xu hướng và thành phần theo mùa:
+:::
+
+```r
+# weeks 1 to 156: 2001 to 2003
+base <- tibble(week = 1:156, cases = as.vector(observed(hepA))[week])
+
+fit <- glm(cases ~ week + sin(2 * pi * week / 52) + cos(2 * pi * week / 52),
+           family = quasipoisson, data = base)
 summary(fit)$dispersion
+#> [1] 3.528723
 ```
 
-**Near 1, stay with Poisson.** `algo.rki` works as it stands, needs no
-second estimate, and a badly fitted dispersion is its own source of
-error.
+## [Using RKI in routine surveillance]{.lang-en}[Lưu ý khi dùng trong giám sát thường quy]{.lang-vi} {#sec-rki-apply}
 
-**Above about 2, move to the negative binomial.** @tbl-rki-dispersion
-applies, and the Poisson threshold is delivering several times the alarm
-rate it claims.
+::: {.lang-en}
+- **Old outbreaks.** RKI does not reduce their influence by itself [@salmon2016]. If the hepatitis A outbreak of 2004 is kept in the data, the RKI 3 threshold for week 37 rises from 63 cases in 2004 to 106 cases in 2005. Replace the cases of outbreak weeks with their usual level before running RKI, or use Farrington.
+- **Trends and early seasons.** RKI 2 and RKI 3 assume that all years are alike. If cases increase from year to year, or if the season starts early, they signal more often even without an unusual outbreak.
+- **Small rises that last.** RKI checks each week on its own, so it can miss such rises. Use [CUSUM](cusum.qmd) as well to detect them.
+- **Signals and outbreaks.** A signal does not always mean that there is an outbreak. In Germany in 2005 and 2006, only 6% of the signals for *Campylobacter* matched an outbreak reported by local health departments, compared with 76% for norovirus [@straetemans2008]. Check the data first, then look for the reason why cases have risen.
+:::
 
-**In between, prefer Poisson when the baseline is short.** A
-$\hat\varphi$ drawn from two years of weekly data is itself uncertain,
-and over-estimating it raises the threshold and hides outbreaks Poisson
-would have caught.
+::: {.lang-vi}
+- **Đợt dịch cũ.** RKI không tự giảm ảnh hưởng của các đợt dịch cũ [@salmon2016]. Nếu giữ nguyên đợt dịch viêm gan A năm 2004 trong số liệu, ngưỡng RKI\ 3 của tuần 37 sẽ tăng từ 63 ca (năm 2004) lên 106 ca (năm 2005). Nên thay số ca của các tuần có dịch bằng mức thường gặp trước khi chạy RKI, hoặc dùng Farrington.
+- **Xu hướng và mùa dịch đến sớm.** RKI 2 và RKI 3 giả định các năm giống nhau. Nếu số ca tăng dần qua các năm hoặc mùa dịch đến sớm, hai phiên bản này báo động nhiều hơn, dù không có đợt dịch bất thường.
+- **Mức tăng nhẹ nhưng kéo dài.** RKI xét riêng từng tuần nên dễ bỏ sót những đợt tăng như vậy. Để phát hiện, nên dùng thêm [CUSUM](cusum.qmd).
+- **Báo động và đợt dịch.** Có báo động chưa chắc đã có dịch. Ở Đức năm 2005 và 2006, chỉ 6% số lần báo động với *Campylobacter* ứng với một đợt dịch do cơ quan y tế địa phương báo cáo, còn với norovirus là 76% [@straetemans2008]. Khi có báo động, trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân khiến số ca tăng.
+:::
 
-`algo.rki` has no negative binomial option. The smallest change keeps
-its reference set and replaces only the last step: a negative binomial
-with mean $\hat\mu$ and variance $\hat\varphi\hat\mu$ has size parameter
-$k = \hat\mu / (\hat\varphi - 1)$, so
+## [Key points]{.lang-en}[Những điểm cần nhớ]{.lang-vi} {#rki-key-points .unnumbered}
 
-``` r
-U <- qnbinom(1 - alpha, mu = mu_hat, size = mu_hat / (phi_hat - 1))
-```
+::: {.lang-en}
+- RKI compares this week with the mean of its reference weeks: the weeks just before, the same time of year in past years, or both.
+- When the mean $m$ is above 20, the threshold is $U_t = m + 2s$. Otherwise it comes from a table for Poisson counts.
+- RKI 1 needs the least data, but it also signals during a seasonal rise, and a long outbreak raises its threshold. RKI 3 avoids both problems but needs more than 2 years of data.
+- When the mean is 20 cases or fewer and counts vary more than Poisson counts, RKI gives many more false alarms.
+- With 5 years of data or more, use the improved Farrington algorithm. The Robert Koch Institute has also changed to this method.
+:::
 
-The reference weeks, the calendar and the decision rule are unchanged;
-only the tail is. Beyond that, `farringtonFlexible` estimates dispersion
-as part of fitting and downweights past outbreaks so they cannot inflate
-the baseline [@farrington1996; @noufaily2013], and `boda` fits a
-negative binomial outright [@salmon2016] — both at far more computation
-than RKI.
+::: {.lang-vi}
+- RKI so số ca của tuần đang xét với trung bình của các tuần tham chiếu. Đó là những tuần ngay trước, cùng thời điểm của các năm trước, hoặc cả hai.
+- Khi trung bình $m$ lớn hơn 20, ngưỡng là $U_t = m + 2s$. Nếu không, ngưỡng được tra từ một bảng dành cho phân phối Poisson.
+- RKI 1 cần ít số liệu nhất, nhưng báo động cả khi số ca chỉ tăng theo mùa, và dịch kéo dài sẽ làm ngưỡng tăng theo. RKI 3 tránh được hai vấn đề này nhưng cần hơn 2 năm số liệu.
+- Khi trung bình không quá 20 ca và số ca dao động mạnh hơn phân phối Poisson, RKI báo động giả nhiều hơn hẳn.
+- Khi có từ 5 năm số liệu trở lên, nên dùng Farrington cải tiến. Viện Robert Koch cũng đã chuyển sang phương pháp này.
+:::
 
 ```{=html}
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
+<script src="js/bayes-core.js"></script>
 <script src="js/rki-core.js"></script>
-<script src="js/rki-reference-set.js"></script>
-<script src="js/rki-series.js"></script>
+<script src="js/rki-steps.js"></script>
+<script src="js/rki-versions.js"></script>
 ```

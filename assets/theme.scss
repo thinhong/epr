@@ -304,7 +304,7 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
   margin: 0;
 }
 
-// Status pill — "Running", "Signal", "RKI 3"
+// Status pill: "Running", "Signal", "RKI 3"
 .viz-status {
   display: inline-flex;
   align-items: center;
@@ -449,98 +449,79 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
 
 
 // ============================================================
-//  Farrington chapter figures (.farr-*)
-//  The SVGs are laid out in pixels from the card width, so text
-//  keeps its size on a phone instead of shrinking with a viewBox.
+//  Farrington chapter figures (farrington.qmd, js/farrington-*.js)
+//  The mounts also have the class .bayes-fig, so they share the
+//  strip, the axes, the bars, the slider and the timeline of the
+//  Bayes figures. Teal is the reference weeks and the expected count,
+//  red the threshold and the weeks above it, cobalt the chosen week,
+//  amber an old outbreak. Every rule starts with .farr-fig.
+//  Write "property: value" with a space.
 // ============================================================
-.farr-chart { position: relative; width: 100%; }
-.farr-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: $font-sans; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
-// Figure 1: rows of weekly bars
-.farr-band { fill: rgba($c-aux-line, 0.10); stroke: $c-aux-line; stroke-width: 1.3; }
-.farr-year { font-size: 13px; font-weight: 600; fill: #aab8cc; text-anchor: end; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
-.farr-year.is-used { fill: $c-aux-ink; }
-.farr-year.is-now { fill: $cobalt; }
-.farr-baseline { stroke: $border; stroke-width: 1; }
-.farr-bar { fill: $border-strong; }
-.farr-bar.is-out { fill: $border; }
-.farr-bar.is-base { fill: $c-aux-line; }
-.farr-bar.is-now { fill: $cobalt; }
-.farr-now-label { font-size: 12px; font-weight: 700; fill: $cobalt; text-anchor: middle; }
-.farr-axis text { font-size: 12.5px; fill: $ink-3; text-anchor: middle; font-variant-numeric: tabular-nums; }
-.farr-axis text.is-now { fill: $cobalt; font-weight: 700; }
-.farr-readout .farr-coach { font-family: $font-sans; color: $ink-2; }
+.farr-fig {
+  .b-grid.is-year { stroke: $border-strong; }
+  .b-key.is-old { fill: var(--b-old); }
+  .b-key.is-ref { fill: $c-aux-line; }
+  .cell.is-raw .v { color: $ink-2; }
+  .cell .v i:empty { margin-left: 0; }
 
-// Figure 2: the fitted line
-.farr-model {
-  font-family: $font-mono; font-size: 0.86rem; line-height: 1.7; color: $ink;
-  background: $surface; border: 1px solid $border; border-radius: $radius-sm;
-  padding: 0.6rem 0.9rem; margin-bottom: 0.8rem; min-height: 3.9em;
-  font-variant-numeric: tabular-nums;
+  // figure 1: the reference weeks, their mean and the regression line
+  .f-next { fill: $surface; }
+  .f-win { fill: rgba($c-aux-line, 0.13); }
+  .f-pick { fill: $cobalt; }
+  .f-mean { stroke: $ink-3; stroke-width: 2; stroke-dasharray: 1.5 4.5; stroke-linecap: round; }
+  .f-line { fill: none; stroke: $c-aux-ink; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .f-line.is-on { stroke-dasharray: 5 5; }
+  .f-line.is-under { stroke: #fff; stroke-width: 6; stroke-opacity: 0.85; }
+
+  // figure 2: the two lines of the year, the curve on its side, the first signal
+  .b-key.is-bell { fill: rgba($c-aux-line, 0.3); }
+  .b-key.is-hot { fill: var(--b-alarm); }
+  .f-base { fill: none; stroke: $c-aux-ink; stroke-width: 2; stroke-linejoin: round; }
+  .f-limit { fill: none; stroke: $c-i-ink; stroke-width: 1.9; stroke-dasharray: 5 4; }
+  .f-halo { fill: none; stroke: #fff; stroke-width: 4.4; stroke-opacity: 0.8; }
+  .f-bell.is-low { fill: rgba($c-aux-line, 0.2); }
+  .f-bell.is-high { fill: rgba($c-i-line, 0.6); }
+  .f-bell.is-line { fill: none; stroke: $c-aux-ink; stroke-width: 1.5; stroke-linejoin: round; }
+  .f-pole { stroke: $c-i-ink; stroke-width: 1.6; }
+
+  // figure 3: a solid bar signals, a hollow one does not
+  .f-name { fill: $ox-blue; }
+  .f-case { fill: #fff; stroke: $ink-3; stroke-width: 1.3; }
+  .f-case.is-alarm { fill: var(--b-alarm); stroke: var(--b-alarm); }
+  .f-num { font-size: 13px; font-weight: 700; fill: $ink-2; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .f-num.is-alarm { fill: $c-i-ink; }
+  .is-sum { fill: $ox-blue; }
+  .f-arrow { fill: none; stroke: $ink-3; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  // the sentence over a plot
+  .farr-say { margin: -0.35rem 0 1.1rem; font-size: 0.95rem; line-height: 1.5; color: $ink-2; }
+  .farr-say b { font-weight: 700; color: $c-i-ink; }
+
+  // the button of the build-up, and the sentence beside it
+  .farr-play { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: -0.35rem 0 0.9rem; }
+  .farr-play button { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 38px; padding: 0.4rem 1rem 0.4rem 0.9rem; border: 1px solid $ox-blue; border-radius: 8px; background: $ox-blue; color: #fff; font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background 0.15s; }
+  .farr-play button:hover { border-color: $cobalt-2; background: $cobalt-2; }
+  .farr-play button:focus-visible { outline: 3px solid rgba($cobalt, 0.45); outline-offset: 2px; }
+  .farr-play svg { flex: none; width: 12px; height: 12px; fill: currentColor; }
+  .farr-play p { display: grid; align-content: center; flex: 1 1 17rem; min-width: 0; min-height: 3em; margin: 0; font-size: 0.95rem; line-height: 1.5; color: $ink-2; }
+  .farr-play b { color: $ox-blue; }
+  .farr-play .tl { font-weight: 600; color: $c-aux-ink; }
+  &.no-play .bt-play { display: none; }      // here the slider only picks a week
 }
-.farr-model b { color: $cobalt; font-weight: 600; }
-.farr-dim { color: $ink-3; }
-.farr-col { fill: rgba($c-aux-line, 0.08); }
-.farr-now-col { stroke: rgba($cobalt, 0.25); stroke-width: 1; stroke-dasharray: 2 3; }
-.farr-xaxis { stroke: $border-strong; stroke-width: 1; }
-.farr-tick, .farr-tick-sub { text-anchor: middle; font-variant-numeric: tabular-nums; }
-.farr-tick { font-size: 12.5px; fill: $ink-2; font-weight: 500; }
-.farr-tick-sub { font-size: 11.5px; fill: $ink-3; }
-.farr-tick.is-now, .farr-tick-sub.is-now { fill: $cobalt; font-weight: 600; }
-.farr-fit { fill: none; stroke: $cobalt; stroke-width: 2.2; stroke-linecap: round; }
-.farr-fit.is-extrap { stroke-dasharray: 5 5; }
-.farr-ghost { fill: none; stroke: $c-e-line; stroke-width: 1.6; stroke-dasharray: 3 4; opacity: 0.8; }
-.farr-pt { fill: $c-aux-line; fill-opacity: 0.85; stroke: #fff; stroke-width: 0.8; transition: r 0.15s ease; }
-.farr-pt.is-down { fill: #fff; stroke: $c-e-line; stroke-width: 1.8; }
-.farr-pt.is-hover { stroke: $ox-blue; stroke-width: 2; }
-.farr-y0 { fill: rgba($cobalt, 0.22); stroke: $cobalt; stroke-width: 1.2; }
-.farr-y0.is-alarm { fill: rgba($c-i-line, 0.3); stroke: $c-i-line; }
-.farr-U { stroke: $c-i-line; stroke-width: 2; stroke-dasharray: 5 4; }
-.farr-mu0 { fill: $cobalt; stroke: #fff; stroke-width: 1.5; }
-.farr-now-lab { font-size: 13px; font-weight: 600; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
-.farr-now-lab.is-U { fill: $c-i-ink; }
-.farr-now-lab.is-mu { fill: $cobalt; }
-.farr-now-lab.is-y0 { fill: $ink-2; font-weight: 500; }
-.farr-handle { cursor: ns-resize; touch-action: none; outline: none; }
-.farr-handle .hit { fill: transparent; }
-.farr-handle .knob { fill: #fff; stroke: $cobalt; stroke-width: 1.6; transition: r 0.15s ease; }
-.farr-handle .grip { fill: none; stroke: $cobalt; stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
-.farr-handle:hover .knob, .farr-handle:focus-visible .knob, .farr-handle.is-active .knob { fill: rgba($cobalt, 0.12); stroke-width: 2.2; }
-.farr-rules { display: flex; flex-wrap: wrap; gap: 0.45rem 0.55rem; margin-top: 0.7rem; }
-.farr-chip {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  font-size: 0.86rem; font-variant-numeric: tabular-nums; color: $ink-2;
-  border: 1px solid $border; border-radius: 999px; padding: 0.28rem 0.75rem 0.28rem 0.4rem; background: #fff;
-}
-.farr-chip i { font-style: normal; font-weight: 700; width: 1.25rem; height: 1.25rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; }
-.farr-chip.is-ok i { background: rgba($c-aux-line, 0.15); color: $c-aux-ink; }
-.farr-chip.is-bad { border-color: rgba($c-e-line, 0.45); }
-.farr-chip.is-bad i { background: rgba($c-e-line, 0.18); color: $c-e-ink; }
-.farr-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 0.9rem; flex-wrap: wrap; }
-.farr-hint { font-size: 0.88rem; color: $ink-3; }
-.farr-hint b { color: $cobalt; }
-.viz-btn.farr-reset { font-size: 0.9rem; padding: 0.45rem 1rem; min-height: 40px; }
-.farr-ghost.is-plain { stroke: #aab8cc; stroke-dasharray: 4 4; opacity: 1; }
-.farr-ghost-label { font-size: 12px; fill: $c-e-ink; font-weight: 600; }
-.farr-ghost-label.is-plain { fill: $ink-3; font-weight: 500; }
-.farr-mark { font-size: 12px; font-weight: 700; fill: $c-e-ink; text-anchor: middle; }
-.farr-U.is-ref { stroke: #aab8cc; stroke-width: 1.6; stroke-dasharray: 3 3; }
-.farr-now-lab.is-ref { fill: $ink-3; font-weight: 500; font-size: 12px; }
-.farr-now-lab.is-alarm { fill: $c-i-ink; font-weight: 700; }
-.farr-tabrow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin-bottom: 0.7rem; }
-.farr-tabrow .viz-tabs { margin-bottom: 0; }
-.farr-tablabel { font-size: 0.86rem; font-weight: 600; color: $ink-3; min-width: 7.2rem; }
-.farr-model { min-height: 5.6em; }
 @media (pointer: coarse) {
-  .farr-card .viz-step { width: 2.95rem; height: 2.95rem; }
-  .farr-card .viz-tab, .farr-card .viz-btn.farr-reset { min-height: 44px; }
+  .farr-fig .farr-play button { min-height: 44px; }
+}
+@media (max-width: 575.98px) {
+  .farr-fig .farr-play p { align-content: start; flex-basis: 100%; min-height: 4.5em; }     // room for three lines, so the plot stays in place
+  .farr-fig .b-label.f-name, .farr-fig .b-label.is-sum { font-size: 12px; }                  // two panels side by side on a narrow phone
 }
 
 
 // ============================================================
 //  CUSUM chapter figures (.cusum-*)
-//  The same card, readout box and pixel layout as the Farrington
-//  figures: text keeps its size on a phone, and the numbers sit in
+//  The card, a readout box and an SVG laid out in pixels from the
+//  card width: text keeps its size on a phone, and the numbers sit in
 //  a box above the plot, never on it. Marks use a role's line tone,
 //  text its ink tone.
 // ============================================================
@@ -603,7 +584,7 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
 .cusum-bar.is-over { fill: $c-e-line; }
 .cusum-bar.is-under { fill: $c-aux-line; }
 .cusum-wk { fill: $cobalt; }
-.cusum-wk.is-ref { fill: $c-aux-line; fill-opacity: 0.45; }   // baseline weeks are teal, as in Farrington
+.cusum-wk.is-ref { fill: $c-aux-line; fill-opacity: 0.45; }   // baseline weeks are teal, as in every chapter
 .cusum-wk.is-alarm { fill: rgba($c-i-line, 0.58); }
 .cusum-wk-sel { fill: none; stroke: $ox-blue; stroke-width: 1.2; stroke-opacity: 0.85; }
 .cusum-drift { stroke: $c-e-line; stroke-width: 1.4; stroke-dasharray: 3 3; }
@@ -645,14 +626,13 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
 // ============================================================
 //  MEM chapter figures (mem.qmd, js/mem-*.js)
 //  Nothing here is global: every selector starts with .mem-fig
-//  (a figure mount, which is also its .viz-card) or .mem-bell
-//  (the small normal curve in the z0.05 call-out). The figures'
+//  (a figure mount, which is also its .viz-card). The figures'
 //  short colour names map onto the --epr-* tokens, so a runtime
 //  override still reaches them. Marks use a role's line tone and
 //  text its ink tone, as everywhere in the book.
 // ============================================================
 
-.mem-fig, .mem-bell {
+.mem-fig {
   --bg: var(--epr-surface, #ffffff);
   --ink: var(--epr-ink, #{$ink});
   --ink2: #{$ink-2};
@@ -682,7 +662,6 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
 // Bootstrap's .figure is inline-block, which sizes a figure by its widest formula;
 // keep the MEM figures at the width of the column
 .quarto-figure > figure:has(.mem-fig) { display: block; width: 100%; }
-.mem-bell { display: block; width: 100%; max-width: 340px; height: auto; margin: 0.3rem auto 0.6rem; font-family: var(--sans); }
 
 .mem-fig.viz-card { position: relative; text-align: left; font-family: var(--sans); color: var(--ink); line-height: 1.62; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); padding: 1.3rem 1.4rem 1.1rem; margin: 1rem 0 .6rem; box-shadow: 0 1px 2px rgba(0,33,71,.04); display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
 .mem-fig .viz-head { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
@@ -698,6 +677,7 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
 .mem-fig .chip:focus-visible, .mem-fig .step:focus-visible, .mem-fig .mx-hit:focus-visible { outline: 3px solid rgba(27,77,199,.35); outline-offset: 2px; }
 .mem-fig .param { display: flex; align-items: center; gap: .45rem; font-size: .92rem; }
 .mem-fig .param .k { font-family: var(--serif-it); font-style: italic; font-weight: 600; color: var(--head); font-size: 1.05rem; min-width: .8rem; }
+.mem-fig .param .k .w { font-family: var(--sans); font-style: normal; font-size: .86rem; font-weight: 600; color: var(--muted); }
 .mem-fig .param .v { font-family: var(--mono); font-weight: 600; color: var(--cobalt); min-width: 2.6rem; text-align: center; font-variant-numeric: tabular-nums; }
 .mem-fig .param .d { color: var(--muted); font-size: .86rem; }
 .mem-fig .step { width: 2rem; height: 2rem; border: 1px solid var(--rule); border-radius: 7px; background: var(--bg); color: var(--head); font-size: 1.05rem; line-height: 1; cursor: pointer; padding: 0; }
@@ -705,6 +685,8 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
 .mem-fig .mx { background: var(--surf); border: 1px solid var(--rule); border-radius: 10px; padding: .4rem .85rem; display: flex; flex-direction: column; gap: .05rem; min-width: 0; margin-top: .35rem; }
 .mem-fig .mx-line { position: relative; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; font-size: 16px; color: var(--ink); scrollbar-width: thin; }
 .mem-fig .mx-line.muted { color: var(--muted); }
+.mem-fig .mx-w { position: relative; z-index: 1; font-size: .95em; }   /* words beside a formula, in Vietnamese */
+.mem-fig .mx-w[class*="t-"] { white-space: nowrap; }
 .mem-fig .mx-line mjx-container { margin: 0 !important; position: relative; z-index: 1; }
 .mem-fig .mx-line svg { display: inline; width: auto; height: auto; overflow: visible; }
 .mem-fig .mx-line [class*="t-"] { fill: var(--cobalt); color: var(--cobalt); }
@@ -852,83 +834,458 @@ a, button, .btn, summary, .sidebar-link, .code-copy-button {
   cursor: pointer;
 }
 
-// ---- Stage stepper: 1 · 2 · 3 · 4, for step-by-step figures ----
-.viz-stages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 1rem; }
-.viz-stage {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.32rem 0.8rem 0.32rem 0.36rem;
-  border-radius: 999px;
-  border: 1px solid var(--viz-rule);
-  background: #fff;
-  color: var(--viz-ink-muted);
-  cursor: pointer;
-}
-.viz-stage .n {
-  display: inline-grid;
-  place-items: center;
-  width: 1.45rem;
-  height: 1.45rem;
-  border-radius: 50%;
-  background: var(--viz-surface-alt);
-  color: var(--viz-ink-deep);
-  font-size: 0.8rem;
-}
-.viz-stage.is-done { color: var(--viz-ink-deep); }
-.viz-stage.is-done .n { background: var(--viz-teal); color: #fff; }
-.viz-stage[aria-current="step"] { border-color: var(--viz-blue); color: var(--viz-ink-deep); }
-.viz-stage[aria-current="step"] .n { background: var(--viz-blue); color: #fff; }
-.viz-stage-sep { width: 0.9rem; height: 1px; background: var(--viz-rule-strong); }
+// ============================================================
+//  Simulation chapter figures (simulation.qmd, js/sim-*.js)
+//  Each mount has the classes "mem-fig sim-fig", so it reuses the
+//  MEM figure rules above: the card, chips, steppers, sliders, the
+//  live formula strips of js/mem-explore.js, the legend and the
+//  play row. Only what is new is here, and every selector starts
+//  with .sim-fig. As above, write "property: value" with a space.
+// ============================================================
 
-// ---- Process at a glance: numbered cards with a small chart each ----
-.viz-flow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem;
+.sim-fig .param .k { flex: none; }
+.sim-fig .param .k .w { font-family: var(--sans); font-style: normal; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.sim-fig .chip.dice { display: inline-flex; align-items: center; gap: .45rem; }
+.sim-fig .chip.dice svg { width: 14px; height: 14px; flex: none; }
+.sim-fig .ax.wk-s { fill: var(--cobalt); font-weight: 600; }
+.sim-fig .plabel-svg { font-size: 13px; font-weight: 600; fill: var(--head); }
+// the injection figure: one row per step, with its formula and live numbers above its plot
+.sim-fig .srows { margin-top: .6rem; border-radius: 10px; }
+.sim-fig .srows:focus-visible { outline: 3px solid rgba(27,77,199,.35); outline-offset: 4px; }
+.sim-fig .srow { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .7rem 0 .4rem; border-top: 1px solid var(--rule); }
+.sim-fig .srow-h { display: flex; align-items: center; gap: .55rem; font-size: .95rem; font-weight: 600; color: var(--head); }
+.sim-fig .srow-n { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 1px solid var(--rule2); background: var(--surf); font-size: .8rem; font-variant-numeric: tabular-nums; transition: background .2s, color .2s; }
+.sim-fig .srow.now .srow-n { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.sim-fig .srow-txt, .sim-fig .srow .panel { transition: opacity .2s; }
+.sim-fig .srow.off .srow-txt { opacity: .38; }
+.sim-fig .srow .mx-read { min-height: 1.6em; }
+.sim-fig .ax.st-s { fill: var(--amberInk); font-weight: 600; }
+// the tau handle of the change-point figure: dragged with a finger or a mouse, or stepped with the arrow keys
+.sim-fig .grip { cursor: ew-resize; outline: none; }
+.sim-fig .grip:focus-visible rect { stroke: rgba(27,77,199,.35); stroke-width: 5px; }
+// controls of the step rows (js/sim-shared.js: range and seg). Each sits in the row of the
+// formula it changes. A slider has its symbol, a track filled up to the thumb, its value in a
+// pill and a short line under it; a segmented control holds a small choice.
+.sim-fig .srow-ctl { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; align-items: flex-start; margin: .5rem 0 .25rem; }
+.sim-fig .sl { --tr: 10px; display: grid; grid-template-columns: auto minmax(7.5rem, 1fr) auto; grid-template-areas: "k w v" "d d d"; align-items: center; column-gap: .7rem; row-gap: .05rem; flex: 1 1 17rem; max-width: 25rem; min-width: 0; }
+.sim-fig .sl-k { grid-area: k; font-family: var(--serif-it); font-style: italic; font-weight: 600; color: var(--head); font-size: 1.05rem; white-space: nowrap; }
+.sim-fig .sl-k .w { font-family: var(--sans); font-style: normal; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.sim-fig .sl-w { grid-area: w; position: relative; min-width: 0; }
+.sim-fig .sl-v { grid-area: v; font-family: var(--mono); font-size: .84rem; font-weight: 600; color: var(--cobalt); background: var(--cobaltFaint); border: 1px solid var(--cobaltSoft); border-radius: 999px; padding: .1rem .6rem; min-width: 3.6rem; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-fig .sl-d { grid-area: d; font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.sim-fig .sl-in { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 0; background: transparent; cursor: pointer; }
+.sim-fig .sl-in:focus-visible { outline: 3px solid rgba(27,77,199,.35); outline-offset: 2px; border-radius: 8px; }
+.sim-fig .sl-in::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--cobalt) 0 var(--p, 0%), var(--rule2) var(--p, 0%) 100%); }
+.sim-fig .sl-in::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: calc(2 * var(--tr)); height: calc(2 * var(--tr)); margin-top: calc(3px - var(--tr)); border-radius: 50%; background: #fff; border: 2px solid var(--cobalt); box-shadow: 0 1px 3px rgba(0,33,71,.25); transition: transform .12s, box-shadow .12s; }
+.sim-fig .sl-in:hover::-webkit-slider-thumb { box-shadow: 0 0 0 6px var(--cobaltSoft), 0 1px 3px rgba(0,33,71,.25); }
+.sim-fig .sl-in:active::-webkit-slider-thumb { transform: scale(1.1); }
+.sim-fig .sl-in::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule2); }
+.sim-fig .sl-in::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--cobalt); }
+.sim-fig .sl-in::-moz-range-thumb { width: calc(2 * var(--tr) - 4px); height: calc(2 * var(--tr) - 4px); border-radius: 50%; background: #fff; border: 2px solid var(--cobalt); box-shadow: 0 1px 3px rgba(0,33,71,.25); }
+.sim-fig .sl-ticks { position: relative; height: 1.1rem; margin-top: -.3rem; pointer-events: none; }
+.sim-fig .sl-t { position: absolute; top: 0; left: calc(var(--tr) + (100% - 2 * var(--tr)) * var(--f)); width: 0; }
+.sim-fig .sl-t::before { content: ""; position: absolute; top: 0; left: -1px; width: 2px; height: 5px; border-radius: 1px; background: var(--rule2); }
+.sim-fig .sl-t > span { position: absolute; top: 3px; left: 0; transform: translateX(-50%); font-size: .8rem; line-height: 1.2; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-fig .sl-t > span:empty { display: none; }
+.sim-fig .sl-box { display: contents; }
+.sim-fig .sl-box[hidden] { display: none; }
+.sim-fig .mx-line.off { color: var(--muted); }
+.sim-fig .segw { display: grid; grid-template-columns: auto auto; grid-template-areas: "k s" "d d"; justify-content: start; align-items: center; column-gap: .7rem; row-gap: .05rem; }
+.sim-fig .seg { grid-area: s; display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--surf); border: 1px solid var(--rule); }
+.sim-fig .seg-b { font: inherit; font-size: .86rem; font-weight: 600; min-height: 32px; padding: .2rem .85rem; border: 0; border-radius: 7px; background: transparent; color: var(--ink2); cursor: pointer; font-variant-numeric: tabular-nums; transition: background .15s, color .15s; }
+.sim-fig .seg-b:hover { color: var(--head); background: var(--bg); }
+.sim-fig .seg-b.on { background: var(--cobalt); color: #fff; box-shadow: 0 1px 2px rgba(0,33,71,.2); }
+.sim-fig .seg-b:focus-visible { outline: 3px solid rgba(27,77,199,.35); outline-offset: 1px; }
+@media (pointer: coarse) {
+  .sim-fig .sl { --tr: 14px; }
+  .sim-fig .sl-in { height: 44px; }
+  .sim-fig .sl-ticks { margin-top: -.55rem; }
+  .sim-fig .seg-b { min-height: 44px; padding-inline: 1rem; }
 }
-.viz-flow-step {
-  position: relative;
-  display: block;
-  border: 1px solid var(--viz-rule);
-  border-radius: $radius-sm;
-  padding: 0.75rem 0.8rem 0.8rem;
-  background: #fff;
-  color: inherit;
-  text-decoration: none;
+
+// ============================================================
+//  Simulation chapter tables (simulation.qmd)
+//  On phones, a table of text inside a ".sim-stack" block shows
+//  one block per row: the first cell is its title, and every
+//  other cell starts with its column name, which a short script
+//  in simulation.qmd copies from the header into data-label.
+//  A table of numbers inside a ".sim-tight" block keeps its
+//  columns with less padding, and scrolls inside its own box if
+//  it is still too wide. Wider screens keep the normal tables.
+//  Write "property: value" with a space.
+// ============================================================
+
+@media (max-width: 575.98px) {
+  .sim-stack table.table, .sim-stack table.table > tbody, .sim-stack table.table > tbody > tr, .sim-stack table.table > tbody > tr > td { display: block; width: 100%; }
+  .sim-stack table.table > colgroup { display: none; }
+  .sim-stack table.table > thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .sim-stack table.table > tbody > tr { padding: 0.6rem 0.8rem; border-bottom: 1px solid $border; }
+  .sim-stack table.table > tbody > tr:nth-child(even) { background: $surface; }
+  .sim-stack table.table > tbody > tr > td { padding: 0.12rem 0; border: 0; background: transparent; box-shadow: none; }
+  .sim-stack table.table > tbody > tr > td:first-child { font-weight: 600; color: $ox-blue; }
+  .sim-stack table.table > tbody > tr > td[data-label]:not(:first-child)::before { content: attr(data-label) ": "; font-weight: 600; color: $ink-3; }
+  .sim-tight { overflow-x: auto; }
+  .sim-tight table.table { font-size: 0.85em; }
+  .sim-tight table.table > :not(caption) > * > * { padding: 0.45rem 0.4rem; }
 }
-a.viz-flow-step:hover { border-color: var(--viz-rule-strong); text-decoration: none; }
-.viz-flow-step + .viz-flow-step::before {
-  content: "→";
-  position: absolute;
-  left: -1.02rem;
-  top: 42%;
-  color: var(--viz-ink-muted);
-  font-size: 0.95rem;
+
+// ============================================================
+//  Reference lists (references.qmd)
+//  Long DOIs and URLs break inside their entry on narrow
+//  screens, so the page does not scroll sideways.
+//  Write "property: value" with a space.
+// ============================================================
+
+div.csl-entry { overflow-wrap: break-word; }
+
+// ============================================================
+//  Bayes chapter figures (bayes.qmd, js/bayes-*.js)
+//  Every rule starts with .bayes-fig, the class that
+//  BAYES.figure() gives to the mount. Ordinary weeks are pale, so
+//  the few marks that matter stand out: teal for the weeks behind
+//  the expected count, cobalt for the week being checked, red for
+//  a threshold and for a week that signals.
+//  Write "property: value" with a space.
+// ============================================================
+
+.bayes-fig {
+  --b-old: #bfd2ea;
+  --b-week: #a4b8e9;     // cobalt at 40% on white
+  --b-alarm: #cd4245;    // between the red line and the red ink: white numbers on it stay readable
+
+  // the strip of three numbers above a plot
+  .bayes-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.35rem; background: $surface; border: 1px solid $border; border-radius: $radius-sm; }
+  .cell { display: grid; align-content: start; margin: 0.75rem 0; padding: 0 1.05rem; min-width: 0; }
+  .cell + .cell { border-left: 1px solid $border-strong; }
+  .cell .k { font-size: 0.82rem; line-height: 1.4; font-weight: 600; color: $ink-2; }
+  .cell .v { font-size: 1.5rem; line-height: 1.35; color: $ox-blue; white-space: nowrap; }
+  .cell .v b { font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .cell .v i { margin-left: 0.3rem; font-size: 0.95rem; font-style: normal; font-weight: 600; }
+  .cell .s { font-size: 0.82rem; line-height: 1.4; color: $ink-2; font-variant-numeric: tabular-nums; }
+  .is-phone { display: none; }
+  .cell.is-ref .v { color: $c-aux-ink; }
+  .cell.is-thr .v, .cell.is-thr .s b { color: $c-i-ink; }
+
+  // the plot: words
+  .bayes-chart svg { font-family: $font-sans; outline: none; user-select: none; -webkit-user-select: none; }
+  .bayes-chart.is-drag svg { cursor: grab; touch-action: pan-y; }
+  .bayes-chart.is-drag svg.is-drag { cursor: grabbing; }
+  .b-head { font-size: 14px; font-weight: 700; fill: $ox-blue; }
+  .b-sub { font-size: 12.5px; fill: $ink-3; }
+  .is-end { text-anchor: end; }
+  .b-tick { font-size: 12.5px; fill: $ink-3; text-anchor: middle; font-variant-numeric: tabular-nums; transition: opacity 0.2s; }
+  .b-tick.is-y { text-anchor: end; }
+  .b-tick.is-unit { text-anchor: start; }
+  .b-tick.is-now { font-weight: 700; fill: $cobalt; }
+  .b-label { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .b-label.is-soft { font-weight: 500; }
+  .b-label.is-big { font-size: 15px; }
+  .b-label.is-mid { text-anchor: middle; }
+  .b-label.is-ref { fill: $c-aux-ink; }
+  .b-label.is-thr { fill: $c-i-ink; }
+  .b-count { font-size: 15px; font-weight: 700; fill: $cobalt; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .b-count.is-alarm { fill: $c-i-ink; }
+  .b-count, .is-halo { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .is-off { opacity: 0; }
+
+  // the plot: marks
+  .b-grid { stroke: $border; stroke-width: 1; }
+  .b-base { stroke: $border-strong; stroke-width: 1; }
+  .b-bar { fill: var(--b-old); transition: fill 0.22s; }
+  .b-bar.is-ref { fill: $c-aux-line; }
+  .b-bar.is-now { fill: $cobalt; }
+  .b-bar.is-alarm { fill: var(--b-alarm); }
+  .b-past { fill: $c-i-ink; transition: opacity 0.2s; }
+  .b-bracket { fill: none; stroke: $c-aux-line; stroke-width: 1.6; }
+  .b-mean { stroke: $c-aux-ink; stroke-width: 1.6; }
+  .b-range { stroke: $c-aux-line; stroke-width: 6; stroke-linecap: round; }
+  .b-knob { fill: #fff; stroke: $c-aux-ink; stroke-width: 2; }
+  .b-dot { fill: #7590da; transition: fill 0.2s; }
+  .b-dot.is-over { fill: var(--b-alarm); }
+  .b-limit { stroke: $c-i-ink; stroke-width: 1.8; stroke-dasharray: 5 4; }
+  .b-limit.is-under { stroke: #fff; stroke-width: 3.4; stroke-dasharray: none; }
+
+  // reporting delay: cases so far and still to come, and the two thresholds with the gap between them
+  .b-bar.is-week, .b-key.is-week { fill: var(--b-week); }
+  .b-bar.is-week.is-alarm { fill: var(--b-alarm); }
+  .b-late { fill: #fff; stroke: $ink-3; stroke-width: 1.1; stroke-dasharray: 3 2.5; }
+  .b-in { font-size: 13px; font-weight: 700; fill: $ox-blue; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .b-in.is-alarm { fill: #fff; }
+  .b-in.is-out { fill: $ink-2; }
+  .b-raw { fill: none; stroke: $ink-3; stroke-width: 1.8; stroke-dasharray: 5 4; }
+  .b-adj { fill: none; stroke: $c-i-ink; stroke-width: 2.2; stroke-linejoin: round; }
+  .b-adj.is-under { stroke: #fff; stroke-width: 5; stroke-opacity: 0.85; }
+  .b-gap { fill: rgba($c-i-line, 0.09); }
+  .b-label.is-raw { fill: $ink-2; }
+
+  // BODA: one row a year
+  .bayes-chart.is-pick svg { cursor: crosshair; touch-action: pan-y; }
+  .bayes-chart svg:focus-visible { outline: 3px solid rgba($cobalt, 0.45); outline-offset: 6px; border-radius: 8px; }
+  .b-sub.is-mid { text-anchor: middle; }
+  .b-season { fill: $surface; }
+  .b-col { fill: rgba($cobalt, 0.1); }
+  .b-key.is-hot { fill: var(--b-alarm); }
+  .b-adj.is-thin { stroke-width: 1.5; }
+  .b-adj.is-thin.is-under { stroke-width: 3.4; }
+  .b-label.is-event { fill: $c-e-ink; font-weight: 600; }
+  .b-ring { fill: none; stroke: $ox-blue; stroke-width: 1.3; }
+
+  // the timeline: play, one week back or on, and the track with a red mark at each week that signals
+  .bayes-time { display: flex; align-items: center; gap: 0.45rem; margin-top: 1rem; }
+  .bayes-time button { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 1px solid $border-strong; border-radius: 50%; background: #fff; color: $ox-blue; cursor: pointer; touch-action: manipulation; transition: background 0.15s, border-color 0.15s; }
+  .bayes-time button:hover { background: $surface; border-color: $ink-3; }
+  .bayes-time button:disabled { opacity: 0.35; cursor: default; }
+  .bayes-time button.bt-play { margin-right: 0.2rem; border-color: $cobalt; background: $cobalt; color: #fff; }
+  .bayes-time button.bt-play:hover { background: $cobalt-2; }
+  .bayes-time button:focus-visible { border-radius: 50%; }
+  .bayes-time svg { width: 15px; height: 15px; fill: currentColor; }
+  .bayes-time svg .ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bt-track { --tr: 10px; position: relative; flex: 1 1 auto; min-width: 0; }
+  .bt-mark { position: absolute; top: calc(50% - var(--tr) - 9px); left: calc(var(--tr) + (100% - 2 * var(--tr)) * var(--f)); width: 3px; height: 6px; margin-left: -1.5px; border-radius: 1.5px; background: $c-i-line; pointer-events: none; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; background: transparent; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, $cobalt 0 var(--p, 0%), $border-strong var(--p, 0%) 100%); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: calc(2 * var(--tr)); height: calc(2 * var(--tr)); margin-top: calc(3px - var(--tr)); border: 2px solid $cobalt; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.25); }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: $border-strong; }
+  input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: $cobalt; }
+  input[type="range"]::-moz-range-thumb { width: calc(2 * var(--tr) - 4px); height: calc(2 * var(--tr) - 4px); border: 2px solid $cobalt; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.25); }
+  .bayes-hint { margin: 0.75rem 0 0; font-size: 0.88rem; line-height: 1.5; color: $ink-3; }
 }
-.viz-flow-head { display: flex; align-items: flex-start; gap: 0.45rem; line-height: 1.35; }
-.viz-flow-num {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--viz-blue);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
+@media (pointer: coarse) {
+  .bayes-fig .bayes-time button { width: 44px; height: 44px; }
+  .bayes-fig .bt-track { --tr: 13px; }
+  .bayes-fig input[type="range"] { height: 44px; }
 }
-.viz-flow-title { font-size: 0.92rem; font-weight: 700; color: var(--viz-ink-deep); padding-top: 0.08rem; }
-.viz-flow-step svg { margin: 0.55rem 0 0.4rem; }
-.viz-flow-text { font-size: 0.8rem; line-height: 1.4; color: var(--viz-ink-muted); margin: 0; }
-@media (max-width: 860px) {
-  .viz-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .viz-flow-step:nth-child(odd)::before { content: none; }
+@media (max-width: 600px) {
+  // one row a number: its name and working on the left, the number on the right
+  .bayes-fig .bayes-strip { grid-template-columns: minmax(0, 1fr); padding: 0.2rem 0.85rem; margin-bottom: 1.1rem; }
+  .bayes-fig .cell { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.8rem; margin: 0; padding: 0.4rem 0; }
+  .bayes-fig .cell + .cell { border-left: 0; border-top: 1px solid $border-strong; }
+  .bayes-fig .cell .v { grid-area: 1 / 2 / 3 / 3; align-self: center; font-size: 1.35rem; }
+  .bayes-fig .is-phone { display: inline; }
 }
-@media (max-width: 480px) {
-  .viz-flow { grid-template-columns: 1fr; }
-  .viz-flow-step + .viz-flow-step::before { content: none; }
+
+// ============================================================
+//  Serfling chapter figures (serfling.qmd, js/serfling-*.js)
+//  The mounts also have the class .bayes-fig, so they share the
+//  strip, the axes, the bars, the slider and the timeline of the
+//  Bayes figures above. Teal is the baseline and its parts, amber the
+//  weeks left out, red the threshold and the weeks above it, cobalt the
+//  chosen week. Every rule starts with .serf-fig.
+//  Write "property: value" with a space.
+// ============================================================
+.serf-fig {
+  .b-head .b-sub { font-weight: 400; }
+  .b-tick.is-end { text-anchor: end; }
+  .b-grid.is-year { stroke: $border-strong; }
+  .b-knob.is-thr { stroke: $c-i-ink; }
+  .viz-status.is-wrong .dot { background: $c-e-line; }
+
+  // the baseline, its two parts and the threshold
+  .s-base { fill: none; stroke: $c-aux-line; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .s-trend { fill: none; stroke: $c-aux-ink; stroke-width: 2; stroke-dasharray: 1 5; stroke-linecap: round; }
+  .s-trend.is-thin { stroke-width: 1.7; }
+  .s-limit { fill: none; stroke: $c-i-ink; stroke-width: 1.9; stroke-dasharray: 5 4; }
+  .s-halo { fill: none; stroke: #fff; stroke-width: 5; stroke-opacity: 0.85; }
+  .s-part { stroke: $c-aux-ink; stroke-width: 3.6; }
+
+  // the small charts of the two parts, in the cells of the strip
+  .serf-mini { display: block; margin-top: 0.55rem; font-family: $font-sans; }
+  .serf-mini .b-grid { stroke: $border-strong; }
+  .serf-mini .b-base { stroke: #a9bfd8; }
+  .s-now { stroke: rgba($cobalt, 0.16); stroke-width: 6; }
+  .cell .s i { font-family: Georgia, "Times New Roman", serif; line-height: 0; }      // 0: the line stays as high as in the other cells
+
+  // the past years: weeks kept, weeks left out, and the year to monitor
+  .s-area, .b-key.is-kept { fill: var(--b-old); }
+  .s-area.is-left, .b-key.is-left { fill: $c-e-line; }
+  .s-cut { stroke: $c-e-ink; stroke-width: 1.4; stroke-dasharray: 5 3; }
+  .s-next { fill: $surface; }
+  .s-pick { fill: $cobalt; }
+
+  // 1969/70: the curve on its side, the words with the two lamps
+  .b-key.is-bell { fill: rgba($c-aux-line, 0.3); }
+  .s-bell.is-under { fill: #fff; fill-opacity: 0.8; }
+  .s-bell.is-low { fill: rgba($c-aux-line, 0.2); }
+  .s-bell.is-high { fill: rgba($c-i-line, 0.6); }
+  .s-bell.is-line { fill: none; stroke: $c-aux-ink; stroke-width: 1.5; stroke-linejoin: round; }
+  .serf-say { display: flex; gap: 0.7rem; margin: -0.35rem 0 1.1rem; font-size: 0.95rem; line-height: 1.5; color: $ink-2; }
+  .serf-say b { font-weight: 700; color: $c-i-ink; }
+  .lamps { flex: none; display: flex; gap: 5px; padding-top: 0.32rem; }
+  .lamps i { width: 13px; height: 13px; border: 1.5px solid $border-strong; border-radius: 50%; background: #fff; transition: background 0.15s, border-color 0.15s; }
+  .lamps i.is-on { border-color: var(--b-alarm); background: var(--b-alarm); }
+  .s-epi { fill: $surface-2; }
+  .s-bracket { fill: none; stroke: $ink-3; stroke-width: 1.4; }
+  .s-pole { stroke: $c-i-ink; stroke-width: 1.6; }
+  .is-wrong .s-pole { stroke: $c-e-ink; }
+  .s-flag text { fill: $c-i-ink; }
+  .s-flag.is-wrong text { fill: $c-e-ink; }
+
+  // the slider, its values, and the three outcomes as buttons that go to them
+  .serf-slide { margin-top: 1rem; }
+  .serf-slide .say { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.15rem; font-size: 0.95rem; }
+  .serf-slide .say b { font-weight: 700; color: $ox-blue; }
+  .serf-slide .say span { font-size: 0.88rem; color: $ink-2; font-variant-numeric: tabular-nums; }
+  .serf-slide { --tr: 10px; }
+  .serf-slide input { touch-action: pan-y; }                 // a swipe up or down that starts on it still scrolls the page
+  .ticks { position: relative; height: 1.35rem; font-size: 0.82rem; color: $ink-3; font-variant-numeric: tabular-nums; }
+  .ticks span { position: absolute; top: 0; left: calc(var(--tr) + (100% - 2 * var(--tr)) * var(--f)); transform: translateX(-50%); padding-top: 5px; line-height: 1.3; }
+  .ticks span::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 5px; background: $border-strong; }
+  .zones { display: flex; gap: 4px; margin-top: 0.35rem; }
+  .zones button { flex: var(--n) 1 0; min-width: 3.4rem; min-height: 2rem; padding: 0.2rem 0.1rem; border: 1px solid $border-strong; border-radius: 8px; background: #fff; color: $ink-2; font-family: $font-sans; font-size: 0.86rem; font-weight: 600; line-height: 1.25; cursor: pointer; touch-action: manipulation; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .zones button:hover { background: $surface; }
+  .zones button[aria-pressed="true"] { border-color: $cobalt; background: $cobalt; color: #fff; }
+}
+@media (pointer: coarse) {
+  .serf-fig .serf-slide { --tr: 13px; }
+  .serf-fig .zones button { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .serf-fig .serf-slide .say { flex-direction: column; }     // always two lines, so the slider stays under the finger
+  .serf-fig .serf-mini { grid-column: 1 / -1; margin-top: 0.35rem; }
+}
+
+// ============================================================
+//  RKI figures (rki.qmd, js/rki-*.js)
+//  The mounts also have the class .bayes-fig, so they share the
+//  strip, the axes, the bars and the slider of the Bayes figures
+//  above. Dark teal is the reference weeks and what is computed
+//  from them, red the threshold and the part of a week above it,
+//  cobalt the week that is checked, amber an outbreak. Every rule
+//  starts with .rki-fig.
+//  Write "property: value" with a space.
+// ============================================================
+.rki-fig {
+  // the version on the left, the steps one after another on the right
+  .r-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-bottom: 0.9rem; }
+  .r-seg { display: inline-flex; padding: 3px; border: 1px solid $border-strong; border-radius: 10px; background: $surface; }
+  .r-seg button { min-height: 2.1rem; padding: 0 0.95rem; border: 0; border-radius: 7px; background: transparent; color: $ink-2; font-family: $font-sans; font-size: 0.92rem; font-weight: 600; white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: background 0.15s, color 0.15s; }
+  .r-seg button:hover { color: $ox-blue; }
+  .r-seg button[aria-pressed="true"] { background: $cobalt; color: #fff; }
+  .r-how { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.5rem; padding: 0 1.05rem 0 0.95rem; border: 0; border-radius: 10px; background: $ox-blue; color: #fff; font-family: $font-sans; font-size: 0.92rem; font-weight: 600; white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: background 0.15s; }
+  .r-how:hover { background: $cobalt-2; }
+  .r-how svg { display: inline-block; width: 13px; height: 13px; fill: currentColor; }
+
+  // the three numbers are the three steps
+  .bayes-strip { margin-bottom: 0.75rem; }
+  .cell { cursor: pointer; outline-offset: 3px; touch-action: manipulation; }
+  .cell .k em { display: inline-block; margin-right: 0.4rem; padding: 0 0.42rem; border-radius: 5px; background: $border-strong; color: $ox-blue; font-size: 0.8rem; font-style: normal; font-weight: 700; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+  .cell.is-live .k em { background: $c-aux-ink; color: #fff; }
+  .cell.is-thr.is-live .k em { background: $c-i-ink; }
+  .cell .v, .cell .s { transition: opacity 0.3s; }
+  .cell.is-wait .v, .cell.is-wait .s { opacity: 0; }
+  .r-say { margin: 0 0 0.6rem; font-size: 0.98rem; line-height: 1.55; color: $ink; font-variant-numeric: tabular-nums; }
+  .r-say span { white-space: nowrap; }
+  sub { bottom: -0.2em; font-size: 0.72em; }
+  .r-say .r { color: $c-aux-ink; }
+  .r-say .t { color: $c-i-ink; }
+  .r-say .c { color: $cobalt; }
+  .bayes-time .bt-play { display: none; }                   // the button above the plot plays the steps instead
+
+  // the rows of years
+  .r-chart svg { touch-action: pan-y; }
+  .r-chart svg.is-rows { cursor: ew-resize; }
+  .r-year { font-size: 13.5px; font-weight: 700; fill: $ox-blue; text-anchor: end; font-variant-numeric: tabular-nums; }
+  .r-year.is-mid { text-anchor: middle; }
+  .r-year.is-now { fill: $cobalt; }
+  .r-box { fill: rgba($c-aux-line, 0.09); stroke: $c-aux-line; stroke-width: 1.4; }
+  .b-tick.is-ref { fill: $c-aux-ink; font-weight: 600; }
+  .b-count.is-start { text-anchor: start; }
+  .b-count.is-end { text-anchor: end; }
+  .b-bar.is-ref { fill: $c-aux-ink; }
+  .is-plain .b-bar.is-ref { fill: var(--b-old); }
+  .r-rows .b-bar { transition: fill 0.22s, opacity 0.22s; }
+
+  // the reference weeks side by side, and what is computed from them
+  .r-val { font-size: 12px; font-weight: 600; fill: #fff; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .r-val.is-out { fill: $c-aux-ink; }
+  .r-mean { stroke: $c-aux-ink; stroke-width: 2; }
+  .r-mean.is-under { stroke: #fff; stroke-width: 4.4; }
+  .r-margin { fill: rgba($c-aux-line, 0.13); }
+  .r-margin.is-2 { fill: rgba($c-aux-line, 0.25); }
+  .r-margin.is-same { fill: rgba($c-aux-line, 0.13); }
+  .r-half { stroke: $c-aux-ink; stroke-width: 1; stroke-dasharray: 2 3; }
+  .r-half.is-off { display: none; }
+  .r-devs { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+  .r-devs.is-on { opacity: 1; }
+  .r-dev { stroke: $c-e-line; stroke-width: 3; }
+  .r-tie { fill: none; stroke: $c-aux-ink; stroke-width: 1.2; }
+  .r-ring path { fill: none; stroke: $ox-blue; stroke-width: 1.5; pointer-events: none; }
+
+  // parts that come later, or that another step is about
+  .r-st, .r-win { transition: opacity 0.35s; }
+  .is-focus .r-st { opacity: 0.2; }
+  .is-focus .r-s6 { opacity: 0; }
+  .is-focus .r-s2, .is-focus.f2 .r-s3, .is-focus.f3 .r-st { opacity: 1; }
+  .is-wait { opacity: 0; }
+  .cell.is-wait { opacity: 1; }                             // its name stays, its number comes later
+  .is-early .b-count.is-alarm, .is-focus:not(.f3) .b-count.is-alarm { fill: $cobalt; }
+
+  // the table for small counts
+  .r-table { margin-top: 0.9rem; }
+  .r-table p { margin: 0 0 0.4rem; font-size: 0.86rem; line-height: 1.45; color: $ink-2; }
+  .r-cells { display: grid; grid-template-columns: 1.7rem repeat(21, minmax(0, 1fr)); border: 1px solid $border-strong; border-radius: 8px; overflow: hidden; }
+  .r-cells span { display: grid; text-align: center; font-size: 0.8rem; line-height: 1.75; font-variant-numeric: tabular-nums; transition: opacity 0.25s; }
+  .r-cells b { background: $surface-2; color: $c-aux-ink; font-weight: 600; }
+  .r-cells i { font-style: normal; color: $c-i-ink; }
+  .r-cells .is-name { font-weight: 700; }
+  .r-cells .is-name b { font-weight: 700; }
+  .r-cells .at-7, .r-cells .at-11 { display: none; }
+  .r-table:not(.is-used) .r-cells span { opacity: 0.55; }
+  .is-used .is-on b { background: $c-aux-ink; color: #fff; }
+  .is-used:not(.is-half) .is-on i { background: $c-i-ink; color: #fff; font-weight: 700; }
+
+  // figure 2: the four situations, the key and the three panels
+  .r-story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.9rem; }
+  .r-story button { display: grid; align-content: center; min-height: 3.2rem; padding: 0.35rem 0.4rem; border: 1px solid $border-strong; border-radius: 10px; background: #fff; color: $ox-blue; font-family: $font-sans; text-align: center; line-height: 1.35; cursor: pointer; touch-action: manipulation; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .r-story button b { font-size: 0.92rem; font-weight: 600; }
+  .r-story button span { font-size: 0.82rem; color: $ink-2; }
+  .r-story button:hover { background: $surface; }
+  .r-story button[aria-pressed="true"] { border-color: $cobalt; background: $cobalt; color: #fff; }
+  .r-story button[aria-pressed="true"] span { color: #fff; }
+  .r-key { display: flex; flex-wrap: wrap; gap: 0.15rem 1.05rem; margin: 0 0 0.7rem; font-size: 0.85rem; line-height: 1.5; color: $ink-2; }
+  .r-key > span { display: inline-flex; align-items: center; gap: 0.42rem; }
+  .r-key i { flex: none; width: 11px; height: 11px; }
+  .r-key .bar { background: var(--b-old); border-radius: 2px; }
+  .r-key .ref { background: $c-aux-ink; border-radius: 2px; }
+  .r-key .mean { width: 18px; height: 2px; background: $c-aux-ink; }
+  .r-key .thr { width: 18px; }
+  .r-key .thr path { fill: none; stroke: $c-i-ink; stroke-width: 1.6; }
+  .r-key .hot { position: relative; width: 5px; border-radius: 1px; background: var(--b-alarm); }
+  .r-key .hot::before { content: ""; position: absolute; top: -6px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: $c-i-ink; }
+  .r-key .event { width: 0; height: 14px; border-left: 2px dotted $c-e-line; }
+  .r-verdict { font-size: 13px; fill: $ink-2; text-anchor: end; font-variant-numeric: tabular-nums; }
+  .r-verdict .is-yes { font-weight: 700; fill: $c-i-ink; }
+  .r-verdict .is-no { font-weight: 700; fill: $c-aux-ink; }
+  .b-grid.is-year { stroke: $border-strong; }
+  .b-tick .is-count, .b-tick.is-count { font-weight: 700; fill: $c-i-ink; }
+  .b-tick .is-none, .b-tick.is-none { font-weight: 600; fill: $ink-2; }
+  .b-tick.is-end { text-anchor: end; }
+  .r-event { stroke: $c-e-line; stroke-width: 1.6; stroke-dasharray: 1.5 3; }
+  .b-knob.is-thr { stroke: $c-i-ink; }
+}
+@media (pointer: coarse) {
+  .rki-fig .r-seg button { min-height: 44px; }
+  .rki-fig .r-how { min-height: 46px; }
+  .rki-fig .r-story button { min-height: 50px; }
+}
+@media (max-width: 600px) {
+  // the button stands under the three numbers, next to the words and the plot it moves
+  .rki-fig .viz-body { display: flex; flex-direction: column; }
+  .rki-fig .viz-body > * { order: 3; }
+  .rki-fig .r-top { display: contents; }
+  .rki-fig .r-seg { order: 0; margin-bottom: 0.8rem; }
+  .rki-fig .r-seg button { flex: 1 1 0; padding: 0; }
+  .rki-fig .bayes-strip { order: 1; }
+  .rki-fig .r-how { order: 2; justify-content: center; margin-bottom: 0.7rem; }
+  .rki-fig .r-cells { grid-template-columns: 1.6rem repeat(7, minmax(0, 1fr)); }
+  .rki-fig .r-cells .at-7 { display: grid; }
+  .rki-fig .r-story { order: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 601px) {
+  // a narrow column, on a tablet or a small laptop (the script sets .is-mid)
+  .rki-fig.is-mid .cell { padding: 0 0.85rem; }
+  .rki-fig.is-mid .cell .k em { display: table; margin: 0 0 0.15rem; }
+  .rki-fig.is-mid .r-cells { grid-template-columns: 1.7rem repeat(11, minmax(0, 1fr)); }
+  .rki-fig.is-mid .r-cells .at-11 { display: grid; }
+  .rki-fig.is-mid .r-story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

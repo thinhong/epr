@@ -2,10 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Thinh Ong">
 
 <title>5&nbsp; Moving Epidemic Method – Epidemic Preparedness and Response</title>
 <style>
@@ -25,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -64,10 +100,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e2b0d26dc907153b9b7d894772c108f8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a7cb90c065d046423a8f5743c76c7ca1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5f9b59e6de23ed6ad5113df15f56b44.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a92a8294d9eaf7c38bb49cf818c9335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -98,6 +134,49 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<!-- Added by i18n/lang.lua to bilingual pages only. Chooses the language before the page is drawn, so there is no flash. -->
+<style>
+  html:not([data-lang="vi"]) .lang-vi { display: none !important; }
+  html[data-lang="vi"] .lang-en { display: none !important; }
+  .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .25rem 0 1.75rem; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface, #f1f6fd);
+    border: 1px solid var(--border-strong, #cfe0f2); border-radius: var(--radius-pill, 999px); }
+  .lang-switch button { border: 0; background: transparent; color: var(--ox-blue, #002147); font: inherit;
+    font-size: .9rem; font-weight: 600; line-height: 1; padding: .55rem 1rem; min-height: 38px;
+    border-radius: var(--radius-pill, 999px); cursor: pointer; touch-action: manipulation;
+    transition: background var(--dur-fast, 180ms) var(--ease, ease), color var(--dur-fast, 180ms) var(--ease, ease); }
+  .lang-switch button:hover { background: var(--surface-2, #e6f0fb); }
+  .lang-switch button[aria-pressed="true"] { background: var(--cobalt, #1B4DC7); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--cobalt, #1B4DC7); outline-offset: 2px; }
+  .lang-pdf { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; text-align: left;
+    border-radius: var(--radius-pill, 999px); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 575.98px) { .lang-switch button, .lang-pdf { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lang-switch button { transition: none; } }
+  @media print { .lang-bar { display: none; } }
+  /* Phones: one card per table row, each value under its column name (labels set by lang-switch.html). */
+  @media (max-width: 575.98px) {
+    table.epr-stack thead { display: none; }
+    table.epr-stack, table.epr-stack tbody, table.epr-stack tr, table.epr-stack td { display: block; width: auto !important; }
+    table.epr-stack tr { padding: .55rem .75rem; border-bottom: 1px solid var(--border-strong, #cfe0f2); }
+    table.epr-stack td { padding: .1rem 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    table.epr-stack tbody tr:nth-child(odd) { background: var(--surface, #f1f6fd); }
+    table.epr-stack td:first-child { font-weight: 600; color: var(--ox-blue, #002147); padding-bottom: .25rem !important; }
+    table.epr-stack td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .75rem;
+      font-weight: 600; letter-spacing: .02em; color: var(--ink-3, #647587); margin-top: .2rem; }
+    html[data-lang="vi"] table.epr-stack td[data-label-vi]:not(:first-child)::before { content: attr(data-label-vi); }
+  }
+</style>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('epr-lang'); } catch (e) {}
+    var l = (p === 'vi' || p === 'en') ? p : (s === 'vi' ? 'vi' : 'en');
+    if (p === 'vi' || p === 'en') { try { localStorage.setItem('epr-lang', p); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<style>html[data-lang="vi"] h1.title:not([data-title-ready]){visibility:hidden}</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js" type="text/javascript"></script>
@@ -220,6 +299,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -238,13 +323,20 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-mem-brief" id="toc-sec-mem-brief" class="nav-link active" data-scroll-target="#sec-mem-brief"><span class="header-section-number">5.1</span> The method in brief</a></li>
-  <li><a href="#sec-mem-data" id="toc-sec-mem-data" class="nav-link" data-scroll-target="#sec-mem-data"><span class="header-section-number">5.2</span> The data: one row per season</a></li>
-  <li><a href="#sec-mem-step1" id="toc-sec-mem-step1" class="nav-link" data-scroll-target="#sec-mem-step1"><span class="header-section-number">5.3</span> Step 1: the epidemic period of each season</a></li>
-  <li><a href="#sec-mem-step2" id="toc-sec-mem-step2" class="nav-link" data-scroll-target="#sec-mem-step2"><span class="header-section-number">5.4</span> Step 2: the epidemic threshold</a></li>
-  <li><a href="#sec-mem-step3" id="toc-sec-mem-step3" class="nav-link" data-scroll-target="#sec-mem-step3"><span class="header-section-number">5.5</span> Step 3: the intensity thresholds</a></li>
-  <li><a href="#sec-mem-step4" id="toc-sec-mem-step4" class="nav-link" data-scroll-target="#sec-mem-step4"><span class="header-section-number">5.6</span> Step 4: watching a new season</a></li>
-  <li><a href="#sec-mem-notes" id="toc-sec-mem-notes" class="nav-link" data-scroll-target="#sec-mem-notes"><span class="header-section-number">5.7</span> Notes</a></li>
+  <li><a href="#sec-mem-origin" id="toc-sec-mem-origin" class="nav-link active" data-scroll-target="#sec-mem-origin"><span class="header-section-number">5.1</span> <span class="lang-en" lang="en">Where MEM comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của MEM</span></a></li>
+  <li><a href="#sec-mem-brief" id="toc-sec-mem-brief" class="nav-link" data-scroll-target="#sec-mem-brief"><span class="header-section-number">5.2</span> <span class="lang-en" lang="en">What is MEM?</span><span class="lang-vi" lang="vi">MEM là gì?</span></a></li>
+  <li><a href="#sec-mem-data" id="toc-sec-mem-data" class="nav-link" data-scroll-target="#sec-mem-data"><span class="header-section-number">5.3</span> <span class="lang-en" lang="en">Preparing the data</span><span class="lang-vi" lang="vi">Chuẩn bị số liệu</span></a></li>
+  <li><a href="#sec-mem-step1" id="toc-sec-mem-step1" class="nav-link" data-scroll-target="#sec-mem-step1"><span class="header-section-number">5.4</span> <span class="lang-en" lang="en">Step 1: find the epidemic in each season</span><span class="lang-vi" lang="vi">Bước 1: tìm đợt dịch của từng mùa</span></a></li>
+  <li><a href="#sec-mem-step2" id="toc-sec-mem-step2" class="nav-link" data-scroll-target="#sec-mem-step2"><span class="header-section-number">5.5</span> <span class="lang-en" lang="en">Step 2: calculate the epidemic threshold</span><span class="lang-vi" lang="vi">Bước 2: tính ngưỡng dịch</span></a>
+  <ul class="collapse">
+  <li><a href="#sec-mem-z" id="toc-sec-mem-z" class="nav-link" data-scroll-target="#sec-mem-z"><span class="header-section-number">5.5.1</span> <span class="lang-en" lang="en">Why 1.645?</span><span class="lang-vi" lang="vi">Vì sao lại là 1,645?</span></a></li>
+  </ul></li>
+  <li><a href="#sec-mem-step3" id="toc-sec-mem-step3" class="nav-link" data-scroll-target="#sec-mem-step3"><span class="header-section-number">5.6</span> <span class="lang-en" lang="en">Step 3: calculate the intensity thresholds</span><span class="lang-vi" lang="vi">Bước 3: tính ngưỡng cường độ</span></a></li>
+  <li><a href="#sec-mem-step4" id="toc-sec-mem-step4" class="nav-link" data-scroll-target="#sec-mem-step4"><span class="header-section-number">5.7</span> <span class="lang-en" lang="en">Watching a new season</span><span class="lang-vi" lang="vi">Theo dõi một mùa mới</span></a></li>
+  <li><a href="#sec-mem-delta" id="toc-sec-mem-delta" class="nav-link" data-scroll-target="#sec-mem-delta"><span class="header-section-number">5.8</span> <span class="lang-en" lang="en">Choosing <span class="math inline">\(\delta\)</span> and judging the thresholds</span><span class="lang-vi" lang="vi">Chọn <span class="math inline">\(\delta\)</span> và đánh giá ngưỡng</span></a></li>
+  <li><a href="#sec-mem-r" id="toc-sec-mem-r" class="nav-link" data-scroll-target="#sec-mem-r"><span class="header-section-number">5.9</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy MEM trong R</span></a></li>
+  <li><a href="#sec-mem-apply" id="toc-sec-mem-apply" class="nav-link" data-scroll-target="#sec-mem-apply"><span class="header-section-number">5.10</span> <span class="lang-en" lang="en">Using MEM in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></a></li>
+  <li><a href="#mem-key-points" id="toc-mem-key-points" class="nav-link" data-scroll-target="#mem-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></a></li>
   </ul>
 </nav>
     </div>
@@ -260,6 +352,12 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Thinh Ong </p>
+          </div>
+  </div>
     
   
     
@@ -270,101 +368,214 @@ window.Quarto = {
 </header>
 
 
-<p>The Moving Epidemic Method (MEM) sets thresholds for weekly influenza-like illness (ILI) or acute respiratory infection (ARI) rates from past seasons <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span>. This chapter follows its steps one by one, with a figure for each step. The data are weekly ILI consultation rates per 100,000 in Croatia, week 26 of 2022 to week 43 of 2026, from ECDC’s European Respiratory Virus Surveillance Summary (ERVISS) <span class="citation" data-cites="ecdc_erviss">(<a href="references.html#ref-ecdc_erviss" role="doc-biblioref">European Centre for Disease Prevention and Control 2026</a>)</span>. In each figure, point at a blue symbol in a formula to see where it is in the chart.</p>
-<section id="sec-mem-brief" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="sec-mem-brief"><span class="header-section-number">5.1</span> The method in brief</h2>
-<p>MEM uses past seasons to set thresholds for the next season. It works in three steps.</p>
+<div class="lang-bar" data-title-vi="Phương pháp MEM"><div class="lang-switch" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-set-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div><a class="btn btn-outline-primary lang-pdf lang-vi" lang="vi" href="downloads/vi/mem.pdf" download="EPR-mem-vi.pdf"><i class="bi bi-download" aria-hidden="true"></i> Tải bản PDF</a></div>
+<section id="sec-mem-origin" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-mem-origin"><span class="header-section-number">5.1</span> <span class="lang-en" lang="en">Where MEM comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của MEM</span></h2>
+<div class="lang-en" lang="en">
+<p>MEM (the Moving Epidemic Method) was developed in Castilla y León, Spain, for influenza surveillance <span class="citation" data-cites="vega2004">(<a href="references.html#ref-vega2004" role="doc-biblioref">Vega Alonso et al. 2004</a>)</span>, and has been used in Spain since 2003 <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. The name comes from the idea of moving the epidemics of different seasons to the same position so that they can be compared <span class="citation" data-cites="dicyt2013">(<a href="references.html#ref-dicyt2013" role="doc-biblioref">Pedraz 2013</a>)</span>.</p>
+<p>Before MEM, setting an epidemic threshold often depended on subjective choices. For example, analysts had to decide what percentage of samples must test positive for influenza before a week counted as epidemic, or remove the epidemic peaks from the data by hand <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Each place did this in its own way, so it was hard to have one method for all. MEM replaces these choices with a calculation that is the same for every season and every place, and it needs only the weekly data of past seasons.</p>
+<p>In 2013, Vega and colleagues applied MEM to data from 19 European countries <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. The weekly influenza reports of the European Centre for Disease Prevention and Control (ECDC) have used MEM since the 2011/12 season, and those of the WHO Regional Office for Europe since the 2012/13 season <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Today, MEM is also used to grade the intensity of influenza seasons in WHO’s PISA framework and at the CDC in the United States (see the chapter <a href="./epithreshold.html#sec-thr-intensity">Epidemic threshold</a>).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>MEM (Moving Epidemic Method) được xây dựng ở vùng Castilla y León, Tây Ban Nha, để giám sát cúm <span class="citation" data-cites="vega2004">(<a href="references.html#ref-vega2004" role="doc-biblioref">Vega Alonso et al. 2004</a>)</span> và đã được dùng ở nước này từ năm 2003 <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Tên gọi của phương pháp xuất phát từ ý tưởng dịch chuyển (move) các đợt dịch của nhiều mùa về cùng một vị trí để so sánh với nhau <span class="citation" data-cites="dicyt2013">(<a href="references.html#ref-dicyt2013" role="doc-biblioref">Pedraz 2013</a>)</span>.</p>
+<p>Trước khi có MEM, việc đặt ngưỡng dịch thường phụ thuộc vào lựa chọn chủ quan của người phân tích. Chẳng hạn, họ phải tự quyết định tỷ lệ mẫu dương tính với cúm từ bao nhiêu phần trăm trở lên thì coi là có dịch, hoặc phải tự tay bỏ các đỉnh dịch ra khỏi số liệu <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Mỗi nơi làm một kiểu nên khó có một cách tính chung. MEM thay những lựa chọn này bằng một cách tính giống nhau cho mọi mùa và mọi nơi, và chỉ cần số liệu hằng tuần của các mùa trước.</p>
+<p>Năm 2013, Vega và cộng sự áp dụng MEM trên số liệu của 19 nước châu Âu <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Báo cáo cúm hằng tuần của Trung tâm Phòng ngừa và Kiểm soát dịch bệnh châu Âu (ECDC) dùng MEM từ mùa 2011/12, còn báo cáo của Văn phòng WHO khu vực châu Âu dùng từ mùa 2012/13 <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Hiện nay, MEM cũng được dùng để đánh giá cường độ mùa cúm trong khung PISA của WHO và ở CDC Hoa Kỳ (xem chương <a href="./epithreshold.html#sec-thr-intensity">Ngưỡng dịch</a>).</p>
+</div>
+</section>
+<section id="sec-mem-brief" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-mem-brief"><span class="header-section-number">5.2</span> <span class="lang-en" lang="en">What is MEM?</span><span class="lang-vi" lang="vi">MEM là gì?</span></h2>
+<div class="lang-en" lang="en">
+<p>MEM uses the weekly rates of past seasons (cases or consultations per 100,000 population) to calculate thresholds for the season to come. While a season is being watched, three questions need an answer, and MEM has one kind of threshold for each:</p>
+<ul>
+<li><strong>When does the epidemic start?</strong> When the rate of a week goes above the <strong>epidemic threshold</strong>.</li>
+<li><strong>How large is the epidemic?</strong> Each week is compared with three <strong>intensity thresholds</strong> and graded as low, medium, high or very high.</li>
+<li><strong>When does the epidemic end?</strong> When the rate falls below the <strong>post-epidemic threshold</strong>.</li>
+</ul>
+<p>These thresholds are calculated in three steps:</p>
 <ol type="1">
-<li><strong>Find the epidemic weeks.</strong> For each past season, the MAP curve gives the length and the timing of the epidemic. This splits the season into three periods: pre-epidemic, epidemic and post-epidemic.</li>
-<li><strong>Set the epidemic threshold.</strong> From each pre-epidemic period, take the <span class="math inline">\(n\)</span> highest weekly rates, where <span class="math inline">\(n = 30 / \text{number of seasons}\)</span>. Pool these values from all seasons. The epidemic threshold is their mean plus <span class="math inline">\(z_{0.05}\)</span> standard deviations, where <span class="math inline">\(z_{0.05} = 1.645\)</span>. A post-epidemic threshold comes from the post-epidemic periods in the same way.</li>
-<li><strong>Set the intensity thresholds.</strong> From each epidemic period, take the <span class="math inline">\(n\)</span> highest weekly rates and pool them. Their geometric mean and upper limits give the thresholds for the levels of intensity.</li>
+<li><strong>Find the epidemic in each past season.</strong> This splits the season into three periods: pre-epidemic, epidemic and post-epidemic.</li>
+<li><strong>Calculate the epidemic threshold</strong> from the highest weeks of the pre-epidemic periods. The post-epidemic threshold is calculated in the same way from the post-epidemic periods.</li>
+<li><strong>Calculate the intensity thresholds</strong> from the highest weeks of the epidemics.</li>
 </ol>
-<p>In a new season, the first weekly rate above the epidemic threshold signals the start of the epidemic. The intensity thresholds then give the level of each week.</p>
-<blockquote class="blockquote">
-<p>The purpose of the MEM is to model influenza epidemics based upon historical data from a specific country or region. The method has three main steps: First, the length, start and the end of the annual epidemics are determined, splitting the season in three periods: a pre-epidemic, an epidemic and a post-epidemic period. Secondly, the baseline and the epidemic thresholds are calculated using the pre-epidemic and post-epidemic values of historical seasons. Finally, thresholds for different levels of intensity are computed. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-</section>
-<section id="sec-mem-data" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="sec-mem-data"><span class="header-section-number">5.2</span> The data: one row per season</h2>
-<blockquote class="blockquote">
-<p>Weekly rates were estimated at least for 33 weeks in every season, from week 40 of 1 year to the week 20 of the following year. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<blockquote class="blockquote">
-<p>Missing values in weekly rates at the beginning or at the end of the surveillance period did not affect the method and were excluded from calculations. Missing weekly data during the surveillance period were imputed with a smooth regression over the full season’s data using a small window parameter. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p>A real series needs this preparation. Some weeks were never reported, some weeks fall between seasons, and the current season is not finished. The paper used countries with five or more seasons of data <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span>. ERVISS has four complete seasons for Croatia, so the numbers in this chapter are a worked example, not Croatia’s official thresholds.</p>
-<div id="fig-mem-series" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-mem-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-mem-series" class="mem-fig"></div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: Weekly ILI rates in Croatia as reported to ERVISS. Hatching marks weeks with no data; a week with no data is not a week with zero cases. Brackets mark the four complete seasons. Press <strong>Cut into seasons</strong>: the weeks between seasons and the unfinished current season are left out. One week inside a season has no data, week 19 of 2025. It is filled with a smoothing regression over the season, as in the authors’ R package <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>; the regression gives a value below 0, so the week is set to 0.
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="sec-mem-step1" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="sec-mem-step1"><span class="header-section-number">5.3</span> Step 1: the epidemic period of each season</h2>
-<blockquote class="blockquote">
-<p>In the first step, for each season separately, the length of the epidemic period is estimated as the minimum number of consecutive weeks with the maximum accumulated rates percentage (MAP). <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<blockquote class="blockquote">
-<p>The MAP curve draws the maximum cumulated rate for a period of a given length <span class="math inline">\(r\)</span>, expressed as percentage of the total rate of the <span class="math inline">\(j\)</span>th season. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<div id="fig-mem-map" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-mem-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-mem-map" class="mem-fig"></div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: The best window of <span class="math inline">\(r\)</span> weeks in every season, beside the MAP curves. For each number of weeks <span class="math inline">\(r\)</span>, the window of <span class="math inline">\(r\)</span> consecutive weeks is placed where its total is largest, so it can be in a different place in each season.
-</figcaption>
-</figure>
-</div>
-<blockquote class="blockquote">
-<p>Then the MAP curve is smoothed, using a smoothing regression (over <span class="math inline">\(r\)</span>), selecting automatically the window parameter. The optimum number of weeks for each season is determined calculating the increment in the percentage from one number of weeks to the next one. … When this increment is lower than the predefined criteria, the optimum is found. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p>The criterion is <span class="math inline">\(\delta\)</span>. It depends on the country, ranges from 2% to 4% and is chosen to maximise sensitivity and specificity <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span>. Once the optimum number of weeks <span class="math inline">\(r^*\)</span> is found, the epidemic starts at week <span class="math inline">\(k^*\)</span>, the first week of the window of <span class="math inline">\(r^*\)</span> weeks with the largest total. The weeks before the epidemic are the pre-epidemic period, and the weeks after it are the post-epidemic period <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span>.</p>
-<div id="fig-mem-opt" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-mem-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-mem-opt" class="mem-fig"></div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.3: Left: the MAP curve of one season and its smoothed version. Right: the increment in the percentage from one number of weeks to the next. When the increment is lower than <span class="math inline">\(\delta\)</span>, the optimum length <span class="math inline">\(r^*\)</span> is found. Bottom: the best window of <span class="math inline">\(r^*\)</span> weeks starts at week <span class="math inline">\(k^*\)</span>; the epidemic runs from week <span class="math inline">\(k^*\)</span> to week <span class="math inline">\(k^* + r^* - 1\)</span>, and this splits every season into three periods.
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="sec-mem-step2" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="sec-mem-step2"><span class="header-section-number">5.4</span> Step 2: the epidemic threshold</h2>
-<blockquote class="blockquote">
-<p>In the second step, the baseline and threshold using pre-epidemic values of historical seasons are calculated. The baseline is the arithmetic mean of all pre-epidemic rates of all historical seasons (pooled together as a single sample). <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<blockquote class="blockquote">
-<p>To calculate the threshold, only a set of pre-epidemic values is considered. For each season, the highest <span class="math inline">\(n\)</span> values from the pre-epidemic period are taken, where <span class="math inline">\(n\)</span> = 30/number of seasons. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<blockquote class="blockquote">
-<p>With all these <span class="math inline">\(n \times N\)</span> values, a one-tailed point 95% confidence interval is calculated. … The upper limit of the confidence interval is the epidemic threshold. Additionally, a post-epidemic threshold is calculated using the same procedure. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p>So the epidemic threshold is <span class="math inline">\(t^* = \bar{t} + z_{0.05} \times S_t\)</span>, where <span class="math inline">\(\bar{t}\)</span> and <span class="math inline">\(S_t\)</span> are the mean and the standard deviation of the <span class="math inline">\(n \times N\)</span> values, and <span class="math inline">\(z_{0.05} = 1.645\)</span>. With four seasons, <span class="math inline">\(n = 30 / 4 = 7.5\)</span>, which the authors’ R package rounds to 8 <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>, so 32 values are pooled.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What is <span class="math inline">\(z_{0.05}\)</span>?
+<span class="screen-reader-only">Note</span>Core idea
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<svg class="mem-bell" viewbox="0 0 320 112" role="img" aria-label="A normal curve: 95% of its area lies below the mean plus z 0.05 standard deviations, where z 0.05 is 1.645, and 5% lies above it."><path d="M14.0,80L14.0,79.6L16.3,79.6L18.6,79.5L20.8,79.4L23.1,79.3L25.4,79.2L27.7,79.0L30.0,78.9L32.2,78.7L34.5,78.5L36.8,78.3L39.1,78.1L41.4,77.8L43.7,77.5L45.9,77.2L48.2,76.8L50.5,76.4L52.8,76.0L55.1,75.5L57.3,74.9L59.6,74.3L61.9,73.7L64.2,72.9L66.5,72.2L68.7,71.3L71.0,70.4L73.3,69.5L75.6,68.4L77.9,67.3L80.2,66.2L82.4,64.9L84.7,63.6L87.0,62.2L89.3,60.7L91.6,59.2L93.8,57.6L96.1,56.0L98.4,54.3L100.7,52.5L103.0,50.7L105.2,48.8L107.5,47.0L109.8,45.1L112.1,43.1L114.4,41.2L116.7,39.2L118.9,37.3L121.2,35.4L123.5,33.5L125.8,31.7L128.1,29.9L130.3,28.2L132.6,26.5L134.9,25.0L137.2,23.5L139.5,22.2L141.7,20.9L144.0,19.8L146.3,18.8L148.6,18.0L150.9,17.3L153.2,16.7L155.4,16.3L157.7,16.1L160.0,16.0L162.3,16.1L164.6,16.3L166.8,16.7L169.1,17.3L171.4,18.0L173.7,18.8L176.0,19.8L178.2,20.9L180.5,22.2L182.8,23.5L185.1,25.0L187.4,26.5L189.7,28.2L191.9,29.9L194.2,31.7L196.5,33.5L198.8,35.4L201.1,37.3L203.3,39.2L205.6,41.2L207.9,43.1L210.2,45.1L212.5,47.0L214.7,48.8L217.0,50.7L219.3,52.5L221.6,54.3L223.9,56.0L226.2,57.6L228.4,59.2L230.7,60.7L233.0,62.2L235.0,63.5L235.0,80Z" fill="var(--tealSoft)"></path><path d="M235.0,80L235.0,63.5L237.3,64.8L239.6,66.0L241.9,67.2L244.2,68.3L246.5,69.4L248.7,70.3L251.0,71.2L253.3,72.1L255.6,72.9L257.9,73.6L260.1,74.2L262.4,74.8L264.7,75.4L267.0,75.9L269.3,76.4L271.5,76.8L273.8,77.2L276.1,77.5L278.4,77.8L280.7,78.1L283.0,78.3L285.2,78.5L287.5,78.7L289.8,78.9L292.1,79.0L294.4,79.2L296.6,79.3L298.9,79.4L301.2,79.5L303.5,79.5L305.8,79.6L306.0,79.6L306.0,80Z" fill="var(--red)" fill-opacity=".35"></path><path d="M14.0,79.6L16.3,79.6L18.6,79.5L20.8,79.4L23.1,79.3L25.4,79.2L27.7,79.0L30.0,78.9L32.2,78.7L34.5,78.5L36.8,78.3L39.1,78.1L41.4,77.8L43.7,77.5L45.9,77.2L48.2,76.8L50.5,76.4L52.8,76.0L55.1,75.5L57.3,74.9L59.6,74.3L61.9,73.7L64.2,72.9L66.5,72.2L68.7,71.3L71.0,70.4L73.3,69.5L75.6,68.4L77.9,67.3L80.2,66.2L82.4,64.9L84.7,63.6L87.0,62.2L89.3,60.7L91.6,59.2L93.8,57.6L96.1,56.0L98.4,54.3L100.7,52.5L103.0,50.7L105.2,48.8L107.5,47.0L109.8,45.1L112.1,43.1L114.4,41.2L116.7,39.2L118.9,37.3L121.2,35.4L123.5,33.5L125.8,31.7L128.1,29.9L130.3,28.2L132.6,26.5L134.9,25.0L137.2,23.5L139.5,22.2L141.7,20.9L144.0,19.8L146.3,18.8L148.6,18.0L150.9,17.3L153.2,16.7L155.4,16.3L157.7,16.1L160.0,16.0L162.3,16.1L164.6,16.3L166.8,16.7L169.1,17.3L171.4,18.0L173.7,18.8L176.0,19.8L178.2,20.9L180.5,22.2L182.8,23.5L185.1,25.0L187.4,26.5L189.7,28.2L191.9,29.9L194.2,31.7L196.5,33.5L198.8,35.4L201.1,37.3L203.3,39.2L205.6,41.2L207.9,43.1L210.2,45.1L212.5,47.0L214.7,48.8L217.0,50.7L219.3,52.5L221.6,54.3L223.9,56.0L226.2,57.6L228.4,59.2L230.7,60.7L233.0,62.2L235.3,63.6L237.6,64.9L239.8,66.2L242.1,67.3L244.4,68.4L246.7,69.5L249.0,70.4L251.2,71.3L253.5,72.2L255.8,72.9L258.1,73.7L260.4,74.3L262.7,74.9L264.9,75.5L267.2,76.0L269.5,76.4L271.8,76.8L274.1,77.2L276.3,77.5L278.6,77.8L280.9,78.1L283.2,78.3L285.5,78.5L287.7,78.7L290.0,78.9L292.3,79.0L294.6,79.2L296.9,79.3L299.2,79.4L301.4,79.5L303.7,79.6L306.0,79.6L306.0,79.6" fill="none" stroke="var(--ink2)" stroke-width="1.5"></path><line x1="14" x2="306" y1="80.5" y2="80.5" stroke="var(--ink2)" stroke-width="1"></line><line x1="160.0" x2="160.0" y1="14.0" y2="84" stroke="var(--tealInk)" stroke-width="1.2"></line><line x1="235.0" x2="235.0" y1="14.0" y2="84" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 3"></line><text x="118.9" y="67" text-anchor="middle" fill="var(--tealInk)" font-size="13" font-weight="600">95%</text><text x="241.0" y="62.0" fill="var(--redInk)" font-size="12.5" font-weight="600">5%</text><text x="160.0" y="97" text-anchor="middle" fill="var(--ink2)" font-size="12">mean</text><text x="235.0" y="97" text-anchor="middle" fill="var(--redInk)" font-size="12" font-weight="600">mean + z<tspan dy="3" font-size="10.5">0.05</tspan><tspan dy="-3"> SD</tspan></text></svg>
-<p><span class="math inline">\(z_{0.05}\)</span> is the point of the standard normal curve with 5% of the area above it. Its value is 1.645.</p>
-<p>The calculation assumes that the pooled values come from a normal distribution with their mean and standard deviation. In any normal distribution, 95% of the values lie below the mean plus <span class="math inline">\(z_{0.05}\)</span> standard deviations, and 5% lie above it.</p>
-<p>The interval is one-tailed because only high rates matter for an alarm, so all of the 5% is in the upper tail. A two-tailed 95% interval would put 2.5% in each tail and use <span class="math inline">\(z_{0.025} = 1.96\)</span> instead.</p>
-<p>The interval is a <em>point</em> interval: it is for one weekly value, not for the mean. So it uses the standard deviation, not the standard error. In plain words, if the highest pre-epidemic weeks of a new season follow the same distribution as in past seasons, about 1 in 20 of them would still be above the threshold.</p>
+<p>The epidemic threshold of MEM shows how high the rate can get while there is no epidemic. When a week goes above that level, an epidemic has probably started.</p>
 </div>
+</div>
+<p>MEM compares the data with the level without an epidemic, so it suits finding when the epidemic season starts and ends. To know whether cases are higher than at the same time in other years, use another method, such as Farrington (see the <a href="./epithreshold.html#sec-thr-expected">two meanings of the normal level</a>).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>MEM dùng tỷ suất hằng tuần của các mùa trước (số ca hoặc số lượt khám trên 100.000 dân) để tính ngưỡng cho mùa sắp tới. Khi theo dõi một mùa dịch, có ba câu hỏi cần trả lời, và MEM có một loại ngưỡng cho mỗi câu hỏi:</p>
+<ul>
+<li><strong>Dịch bắt đầu khi nào?</strong> Khi tỷ suất của một tuần vượt <strong>ngưỡng dịch</strong> (epidemic threshold).</li>
+<li><strong>Đợt dịch lớn đến mức nào?</strong> Mỗi tuần được so với ba <strong>ngưỡng cường độ</strong> (intensity thresholds) để xếp vào mức thấp, trung bình, cao hoặc rất cao.</li>
+<li><strong>Dịch kết thúc khi nào?</strong> Khi tỷ suất xuống dưới <strong>ngưỡng sau dịch</strong> (post-epidemic threshold).</li>
+</ul>
+<p>Các ngưỡng này được tính qua ba bước:</p>
+<ol type="1">
+<li><strong>Tìm đợt dịch của từng mùa trước.</strong> Kết quả là mỗi mùa được chia thành ba giai đoạn: trước dịch, đợt dịch và sau dịch.</li>
+<li><strong>Tính ngưỡng dịch</strong> từ các tuần cao nhất của giai đoạn trước dịch. Ngưỡng sau dịch được tính tương tự từ giai đoạn sau dịch.</li>
+<li><strong>Tính ngưỡng cường độ</strong> từ các tuần cao nhất của các đợt dịch.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ý chính
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ngưỡng dịch của MEM cho biết tỷ suất có thể lên cao đến mức nào khi chưa có dịch. Tuần nào vượt quá mức đó thì nhiều khả năng dịch đã bắt đầu.</p>
+</div>
+</div>
+<p>MEM so số liệu với mức khi không có dịch, nên phù hợp để xác định khi nào mùa dịch bắt đầu và kết thúc. Nếu muốn biết số ca có cao hơn cùng kỳ mọi năm hay không thì cần phương pháp khác, ví dụ Farrington (xem <a href="./epithreshold.html#sec-thr-expected">hai cách hiểu mức bình thường</a>).</p>
+</div>
+</section>
+<section id="sec-mem-data" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-mem-data"><span class="header-section-number">5.3</span> <span class="lang-en" lang="en">Preparing the data</span><span class="lang-vi" lang="vi">Chuẩn bị số liệu</span></h2>
+<div class="lang-en" lang="en">
+<p>MEM needs the weekly data of at least five seasons <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Rates are better than counts, because seasons can then be compared even if the population or the number of reporting sites has changed. The data are prepared as follows:</p>
+<ol type="1">
+<li><strong>Cut the series into seasons.</strong> For influenza in the northern hemisphere, a season has 33 weeks, from week 40 to week 20 of the next year <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. The weeks between two seasons are not used.</li>
+<li><strong>Leave out the current season</strong>, because it has not finished.</li>
+<li><strong>Deal with weeks that have no data.</strong> A week without data is not the same as a week with zero cases, so do not fill it with 0. If it is at the start or the end of the season, leave it out. If it is inside the season, estimate it from the other weeks of that season with a smoothing regression <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</li>
+</ol>
+<p>This chapter uses data on influenza-like illness (ILI) in Croatia from ECDC’s ERVISS system <span class="citation" data-cites="ecdc_erviss">(<a href="references.html#ref-ecdc_erviss" role="doc-biblioref">European Centre for Disease Prevention and Control 2026</a>)</span>, as the number of consultations per 100,000 population each week (<a href="#fig-mem-series" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>). Croatia has four complete seasons, from 2022/23 to 2025/26, and the 2026/27 season is under way. Because there are fewer than five seasons, the thresholds in this chapter only show how the calculation works. They are not Croatia’s official thresholds. In the four seasons, only week 19 of 2025 has no data. The regression gives a negative value for it (−0.5). A rate cannot be negative, so the R package <code>mem</code>, written by one of the authors of the method, uses 0 instead <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</p>
+<p><span>In every figure of this chapter, point at a blue symbol in a formula (or tap it on a phone) to see where it is in the chart.</span></p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>MEM cần số liệu hằng tuần của ít nhất 5 mùa <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Nên dùng tỷ suất thay cho số ca để vẫn so sánh được giữa các mùa khi dân số hoặc số điểm báo cáo thay đổi. Số liệu được chuẩn bị như sau:</p>
+<ol type="1">
+<li><strong>Cắt chuỗi số liệu thành từng mùa.</strong> Với cúm ở Bắc bán cầu, mỗi mùa có 33 tuần, từ tuần 40 đến tuần 20 năm sau <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Các tuần nằm giữa hai mùa không được dùng.</li>
+<li><strong>Bỏ mùa hiện tại</strong>, vì mùa này chưa kết thúc.</li>
+<li><strong>Xử lý tuần thiếu số liệu.</strong> Tuần không có số liệu khác với tuần có 0 ca, nên không được điền số 0. Nếu tuần thiếu nằm ở đầu hoặc cuối mùa thì bỏ qua. Nếu nằm giữa mùa thì ước lượng từ các tuần khác của mùa đó bằng hồi quy làm trơn (smoothing regression) <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</li>
+</ol>
+<p>Chương này dùng số liệu hội chứng cúm (influenza-like illness, ILI) của Croatia, lấy từ hệ thống ERVISS của ECDC <span class="citation" data-cites="ecdc_erviss">(<a href="references.html#ref-ecdc_erviss" role="doc-biblioref">European Centre for Disease Prevention and Control 2026</a>)</span>, tính bằng số lượt khám trên 100.000 dân mỗi tuần (Hình <a href="#fig-mem-series" class="quarto-xref"><span>5.1</span></a>). Croatia có bốn mùa đầy đủ, từ 2022/23 đến 2025/26, và mùa 2026/27 đang diễn ra. Vì chưa đủ 5 mùa nên các ngưỡng trong chương chỉ nhằm minh họa cách tính, không phải là ngưỡng chính thức của Croatia. Trong bốn mùa, chỉ có tuần 19 năm 2025 thiếu số liệu. Hồi quy cho tuần này một giá trị âm (−0,5). Tỷ suất không thể âm, nên gói <code>mem</code> trong R, do một trong các tác giả của phương pháp viết, lấy giá trị 0 <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</p>
+<p><span>Trong các hình của chương này, di chuột vào một ký hiệu màu xanh trong công thức (hoặc chạm trên điện thoại) để xem ký hiệu đó nằm ở đâu trên biểu đồ.</span></p>
+</div>
+<div id="fig-mem-series" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mem-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-mem-series" class="mem-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: <span class="lang-en" lang="en">Weekly ILI rates in Croatia. Hatching marks weeks without data, and brackets mark the seasons. Press <strong>Cut into seasons</strong> to see the four seasons used to calculate the thresholds. Source: ERVISS, snapshot of 18 December 2026, EUPL 1.2 licence.</span><span class="lang-vi" lang="vi">Tỷ suất ILI hằng tuần ở Croatia. Phần gạch chéo là các tuần không có số liệu, dấu ngoặc đánh dấu từng mùa. <span>Bấm <strong>Cắt thành từng mùa</strong> để xem bốn mùa được dùng để tính ngưỡng.</span> Nguồn: ERVISS, bản ngày 18/12/2026, giấy phép EUPL 1.2.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-mem-step1" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-mem-step1"><span class="header-section-number">5.4</span> <span class="lang-en" lang="en">Step 1: find the epidemic in each season</span><span class="lang-vi" lang="vi">Bước 1: tìm đợt dịch của từng mùa</span></h2>
+<div class="lang-en" lang="en">
+<p>In each season, most cases fall in a run of consecutive weeks. The epidemic is the shortest run that holds most of the cases. To find it, MEM tries every length and looks at how much is gained each time the run becomes one week longer. When one more week adds only a few cases, the run already covers the whole epidemic.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Trong mỗi mùa, phần lớn số ca dồn vào một số tuần liền nhau. Đợt dịch là khoảng tuần ngắn nhất chứa được phần lớn số ca đó. Để tìm khoảng tuần này, MEM thử mọi độ dài và xem mỗi khi kéo dài thêm một tuần thì được thêm bao nhiêu ca. Đến khi thêm một tuần mà chỉ được thêm rất ít ca thì khoảng tuần đã bao trọn đợt dịch.</p>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 1a. Find the best window for each length.</strong> Let <span class="math inline">\(t_{i,j}\)</span> be the rate in week <span class="math inline">\(i\)</span> of season <span class="math inline">\(j\)</span> (<span class="math inline">\(i = 1\)</span> is week 40), and let <span class="math inline">\(S = 33\)</span> be the number of weeks in a season. For each length <span class="math inline">\(r\)</span>, look at every window of <span class="math inline">\(r\)</span> consecutive weeks and keep the one with the largest total:</p>
+<p><span class="math display">\[ t_j^{\,r} = \max_{k = 1, \dots, S - r + 1} \left\{ \sum_{i=k}^{k+r-1} t_{i,j} \right\}. \]</span></p>
+<p>Then divide this total by the total of the whole season to see what percentage the window holds: <span class="math inline">\(p_j^{\,r} = t_j^{\,r} / t_j^{\,S}\)</span>. Plotted against <span class="math inline">\(r\)</span>, these percentages form the <strong>MAP curve</strong> (maximum accumulated rates percentage).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 1a. Tìm cửa sổ tốt nhất cho từng độ dài.</strong> Gọi <span class="math inline">\(t_{i,j}\)</span> là tỷ suất ở tuần thứ <span class="math inline">\(i\)</span> của mùa <span class="math inline">\(j\)</span> (<span class="math inline">\(i = 1\)</span> là tuần 40), và <span class="math inline">\(S = 33\)</span> là số tuần của một mùa. Với mỗi độ dài <span class="math inline">\(r\)</span>, xét tất cả các cửa sổ gồm <span class="math inline">\(r\)</span> tuần liên tiếp và giữ lại cửa sổ có tổng tỷ suất lớn nhất:</p>
+<p><span class="math display">\[ t_j^{\,r} = \max_{k = 1, \dots, S - r + 1} \left\{ \sum_{i=k}^{k+r-1} t_{i,j} \right\}. \]</span></p>
+<p>Sau đó, chia tổng này cho tổng của cả mùa để biết cửa sổ chiếm bao nhiêu phần trăm: <span class="math inline">\(p_j^{\,r} = t_j^{\,r} / t_j^{\,S}\)</span>. Vẽ các tỷ lệ này theo <span class="math inline">\(r\)</span>, ta được <strong>đường MAP</strong> (maximum accumulated rates percentage).</p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p><a href="#fig-mem-map" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> shows this step. In season 1, the best 3-week window (weeks 3 to 5) holds 31.8% of the season’s total, the best 7-week window 67.9% and the best 11-week window 88.1%. At first the MAP curve rises quickly, because each added week is still an epidemic week. Later it is almost flat, because the added weeks have very few cases.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hình <a href="#fig-mem-map" class="quarto-xref"><span>5.2</span></a> minh họa bước này. Ở mùa 1, cửa sổ 3 tuần tốt nhất (tuần 3 đến tuần 5) chiếm 31,8% tổng tỷ suất của cả mùa, cửa sổ 7 tuần chiếm 67,9% và cửa sổ 11 tuần chiếm 88,1%. Lúc đầu, đường MAP tăng nhanh vì mỗi tuần thêm vào vẫn là tuần có dịch. Về sau, đường này gần như nằm ngang vì các tuần thêm vào có rất ít ca.</p>
+</div>
+<div id="fig-mem-map" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mem-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-mem-map" class="mem-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: <span class="lang-en" lang="en">The window of <span class="math inline">\(r\)</span> weeks with the largest total in every season, beside the MAP curves. Drag the slider to change <span class="math inline">\(r\)</span>. The window can be in a different place in each season.</span><span class="lang-vi" lang="vi"><span>Cửa sổ <span class="math inline">\(r\)</span> tuần có tổng lớn nhất trong mỗi mùa và đường MAP của các mùa. Kéo thanh trượt để thay đổi <span class="math inline">\(r\)</span>. Vị trí của cửa sổ có thể khác nhau giữa các mùa.</span></span>
+</figcaption>
+</figure>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 1b. Find how long the epidemic is, and when it starts and ends.</strong> First, smooth the MAP curve with a smoothing regression to get <span class="math inline">\(\breve{p}_j^{\,r}\)</span>. The gain from one more week is</p>
+<p><span class="math display">\[ \Delta_j^{\,r} = \breve{p}_j^{\,r+1} - \breve{p}_j^{\,r}. \]</span></p>
+<p>The length of the epidemic is the first <span class="math inline">\(r\)</span> with a gain smaller than <span class="math inline">\(\delta\)</span>:</p>
+<p><span class="math display">\[ r_j^{*} = \min \left\{ r : \Delta_j^{\,r} &lt; \delta \right\}. \]</span></p>
+<p>The epidemic is the best window of this length, already found in step 1a. If this window starts in week <span class="math inline">\(k^{*}\)</span> of the season, the epidemic ends in week <span class="math inline">\(k^{*} + r_j^{*} - 1\)</span>. The weeks before it are the pre-epidemic period, and the weeks after it are the post-epidemic period.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 1b. Tìm độ dài, tuần bắt đầu và tuần kết thúc của đợt dịch.</strong> Trước hết, làm trơn đường MAP bằng hồi quy làm trơn để có <span class="math inline">\(\breve{p}_j^{\,r}\)</span>. Mức tăng khi thêm một tuần là</p>
+<p><span class="math display">\[ \Delta_j^{\,r} = \breve{p}_j^{\,r+1} - \breve{p}_j^{\,r}. \]</span></p>
+<p>Độ dài của đợt dịch là giá trị <span class="math inline">\(r\)</span> đầu tiên có mức tăng nhỏ hơn <span class="math inline">\(\delta\)</span>:</p>
+<p><span class="math display">\[ r_j^{*} = \min \left\{ r : \Delta_j^{\,r} &lt; \delta \right\}. \]</span></p>
+<p>Đợt dịch chính là cửa sổ tốt nhất có độ dài này, đã tìm được ở bước 1a. Nếu cửa sổ bắt đầu ở tuần thứ <span class="math inline">\(k^{*}\)</span> của mùa thì đợt dịch kết thúc ở tuần thứ <span class="math inline">\(k^{*} + r_j^{*} - 1\)</span>. Các tuần đứng trước là giai đoạn trước dịch, các tuần đứng sau là giai đoạn sau dịch.</p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p>The value of <span class="math inline">\(\delta\)</span> is chosen by the user, usually between 2% and 4% <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. This chapter uses 2.8%, the default of the <code>mem</code> package. The section on <a href="#sec-mem-delta">choosing <span class="math inline">\(\delta\)</span></a> explains how to choose it.</p>
+<p>In season 1, the gain first falls below 2.8 at <span class="math inline">\(r = 11\)</span>: a 12th week would add only 2.7 percentage points (<a href="#fig-mem-opt" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>). This epidemic therefore lasted 11 weeks, from week 52 to week 10. The epidemics of the other three seasons lasted 9, 10 and 8 weeks.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Giá trị <span class="math inline">\(\delta\)</span> do người dùng chọn, thường từ 2% đến 4% <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Chương này dùng 2,8%, là giá trị mặc định của gói <code>mem</code>. Cách chọn được trình bày ở phần <a href="#sec-mem-delta">Chọn <span class="math inline">\(\delta\)</span></a>.</p>
+<p>Ở mùa 1, mức tăng nhỏ hơn 2,8 lần đầu tiên khi <span class="math inline">\(r = 11\)</span>: thêm tuần thứ 12 chỉ tăng được 2,7 điểm phần trăm (Hình <a href="#fig-mem-opt" class="quarto-xref"><span>5.3</span></a>). Vì vậy, đợt dịch của mùa này dài 11 tuần, từ tuần 52 đến tuần 10. Đợt dịch của ba mùa còn lại dài 9, 10 và 8 tuần.</p>
+</div>
+<div id="fig-mem-opt" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mem-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-mem-opt" class="mem-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-opt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: <span class="lang-en" lang="en">The smoothed MAP curve of one season, the gain from each extra week, and the four seasons split into three periods. The epidemic is as long as the first <span class="math inline">\(r\)</span> with a gain below the dashed line <span class="math inline">\(\delta\)</span>. Change <span class="math inline">\(\delta\)</span> to see the epidemics get longer or shorter.</span><span class="lang-vi" lang="vi"><span>Đường MAP đã làm trơn của một mùa, mức tăng khi thêm từng tuần, và bốn mùa được chia thành ba giai đoạn. Độ dài đợt dịch là giá trị <span class="math inline">\(r\)</span> đầu tiên có mức tăng nằm dưới đường nét đứt <span class="math inline">\(\delta\)</span>. Thay đổi <span class="math inline">\(\delta\)</span> để xem đợt dịch dài ra hoặc ngắn lại.</span></span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-mem-step2" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-mem-step2"><span class="header-section-number">5.5</span> <span class="lang-en" lang="en">Step 2: calculate the epidemic threshold</span><span class="lang-vi" lang="vi">Bước 2: tính ngưỡng dịch</span></h2>
+<div class="lang-en" lang="en">
+<p>The epidemic threshold has to be higher than almost all weeks without an epidemic. So MEM looks only at the pre-epidemic period and takes only its highest weeks.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Ngưỡng dịch phải cao hơn hầu hết các tuần chưa có dịch. Vì vậy, MEM chỉ xét giai đoạn trước dịch và chỉ lấy những tuần cao nhất trong giai đoạn này.</p>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 2a. Take the highest pre-epidemic weeks.</strong> From the pre-epidemic period of each season, take the <span class="math inline">\(n\)</span> highest weekly rates, with <span class="math inline">\(n = 30/N\)</span>, where <span class="math inline">\(N\)</span> is the number of seasons. In this way there are about 30 values in all, whether there are few seasons or many.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 2a. Lấy các tuần cao nhất trước dịch.</strong> Từ giai đoạn trước dịch của mỗi mùa, lấy <span class="math inline">\(n\)</span> tuần có tỷ suất cao nhất, với <span class="math inline">\(n = 30/N\)</span>, trong đó <span class="math inline">\(N\)</span> là số mùa. Như vậy, dù có ít hay nhiều mùa thì tổng cộng vẫn có khoảng 30 giá trị.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 2b. Calculate the threshold.</strong> Calculate the mean <span class="math inline">\(\bar{t}\)</span> and the standard deviation <span class="math inline">\(S_t\)</span> of these values. The epidemic threshold is</p>
+<p><span class="math display">\[ t^{*} = \bar{t} + z_{0.05} \times S_t, \qquad z_{0.05} = 1.645. \]</span></p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 2b. Tính ngưỡng.</strong> Tính trung bình <span class="math inline">\(\bar{t}\)</span> và độ lệch chuẩn <span class="math inline">\(S_t\)</span> của các giá trị này. Ngưỡng dịch là</p>
+<p><span class="math display">\[ t^{*} = \bar{t} + z_{\text{0,05}} \times S_t, \qquad z_{\text{0,05}} = \text{1,645.} \]</span></p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p>With four seasons, <span class="math inline">\(n = 30/4 = 7.5\)</span>. The <code>mem</code> package rounds this to 8, so there are <span class="math inline">\(8 \times 4 = 32\)</span> values (<a href="#fig-mem-threshold" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>). The epidemic threshold is <span class="math inline">\(t^{*} = 4.47 + 1.645 \times 5.62 = 13.7\)</span> consultations per 100,000 population.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Với bốn mùa, <span class="math inline">\(n = 30/4 = \text{7,5}\)</span>. Gói <code>mem</code> làm tròn thành 8, nên có <span class="math inline">\(8 \times 4 = 32\)</span> giá trị (Hình <a href="#fig-mem-threshold" class="quarto-xref"><span>5.4</span></a>). Ngưỡng dịch là <span class="math inline">\(t^{*} = \text{4,47} + \text{1,645} \times \text{5,62} = \text{13,7}\)</span> lượt khám trên 100.000 dân.</p>
 </div>
 <div id="fig-mem-threshold" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -372,63 +583,381 @@ Figure&nbsp;5.3: Left: the MAP curve of one season and its smoothed version. Rig
 <div id="viz-mem-threshold" class="mem-fig"></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.4: Top: every season, zoomed in on its pre-epidemic weeks; its <span class="math inline">\(n\)</span> highest weeks are dark teal, with their rates per 100,000. Bottom left: the same <span class="math inline">\(n \times N\)</span> values side by side. Bottom right: their histogram on its side, so that it shares the rate axis with the bars, with the normal curve of the same mean, standard deviation and area. The <span class="math inline">\(z\)</span> axis on the right counts standard deviations from the mean. The threshold <span class="math inline">\(t^*\)</span> is one horizontal line across both panels, at <span class="math inline">\(z_{0.05}\)</span> on the <span class="math inline">\(z\)</span> axis, with 5% of the curve’s area above it. Press <strong>Show how</strong> to watch the steps in order, and <strong>t* on the seasons</strong> to draw the threshold on every season.
+Figure&nbsp;5.4: <span class="lang-en" lang="en">Top: the pre-epidemic weeks of the four seasons, with the eight highest of each season in dark colour. Bottom: these 32 values side by side, and their histogram turned on its side so that both share the rate axis. The threshold <span class="math inline">\(t^{*}\)</span> is one horizontal line across both. Press <strong>Show how</strong> to watch the calculation step by step.</span><span class="lang-vi" lang="vi"><span>Phía trên: các tuần trước dịch của bốn mùa, tám tuần cao nhất của mỗi mùa có màu đậm. Phía dưới: 32 giá trị này xếp cạnh nhau, và biểu đồ tần số của chúng được xoay ngang để dùng chung trục tỷ suất. Ngưỡng <span class="math inline">\(t^{*}\)</span> là một đường ngang chung cho cả hai biểu đồ. Bấm <strong>Xem từng bước</strong> để xem cách tính.</span></span>
 </figcaption>
 </figure>
 </div>
+<section id="sec-mem-z" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="sec-mem-z"><span class="header-section-number">5.5.1</span> <span class="lang-en" lang="en">Why 1.645?</span><span class="lang-vi" lang="vi">Vì sao lại là 1,645?</span></h3>
+<div class="lang-en" lang="en">
+<p>MEM treats the values from step 2a as if they followed a normal distribution. In a normal distribution, 95% of the values are below the mean plus 1.645 standard deviations, and 5% are above it. Only high rates are a reason for an alarm, so the whole 5% is placed on the upper side. If it were split into 2.5% on each side, the multiplier would be 1.96. The formula uses the standard deviation, not the standard error, because the threshold is compared with the rate of a single week, not with the mean of many weeks.</p>
+<p>The normal distribution is only an approximation. Real rates are right-skewed: most pre-epidemic weeks are very low, and only the few weeks just before the epidemic are high. In Croatia, 3 of the 32 values (9%) are above the threshold, more than the 5% expected. All three fall in the last two weeks before an epidemic, so there the threshold was crossed one or two weeks before the start found in step 1.</p>
+<p>The <strong>post-epidemic threshold</strong> is calculated with the same formula from the <span class="math inline">\(n\)</span> highest weeks after each epidemic. For Croatia, it is <span class="math inline">\(6.50 + 1.645 \times 7.50 = 18.8\)</span>. Vega and colleagues also calculate a <strong>baseline</strong>, the mean of all pre-epidemic weeks (3.1 for Croatia). It shows the usual rate before an epidemic and is not used to calculate the threshold <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>MEM coi các giá trị ở bước 2a như có phân phối chuẩn. Với phân phối chuẩn, nếu lấy trung bình rồi cộng thêm 1,645 lần độ lệch chuẩn thì 95% giá trị nằm dưới mức này và 5% nằm trên. Chỉ tỷ suất cao mới đáng báo động, nên cả 5% được đặt ở phía trên. Nếu chia 2,5% cho mỗi phía thì hệ số sẽ là 1,96. Công thức dùng độ lệch chuẩn (standard deviation) chứ không dùng sai số chuẩn (standard error), vì ngưỡng được so với tỷ suất của từng tuần, không phải với trung bình của nhiều tuần.</p>
+<p>Phân phối chuẩn chỉ là gần đúng. Tỷ suất thực tế lệch phải (right-skewed): phần lớn các tuần trước dịch rất thấp, chỉ vài tuần sát đợt dịch là cao. Ở Croatia, 3 trong 32 giá trị (9%) vượt ngưỡng, nhiều hơn mức 5% dự kiến. Cả ba đều rơi vào hai tuần cuối trước đợt dịch, tức là ngưỡng bị vượt sớm hơn một đến hai tuần so với lúc đợt dịch bắt đầu theo bước 1.</p>
+<p><strong>Ngưỡng sau dịch</strong> được tính bằng cùng công thức, từ <span class="math inline">\(n\)</span> tuần cao nhất sau mỗi đợt dịch. Ở Croatia, ngưỡng này là <span class="math inline">\(\text{6,50} + \text{1,645} \times \text{7,50} = \text{18,8}\)</span>. Vega và cộng sự còn tính <strong>mức nền</strong> (baseline), là trung bình của tất cả các tuần trước dịch (ở Croatia là 3,1). Mức nền cho biết tỷ suất thường gặp khi chưa có dịch và không được dùng để tính ngưỡng <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</p>
+</div>
 </section>
-<section id="sec-mem-step3" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="sec-mem-step3"><span class="header-section-number">5.5</span> Step 3: the intensity thresholds</h2>
-<blockquote class="blockquote">
-<p>Thresholds for different levels of intensity are calculated using the <span class="math inline">\(n\)</span> highest values of each epidemic period to build a sample of <span class="math inline">\(n \times N\)</span> rates. With the sample, the geometric mean and 50%, 90% and 95% one-sided confidence intervals are calculated. These upper limits are the threshold for the different levels of intensity of the epidemic. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p>As in step 2, <span class="math inline">\(z_\alpha\)</span> is the point of the standard normal curve with <span class="math inline">\(\alpha\)</span> of the area above it. Step 3 uses it on the logarithms of the rates: <span class="math inline">\(z_{0.50} = 0\)</span> for the 50% limit, which is the geometric mean itself, <span class="math inline">\(z_{0.10} = 1.282\)</span> for the 90% limit and <span class="math inline">\(z_{0.05} = 1.645\)</span> for the 95% limit. The three thresholds split the weekly rates into five levels: baseline, low, medium, high and very high <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. The paper says countries may change these percentages <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span>. <span class="citation" data-cites="vega2015">Vega et al. (<a href="references.html#ref-vega2015" role="doc-biblioref">2015</a>)</span> and the authors’ R package <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span> use 40%, 90% and 97.5%.</p>
+</section>
+<section id="sec-mem-step3" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-mem-step3"><span class="header-section-number">5.6</span> <span class="lang-en" lang="en">Step 3: calculate the intensity thresholds</span><span class="lang-vi" lang="vi">Bước 3: tính ngưỡng cường độ</span></h2>
+<div class="lang-en" lang="en">
+<p>The epidemic threshold only shows that an epidemic has started. To see how large it is, compare it with the highest weeks of past epidemics. The calculation is similar to step 2, but it uses the weeks inside the epidemics and works on the logarithms of the rates.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Ngưỡng dịch chỉ cho biết dịch đã bắt đầu. Muốn biết đợt dịch lớn đến mức nào, cần so với các tuần cao nhất của những đợt dịch trước. Cách tính tương tự bước 2, nhưng dùng các tuần trong đợt dịch và tính trên logarit của tỷ suất.</p>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 3a. Take the highest epidemic weeks.</strong> From the epidemic of each season, take the <span class="math inline">\(n\)</span> highest weekly rates, with the same <span class="math inline">\(n\)</span> as in step 2.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 3a. Lấy các tuần cao nhất trong đợt dịch.</strong> Từ đợt dịch của mỗi mùa, lấy <span class="math inline">\(n\)</span> tuần có tỷ suất cao nhất, với <span class="math inline">\(n\)</span> như ở bước 2.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 3b. Calculate the thresholds on the log scale.</strong> Take the natural logarithm of each value. Let <span class="math inline">\(\ln \bar{g}\)</span> be the mean of these logarithms and <span class="math inline">\(s\)</span> their standard deviation. The three thresholds, converted back to rates, are</p>
+<p><span class="math display">\[
+\begin{aligned}
+I_{50} &amp;= \bar{g}, \\
+I_{90} &amp;= \exp\left(\ln \bar{g} + 1.282\,s\right), \\
+I_{95} &amp;= \exp\left(\ln \bar{g} + 1.645\,s\right).
+\end{aligned}
+\]</span></p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 3b. Tính ngưỡng trên thang logarit.</strong> Lấy logarit tự nhiên của từng giá trị. Gọi <span class="math inline">\(\ln \bar{g}\)</span> là trung bình của các logarit này và <span class="math inline">\(s\)</span> là độ lệch chuẩn của chúng. Ba ngưỡng, sau khi đổi ngược về tỷ suất, là</p>
+<p><span class="math display">\[
+\begin{aligned}
+I_{50} &amp;= \bar{g}, \\
+I_{90} &amp;= \exp\left(\ln \bar{g} + \text{1,282}\,s\right), \\
+I_{95} &amp;= \exp\left(\ln \bar{g} + \text{1,645}\,s\right).
+\end{aligned}
+\]</span></p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p>Here <span class="math inline">\(\bar{g}\)</span> is the geometric mean of the values. Rates during an epidemic differ a lot: in Croatia, the 32 values range from 18.3 to 260.4 (<a href="#fig-mem-intensity" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>). Taking logarithms reduces the effect of a few very high weeks. The original paper describes this step only in words <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>, and the formulas above follow the <code>mem</code> package <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Trong đó, <span class="math inline">\(\bar{g}\)</span> là trung bình nhân (geometric mean) của các giá trị. Tỷ suất trong đợt dịch chênh nhau rất nhiều: ở Croatia, 32 giá trị này nằm trong khoảng từ 18,3 đến 260,4 (Hình <a href="#fig-mem-intensity" class="quarto-xref"><span>5.5</span></a>). Lấy logarit giúp giảm ảnh hưởng của vài tuần rất cao. Bài báo gốc chỉ mô tả bước này bằng lời <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>, còn công thức ở trên là cách tính của gói <code>mem</code> <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</p>
+</div>
 <div id="fig-mem-intensity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mem-intensity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div id="viz-mem-intensity" class="mem-fig"></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-intensity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.5: Top: every season, zoomed in on its epidemic weeks; its <span class="math inline">\(n\)</span> highest weeks are dark blue, with their rates. Bottom: the same values side by side, and their histogram on its side, on a log axis. The normal curve of the logs is centred on the geometric mean (<span class="math inline">\(z = 0\)</span>); the 90% and 95% limits are at <span class="math inline">\(z_{0.10}\)</span> and <span class="math inline">\(z_{0.05}\)</span> on the <span class="math inline">\(z\)</span> axis. So the three thresholds split the curve’s area into 50%, 40%, 5% and 5%. Switch to the rate scale to see the same values and the same curve on the rates. Press <strong>I50, I90, I95 on the seasons</strong> to draw the thresholds on every season.
+Figure&nbsp;5.5: <span class="lang-en" lang="en">Top: the epidemic weeks of the four seasons, with the eight highest of each season in dark colour. Bottom: these 32 values side by side and their histogram turned on its side, on a log axis. The three thresholds split the area of the normal curve into 50%, 40%, 5% and 5%. Press <strong>Show how</strong> to watch the calculation step by step.</span><span class="lang-vi" lang="vi"><span>Phía trên: các tuần trong đợt dịch của bốn mùa, tám tuần cao nhất của mỗi mùa có màu đậm. Phía dưới: 32 giá trị này xếp cạnh nhau và biểu đồ tần số của chúng được xoay ngang, trên trục logarit. Ba ngưỡng chia diện tích dưới đường cong chuẩn thành 50%, 40%, 5% và 5%. Bấm <strong>Xem từng bước</strong> để xem cách tính.</span></span>
 </figcaption>
 </figure>
 </div>
+<div class="lang-en" lang="en">
+<p><span class="math inline">\(I_{50}\)</span>, <span class="math inline">\(I_{90}\)</span> and <span class="math inline">\(I_{95}\)</span> are the thresholds of the medium, high and very high levels. Together with the epidemic threshold, they divide the weekly rates into five levels (<a href="#tbl-mem-levels" class="quarto-xref">Table&nbsp;<span>5.1</span></a>). The baseline level in the table is for weeks that are not above the epidemic threshold. The baseline in step 2 is something else: the mean of all pre-epidemic weeks.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><span class="math inline">\(I_{50}\)</span>, <span class="math inline">\(I_{90}\)</span> và <span class="math inline">\(I_{95}\)</span> lần lượt là ngưỡng của mức trung bình, cao và rất cao. Cùng với ngưỡng dịch, ba ngưỡng này chia tỷ suất hằng tuần thành năm mức (Bảng <a href="#tbl-mem-levels" class="quarto-xref"><span>5.1</span></a>). Mức nền trong bảng là mức của những tuần không vượt ngưỡng dịch, khác với mức nền ở bước 2 là trung bình của các tuần trước dịch.</p>
+</div>
+<div id="tbl-mem-levels" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mem-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: <span class="lang-en" lang="en">The five levels of MEM <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>, and the thresholds for the 2026/27 season in Croatia (consultations per 100,000 population per week).</span><span class="lang-vi" lang="vi">Năm mức của MEM <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span> và các ngưỡng cho mùa 2026/27 ở Croatia (số lượt khám trên 100.000 dân mỗi tuần).</span>
+</figcaption>
+<div aria-describedby="tbl-mem-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 36%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="lang-en" lang="en">Level</span><span class="lang-vi" lang="vi">Mức</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Rate of the week</span><span class="lang-vi" lang="vi">Tỷ suất của tuần</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Croatia, 2026/27 season</span><span class="lang-vi" lang="vi">Croatia, mùa 2026/27</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">Baseline</span><span class="lang-vi" lang="vi">Mức nền (baseline)</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Not above <span class="math inline">\(t^{*}\)</span></span><span class="lang-vi" lang="vi">Không vượt <span class="math inline">\(t^{*}\)</span></span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Up to 13.7</span><span class="lang-vi" lang="vi">Đến 13,7</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">Low</span><span class="lang-vi" lang="vi">Thấp (low)</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above <span class="math inline">\(t^{*}\)</span>, not above <span class="math inline">\(I_{50}\)</span></span><span class="lang-vi" lang="vi">Vượt <span class="math inline">\(t^{*}\)</span>, không vượt <span class="math inline">\(I_{50}\)</span></span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above 13.7, up to 78.2</span><span class="lang-vi" lang="vi">Trên 13,7 đến 78,2</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">Medium</span><span class="lang-vi" lang="vi">Trung bình (medium)</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above <span class="math inline">\(I_{50}\)</span>, not above <span class="math inline">\(I_{90}\)</span></span><span class="lang-vi" lang="vi">Vượt <span class="math inline">\(I_{50}\)</span>, không vượt <span class="math inline">\(I_{90}\)</span></span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above 78.2, up to 169.9</span><span class="lang-vi" lang="vi">Trên 78,2 đến 169,9</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">High</span><span class="lang-vi" lang="vi">Cao (high)</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above <span class="math inline">\(I_{90}\)</span>, not above <span class="math inline">\(I_{95}\)</span></span><span class="lang-vi" lang="vi">Vượt <span class="math inline">\(I_{90}\)</span>, không vượt <span class="math inline">\(I_{95}\)</span></span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above 169.9, up to 211.7</span><span class="lang-vi" lang="vi">Trên 169,9 đến 211,7</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">Very high</span><span class="lang-vi" lang="vi">Rất cao (very high)</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above <span class="math inline">\(I_{95}\)</span></span><span class="lang-vi" lang="vi">Vượt <span class="math inline">\(I_{95}\)</span></span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Above 211.7</span><span class="lang-vi" lang="vi">Trên 211,7</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="lang-en" lang="en">
+<p>The percentages can be changed to suit the purpose <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. For Europe, Vega and colleagues used 40%, 90% and 97.5% <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>, which are also the defaults of the <code>mem</code> package. With these percentages, the three thresholds for Croatia would be 67.1, 169.9 and 256.2.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Các mức phần trăm này có thể thay đổi tùy mục đích <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Với các nước châu Âu, Vega và cộng sự dùng 40%, 90% và 97,5% <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Đây cũng là giá trị mặc định của gói <code>mem</code>. Khi đó, ba ngưỡng của Croatia sẽ là 67,1; 169,9 và 256,2.</p>
+</div>
 </section>
-<section id="sec-mem-step4" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="sec-mem-step4"><span class="header-section-number">5.6</span> Step 4: watching a new season</h2>
-<blockquote class="blockquote">
-<p>The main purpose of the method is to define the baseline influenza activity in historical data and to establish an epidemic threshold above which the weekly rates are considered to be in the epidemic period. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<blockquote class="blockquote">
-<p>Rates in the pre-epidemic period were expected to be lower than the pre-epidemic threshold rate, while rates within the epidemic period are expected to be higher. Finally, rates in the post-epidemic period were expected to be lower than the post-epidemic threshold rate. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p>The paper calls the first week with a rate above the epidemic threshold the alert week <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span>. During the epidemic, the intensity thresholds give the level of each week. The paper gives no rule for the end of the epidemic in a new season; the authors’ R package ends it at the first week after the peak with a rate below the post-epidemic threshold <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</p>
-<blockquote class="blockquote">
-<p>If influenza weekly epidemiological data are accompanied by timely virological data, virus circulation should be taken into account to make appropriate public health decisions. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p><a href="#fig-mem-monitor" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> starts with the current season, 2026/27, and the thresholds from all four past seasons. The data end in week 43 of 2026. To show how a season reaches the threshold, the weeks after that are illustrative, not data: each one is the average rate of the four past seasons in the same week.</p>
+<section id="sec-mem-step4" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-mem-step4"><span class="header-section-number">5.7</span> <span class="lang-en" lang="en">Watching a new season</span><span class="lang-vi" lang="vi">Theo dõi một mùa mới</span></h2>
+<div class="lang-en" lang="en">
+<p>When a new season begins, compare the rate of each week with the thresholds:</p>
+<ol type="1">
+<li><strong>Before the epidemic</strong>, compare it with the epidemic threshold. The first week above <span class="math inline">\(t^{*}\)</span> is the <strong>alert week</strong> <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>, and the epidemic is considered to have started in this week.</li>
+<li><strong>During the epidemic</strong>, compare it with the intensity thresholds to see which level the week is at.</li>
+<li><strong>After the peak</strong>, compare it with the post-epidemic threshold. The first week below this threshold is considered the end of the epidemic. The original paper gives no rule for the end, so this rule follows the <code>mem</code> package <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</li>
+</ol>
+<p><a href="#fig-mem-monitor" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> applies these thresholds to two seasons in Croatia.</p>
+<p>For the 2025/26 season, the thresholds come from the three seasons before it. Week 45 is the alert week, because its rate (10.3) is above the threshold (10.2). The epidemic peaked in week 51 at 260.4 consultations per 100,000 population, a very high level, and ended in week 6. With the data of the whole season, step 1 finds that the epidemic started in week 48, so the alert came 3 weeks earlier.</p>
+<p>For the 2026/27 season, the thresholds come from all four past seasons. Week 49 (30 November to 6 December 2026) is the alert week, because its rate (18.0) is above the threshold (13.7). In week 50 the rate is 45.5, which is still at the low level.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Khi mùa mới bắt đầu, so tỷ suất của từng tuần với các ngưỡng:</p>
+<ol type="1">
+<li><strong>Khi chưa có dịch</strong>, so với ngưỡng dịch. Tuần đầu tiên có tỷ suất vượt <span class="math inline">\(t^{*}\)</span> gọi là <strong>tuần báo động</strong> (alert week) <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>, và dịch được coi là bắt đầu từ tuần này.</li>
+<li><strong>Khi đang có dịch</strong>, so với các ngưỡng cường độ để biết tuần đó ở mức nào.</li>
+<li><strong>Khi đã qua đỉnh dịch</strong>, so với ngưỡng sau dịch. Tuần đầu tiên có tỷ suất dưới ngưỡng này được coi là lúc dịch kết thúc. Bài báo gốc không nêu quy tắc cho lúc kết thúc, nên quy tắc này lấy theo gói <code>mem</code> <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</li>
+</ol>
+<p>Hình <a href="#fig-mem-monitor" class="quarto-xref"><span>5.6</span></a> áp dụng các ngưỡng này cho hai mùa ở Croatia.</p>
+<p>Với mùa 2025/26, các ngưỡng được tính từ ba mùa trước đó. Tuần 45 là tuần báo động vì tỷ suất (10,3) vượt ngưỡng dịch (10,2). Dịch lên đến đỉnh ở tuần 51 với 260,4 lượt khám trên 100.000 dân, thuộc mức rất cao, và kết thúc ở tuần 6. Khi đã có số liệu của cả mùa, bước 1 cho thấy đợt dịch bắt đầu từ tuần 48, tức là ngưỡng đã báo động sớm hơn 3 tuần.</p>
+<p>Với mùa 2026/27, các ngưỡng được tính từ cả bốn mùa trước. Tuần 49 (30/11 đến 6/12/2026) là tuần báo động vì tỷ suất (18,0) vượt ngưỡng dịch (13,7). Đến tuần 50, tỷ suất là 45,5, vẫn ở mức thấp.</p>
+</div>
 <div id="fig-mem-monitor" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mem-monitor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div id="viz-mem-monitor" class="mem-fig"></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mem-monitor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.6: Press <strong>Play</strong> to add the weeks one by one. Solid bars are data and outlined bars are illustrative; the colour of a bar gives its level. At the right, step 3’s curve of past epidemic weeks stands on its side, cut at the intensity thresholds. Choose a past season to replay it, as in the paper’s cross-validation below.
+Figure&nbsp;5.6: <span class="lang-en" lang="en">Watching a season week by week. The colour of a bar shows its level. The figure opens on the 2026/27 season, with data up to week 50. The outlined bars after that are illustrative, not data: each is the average of the past seasons at the same time of the season. Press <strong>Play</strong> to add the weeks one by one, or choose a past season to replay it with thresholds from the other seasons.</span><span class="lang-vi" lang="vi"><span>Theo dõi một mùa theo từng tuần. Màu của cột cho biết mức của tuần đó. Hình mở ra ở mùa 2026/27, có số liệu đến tuần 50. Các cột có viền sau đó chỉ để minh họa, không phải số liệu thật: mỗi cột là trung bình của các mùa trước ở cùng thời điểm trong mùa. Bấm <strong>Chạy</strong> để thêm từng tuần, hoặc chọn một mùa trước để xem lại mùa đó với ngưỡng tính từ các mùa còn lại.</span></span>
 </figcaption>
 </figure>
 </div>
-<blockquote class="blockquote">
-<p>For each country, each single season was extracted from the historical records to be used as the target season. MEM calculated the beginning and the end of the epidemic period of the target season. On the basis of the remaining seasons, excluding the target season, MEM calculated the pre- and post-epidemic thresholds. <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref"><span class="nocase">Vega et al.</span> 2013</a>)</span></p>
-</blockquote>
-<p>In a replay, the band under the chart is the epidemic period that step 1 finds for the target season, and the reading scores the alert with the paper’s timeliness, detection lag and false alerts.</p>
 </section>
-<section id="sec-mem-notes" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="sec-mem-notes"><span class="header-section-number">5.7</span> Notes</h2>
+<section id="sec-mem-delta" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-mem-delta"><span class="header-section-number">5.8</span> <span class="lang-en" lang="en">Choosing <span class="math inline">\(\delta\)</span> and judging the thresholds</span><span class="lang-vi" lang="vi">Chọn <span class="math inline">\(\delta\)</span> và đánh giá ngưỡng</span></h2>
+<div class="lang-en" lang="en">
+<p>The value of <span class="math inline">\(\delta\)</span> decides how long the epidemics found in step 1 are, so it affects every threshold. With a larger <span class="math inline">\(\delta\)</span>, the epidemics are shorter and more weeks with high rates are counted as pre-epidemic, so the epidemic threshold is usually higher (<a href="#tbl-mem-delta" class="quarto-xref">Table&nbsp;<span>5.2</span></a>).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Giá trị <span class="math inline">\(\delta\)</span> quyết định đợt dịch tìm được ở bước 1 dài hay ngắn, nên ảnh hưởng đến mọi ngưỡng. Khi tăng <span class="math inline">\(\delta\)</span>, đợt dịch ngắn lại và có thêm những tuần tỷ suất cao bị xếp vào giai đoạn trước dịch, nên ngưỡng dịch thường cao hơn (Bảng <a href="#tbl-mem-delta" class="quarto-xref"><span>5.2</span></a>).</p>
+</div>
+<div id="tbl-mem-delta" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mem-delta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: <span class="lang-en" lang="en">The epidemics and the epidemic threshold in Croatia for several values of <span class="math inline">\(\delta\)</span>.</span><span class="lang-vi" lang="vi">Đợt dịch và ngưỡng dịch ở Croatia với các giá trị <span class="math inline">\(\delta\)</span> khác nhau.</span>
+</figcaption>
+<div aria-describedby="tbl-mem-delta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 43%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(\delta\)</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Length of the epidemics in seasons 1, 2, 3, 4 (weeks)</span><span class="lang-vi" lang="vi">Độ dài đợt dịch của mùa 1, 2, 3, 4 (tuần)</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Epidemic threshold</span><span class="lang-vi" lang="vi">Ngưỡng dịch</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">2.0%</span><span class="lang-vi" lang="vi">2,0%</span></td>
+<td style="text-align: left;">13, 10, 11, 10</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">11.5</span><span class="lang-vi" lang="vi">11,5</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">2.4%</span><span class="lang-vi" lang="vi">2,4%</span></td>
+<td style="text-align: left;">12, 9, 10, 9</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">13.7</span><span class="lang-vi" lang="vi">13,7</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">2.8%</span><span class="lang-vi" lang="vi">2,8%</span></td>
+<td style="text-align: left;">11, 9, 10, 8</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">13.7</span><span class="lang-vi" lang="vi">13,7</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">3.2%</span><span class="lang-vi" lang="vi">3,2%</span></td>
+<td style="text-align: left;">11, 8, 9, 8</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">18.9</span><span class="lang-vi" lang="vi">18,9</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">3.6%</span><span class="lang-vi" lang="vi">3,6%</span></td>
+<td style="text-align: left;">11, 8, 9, 7</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">21.8</span><span class="lang-vi" lang="vi">21,8</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="lang-en" lang="en">
+<p>Choose <span class="math inline">\(\delta\)</span> so that both sensitivity and specificity are high <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. The two are measured by <strong>cross-validation</strong>: set each season aside in turn, calculate the thresholds from the other seasons, then compare them with the epidemic that step 1 finds in the season set aside. Usually, a smaller <span class="math inline">\(\delta\)</span> makes the thresholds more sensitive, and a larger <span class="math inline">\(\delta\)</span> makes them more specific. For example, on eight seasons of data from Castilla y León, raising <span class="math inline">\(\delta\)</span> from 2% to 4% lowers sensitivity from 94% to 74% and raises specificity from 89% to 98% (the R code is in the next section). By default, the <code>mem</code> package needs at least six seasons for this check. With fewer seasons, keep the default of 2.8%.</p>
+<p>Keep two things in mind when reading these measures:</p>
 <ul>
-<li>The paper gives step 3 in words. The formulas in <a href="#fig-mem-intensity" class="quarto-xref">Figure&nbsp;<span>5.5</span></a> are how the authors’ R package computes it <span class="citation" data-cites="lozano_mem">(<a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</li>
-<li>The MAP curve is smoothed by a local linear kernel regression with the window chosen by AICc. The results were checked against R’s <code>sm</code> package.</li>
-<li>The data are the ERVISS snapshot of 30 October 2026, released under the EUPL 1.2 licence <span class="citation" data-cites="ecdc_erviss">(<a href="references.html#ref-ecdc_erviss" role="doc-biblioref">European Centre for Disease Prevention and Control 2026</a>)</span>.</li>
+<li>In the 19 European countries, specificity (95.5%) and positive predictive value (91.3%) were high, but sensitivity was only 71.8% <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. So when MEM gives an alert it is usually right, but some epidemic weeks are still below the threshold.</li>
+<li>The epidemic used for comparison is also found by MEM, in step 1. The measures therefore show only whether the thresholds agree with step 1. To know whether there really was an epidemic, compare with laboratory results, or try MEM on <a href="./simulation.html">simulated data</a>.</li>
 </ul>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Nên chọn <span class="math inline">\(\delta\)</span> sao cho cả độ nhạy và độ đặc hiệu đều cao <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Hai chỉ số này được tính bằng <strong>kiểm chứng chéo</strong> (cross-validation): lần lượt để riêng từng mùa, tính ngưỡng từ các mùa còn lại, rồi so với đợt dịch mà bước 1 tìm được ở mùa để riêng. Thường thì <span class="math inline">\(\delta\)</span> nhỏ cho ngưỡng nhạy hơn, còn <span class="math inline">\(\delta\)</span> lớn cho ngưỡng đặc hiệu hơn. Ví dụ, trên số liệu 8 mùa ở Castilla y León, khi tăng <span class="math inline">\(\delta\)</span> từ 2% lên 4%, độ nhạy giảm từ 94% xuống 74%, còn độ đặc hiệu tăng từ 89% lên 98% (mã R ở phần sau). Mặc định, gói <code>mem</code> cần ít nhất 6 mùa để làm bước đánh giá này. Nếu có ít mùa hơn, nên giữ giá trị mặc định 2,8%.</p>
+<p>Khi đọc các chỉ số này, cần lưu ý hai điểm:</p>
+<ul>
+<li>Ở 19 nước châu Âu, độ đặc hiệu (95,5%) và giá trị dự báo dương tính (91,3%) đều cao, nhưng độ nhạy chỉ đạt 71,8% <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Nghĩa là khi MEM báo động thì thường đúng, nhưng vẫn có những tuần dịch nằm dưới ngưỡng.</li>
+<li>Đợt dịch dùng để đối chiếu cũng do MEM tìm ra ở bước 1. Vì vậy, các chỉ số này chỉ cho biết ngưỡng có khớp với bước 1 hay không. Muốn biết có dịch thật hay không, cần đối chiếu với kết quả xét nghiệm, hoặc thử MEM trên <a href="./simulation.html">số liệu mô phỏng</a>.</li>
+</ul>
+</div>
+</section>
+<section id="sec-mem-r" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-mem-r"><span class="header-section-number">5.9</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy MEM trong R</span></h2>
+<div class="lang-en" lang="en">
+<p>The function <code>memmodel()</code> in the <code>mem</code> package carries out all three steps. The data are a table with one row per week and one column per season, with the week numbers as row names. The code below uses the data of Croatia and gives the thresholds calculated above.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>memmodel()</code> trong gói <code>mem</code> thực hiện cả ba bước trên. Số liệu được xếp thành bảng, mỗi dòng là một tuần, mỗi cột là một mùa, và tên dòng là số tuần. Đoạn mã dưới đây dùng số liệu của Croatia và cho ra đúng các ngưỡng đã tính ở trên.</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mem)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ILI consultations per 100,000 people in Croatia, weeks 40 to 52 and 1 to 20</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>s2022 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">2.8</span>, <span class="fl">10.5</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>           <span class="fl">17.9</span>, <span class="fl">52.5</span>, <span class="fl">52.5</span>, <span class="fl">92.8</span>, <span class="fl">101.9</span>, <span class="fl">100.4</span>, <span class="fl">102.1</span>, <span class="fl">90.7</span>, <span class="fl">89.4</span>, <span class="fl">72.8</span>, <span class="fl">57.1</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>           <span class="fl">31.9</span>, <span class="dv">24</span>, <span class="fl">19.7</span>, <span class="fl">12.6</span>, <span class="fl">9.2</span>, <span class="fl">6.8</span>, <span class="fl">4.4</span>, <span class="fl">1.5</span>, <span class="fl">1.7</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>s2023 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="fl">0.9</span>, <span class="fl">2.7</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>           <span class="dv">8</span>, <span class="fl">10.6</span>, <span class="fl">18.3</span>, <span class="fl">28.2</span>, <span class="fl">54.3</span>, <span class="fl">75.9</span>, <span class="fl">86.7</span>, <span class="fl">85.5</span>, <span class="dv">46</span>, <span class="fl">22.4</span>, <span class="fl">11.1</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>           <span class="dv">5</span>, <span class="fl">4.2</span>, <span class="fl">0.6</span>, <span class="fl">1.1</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.6</span>, <span class="fl">0.6</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>s2024 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.6</span>, <span class="fl">0.9</span>, <span class="fl">1.7</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>           <span class="fl">3.6</span>, <span class="fl">4.9</span>, <span class="fl">12.5</span>, <span class="fl">37.7</span>, <span class="fl">75.5</span>, <span class="fl">152.7</span>, <span class="fl">171.4</span>, <span class="fl">138.8</span>, <span class="fl">130.5</span>, <span class="fl">120.2</span>, <span class="fl">92.9</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>           <span class="fl">56.1</span>, <span class="fl">39.3</span>, <span class="fl">20.4</span>, <span class="fl">12.3</span>, <span class="fl">6.8</span>, <span class="fl">3.6</span>, <span class="fl">2.7</span>, <span class="fl">1.9</span>, <span class="fl">0.4</span>, <span class="cn">NA</span>, <span class="fl">0.4</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>s2025 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.2</span>, <span class="fl">2.7</span>, <span class="fl">4.4</span>, <span class="fl">6.9</span>, <span class="fl">10.3</span>, <span class="fl">14.3</span>, <span class="fl">20.2</span>, <span class="fl">31.9</span>, <span class="fl">85.4</span>, <span class="fl">182.5</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>           <span class="fl">260.4</span>, <span class="dv">122</span>, <span class="fl">97.1</span>, <span class="fl">54.4</span>, <span class="fl">38.3</span>, <span class="fl">26.2</span>, <span class="fl">17.1</span>, <span class="fl">10.1</span>, <span class="dv">6</span>, <span class="fl">2.9</span>, <span class="fl">2.1</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>           <span class="fl">1.5</span>, <span class="fl">0.5</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.3</span>, <span class="fl">0.3</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="dv">0</span>, <span class="fl">0.1</span>, <span class="dv">0</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># one row per week, one column per season</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ili <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="st">`</span><span class="at">2022/2023</span><span class="st">`</span> <span class="ot">=</span> s2022, <span class="st">`</span><span class="at">2023/2024</span><span class="st">`</span> <span class="ot">=</span> s2023,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                  <span class="st">`</span><span class="at">2024/2025</span><span class="st">`</span> <span class="ot">=</span> s2024, <span class="st">`</span><span class="at">2025/2026</span><span class="st">`</span> <span class="ot">=</span> s2025,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>                  <span class="at">row.names =</span> <span class="fu">c</span>(<span class="dv">40</span><span class="sc">:</span><span class="dv">52</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">memmodel</span>(ili, <span class="at">i.param =</span> <span class="fl">2.8</span>, <span class="at">i.level.intensity =</span> <span class="fu">c</span>(<span class="fl">0.50</span>, <span class="fl">0.90</span>, <span class="fl">0.95</span>))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>model<span class="sc">$</span>epidemic.thresholds      <span class="co"># epidemic, post-epidemic</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 13.71260 18.83066</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>model<span class="sc">$</span>intensity.thresholds     <span class="co"># medium, high, very high</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  78.18604 169.88914 211.69507</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co"># the 2026/27 season up to week 50, compared with these thresholds</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>limits <span class="ot">&lt;-</span> <span class="fu">c</span>(model<span class="sc">$</span>epidemic.thresholds[<span class="dv">1</span>], model<span class="sc">$</span>intensity.thresholds)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>now <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">week =</span> <span class="dv">40</span><span class="sc">:</span><span class="dv">50</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>              <span class="at">rate =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.8</span>, <span class="fl">1.9</span>, <span class="fl">2.2</span>, <span class="fl">3.1</span>, <span class="fl">5.1</span>, <span class="fl">8.5</span>, <span class="fl">6.4</span>, <span class="fl">8.8</span>, <span class="dv">18</span>, <span class="fl">45.5</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">level =</span> <span class="fu">cut</span>(rate, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, limits, <span class="cn">Inf</span>),</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"baseline"</span>, <span class="st">"low"</span>, <span class="st">"medium"</span>, <span class="st">"high"</span>, <span class="st">"very high"</span>)))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>now <span class="sc">|&gt;</span> <span class="fu">filter</span>(rate <span class="sc">&gt;</span> limits[<span class="dv">1</span>])     <span class="co"># the first row is the alert week</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    week  rate level</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt; &lt;fct&gt;</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    49  18   low</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    50  45.5 low</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(now, <span class="fu">aes</span>(week, rate)) <span class="sc">+</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">fill =</span> level)) <span class="sc">+</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> limits[<span class="dv">1</span>], <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Week"</span>, <span class="at">y =</span> <span class="st">"Rate per 100,000"</span>, <span class="at">fill =</span> <span class="st">"Level"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>To use your own data, replace the table <code>ili</code>. If the data have three columns, <code>year</code>, <code>week</code> and <code>rates</code>, the function <code>transformdata()</code> puts them in this form. Three settings need attention:</p>
+<ul>
+<li><code>i.param</code> is the value of <span class="math inline">\(\delta\)</span>. The default is 2.8.</li>
+<li><code>i.level.intensity</code> holds the percentages of the intensity thresholds. The default is <code>c(0.40, 0.90, 0.975)</code>.</li>
+<li><code>i.seasons</code> is the number of most recent seasons used. The default is 10.</li>
+</ul>
+<p>With at least six seasons, the function <code>roc.analysis()</code> tries several values of <span class="math inline">\(\delta\)</span> and gives the sensitivity and specificity of each one. The example below uses <code>flucyl</code>, a data set in the package with eight influenza seasons from Castilla y León.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Khi dùng số liệu của địa phương, chỉ cần thay bảng <code>ili</code>. Nếu số liệu có ba cột <code>year</code>, <code>week</code> và <code>rates</code>, hàm <code>transformdata()</code> sẽ chuyển sang dạng bảng này. Có ba tham số cần chú ý:</p>
+<ul>
+<li><code>i.param</code> là giá trị <span class="math inline">\(\delta\)</span>, mặc định là 2,8.</li>
+<li><code>i.level.intensity</code> là các mức phần trăm của ngưỡng cường độ, mặc định là <code>c(0.40, 0.90, 0.975)</code>.</li>
+<li><code>i.seasons</code> là số mùa gần nhất được dùng để tính, mặc định là 10.</li>
+</ul>
+<p>Khi có từ 6 mùa trở lên, hàm <code>roc.analysis()</code> thử nhiều giá trị <span class="math inline">\(\delta\)</span> và cho biết độ nhạy, độ đặc hiệu của từng giá trị. Ví dụ dưới đây dùng <code>flucyl</code>, bộ số liệu có sẵn trong gói, gồm 8 mùa cúm ở Castilla y León.</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(flucyl)      <span class="co"># load the data set</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>roc <span class="ot">&lt;-</span> <span class="fu">roc.analysis</span>(flucyl, <span class="at">i.param.values =</span> <span class="fu">seq</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="fl">0.5</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>roc<span class="sc">$</span>roc.data <span class="sc">|&gt;</span> <span class="fu">select</span>(value, sensitivity, specificity)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   value sensitivity specificity</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   2.0   0.9440581   0.8917121</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   2.5   0.8899305   0.9333511</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   3.0   0.8379196   0.9595583</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   3.5   0.8058663   0.9672742</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5   4.0   0.7432718   0.9833710</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>Those who do not write code can use the web interface in the package <a href="https://github.com/lozalojo/memapp"><code>memapp</code></a>, by the same author.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Người không quen viết mã có thể dùng giao diện web trong gói <a href="https://github.com/lozalojo/memapp"><code>memapp</code></a> của cùng tác giả.</p>
+</div>
+</section>
+<section id="sec-mem-apply" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-mem-apply"><span class="header-section-number">5.10</span> <span class="lang-en" lang="en">Using MEM in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>Use the last 5 to 10 seasons and calculate the thresholds again every year <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. With more than 10 seasons, long-term changes in the data can bias the result <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</li>
+<li>Leave out unusual seasons, such as a pandemic season <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. For hand, foot and mouth disease in Gansu, China, thresholds based on 2015 to 2019 gave better warnings than thresholds based on 2015 to 2023. The authors conclude that leaving out years with unusual case numbers gives better results <span class="citation" data-cites="yang2025">(<a href="references.html#ref-yang2025" role="doc-biblioref">Yang et al. 2025</a>)</span>.</li>
+<li>Be careful with the “very high” level when there are few seasons. In a test on ILI data from France with 5 seasons, 15% of the seasonal peaks were above the 97.5% threshold, although the method intends 2.5% <span class="citation" data-cites="bracher2025">(<a href="references.html#ref-bracher2025" role="doc-biblioref">Bracher and Littek 2025</a>)</span>. The authors advise using only the highest week of each season for the intensity thresholds. In this way, with 10 or more seasons, the percentage is close to the intended one. In R, run <code>memmodel()</code> again with <code>i.n.max = 1</code> and take only the intensity thresholds.</li>
+<li>MEM suits seasons with a single epidemic, because step 1 finds only one per season. The method is limited when a season has two peaks <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. For a disease with two epidemics a year, the year can be split into two seasons and MEM run on each. This has been done for hand, foot and mouth disease in Gansu <span class="citation" data-cites="yang2025">(<a href="references.html#ref-yang2025" role="doc-biblioref">Yang et al. 2025</a>)</span>.</li>
+<li>For diseases other than influenza, set the weeks of the season and <span class="math inline">\(\delta\)</span> again. For hand, foot and mouth disease in Beijing, for example, the season ran from week 5 to week 36 and <span class="math inline">\(\delta\)</span> was 2.0% <span class="citation" data-cites="dong2023">(<a href="references.html#ref-dong2023" role="doc-biblioref">Dong et al. 2023</a>)</span>. For dengue in Brazil, the authors left out about 20% of the seasons, those with unusually high or low peaks, and noted that MEM needs adapting where there are few cases <span class="citation" data-cites="gouveia2025">(<a href="references.html#ref-gouveia2025" role="doc-biblioref">Gouveia et al. 2025</a>)</span>.</li>
+<li>An alert does not prove that there is an epidemic. MEM uses only rates, without laboratory results. Check the data first. If there are virological results, also see whether the virus is circulating <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>Nên dùng 5 đến 10 mùa gần nhất và tính lại ngưỡng hằng năm <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Nếu dùng hơn 10 mùa, những thay đổi dài hạn của số liệu có thể làm kết quả sai lệch <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</li>
+<li>Loại các mùa bất thường, ví dụ mùa đại dịch <span class="citation" data-cites="vega2015">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>)</span>. Với bệnh tay chân miệng ở tỉnh Cam Túc, Trung Quốc, ngưỡng tính từ số liệu 2015 đến 2019 cảnh báo tốt hơn ngưỡng tính từ số liệu 2015 đến 2023. Các tác giả kết luận rằng bỏ những năm có số ca bất thường thì kết quả tốt hơn <span class="citation" data-cites="yang2025">(<a href="references.html#ref-yang2025" role="doc-biblioref">Yang et al. 2025</a>)</span>.</li>
+<li>Thận trọng với mức “rất cao” khi có ít mùa. Khi thử trên số liệu ILI của Pháp với 5 mùa, có đến 15% đỉnh dịch vượt ngưỡng 97,5%, trong khi theo thiết kế chỉ là 2,5% <span class="citation" data-cites="bracher2025">(<a href="references.html#ref-bracher2025" role="doc-biblioref">Bracher and Littek 2025</a>)</span>. Các tác giả khuyên chỉ lấy tuần cao nhất của mỗi mùa để tính ngưỡng cường độ. Với cách này, từ 10 mùa trở lên thì tỷ lệ đó gần đúng như thiết kế. Trong R, chạy thêm <code>memmodel()</code> với <code>i.n.max = 1</code> và chỉ lấy ngưỡng cường độ.</li>
+<li>MEM phù hợp khi mỗi mùa chỉ có một đợt dịch, vì bước 1 chỉ tìm một đợt dịch trong mỗi mùa. Khi một mùa có hai đỉnh, phương pháp này bị hạn chế <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>. Với bệnh có hai đợt dịch mỗi năm, có thể chia năm thành hai mùa rồi tính riêng từng mùa, như đã làm với bệnh tay chân miệng ở Cam Túc <span class="citation" data-cites="yang2025">(<a href="references.html#ref-yang2025" role="doc-biblioref">Yang et al. 2025</a>)</span>.</li>
+<li>Với bệnh khác cúm, cần xác định lại các tuần của mùa và chọn lại <span class="math inline">\(\delta\)</span>. Ví dụ, với bệnh tay chân miệng ở Bắc Kinh, mùa được tính từ tuần 5 đến tuần 36 và <span class="math inline">\(\delta\)</span> là 2,0% <span class="citation" data-cites="dong2023">(<a href="references.html#ref-dong2023" role="doc-biblioref">Dong et al. 2023</a>)</span>. Với sốt xuất huyết ở Brazil, nhóm tác giả bỏ khoảng 20% số mùa có đỉnh dịch quá cao hoặc quá thấp, và lưu ý rằng MEM cần được điều chỉnh khi số ca ít <span class="citation" data-cites="gouveia2025">(<a href="references.html#ref-gouveia2025" role="doc-biblioref">Gouveia et al. 2025</a>)</span>.</li>
+<li>Có báo động chưa chắc đã có dịch, vì MEM chỉ dùng tỷ suất, không dùng kết quả xét nghiệm. Trước hết cần kiểm tra lại số liệu. Nếu có kết quả xét nghiệm vi rút, cần xem thêm vi rút có đang lưu hành hay không <span class="citation" data-cites="vega2013">(<a href="references.html#ref-vega2013" role="doc-biblioref">Vega et al. 2013</a>)</span>.</li>
+</ul>
+</div>
+</section>
+<section id="mem-key-points" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="mem-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>MEM calculates the thresholds of a new season from the weekly rates of past seasons, to answer three questions: when the epidemic starts, how large it is and when it ends.</li>
+<li>The epidemic of a season is the shortest run of weeks that holds most of the cases: one more week would add less than <span class="math inline">\(\delta\)</span> (2.8% by default) of the season’s total.</li>
+<li>The epidemic threshold is <span class="math inline">\(t^{*} = \bar{t} + 1.645\,S_t\)</span>, calculated from the <span class="math inline">\(30/N\)</span> highest pre-epidemic weeks of each season. The first week above <span class="math inline">\(t^{*}\)</span> is the alert week.</li>
+<li>The intensity thresholds are calculated in a similar way from the highest weeks of the epidemics, on the log scale.</li>
+<li>MEM suits a disease with one clear epidemic each season. Use the last 5 to 10 seasons, leave out unusual ones and calculate the thresholds again every year.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>MEM tính ngưỡng của mùa mới từ tỷ suất hằng tuần của các mùa trước, để trả lời ba câu hỏi: dịch bắt đầu khi nào, lớn đến mức nào và kết thúc khi nào.</li>
+<li>Đợt dịch của một mùa là khoảng tuần ngắn nhất chứa phần lớn số ca: kéo dài thêm một tuần thì chỉ thêm được chưa đến <span class="math inline">\(\delta\)</span> (mặc định là 2,8%) tổng tỷ suất của mùa.</li>
+<li>Ngưỡng dịch là <span class="math inline">\(t^{*} = \bar{t} + \text{1,645}\,S_t\)</span>, tính từ <span class="math inline">\(30/N\)</span> tuần cao nhất trước dịch của mỗi mùa. Tuần đầu tiên vượt <span class="math inline">\(t^{*}\)</span> là tuần báo động.</li>
+<li>Ngưỡng cường độ được tính tương tự từ các tuần cao nhất trong đợt dịch, trên thang logarit.</li>
+<li>MEM phù hợp với bệnh có một đợt dịch rõ rệt mỗi mùa. Nên dùng 5 đến 10 mùa gần nhất, loại các mùa bất thường và tính lại ngưỡng hằng năm.</li>
+</ul>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/mem-data.js"></script>
 <script src="js/mem-core.js"></script>
@@ -444,17 +973,35 @@ Figure&nbsp;5.6: Press <strong>Play</strong> to add the weeks one by one. Solid 
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bracher2025" class="csl-entry" role="listitem">
+Bracher, Johannes, and Jonas M. Littek. 2025. <span>“A Statistical Assessment of Influenza Intensity Thresholds from the Moving Epidemic and <span>WHO</span> Methods.”</span> <em>Journal of the Royal Statistical Society: Series A</em> 188 (4): 1203–30. <a href="https://doi.org/10.1093/jrsssa/qnae116">https://doi.org/10.1093/jrsssa/qnae116</a>.
+</div>
+<div id="ref-dong2023" class="csl-entry" role="listitem">
+Dong, Shuai Bing, Yu Wang, Da Huo, et al. 2023. <span>“Moving Epidemic Method for Surveillance and Early Warning of Hand, Foot, and Mouth Disease in <span>Beijing</span>, <span>China</span>.”</span> <em>Biomedical and Environmental Sciences</em> 36 (12): 1162–66. <a href="https://doi.org/10.3967/bes2023.151">https://doi.org/10.3967/bes2023.151</a>.
+</div>
 <div id="ref-ecdc_erviss" class="csl-entry" role="listitem">
 European Centre for Disease Prevention and Control. 2026. <em>European Respiratory Virus Surveillance Summary (<span>ERVISS</span>): Weekly Data</em>. <a href="https://github.com/EU-ECDC/Respiratory_viruses_weekly_data">https://github.com/EU-ECDC/Respiratory_viruses_weekly_data</a>.
+</div>
+<div id="ref-gouveia2025" class="csl-entry" role="listitem">
+Gouveia, Ayrton Sena, Marcelo Ferreira da Costa Gomes, Iasmim Ferreira de Almeida, et al. 2025. <span>“Unraveling Regional Variability in Dengue Outbreaks in <span>Brazil</span>: Leveraging the <span>Moving Epidemics Method</span> (<span>MEM</span>) and Climate Data to Optimize Vector Control Strategies.”</span> <em>PLOS Neglected Tropical Diseases</em> 19 (6): e0013175. <a href="https://doi.org/10.1371/journal.pntd.0013175">https://doi.org/10.1371/journal.pntd.0013175</a>.
 </div>
 <div id="ref-lozano_mem" class="csl-entry" role="listitem">
 Lozano, Jose E. 2025. <em><span class="nocase">mem</span>: The Moving Epidemic Method</em>. <a href="https://github.com/lozalojo/mem">https://github.com/lozalojo/mem</a>.
 </div>
+<div id="ref-dicyt2013" class="csl-entry" role="listitem">
+Pedraz, Cristina G. 2013. <em>A Mathematical Model to Detect Influenza Epidemics</em>. DiCYT. <a href="https://www.dicyt.com/news/a-mathematical-model-to-detect-influenza-epidemics">https://www.dicyt.com/news/a-mathematical-model-to-detect-influenza-epidemics</a>.
+</div>
+<div id="ref-vega2004" class="csl-entry" role="listitem">
+Vega Alonso, Tomás, José E. Lozano Alonso, Raúl Ortiz de Lejarazu, and Marisol Gutiérrez Pérez. 2004. <span>“Modelling Influenza Epidemic: Can We Detect the Beginning and Predict the Intensity and Duration?”</span> <em>International Congress Series</em> 1263: 281–83. <a href="https://doi.org/10.1016/j.ics.2004.02.121">https://doi.org/10.1016/j.ics.2004.02.121</a>.
+</div>
+<div id="ref-vega2013" class="csl-entry" role="listitem">
+Vega, Tomás, Jose Eugenio Lozano, Tamara Meerhoff, et al. 2013. <span>“Influenza Surveillance in <span>Europe</span>: Establishing Epidemic Thresholds by the <span>Moving Epidemic Method</span>.”</span> <em>Influenza and Other Respiratory Viruses</em> 7 (4): 546–58. <a href="https://doi.org/10.1111/j.1750-2659.2012.00422.x">https://doi.org/10.1111/j.1750-2659.2012.00422.x</a>.
+</div>
 <div id="ref-vega2015" class="csl-entry" role="listitem">
 Vega, Tomás, José E. Lozano, Tamara Meerhoff, et al. 2015. <span>“Influenza Surveillance in <span>Europe</span>: Comparing Intensity Levels Calculated Using the Moving Epidemic Method.”</span> <em>Influenza and Other Respiratory Viruses</em> 9 (5): 234–46. <a href="https://doi.org/10.1111/irv.12330">https://doi.org/10.1111/irv.12330</a>.
 </div>
-<div id="ref-vega2013" class="csl-entry" role="listitem">
-<span class="nocase">Vega, Tomás, José Eugenio Lozano, Tamara Meerhoff, et al.</span> 2013. <span>“Influenza Surveillance in <span>Europe</span>: Establishing Epidemic Thresholds by the <span>Moving Epidemic Method</span>.”</span> <em>Influenza and Other Respiratory Viruses</em> 7 (4): 546–58. <a href="https://doi.org/10.1111/j.1750-2659.2012.00422.x">https://doi.org/10.1111/j.1750-2659.2012.00422.x</a>.
+<div id="ref-yang2025" class="csl-entry" role="listitem">
+Yang, Xiaoting, Long Wang, Faxiang Gou, Jianing Kou, Yao Cheng, and Xiaoshu Zhang. 2025. <span>“Threshold Estimation and Intensity Classification of Hand, Foot and Mouth Disease in <span>Gansu</span> Province Based on Moving Epidemic Method.”</span> <em>Disease Surveillance</em> 40 (7): 876–82. <a href="https://doi.org/10.3784/jbjc.202502050071">https://doi.org/10.3784/jbjc.202502050071</a>.
 </div>
 </div>
 </section>
@@ -533,7 +1080,7 @@ Vega, Tomás, José E. Lozano, Tamara Meerhoff, et al. 2015. <span>“Influenza 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/thinhong\.github\.io\/epr\/");
+        var filterRegex = new RegExp("https:\/\/drthinhong\.com\/epr\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -949,6 +1496,128 @@ Vega, Tomás, José E. Lozano, Tamara Meerhoff, et al. 2015. <span>“Influenza 
   </div>
 </nav>
 </div> <!-- /content -->
+<!-- Added by i18n/lang.lua to bilingual pages only. Runs the English | Tiếng Việt switch. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'epr-lang';
+    // Labels that Quarto writes once for the page (English), swapped when Vietnamese is chosen.
+    var WORD = { vi: { 'Figure': 'Hình', 'Table': 'Bảng' }, en: { 'Hình': 'Figure', 'Bảng': 'Table' } };
+    var TOC = { en: 'Table of contents', vi: 'Mục lục' };
+    var prefixes = [];
+    document.querySelectorAll('figcaption').forEach(function (c) {
+      var t = c.firstChild;
+      if (t && t.nodeType === 3) prefixes.push(t);
+    });
+    var tocTitle = document.getElementById('toc-title');
+    // The author of a chapter (author: in its YAML) stands under the title, with an English label.
+    // The home page also shows the date of the book: 26 June 2026, or 26/6/2026 in Vietnamese.
+    var META = { 'Author': 'Tác giả', 'Authors': 'Tác giả', 'Published': 'Ngày công bố' };
+    var metaLabels = [].filter.call(document.querySelectorAll('.quarto-title-meta-heading'), function (d) {
+      return META[d.textContent.trim()];
+    }).map(function (d) { return { node: d, en: d.textContent, vi: META[d.textContent.trim()] }; });
+    var date = document.querySelector('.quarto-title-meta .date');
+    var iso = document.querySelector('meta[name="dcterms.date"]');
+    var ymd = date && iso && /^(\d{4})-(\d\d)-(\d\d)/.exec(iso.content);
+    if (ymd) metaLabels.push({ node: date, en: date.textContent, vi: +ymd[3] + '/' + +ymd[2] + '/' + ymd[1] });
+    // Page title: the YAML title is English; title-vi arrives on the language bar.
+    var bar = document.querySelector('.lang-bar[data-title-vi]');
+    var h1 = document.querySelector('h1.title');
+    var titleEl = h1 && (h1.querySelector('.chapter-title') || h1);
+    var TITLE = (bar && titleEl) ? { en: titleEl.textContent, vi: bar.getAttribute('data-title-vi') } : null;
+    var docTitle = document.title;
+    // Phones show the page title again in the top bar (Quarto's breadcrumb).
+    // In a numbered chapter only the title changes, not the number before it.
+    // On the home page it is the heading in the text (Preface), which has both languages.
+    var own = document.querySelector('main h1 > .lang-vi');
+    var CRUMB = TITLE || (own && { en: own.parentNode.querySelector('.lang-en').textContent, vi: own.textContent });
+    var crumbs = CRUMB ? [].map.call(document.querySelectorAll('.breadcrumb-item a'), function (a) {
+      return a.querySelector('.chapter-title') || a;
+    }).filter(function (a) { return a.textContent.trim() === CRUMB.en.trim(); }) : [];
+
+    // Phones: each table row becomes a card (CSS in lang-head.html). Give every cell
+    // its column name in both languages, for the small label shown above it.
+    document.querySelectorAll('main table.table').forEach(function (t) {
+      var head = t.tHead && t.tHead.rows[0];
+      if (!head) return;
+      var labels = [].map.call(head.cells, function (c) {
+        var en = c.querySelector('.lang-en'), vi = c.querySelector('.lang-vi');
+        return { en: (en || c).textContent.trim(), vi: vi ? vi.textContent.trim() : '' };
+      });
+      [].forEach.call(t.tBodies, function (b) {
+        [].forEach.call(b.rows, function (r) {
+          [].forEach.call(r.cells, function (c, j) {
+            var l = labels[j];
+            if (!l) return;
+            if (l.en) c.setAttribute('data-label', l.en);
+            if (l.vi) c.setAttribute('data-label-vi', l.vi);
+          });
+        });
+      });
+      t.classList.add('epr-stack');
+    });
+
+    // Callouts in the Vietnamese text: Quarto writes their screen-reader label in English.
+    var CALLOUT = { 'Note': 'Ghi chú', 'Tip': 'Mẹo', 'Important': 'Quan trọng', 'Warning': 'Lưu ý', 'Caution': 'Thận trọng' };
+    document.querySelectorAll('.lang-vi .callout .screen-reader-only').forEach(function (s) {
+      var w = s.textContent.trim();
+      if (CALLOUT[w]) s.textContent = CALLOUT[w];
+    });
+
+    // Citations are written once, in English. In Vietnamese text "Vega et al." becomes "Vega và cộng sự"
+    // and "Bracher and Littek" becomes "Bracher và Littek". Names of organisations keep their "and".
+    function citeVi(s) {
+      s = s.replace(/\bet\sal\./g, 'và cộng sự');
+      return /\b(for|of)\b/.test(s) ? s : s.replace(/ and (?=\S)/, ' và ');
+    }
+    var cites = [];   // citations outside the language blocks, such as those in table cells
+    document.querySelectorAll('main .citation').forEach(function (c) {
+      if (c.closest('.lang-en')) return;
+      var inVi = c.closest('.lang-vi');
+      var walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t;
+      while ((t = walk.nextNode())) {
+        var en = t.nodeValue, vi = citeVi(en);
+        if (vi === en) continue;
+        if (inVi) t.nodeValue = vi; else cites.push({ node: t, en: en, vi: vi });
+      }
+    });
+
+    function apply(lang, byUser) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      prefixes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/^(\s*)(Figure|Table|Hình|Bảng)/, function (m, sp, w) {
+          return sp + (WORD[lang][w] || w);
+        });
+      });
+      cites.forEach(function (c) { c.node.nodeValue = c[lang]; });
+      if (tocTitle) tocTitle.textContent = TOC[lang];
+      metaLabels.forEach(function (m) { m.node.textContent = m[lang]; });
+      if (TITLE) {
+        titleEl.textContent = TITLE[lang];
+        document.title = docTitle.replace(TITLE.en, TITLE[lang]);
+        h1.setAttribute('data-title-ready', '');
+      }
+      crumbs.forEach(function (a) { a.textContent = CRUMB[lang]; });
+      if (byUser) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u);
+      }
+      // Figures listen for this event to redraw their labels in the chosen language.
+      document.dispatchEvent(new CustomEvent('epr:lang', { detail: { lang: lang } }));
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang'), true); });
+    });
+    apply(root.getAttribute('data-lang') || 'en', false);
+  })();
+</script>
 
 
 

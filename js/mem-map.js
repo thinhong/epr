@@ -2,59 +2,57 @@
    the MAP curve is the share of the season inside that best window.
    The seasons sit two to a row, next to the MAP curves, so a change of r
    shows in every season and in the curves at the same time. */
-(function () {
+MEM.figure('#viz-mem-map', function (mount, keep) {
   'use strict';
-  const mount = document.querySelector('#viz-mem-map');
-  if (!mount) return;
-  const { seasons, weeks, f1, S, N, sym, niceMax } = MEM;
-  const f0 = d3.format(',.0f'), YMAX = niceMax(d3.max(seasons, s => d3.max(s.t)));
-  const state = { j: 1, r: 8, focus: null, probe: null };       // probe: { i, j } under the pointer
+  const { seasons, weeks, tr, f0, f1, S, N, sym, niceMax } = MEM;
+  const YMAX = niceMax(d3.max(seasons, s => d3.max(s.t)));
+  const state = keep({ j: 1, r: 8, focus: null, probe: null }, ['j', 'r']);       // probe: { i, j } under the pointer
   const sea = () => seasons[state.j - 1];
   const winSums = (s, r) => d3.range(1, S - r + 2).map(k => d3.sum(s.t.slice(k - 1, k - 1 + r)));
   const span = (s, r) => { const k = s.k[r - 1]; return { k, e: k + r - 1 }; };
   const fmtT = v => v >= 100 ? f0(v) : f1(v);
 
-  const card = MEM.card(mount, 'Step 1a: the best window in every season');
+  const card = MEM.card(mount, tr('Step 1a: the best window in every season', 'Bước 1a: cửa sổ tốt nhất của mỗi mùa'));
 
   const T = String.raw;
   const list = fn => seasons.map(s => `${s.tiny} ${fn(s)}`).join(', ');
   const ex = EXPL.create({
     terms: {
-      trj: { aria: 't j r, the best window total', desc: () => `${sym('t', 'j', 'r')} is the largest total that ${state.r} consecutive weeks reach in season ${sym('j')}. Season ${state.j}: <b>${f1(sea().tr[state.r - 1])}</b>. Each season has its own: ${list(s => fmtT(s.tr[state.r - 1]))}.` },
-      max: { aria: 'max over k', desc: () => `Slide the window over all ${sym('S')} − ${sym('r')} + 1 = ${S - state.r + 1} start weeks and keep the largest total. The dark line in each season is the total for each start ${sym('k')}; the dot is the largest.` },
-      k: { aria: 'k, the start of the window', desc: () => { const { k } = span(sea(), state.r);
-        return `${sym('k')} is the week where the window starts. For ${sym('r')} = ${state.r}, Season ${state.j} starts at ${sym('k')} = <b>${k}</b> (week ${weeks[k - 1]}). Each season finds its own start: ${list(s => 'week ' + weeks[s.k[state.r - 1] - 1])}.`; } },
-      r: { aria: 'r, the window length', desc: () => `${sym('r')} is the window length: <b>${state.r}</b> consecutive weeks, the same in every season. Drag the slider, or drag across the MAP curves.` },
-      S: { aria: 'S, weeks per season', desc: () => `${sym('S')} = <b>${S}</b> weeks per season, week 40 to week 20.` },
-      sum: { aria: 'the window total', desc: () => { const s = sea(), { k, e } = span(s, state.r);
-        return `The total inside the window. In Season ${s.j}, weeks ${weeks[k - 1]} to ${weeks[e - 1]} (${sym('i')} = ${k} to ${e}) add up to <b>${f1(s.tr[state.r - 1])}</b>.`; } },
-      tij: { aria: 't i j, the weekly rate', desc: () => { const p = state.probe;
-        return p ? `${sym('t', `${p.i},${p.j}`)}: week ${weeks[p.i - 1]} of Season ${p.j} has <b>${f1(seasons[p.j - 1].t[p.i - 1])}</b> per 100,000.`
-                 : `${sym('t', 'i,j')} is the rate in week ${sym('i')} of season ${sym('j')}: one bar per week. Point at a bar to read it.`; } },
-      prj: { aria: 'p j r, the share in the best window', desc: () => { const s = sea();
-        return `${sym('p', 'j', 'r')} = ${f1(s.tr[state.r - 1])} / ${f1(s.total)} = <b>${f1(s.p[state.r - 1])}%</b> for Season ${s.j}. The dots are ${sym('p', 'j', 'r')} for every ${sym('r')}: together they are the MAP curve of the season. Grey lines: the other seasons.`; } },
-      tSj: { aria: 't j S, the season total', desc: () => `${sym('t', 'j', 'S')} is the total of all ${S} weeks of the season. Season ${state.j}: <b>${f1(sea().total)}</b>. It equals the window total when ${sym('r')} = ${sym('S')}.` }
+      trj: { aria: tr('t j r, the best window total', 't j r, tổng của cửa sổ tốt nhất'), desc: () => tr(`${sym('t', 'j', 'r')} is the largest total that ${state.r} consecutive weeks reach in season ${sym('j')}. Season ${state.j}: <b>${f1(sea().tr[state.r - 1])}</b>. Each season has its own: ${list(s => fmtT(s.tr[state.r - 1]))}.`, `${sym('t', 'j', 'r')} là tổng lớn nhất mà ${state.r} tuần liên tiếp đạt được trong mùa ${sym('j')}. Mùa ${state.j}: <b>${f1(sea().tr[state.r - 1])}</b>. Mỗi mùa có một giá trị riêng: ${list(s => fmtT(s.tr[state.r - 1]))}.`) },
+      max: { aria: tr('max over k', 'giá trị lớn nhất theo k'), desc: () => tr(`Slide the window over all ${sym('S')} − ${sym('r')} + 1 = ${S - state.r + 1} start weeks and keep the largest total. The dark line in each season is the total for each start ${sym('k')}; the dot is the largest.`, `Trượt cửa sổ qua tất cả ${sym('S')} − ${sym('r')} + 1 = ${S - state.r + 1} vị trí bắt đầu và giữ lại tổng lớn nhất. Đường đậm trong mỗi mùa là tổng ứng với từng vị trí bắt đầu ${sym('k')}, chấm tròn là tổng lớn nhất.`) },
+      k: { aria: tr('k, the start of the window', 'k, tuần bắt đầu của cửa sổ'), desc: () => { const { k } = span(sea(), state.r);
+        return tr(`${sym('k')} is the week where the window starts. For ${sym('r')} = ${state.r}, Season ${state.j} starts at ${sym('k')} = <b>${k}</b> (week ${weeks[k - 1]}). Each season finds its own start: ${list(s => 'week ' + weeks[s.k[state.r - 1] - 1])}.`, `${sym('k')} là tuần bắt đầu của cửa sổ. Với ${sym('r')} = ${state.r}, cửa sổ của mùa ${state.j} bắt đầu ở ${sym('k')} = <b>${k}</b> (tuần ${weeks[k - 1]}). Mỗi mùa có một tuần bắt đầu riêng: ${list(s => 'tuần ' + weeks[s.k[state.r - 1] - 1])}.`); } },
+      r: { aria: tr('r, the window length', 'r, độ dài cửa sổ'), desc: () => tr(`${sym('r')} is the window length: <b>${state.r}</b> consecutive weeks, the same in every season. Drag the slider, or drag across the MAP curves.`, `${sym('r')} là độ dài cửa sổ: <b>${state.r}</b> tuần liên tiếp, giống nhau ở mọi mùa. Kéo thanh trượt, hoặc kéo ngang trên đường MAP để thay đổi.`) },
+      S: { aria: tr('S, weeks per season', 'S, số tuần của một mùa'), desc: () => tr(`${sym('S')} = <b>${S}</b> weeks per season, week 40 to week 20.`, `${sym('S')} = <b>${S}</b> tuần mỗi mùa, từ tuần 40 đến tuần 20.`) },
+      sum: { aria: tr('the window total', 'tổng của cửa sổ'), desc: () => { const s = sea(), { k, e } = span(s, state.r);
+        return tr(`The total inside the window. In Season ${s.j}, weeks ${weeks[k - 1]} to ${weeks[e - 1]} (${sym('i')} = ${k} to ${e}) add up to <b>${f1(s.tr[state.r - 1])}</b>.`, `Tổng tỷ suất trong cửa sổ. Ở mùa ${s.j}, các tuần từ ${weeks[k - 1]} đến ${weeks[e - 1]} (${sym('i')} = ${k} đến ${e}) có tổng là <b>${f1(s.tr[state.r - 1])}</b>.`); } },
+      tij: { aria: tr('t i j, the weekly rate', 't i j, tỷ suất của tuần'), desc: () => { const p = state.probe;
+        return p ? tr(`${sym('t', `${p.i},${p.j}`)}: week ${weeks[p.i - 1]} of Season ${p.j} has <b>${f1(seasons[p.j - 1].t[p.i - 1])}</b> per 100,000.`, `${sym('t', `${p.i},${p.j}`)}: tuần ${weeks[p.i - 1]} của mùa ${p.j} có tỷ suất <b>${f1(seasons[p.j - 1].t[p.i - 1])}</b> trên 100.000 dân.`)
+                 : tr(`${sym('t', 'i,j')} is the rate in week ${sym('i')} of season ${sym('j')}: one bar per week. Point at a bar to read it.`, `${sym('t', 'i,j')} là tỷ suất ở tuần ${sym('i')} của mùa ${sym('j')}, mỗi tuần là một cột. Di chuột vào một cột để xem giá trị.`); } },
+      prj: { aria: tr('p j r, the share in the best window', 'p j r, tỷ lệ nằm trong cửa sổ tốt nhất'), desc: () => { const s = sea();
+        return tr(`${sym('p', 'j', 'r')} = ${f1(s.tr[state.r - 1])} / ${f1(s.total)} = <b>${f1(s.p[state.r - 1])}%</b> for Season ${s.j}. The dots are ${sym('p', 'j', 'r')} for every ${sym('r')}: together they are the MAP curve of the season. Grey lines: the other seasons.`, `${sym('p', 'j', 'r')} = ${f1(s.tr[state.r - 1])} / ${f1(s.total)} = <b>${f1(s.p[state.r - 1])}%</b> ở mùa ${s.j}. Các chấm là ${sym('p', 'j', 'r')} ứng với từng ${sym('r')}, nối lại thành đường MAP của mùa. Các đường màu xám là các mùa khác.`); } },
+      tSj: { aria: tr('t j S, the season total', 't j S, tổng của cả mùa'), desc: () => tr(`${sym('t', 'j', 'S')} is the total of all ${S} weeks of the season. Season ${state.j}: <b>${f1(sea().total)}</b>. It equals the window total when ${sym('r')} = ${sym('S')}.`, `${sym('t', 'j', 'S')} là tổng của cả ${S} tuần trong mùa. Mùa ${state.j}: <b>${f1(sea().total)}</b>. Giá trị này bằng tổng của cửa sổ khi ${sym('r')} = ${sym('S')}.`) }
     },
     onFocus: k => { state.focus = k; drawFocus(); }
   });
   ex.strip(card.root, [
     { tex: T`\class{t-trj}{t_j^{\,r}} = \mathop{\class{t-max}{\max}}\limits_{\class{t-k}{k} = 1, \dots, \class{t-S}{S} - \class{t-r}{r} + 1} \left\{ \class{t-sum}{\sum_{i=\class{t-k}{k}}^{\class{t-k}{k}+\class{t-r}{r}-1} \class{t-tij}{t_{i,j}}} \right\}` },
     { tex: T`\class{t-prj}{p_j^{\,r}} = \class{t-trj}{t_j^{\,r}} \,\big/\, \class{t-tSj}{t_j^{\,S}}\,,\qquad \class{t-tSj}{t_j^{\,S}} = \sum_{i=1}^{\class{t-S}{S}} \class{t-tij}{t_{i,j}}` }],
-    () => `Each box is that season's best ${state.r}-week window, the largest of ${S - state.r + 1} possible windows. Share of the season inside it: ${list(s => f1(s.p[state.r - 1]) + '%')}.`);
+    () => tr(`Each box is that season's best ${state.r}-week window, the largest of ${S - state.r + 1} possible windows. Share of the season inside it: ${list(s => f1(s.p[state.r - 1]) + '%')}.`, `Mỗi khung là cửa sổ ${state.r} tuần có tổng lớn nhất của mùa đó, trong số ${S - state.r + 1} cửa sổ có thể có. Tỷ lệ của cả mùa nằm trong khung: ${list(s => f1(s.p[state.r - 1]) + '%')}.`));
   const ctrl = card.root.append('div').attr('class', 'ctrl');
-  const chips = ctrl.append('div').attr('class', 'chips').attr('role', 'group').attr('aria-label', 'Season shown in the readouts');
-  chips.append('span').attr('class', 'lab').html('season <i>j</i>');
+  const chips = ctrl.append('div').attr('class', 'chips').attr('role', 'group').attr('aria-label', tr('Season shown in the readouts', 'Mùa được hiển thị'));
+  chips.append('span').attr('class', 'lab').html(tr('season <i>j</i>', 'mùa <i>j</i>'));
   const sBtn = seasons.map(s => chips.append('button').attr('class', 'chip').attr('type', 'button').attr('id', 'f2-season-' + s.j)
     .html(`<span class="lg">${s.short}</span><span class="sm">${s.tiny}</span>`).on('click', () => { state.j = s.j; update(); }));
-  const syncR = MEM.slider(ctrl, 'r', 'weeks in the window', () => state.r, v => { state.r = v; update(); }, [1, S], 1);
+  const syncR = MEM.slider(ctrl, 'r', tr('weeks in the window', 'số tuần của cửa sổ'), () => state.r, v => { state.r = v; update(); }, [1, S], 1);
   const body = card.root.append('div').attr('class', 'duo');
   const panelA = body.append('div').append('div').attr('class', 'panel');
   const panelB = body.append('div').append('div').attr('class', 'panel');
-  card.root.append('div').attr('class', 'hint').html('Point at a <b>blue symbol</b> or a bar (tap on a phone). Tap a season to follow it. Drag across the MAP curves to change <i>r</i>.');
+  card.root.append('div').attr('class', 'hint').html(tr('Point at a <b>blue symbol</b> or a bar (tap on a phone). Tap a season to follow it. Drag across the MAP curves to change <i>r</i>.', 'Di chuột vào một <b>ký hiệu màu xanh</b> hoặc một cột (chạm trên điện thoại). Bấm vào một mùa để theo dõi mùa đó. Kéo ngang trên đường MAP để thay đổi <i>r</i>.'));
 
   function update() {
     sBtn.forEach((b, q) => b.attr('aria-pressed', q + 1 === state.j)); syncR();
-    card.status(`r = ${state.r} weeks`);
+    card.status(tr(`r = ${state.r} weeks`, `r = ${state.r} tuần`));
     draw(); ex.refresh();
   }
 
@@ -70,7 +68,7 @@
     const x = (j, i) => ox(j) + (i - 1) * cwk, base = j => oy(j) + lz + bh, hy = v => v / YMAX * (bh - 2);
     panelA.html('');
     const svgA = panelA.append('svg').attr('class', 'svgA').attr('viewBox', `0 0 ${W} ${HA}`).attr('width', W).attr('height', HA)
-      .attr('role', 'img').attr('aria-label', `${N} seasons of weekly rates, each with its best window of ${r} weeks.`);
+      .attr('role', 'img').attr('aria-label', tr(`${N} seasons of weekly rates, each with its best window of ${r} weeks.`, `Tỷ suất hằng tuần của ${N} mùa, mỗi mùa có cửa sổ ${r} tuần tốt nhất.`));
     seasons.forEach(s => {
       const j = s.j, b = base(j), { k, e } = span(s, r), on = j === state.j;
       svgA.append('rect').attr('class', 'cellbg').attr('x', ox(j) - 4).attr('y', oy(j) - 2).attr('width', cellW + 8).attr('height', cellH + 2).attr('rx', 8)
@@ -105,7 +103,7 @@
     const HB = sB && small ? 170 : Math.max(170, HA), hB = HB - 46;
     panelB.html('');
     const svgB = panelB.append('svg').attr('class', 'svgB').attr('viewBox', `0 0 ${WB} ${HB}`).attr('width', WB).attr('height', HB)
-      .attr('role', 'img').attr('aria-label', 'MAP curves: the share of each season in its best window, for every window length r.');
+      .attr('role', 'img').attr('aria-label', tr('MAP curves: the share of each season in its best window, for every window length r.', 'Đường MAP: tỷ lệ của mỗi mùa nằm trong cửa sổ tốt nhất, theo độ dài cửa sổ r.'));
     const xr = d3.scaleLinear().domain([0.5, S + 0.5]).range([Lb, WB - Rb]), yB = d3.scaleLinear().domain([0, 100]).range([hB + 6, 6]);
     [0, 50, 100].forEach(v => svgB.append('text').attr('class', 'ax ax-end').attr('x', Lb - 6).attr('y', yB(v)).attr('dominant-baseline', 'middle').text(v + '%'));
     svgB.append('line').attr('class', 'base').attr('x1', Lb).attr('x2', WB - Rb).attr('y1', yB(0) + .5).attr('y2', yB(0) + .5);
@@ -123,7 +121,7 @@
     svgB.append('text').attr('class', 'lab c dimmable cur halo').attr('x', xr(r) + (right ? -9 : 9)).attr('y', yB(s.p[r - 1]) + 17).attr('text-anchor', right ? 'end' : 'start')
       .text(`${s.tiny}: ${f1(s.p[r - 1])}%`);
     [1, 10, 20, 30].forEach(v => svgB.append('text').attr('class', 'ax ax-mid').attr('x', xr(v)).attr('y', yB(0) + 17).text(v));
-    svgB.append('text').attr('class', 'ax ax-mid').attr('x', (Lb + WB - Rb) / 2).attr('y', yB(0) + 34).text('window length r (weeks)');
+    svgB.append('text').attr('class', 'ax ax-mid').attr('x', (Lb + WB - Rb) / 2).attr('y', yB(0) + 34).text(tr('window length r (weeks)', 'độ dài cửa sổ r (tuần)'));
     svgB.append('g').attr('class', 'lyr-focus');
     B = { WB, Lb, xr, yB };
     drawFocus();
@@ -162,8 +160,8 @@
     if (key === 'sum' || key === 'trj') keep('.svgA .inwin, .svgA .win');
     if (key === 'trj' || key === 'prj') keep('.svgB .cur');
     if (key === 'prj') keep('.svgB .mapdot, .svgB .mapline');
-    if (key === 'tSj') { keep(`.svgA .bar.s${state.j}`); bracket(state.j, x(state.j, 1), x(state.j, S + 1), `${A.small ? '' : 'total '}${fmtT(sea().total)}`); }
-    if (key === 'S') bracket(state.j, x(state.j, 1), x(state.j, S + 1), `S = ${S} weeks`);
+    if (key === 'tSj') { keep(`.svgA .bar.s${state.j}`); bracket(state.j, x(state.j, 1), x(state.j, S + 1), `${A.small ? '' : tr('total ', 'tổng ')}${fmtT(sea().total)}`); }
+    if (key === 'S') bracket(state.j, x(state.j, 1), x(state.j, S + 1), tr(`S = ${S} weeks`, `S = ${S} tuần`));
     if (key === 'r') seasons.forEach(s => { const { k, e } = span(s, r); bracket(s.j, x(s.j, k) + 1, x(s.j, e + 1) - 1, `r = ${r}`); });
     if (key === 'k') seasons.forEach(s => { const { k } = span(s, r), b = base(s.j), xx = x(s.j, k) + (cwk - bw) / 2 - 2;
       fa.append('line').attr('x1', xx).attr('x2', xx).attr('y1', b - bh - 4).attr('y2', b + 3).attr('stroke', 'var(--head)').attr('stroke-width', 2.2);
@@ -183,4 +181,4 @@
   MEM.outsideTap(card.root.node(), () => { if (state.probe) { state.probe = null; ex.clearChart(); drawFocus(); } });
   update();
   MEM.watchWidth(panelA.node(), () => draw());
-})();
+});

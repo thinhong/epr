@@ -7,7 +7,7 @@
    slide(): each bar drops to its own height (its bin) and slides across into the histogram. */
 const STAGE = (function () {
   'use strict';
-  const { weeks, S, N, f1, reduce } = MEM;
+  const { weeks, S, N, tr, num, f1, reduce } = MEM;
   const ease = d3.easeCubicInOut;
   const T = (sel, dur, delay) => (dur && !reduce ? sel.transition().delay(delay || 0).duration(dur).ease(ease) : sel);
 
@@ -154,8 +154,8 @@ const STAGE = (function () {
         g.append('text').attr('class', 'ax ax-end tk').attr('data-c', near.join(' ')).attr('x', a.x0 - 7).attr('y', y).attr('dominant-baseline', 'middle').text(fmt(v)); });
       g.append('text').attr('class', 'ax').attr('x', 0).attr('y', top - 12).text(name);
       return g; };
-    axis('pax', v => Y(o.f(v)), o.ticks, d3.format(',.0f'), o.axisName, true);
-    if (o.lin) axis('pax-lin', v => y0 - v * hp / o.lin.hi, d3.ticks(0, o.lin.hi, 4), d3.format(',.0f'), 'rate', false).style('opacity', 0);
+    axis('pax', v => Y(o.f(v)), o.ticks, num(',.0f'), o.axisName, true);
+    if (o.lin) axis('pax-lin', v => y0 - v * hp / o.lin.hi, d3.ticks(0, o.lin.hi, 4), num(',.0f'), tr('rate', 'tỷ suất'), false).style('opacity', 0);
     svg.append('line').attr('class', 'base').attr('x1', a.x0).attr('x2', a.x1).attr('y1', y0 + .5).attr('y2', y0 + .5);
     o.rows.forEach(r => svg.append('text').attr('class', 'ax ax-mid grp').attr('x', a.x0 + (r.s.j - .5) * gw).attr('y', y0 + 16).text(gw >= 70 ? r.s.short : r.s.tiny));
     const barY = (q, lin) => (lin ? y0 - q.v * hp / o.lin.hi : Y(o.f(q.v)));
@@ -173,7 +173,7 @@ const STAGE = (function () {
       ng.append('rect').attr('x', xH0).attr('y', y00).attr('width', xW - xH0).attr('height', yLo - y00).attr('fill', `url(#${o.hatchId})`).attr('opacity', .6);
       ng.append('line').attr('x1', xH0).attr('x2', xW).attr('y1', y00 + .5).attr('y2', y00 + .5).attr('stroke', 'var(--inactive)').attr('stroke-dasharray', '2 3');
       const t = ng.append('text').attr('class', 'ax negtxt').attr('y', y00 + 15);
-      ['rates below 0', 'cannot happen'].forEach((s, q) => t.append('tspan').attr('x', xH0 + 5).attr('dy', q ? 14 : 0).text(s));
+      tr(['rates below 0', 'cannot happen'], ['tỷ suất không', 'thể dưới 0']).forEach((s, q) => t.append('tspan').attr('x', xH0 + 5).attr('dy', q ? 14 : 0).text(s));
       if (t.node().getBBox().width > xW - 3.6 * u - xH0 - 12 || yLo - y00 < 34) t.remove(); }
     svg.selectAll('.hblk').data(blocks).join('rect').attr('class', q => `dimmable hblk rk${q.o.rank} s${q.o.j}`)
       .attr('x', q => xW - q.c * u).attr('y', q => Y(o.b0 + (q.b + 1) * o.bw)).attr('width', u).attr('height', o.bw * k)
@@ -187,7 +187,7 @@ const STAGE = (function () {
     d3.ticks(0, cmax, 4).forEach(c => { const x = xW - c * u;
       cax.append('line').attr('x1', x).attr('x2', x).attr('y1', yLo).attr('y2', yLo + 4).attr('stroke', 'var(--inactive)');
       cax.append('text').attr('class', 'ax ax-mid').attr('x', x).attr('y', yLo + 16).text(c); });
-    if (wide) cax.append('text').attr('class', 'ax').attr('x', xH0).attr('y', yLo + 16).text('weeks');
+    if (wide) cax.append('text').attr('class', 'ax').attr('x', xH0).attr('y', yLo + 16).text(tr('weeks', 'tuần'));
     // the z axis: the same levels, counted in standard deviations from the mean
     const zg = svg.append('g');
     zg.append('line').attr('class', 'zax').attr('x1', xZ).attr('x2', xZ).attr('y1', top).attr('y2', yLo).attr('stroke', 'var(--rule2)');
@@ -206,11 +206,14 @@ const STAGE = (function () {
     // the thresholds: one horizontal line each, across the bars and the histogram; the value as a tag
     // on the rate axis and the name beside the histogram, moved apart when two lines are close
     const tagY = MEM.dodge(o.cuts.map(c => ({ y: Y(o.uOfZ(c.z)) })), 13, top - 6, y0 + 6);
-    const nameY = MEM.dodge(o.cuts.map(c => ({ y: Y(o.uOfZ(c.z)) - 5 })), 13, top - 6, yLo);
+    const nameY = MEM.nameLines(o.cuts.map(c => Y(o.uOfZ(c.z))));
     o.cuts.forEach((c, q) => { const y = Y(o.uOfZ(c.z)), g = svg.append('g').attr('class', `dimmable ${c.cls}`);
       g.append('line').attr('x1', a.x0 - 4).attr('x2', xZ).attr('y1', y).attr('y2', y).attr('stroke', c.col).attr('stroke-width', 1.8).attr('stroke-dasharray', c.dash);
       g.append('text').attr('class', 'lab ' + c.lcls).attr('x', a.x0 - 7).attr('y', tagY[q].y).attr('dominant-baseline', 'middle').attr('text-anchor', 'end').text(c.tag);
-      g.append('text').attr('class', 'lab halo ' + c.lcls).attr('x', xH0 + 2).attr('y', nameY[q].y).text(small && c.short ? c.short : c.name); });
+      const name = g.append('text').attr('class', 'lab halo ' + c.lcls).attr('x', xH0 + 2).attr('y', nameY[q]).text(small && c.short ? c.short : c.name);
+      // the full name gives way to the short one where it would run into the blocks beside it
+      const beside = d3.max(cnt, (k, b) => (Y(o.b0 + b * o.bw) > nameY[q] - 12 && Y(o.b0 + (b + 1) * o.bw) < nameY[q] + 2 ? k : 0)) || 0;
+      if (c.short && name.node().getComputedTextLength() > xW - beside * u - xH0 - 6) name.text(c.short); });
     // the share of the area in each part, beside the curve and clear of the blocks
     const binOf = v => Math.max(0, Math.min(nb - 1, Math.floor((v - o.b0) / o.bw)));
     o.rlabels.forEach(l => { const v = o.uOfZ(l.z); if (v > o.hi || v < lo) return;

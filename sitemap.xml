@@ -1,39 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://thinhong.github.io/epr/index.html</loc>
-    <lastmod>2026-11-12T01:35:07.089Z</lastmod>
+    <loc>https://drthinhong.com/epr/index.html</loc>
+    <lastmod>2026-12-22T18:07:43.535Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/epithreshold.html</loc>
-    <lastmod>2026-11-12T01:35:07.089Z</lastmod>
+    <loc>https://drthinhong.com/epr/epithreshold.html</loc>
+    <lastmod>2026-12-22T18:07:43.510Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/cusum.html</loc>
-    <lastmod>2026-11-12T01:35:07.089Z</lastmod>
+    <loc>https://drthinhong.com/epr/cusum.html</loc>
+    <lastmod>2026-12-22T18:07:43.510Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/rki.html</loc>
-    <lastmod>2026-11-12T01:35:07.094Z</lastmod>
+    <loc>https://drthinhong.com/epr/rki.html</loc>
+    <lastmod>2026-12-22T18:07:43.545Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/bayes.html</loc>
-    <lastmod>2026-11-12T01:35:07.085Z</lastmod>
+    <loc>https://drthinhong.com/epr/bayes.html</loc>
+    <lastmod>2026-12-22T18:07:43.507Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/farrington.html</loc>
-    <lastmod>2026-11-12T01:35:07.089Z</lastmod>
+    <loc>https://drthinhong.com/epr/farrington.html</loc>
+    <lastmod>2026-12-22T18:07:43.510Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/mem.html</loc>
-    <lastmod>2026-11-12T01:35:07.093Z</lastmod>
+    <loc>https://drthinhong.com/epr/mem.html</loc>
+    <lastmod>2026-12-22T18:07:43.538Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/serfling.html</loc>
-    <lastmod>2026-11-12T01:35:07.094Z</lastmod>
+    <loc>https://drthinhong.com/epr/serfling.html</loc>
+    <lastmod>2026-12-22T18:07:43.545Z</lastmod>
   </url>
   <url>
-    <loc>https://thinhong.github.io/epr/references.html</loc>
-    <lastmod>2026-11-12T01:35:07.093Z</lastmod>
+    <loc>https://drthinhong.com/epr/simulation.html</loc>
+    <lastmod>2026-12-22T18:07:43.545Z</lastmod>
+  </url>
+  <url>
+    <loc>https://drthinhong.com/epr/references.html</loc>
+    <lastmod>2026-12-22T18:07:43.543Z</lastmod>
   </url>
 </urlset>

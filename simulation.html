@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Thinh Ong">
+
+<title>7&nbsp; Simulated benchmark data – Epidemic Preparedness and Response</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./serfling.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a7cb90c065d046423a8f5743c76c7ca1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2a92a8294d9eaf7c38bb49cf818c9335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/tokens.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./epithreshold.html">Epidemic threshold</a></li><li class="breadcrumb-item"><a href="./simulation.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Epidemic Preparedness and Response</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/thinhong/epr" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./epithreshold.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Epidemic threshold</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Epidemic threshold">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cusum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">CUSUM</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rki.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">RKI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./farrington.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Farrington</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Moving Epidemic Method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./serfling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-sim-truth" id="toc-sec-sim-truth" class="nav-link active" data-scroll-target="#sec-sim-truth"><span class="header-section-number">7.1</span> Where the truth comes from</a></li>
+  <li><a href="#sec-sim-inject" id="toc-sec-sim-inject" class="nav-link" data-scroll-target="#sec-sim-inject"><span class="header-section-number">7.2</span> Additive injection</a></li>
+  <li><a href="#sec-sim-switch" id="toc-sec-sim-switch" class="nav-link" data-scroll-target="#sec-sim-switch"><span class="header-section-number">7.3</span> Latent state switching</a></li>
+  <li><a href="#sec-sim-change" id="toc-sec-sim-change" class="nav-link" data-scroll-target="#sec-sim-change"><span class="header-section-number">7.4</span> Change point</a></li>
+  <li><a href="#sec-sim-wave" id="toc-sec-sim-wave" class="nav-link" data-scroll-target="#sec-sim-wave"><span class="header-section-number">7.5</span> Seasonal wave</a>
+  <ul class="collapse">
+  <li><a href="#year-types" id="toc-year-types" class="nav-link" data-scroll-target="#year-types"><span class="header-section-number">7.5.1</span> Year types</a></li>
+  </ul></li>
+  <li><a href="#sec-sim-sir" id="toc-sec-sim-sir" class="nav-link" data-scroll-target="#sec-sim-sir"><span class="header-section-number">7.6</span> Mechanistic</a>
+  <ul class="collapse">
+  <li><a href="#agent-based-models" id="toc-agent-based-models" class="nav-link" data-scroll-target="#agent-based-models"><span class="header-section-number">7.6.1</span> Agent-based models</a></li>
+  <li><a href="#renewal-equation-generators" id="toc-renewal-equation-generators" class="nav-link" data-scroll-target="#renewal-equation-generators"><span class="header-section-number">7.6.2</span> Renewal-equation generators</a></li>
+  <li><a href="#random-model-structures-at-scale" id="toc-random-model-structures-at-scale" class="nav-link" data-scroll-target="#random-model-structures-at-scale"><span class="header-section-number">7.6.3</span> Random model structures at scale</a></li>
+  </ul></li>
+  <li><a href="#sec-sim-resample" id="toc-sec-sim-resample" class="nav-link" data-scroll-target="#sec-sim-resample"><span class="header-section-number">7.7</span> Season resampling</a>
+  <ul class="collapse">
+  <li><a href="#transformed-real-seasons" id="toc-transformed-real-seasons" class="nav-link" data-scroll-target="#transformed-real-seasons"><span class="header-section-number">7.7.1</span> Transformed real seasons</a></li>
+  <li><a href="#seasons-drawn-in-order" id="toc-seasons-drawn-in-order" class="nav-link" data-scroll-target="#seasons-drawn-in-order"><span class="header-section-number">7.7.2</span> Seasons drawn in order</a></li>
+  </ul></li>
+  <li><a href="#sec-sim-fitted" id="toc-sec-sim-fitted" class="nav-link" data-scroll-target="#sec-sim-fitted"><span class="header-section-number">7.8</span> Generators fitted to data</a></li>
+  <li><a href="#sec-sim-several" id="toc-sec-sim-several" class="nav-link" data-scroll-target="#sec-sim-several"><span class="header-section-number">7.9</span> Using several designs</a></li>
+  <li><a href="#sec-sim-notes" id="toc-sec-sim-notes" class="nav-link" data-scroll-target="#sec-sim-notes"><span class="header-section-number">7.10</span> Notes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./epithreshold.html">Epidemic threshold</a></li><li class="breadcrumb-item"><a href="./simulation.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Thinh Ong </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>To compare epidemic threshold methods, we need series in which we know which weeks are epidemic. Real surveillance data cannot tell us this: any “truth” we mark on a real series is itself the output of some rule or of expert judgement. In a three-round Delphi survey, for example, 57 influenza experts agreed on the start and the end of 23 of 26 French influenza epidemics <span class="citation" data-cites="debin2013">(<a href="references.html#ref-debin2013" role="doc-biblioref">Debin et al. 2013</a>)</span>, and <span class="citation" data-cites="souty2018">Souty et al. (<a href="references.html#ref-souty2018" role="doc-biblioref">2018</a>)</span> used these periods as the gold standard to compare detection methods. Such labels remain judgements, and they exist for few seasons. A simulated benchmark builds the series and its truth together. This chapter describes six ways to do it, with a figure for each, and their variants. Each figure builds its data in steps, one row per step, with the formula of the step above its plot. Point at a week in any row (a season, in the last figure), or tap it on a phone: every row then works out its formula for it. Point at a blue symbol in a formula to see where it is in the plots.</p>
+<p>A simulation study has five parts, which <span class="citation" data-cites="morris2019">Morris et al. (<a href="references.html#ref-morris2019" role="doc-biblioref">2019</a>)</span> call ADEMP: the aims, the data-generating mechanisms, the estimands (here, the truth that a method should recover), the methods, and the performance measures. This chapter is about the data-generating mechanism and the truth it defines. It covers one series of counts at a time; generators of spatial clusters, such as the 1,220,000 benchmark data sets of <span class="citation" data-cites="kulldorff2003">Kulldorff et al. (<a href="references.html#ref-kulldorff2003" role="doc-biblioref">2003</a>)</span>, and of several correlated series <span class="citation" data-cites="levin2018">(<a href="references.html#ref-levin2018" role="doc-biblioref">Levin and Finley 2018</a>)</span> are outside its scope.</p>
+<section id="sec-sim-truth" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-sim-truth"><span class="header-section-number">7.1</span> Where the truth comes from</h2>
+<p>The designs differ in one question: how does the epidemic signal enter the series? The answer fixes what the truth is, and so which questions a design can test (<a href="#tbl-sim-designs" class="quarto-xref">Table&nbsp;<span>7.1</span></a>).</p>
+<div class="sim-stack">
+<div id="tbl-sim-designs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sim-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Six designs for simulated benchmark data.
+</figcaption>
+<div aria-describedby="tbl-sim-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>How the signal enters</th>
+<th>The truth</th>
+<th>What it can test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#sec-sim-inject">Additive injection</a></td>
+<td>Outbreak cases are made apart from a baseline and added to it</td>
+<td>The weeks that received added cases</td>
+<td>Detection, false alarms and timeliness of aberration methods</td>
+</tr>
+<tr class="even">
+<td><a href="#sec-sim-switch">Latent state switching</a></td>
+<td>A hidden two-state chain decides which weeks are outbreak weeks</td>
+<td>The hidden state of each week</td>
+<td>Whether a method recovers the outbreak weeks</td>
+</tr>
+<tr class="odd">
+<td><a href="#sec-sim-change">Change point</a></td>
+<td>The series changes once, at a chosen week, and stays changed</td>
+<td>The change week</td>
+<td>The delay to an alarm, and the false alarms before the change</td>
+</tr>
+<tr class="even">
+<td><a href="#sec-sim-wave">Seasonal wave</a></td>
+<td>Each season holds one or more waves with their own timing and size</td>
+<td>The onset, peak, end and level of each wave</td>
+<td>Onset timing and intensity levels</td>
+</tr>
+<tr class="odd">
+<td><a href="#sec-sim-sir">Mechanistic</a></td>
+<td>A transmission model makes the whole series</td>
+<td>Read from a hidden quantity of the model, by a stated rule</td>
+<td>Methods under irregular dynamics that no template describes</td>
+</tr>
+<tr class="even">
+<td><a href="#sec-sim-resample">Season resampling</a></td>
+<td>Real seasons are drawn again at random; nothing is added</td>
+<td>No week-level truth; a level for each season, from the place of its peak among all peaks</td>
+<td>Calibration of intensity thresholds</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<p>Two words need care. In this book an <a href="./epithreshold.html">epidemic threshold</a> separates the expected, endemic level from excess counts. The designs use “outbreak” and “epidemic” for different things: in additive injection the seasonal rise belongs to the baseline and only the added cases are the outbreak, while in the seasonal-wave design the seasonal rise is the epidemic. Each section says what its truth is. The truth must also be fixed before any method runs: if it is set by a threshold rule, such as the mean plus 2 standard deviations, the benchmark tests that rule against itself.</p>
+<p>The designs suit different methods. <a href="./cusum.html">CUSUM</a> and the <a href="./rki.html">RKI</a>, <a href="./bayes.html">Bayes</a> and <a href="./farrington.html">Farrington</a> methods flag weeks with more counts than expected; additive injection, latent state switching and change point give a truth of this kind, the weeks with added or changed counts. <a href="./mem.html">MEM</a> sets an epidemic threshold and intensity levels for a seasonal epidemic; the seasonal-wave design gives a truth for both, the mechanistic design gives epidemic weeks by a stated rule, and season resampling gives intensity levels only.</p>
+<p>The designs can be combined. <span class="citation" data-cites="zacher2022">Zacher and Czogiel (<a href="references.html#ref-zacher2022" role="doc-biblioref">2022</a>)</span>, for example, drew the outbreak weeks from a hidden chain and added outbreak cases to a baseline of the first design. Published studies also use variants of each design, and some generators are fitted to real data (<a href="#tbl-sim-variants" class="quarto-xref">Table&nbsp;<span>7.2</span></a>). The sections below describe them.</p>
+<div class="sim-stack">
+<div id="tbl-sim-variants" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sim-variants-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: Variants of the six designs, and generators fitted to data. Some sources are models built for other aims or in other fields; each section says how they were used.
+</figcaption>
+<div aria-describedby="tbl-sim-variants-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variant</th>
+<th>Family</th>
+<th>What changes</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Real baseline</td>
+<td><a href="#sec-sim-inject">Additive injection</a></td>
+<td>The baseline is a real series</td>
+<td><span class="citation" data-cites="mandl2004">Mandl et al. (<a href="references.html#ref-mandl2004" role="doc-biblioref">2004</a>)</span>; <span class="citation" data-cites="jackson2007">Jackson et al. (<a href="references.html#ref-jackson2007" role="doc-biblioref">2007</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Real outbreak signal</td>
+<td><a href="#sec-sim-inject">Additive injection</a></td>
+<td>The outbreak signal is taken from a real outbreak</td>
+<td><span class="citation" data-cites="wallstrom2005">Wallstrom et al. (<a href="references.html#ref-wallstrom2005" role="doc-biblioref">2005</a>)</span>; <span class="citation" data-cites="jackson2007">Jackson et al. (<a href="references.html#ref-jackson2007" role="doc-biblioref">2007</a>)</span>; <span class="citation" data-cites="texier2017">Texier et al. (<a href="references.html#ref-texier2017" role="doc-biblioref">2017</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Fitted switching model</td>
+<td><a href="#sec-sim-switch">Latent state switching</a></td>
+<td>A model with an epidemic and a non-epidemic phase is fitted to influenza or dengue data</td>
+<td><span class="citation" data-cites="lestrat1999">Le Strat and Carrat (<a href="references.html#ref-lestrat1999" role="doc-biblioref">1999</a>)</span>; <span class="citation" data-cites="martinezbeneito2008">Martínez-Beneito et al. (<a href="references.html#ref-martinezbeneito2008" role="doc-biblioref">2008</a>)</span>; <span class="citation" data-cites="nunes2013">Nunes et al. (<a href="references.html#ref-nunes2013" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="lim2020">Lim et al. (<a href="references.html#ref-lim2020" role="doc-biblioref">2020</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Change in a transmission model</td>
+<td><a href="#sec-sim-change">Change point</a></td>
+<td>The reproduction number changes at chosen weeks</td>
+<td><span class="citation" data-cites="gostic2020"><span class="nocase">Gostic et al.</span> (<a href="references.html#ref-gostic2020" role="doc-biblioref">2020</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Fitted hierarchical seasons</td>
+<td><a href="#sec-sim-wave">Seasonal wave</a></td>
+<td>Each year’s peak has its own timing, width and height, fitted to real counts</td>
+<td><span class="citation" data-cites="burr2006">Burr et al. (<a href="references.html#ref-burr2006" role="doc-biblioref">2006</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Year types</td>
+<td><a href="#sec-sim-wave">Seasonal wave</a></td>
+<td>Each season is first given a type, such as normal, high or low, which sets its wave</td>
+<td><span class="citation" data-cites="thyer2000">Thyer and Kuczera (<a href="references.html#ref-thyer2000" role="doc-biblioref">2000</a>)</span>; <span class="citation" data-cites="henley2011">Henley et al. (<a href="references.html#ref-henley2011" role="doc-biblioref">2011</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Agent-based model</td>
+<td><a href="#sec-sim-sir">Mechanistic</a></td>
+<td>People, places and care seeking are simulated</td>
+<td><span class="citation" data-cites="lewis2013">Lewis et al. (<a href="references.html#ref-lewis2013" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="carley2006">Carley et al. (<a href="references.html#ref-carley2006" role="doc-biblioref">2006</a>)</span>; <span class="citation" data-cites="ajelli2018">Ajelli et al. (<a href="references.html#ref-ajelli2018" role="doc-biblioref">2018</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Renewal equation</td>
+<td><a href="#sec-sim-sir">Mechanistic</a></td>
+<td>The reproduction number <span class="math inline">\(R_t\)</span> is set directly</td>
+<td><span class="citation" data-cites="lison2024">Lison et al. (<a href="references.html#ref-lison2024" role="doc-biblioref">2024</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Random model structures</td>
+<td><a href="#sec-sim-sir">Mechanistic</a></td>
+<td>The model structure, its parameters and the reporting are drawn at random</td>
+<td><span class="citation" data-cites="liu2025cape">Liu et al. (<a href="references.html#ref-liu2025cape" role="doc-biblioref">2025</a>)</span>; <span class="citation" data-cites="dudley2025mantis">Dudley et al. (<a href="references.html#ref-dudley2025mantis" role="doc-biblioref">2025</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Transformed real seasons</td>
+<td><a href="#sec-sim-resample">Season resampling</a></td>
+<td>Each drawn season is shifted, stretched and rescaled</td>
+<td><span class="citation" data-cites="brooks2015">Brooks et al. (<a href="references.html#ref-brooks2015" role="doc-biblioref">2015</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Seasons drawn in order</td>
+<td><a href="#sec-sim-resample">Season resampling</a></td>
+<td>Each season is drawn given the season before</td>
+<td><span class="citation" data-cites="lall1996">Lall and Sharma (<a href="references.html#ref-lall1996" role="doc-biblioref">1996</a>)</span>; <span class="citation" data-cites="viboud2003">Viboud et al. (<a href="references.html#ref-viboud2003" role="doc-biblioref">2003</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Fitted statistical model</td>
+<td><a href="#sec-sim-fitted">Fitted to data</a></td>
+<td>New series are drawn from a model fitted to real counts</td>
+<td><span class="citation" data-cites="levin2018">Levin and Finley (<a href="references.html#ref-levin2018" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="burr2006">Burr et al. (<a href="references.html#ref-burr2006" role="doc-biblioref">2006</a>)</span>; <span class="citation" data-cites="colongonzalez2018">Colón-González et al. (<a href="references.html#ref-colongonzalez2018" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="gopaluni2025">Gopaluni et al. (<a href="references.html#ref-gopaluni2025" role="doc-biblioref">2025</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Endemic and epidemic parts</td>
+<td><a href="#sec-sim-fitted">Fitted to data</a></td>
+<td>The counts have a seasonal endemic part and an epidemic part that depends on earlier counts</td>
+<td><span class="citation" data-cites="held2006">Held et al. (<a href="references.html#ref-held2006" role="doc-biblioref">2006</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Fitted transmission model</td>
+<td><a href="#sec-sim-fitted">Fitted to data</a></td>
+<td>A transmission model is fitted to real counts and run again</td>
+<td><span class="citation" data-cites="finkenstadt2000">Finkenstädt and Grenfell (<a href="references.html#ref-finkenstadt2000" role="doc-biblioref">2000</a>)</span>; <span class="citation" data-cites="becker2017">Becker and Grenfell (<a href="references.html#ref-becker2017" role="doc-biblioref">2017</a>)</span>; <span class="citation" data-cites="oidtman2019">Oidtman et al. (<a href="references.html#ref-oidtman2019" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="takahashi2016">Takahashi et al. (<a href="references.html#ref-takahashi2016" role="doc-biblioref">2016</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Models of whole seasons</td>
+<td><a href="#sec-sim-fitted">Fitted to data</a></td>
+<td>Each year’s curve is a shared curve plus a deviation of its own</td>
+<td><span class="citation" data-cites="hyndman2007">Hyndman and Ullah (<a href="references.html#ref-hyndman2007" role="doc-biblioref">2007</a>)</span>; <span class="citation" data-cites="pedersen2019">Pedersen et al. (<a href="references.html#ref-pedersen2019" role="doc-biblioref">2019</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Deep generative model</td>
+<td><a href="#sec-sim-fitted">Fitted to data</a></td>
+<td>A neural network learns the distribution of whole series</td>
+<td><span class="citation" data-cites="yoon2019"><span class="nocase">Yoon et al.</span> (<a href="references.html#ref-yoon2019" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="lemaitre2026">Lemaitre and Lessler (<a href="references.html#ref-lemaitre2026" role="doc-biblioref">2026</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-sim-inject" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-sim-inject"><span class="header-section-number">7.2</span> Additive injection</h2>
+<p>In additive injection, a baseline series and an outbreak are made separately and then added. The truth is every week that received at least one outbreak case. The baseline can be a real series, a series drawn from a model fitted to real counts (<a href="#sec-sim-fitted" class="quarto-xref"><span>Section 7.8</span></a>), or a fully synthetic series. Data with a real baseline are called semisynthetic <span class="citation" data-cites="mandl2004">(<a href="references.html#ref-mandl2004" role="doc-biblioref">Mandl et al. 2004</a>)</span>. They were the usual choice in early syndromic surveillance: in a review of 63 evaluation studies, 8 of the 10 syndromic or bioterrorism studies that used synthetic data added simulated outbreaks to real baselines <span class="citation" data-cites="watkins2006">(<a href="references.html#ref-watkins2006" role="doc-biblioref">Watkins et al. 2006</a>)</span>. The most reused fully synthetic version is the design of <span class="citation" data-cites="noufaily2013">Noufaily et al. (<a href="references.html#ref-noufaily2013" role="doc-biblioref">2013</a>)</span>, which <span class="citation" data-cites="bedubourg2017">Bédubourg and Le Strat (<a href="references.html#ref-bedubourg2017" role="doc-biblioref">2017</a>)</span> used to compare 21 methods and <span class="citation" data-cites="yang2018">Yang et al. (<a href="references.html#ref-yang2018" role="doc-biblioref">2018</a>)</span> used to compare statistical and forecasting methods. Following the description of <span class="citation" data-cites="bedubourg2017">Bédubourg and Le Strat (<a href="references.html#ref-bedubourg2017" role="doc-biblioref">2017</a>)</span>, it has five steps:</p>
+<ol type="1">
+<li><strong>The mean.</strong> For each week <span class="math inline">\(t\)</span>, <span class="math inline">\(\log \mu_t\)</span> is a level, a trend and <span class="math inline">\(m\)</span> yearly harmonics, where <span class="math inline">\(m\)</span> is 0, 1 or 2.</li>
+<li><strong>Baseline counts.</strong> <span class="math inline">\(Y_t\)</span> is drawn from a negative binomial distribution with mean <span class="math inline">\(\mu_t\)</span> and variance <span class="math inline">\(\phi\mu_t\)</span>, with <span class="math inline">\(\phi \ge 1\)</span>; <span class="math inline">\(\phi = 1\)</span> gives Poisson counts.</li>
+<li><strong>Outbreak sizes.</strong> An outbreak starts in a random week <span class="math inline">\(s\)</span> and has <span class="math inline">\(N\)</span> cases, drawn from a Poisson distribution with mean <span class="math inline">\(k\)</span> times the standard deviation (SD) of the baseline count in week <span class="math inline">\(s\)</span>.</li>
+<li><strong>When the cases happen.</strong> The cases are spread in time by a lognormal distribution whose log has mean 0 and SD 0.5. Weeks are whole numbers, so a case with delay <span class="math inline">\(D\)</span> falls in week <span class="math inline">\(s + \lfloor D \rfloor\)</span>, as in the surveillance package <span class="citation" data-cites="surveillance_pkg">(<a href="references.html#ref-surveillance_pkg" role="doc-biblioref">Höhle et al. 2026</a>)</span>: half the cases stay in week <span class="math inline">\(s\)</span>, 42% fall in week <span class="math inline">\(s + 1\)</span> and 7% in week <span class="math inline">\(s + 2\)</span>.</li>
+<li><strong>What a method sees.</strong> The count a method sees is <span class="math inline">\(X_t = Y_t + O_t\)</span>, where <span class="math inline">\(O_t\)</span> is the number of outbreak cases in week <span class="math inline">\(t\)</span>. The truth is 1 where <span class="math inline">\(O_t &gt; 0\)</span>.</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+\log \mu_t &amp;= \theta + \beta t + \textstyle\sum_{j=1}^{m} s_j(t) \\
+s_j(t) &amp;= \gamma_1 \cos(\omega j t) + \gamma_2 \sin(\omega j t) \\
+\omega &amp;= 2\pi/52 \\
+Y_t &amp;\sim \operatorname{NB}\left(\mu_t,\ \phi\mu_t\right) \\
+N &amp;\sim \operatorname{Poisson}\left(k\sqrt{\phi\,\mu_s}\right) \\
+d_i &amp;= \lfloor D_i \rfloor, \quad \log D_i \sim \mathcal{N}\left(0,\ 0.5^2\right) \\
+X_t &amp;= Y_t + O_t
+\end{aligned}
+\]</span></p>
+<div id="fig-sim-inject" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sim-inject-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-sim-inject" class="mem-fig sim-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-inject-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: One simulated series, built in the five steps above, one row per step. Each row shows its formula, the numbers of the selected week (the blue line) and its plot; in rows 3 and 4, each block is one outbreak case. Point at a week, or tap it on a phone, to read its numbers in every row, and press <strong>Show how</strong> to watch the rows built in order. The figure shows two years (104 weeks) instead of 12, and keeps its three outbreaks apart by starting each one in its own third of the two years; the published design draws the start weeks independently.
+</figcaption>
+</figure>
+</div>
+<p>A series of the published design has 624 weeks. Four outbreaks start among the earlier weeks, which <span class="citation" data-cites="yang2018">Yang et al. (<a href="references.html#ref-yang2018" role="doc-biblioref">2018</a>)</span> give as weeks 313 to 575, and one starts among the last 49 weeks, where the methods are scored. <span class="citation" data-cites="bedubourg2017">Bédubourg and Le Strat (<a href="references.html#ref-bedubourg2017" role="doc-biblioref">2017</a>)</span> used <span class="math inline">\(k\)</span> = 0, 2, 3, 5 or 10 for the four earlier outbreaks and <span class="math inline">\(k\)</span> = 1 to 10 for the last one.</p>
+<p>The 42 scenarios combine seven blocks of parameters with three seasonal patterns (<span class="math inline">\(m\)</span> = 0, 1, 2), without and then with a trend, so each block holds six scenarios, numbered in that order (<a href="#tbl-sim-noufaily" class="quarto-xref">Table&nbsp;<span>7.3</span></a>). Each scenario was simulated 100 times <span class="citation" data-cites="bedubourg2017">(<a href="references.html#ref-bedubourg2017" role="doc-biblioref">Bédubourg and Le Strat 2017</a>)</span>.</p>
+<div class="sim-tight">
+<div id="tbl-sim-noufaily" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sim-noufaily-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.3: The parameter blocks of the 42 scenarios of <span class="citation" data-cites="noufaily2013">Noufaily et al. (<a href="references.html#ref-noufaily2013" role="doc-biblioref">2013</a>)</span>. The values are from the supplementary table of <span class="citation" data-cites="zacher2022">Zacher and Czogiel (<a href="references.html#ref-zacher2022" role="doc-biblioref">2022</a>)</span>, which lists 14 of the scenarios, and they agree with the examples given by <span class="citation" data-cites="yang2018">Yang et al. (<a href="references.html#ref-yang2018" role="doc-biblioref">2018</a>)</span>; the original table was not seen.
+</figcaption>
+<div aria-describedby="tbl-sim-noufaily-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenarios</th>
+<th><span class="math inline">\(\theta\)</span></th>
+<th><span class="math inline">\(\gamma_1\)</span></th>
+<th><span class="math inline">\(\gamma_2\)</span></th>
+<th><span class="math inline">\(\phi\)</span></th>
+<th><span class="math inline">\(\beta\)</span> with a trend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 to 6</td>
+<td>0.1</td>
+<td>0.6</td>
+<td>0.6</td>
+<td>1.5</td>
+<td>0.0025</td>
+</tr>
+<tr class="even">
+<td>7 to 12</td>
+<td>−2</td>
+<td>0.1</td>
+<td>0.3</td>
+<td>2</td>
+<td>0.005</td>
+</tr>
+<tr class="odd">
+<td>13 to 18</td>
+<td>1.5</td>
+<td>0.2</td>
+<td>−0.4</td>
+<td>1</td>
+<td>0.003</td>
+</tr>
+<tr class="even">
+<td>19 to 24</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>5</td>
+<td>0.002</td>
+</tr>
+<tr class="odd">
+<td>25 to 30</td>
+<td>2.5</td>
+<td>1</td>
+<td>0.1</td>
+<td>3</td>
+<td>0.001</td>
+</tr>
+<tr class="even">
+<td>31 to 36</td>
+<td>3.75</td>
+<td>0.1</td>
+<td>−0.1</td>
+<td>1.1</td>
+<td>0.001</td>
+</tr>
+<tr class="odd">
+<td>37 to 42</td>
+<td>5</td>
+<td>0.05</td>
+<td>0.01</td>
+<td>1.2</td>
+<td>0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<p>Other studies changed the baseline, the outbreak signal, or both (<a href="#tbl-sim-inject-studies" class="quarto-xref">Table&nbsp;<span>7.4</span></a>).</p>
+<div class="sim-stack">
+<div id="tbl-sim-inject-studies" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sim-inject-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.4: Studies that used additive injection.
+</figcaption>
+<div aria-describedby="tbl-sim-inject-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Study</th>
+<th>Baseline</th>
+<th>Outbreak signal</th>
+<th>Question, and why the design fits it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="citation" data-cites="mandl2004">Mandl et al. (<a href="references.html#ref-mandl2004" role="doc-biblioref">2004</a>)</span></td>
+<td>Real daily respiratory syndrome counts from the emergency departments of two hospitals that share a catchment area</td>
+<td>Signals set by a controlled feature set: size, shape and duration, among others</td>
+<td>How sensitivity and specificity change with each feature of the outbreak; the designer sets every feature, while the real background brings the noise of a real system</td>
+</tr>
+<tr class="even">
+<td><span class="citation" data-cites="zhu2005">Zhu et al. (<a href="references.html#ref-zhu2005" role="doc-biblioref">2005</a>)</span></td>
+<td>Daily respiratory counts at emergency departments, simulated with serially correlated random effects; 100 days, 5,000 runs</td>
+<td>The incidence rises to three times the baseline, slowly or suddenly, and is back by day 8</td>
+<td>How the EARS methods work on serially correlated data; the runs were repeated without serial correlation to compare</td>
+</tr>
+<tr class="odd">
+<td><span class="citation" data-cites="hutwagner2005">Hutwagner et al. (<a href="references.html#ref-hutwagner2005" role="doc-biblioref">2005</a>)</span></td>
+<td>Daily negative binomial counts for 6 years, from 56 parameter sets based on the means and SDs of real surveillance series, with effects of the day of the week, holidays, season and trend; 1,000 runs each</td>
+<td>Single-day spikes, log-normal outbreaks (a fast rise) and inverted log-normal outbreaks (a slow start), with different sizes and incubation times, in 50 of the 56 sets</td>
+<td>Whether methods that need little history (C1, C2, C3) are as sensitive and specific as methods that need 5 years (historical limits and a seasonally adjusted CUSUM); the simulation gives all five methods the same series</td>
+</tr>
+<tr class="even">
+<td><span class="citation" data-cites="wallstrom2005">Wallstrom et al. (<a href="references.html#ref-wallstrom2005" role="doc-biblioref">2005</a>)</span></td>
+<td>Real daily sales of antidiarrhoeal remedies in Washington, DC, August to December 2003</td>
+<td>The weekly sales of one pharmacy during the waterborne <em>Cryptosporidium</em> outbreak in North Battleford, Saskatchewan, in 2001, scaled to outbreaks that affect 0.1% to 10% of the population and to data completeness of 50%, 89% or 100%, and started on every feasible day</td>
+<td>How large an outbreak must be to be detected, and how early; a real outbreak keeps the known relation between outbreak size and signal, and the tool can ask whether an outbreak seen elsewhere would be detected at home</td>
+</tr>
+<tr class="odd">
+<td><span class="citation" data-cites="burr2006">Burr et al. (<a href="references.html#ref-burr2006" role="doc-biblioref">2006</a>)</span></td>
+<td>Daily respiratory counts at an emergency department in Albuquerque, 1994 to 2003, and series simulated from two models fitted to them: one season for every year, or a season of its own for each year</td>
+<td>Log-normal outbreaks of 1 to 20 days, of 5 to 50 forecast-error SDs, started on a random day of the test year</td>
+<td>Whether simulated baselines give the detection probabilities of the real one; the mean was 0.83 on the real baseline, 0.88 when every year had the same season and 0.84 when each year had its own</td>
+</tr>
+<tr class="even">
+<td><span class="citation" data-cites="jackson2007">Jackson et al. (<a href="references.html#ref-jackson2007" role="doc-biblioref">2007</a>)</span></td>
+<td>Four real syndromes from emergency departments in King County, daily means 2 to 60</td>
+<td>Five shapes from historical outbreaks, 1 to 32 days, 5 to 50 cases, started on every other day of 2004: 226,920 datasets</td>
+<td>Which of six methods works best in their own system; real baselines were kept because it was unknown how well simulated data mimic real counts, and an alert rate was reported because the baselines may hold real outbreaks</td>
+</tr>
+<tr class="odd">
+<td><span class="citation" data-cites="bedubourg2017">Bédubourg and Le Strat (<a href="references.html#ref-bedubourg2017" role="doc-biblioref">2017</a>)</span></td>
+<td>The Noufaily design, 42 scenarios</td>
+<td>Five outbreaks per series, 231,000 series</td>
+<td>A comparison of 21 methods; a simulation gives the exact timing of every outbreak, a gold standard, and outbreaks in the baseline weeks show how methods cope with past outbreaks</td>
+</tr>
+<tr class="even">
+<td><span class="citation" data-cites="noufaily2019">Noufaily et al. (<a href="references.html#ref-noufaily2019" role="doc-biblioref">2019</a>)</span></td>
+<td>Daily negative binomial counts with day-of-week effects, 16 signals, 100 runs each</td>
+<td>Spiked and seasonal outbreaks, size as in the weekly design</td>
+<td>Algorithms for daily syndromic surveillance, where counts depend on the day of the week</td>
+</tr>
+<tr class="odd">
+<td><span class="citation" data-cites="colongonzalez2018">Colón-González et al. (<a href="references.html#ref-colongonzalez2018" role="doc-biblioref">2018</a>)</span></td>
+<td>100 simulated series from fitted models of syndromic indicators in England, daily</td>
+<td>Outbreaks from compartmental models (pandemic influenza with <span class="math inline">\(R_0\)</span> = 1.57, 2.25 or 2.93; a point-source cryptosporidiosis outbreak), turned into indicator counts through the shares who consult and are coded</td>
+<td>Which events the system can detect; the model sets the size and length of each outbreak, and the authors call single-day outbreaks unlike real epidemics</td>
+</tr>
+<tr class="even">
+<td><span class="citation" data-cites="gopaluni2025">Gopaluni et al. (<a href="references.html#ref-gopaluni2025" role="doc-biblioref">2025</a>)</span></td>
+<td>Monthly negative binomial counts, with parameters fitted to respiratory infections in 24 facilities in Liberia; seven data-generating mechanisms</td>
+<td>One outbreak of 1 to 20 SD in month 49, plus earlier “aberrations” in the training months</td>
+<td>How past aberrations in the training data change the accuracy of rolling methods, so the design adds them on purpose</td>
+</tr>
+<tr class="odd">
+<td><span class="citation" data-cites="texier2017">Texier et al. (<a href="references.html#ref-texier2017" role="doc-biblioref">2017</a>)</span></td>
+<td>(signal only)</td>
+<td>Outbreak curves resampled from real outbreaks of norovirus, measles, anthrax and dengue</td>
+<td>Simple geometric shapes show only the smallest detectable peak; real shapes show how the shape changes detection</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>A Poisson size can be 0. The outbreak is then planned but adds nothing, and no method can detect it.</li>
+<li>With a small <span class="math inline">\(k\)</span> on a large, noisy baseline, an outbreak may be too small for any method, and all methods look poor in the same way.</li>
+<li>A real baseline may already hold outbreaks, so a “false” alarm may be a true one <span class="citation" data-cites="jackson2007">(<a href="references.html#ref-jackson2007" role="doc-biblioref">Jackson et al. 2007</a>)</span>.</li>
+<li>The seasonal rise is part of the baseline. The design therefore says nothing about the onset or the intensity of a seasonal epidemic.</li>
+<li>The baseline of the Noufaily design is a negative binomial regression with harmonics, the same kind of model as the Farrington flexible method and BODA, which may favour them. No study found here has tested this.</li>
+<li>The baseline repeats the same seasonal curve every year, apart from the trend. With a baseline of this kind, <span class="citation" data-cites="burr2006">Burr et al. (<a href="references.html#ref-burr2006" role="doc-biblioref">2006</a>)</span> found detection probabilities higher than on real data for some methods; a baseline whose season changed from year to year came closer to the real results.</li>
+<li>Given <span class="math inline">\(\mu_t\)</span>, the counts are independent from week to week, while counts of infections often depend on the weeks before <span class="citation" data-cites="weiss2015">(<a href="references.html#ref-weiss2015" role="doc-biblioref">Weiß 2015</a>)</span>. <span class="citation" data-cites="zhu2005">Zhu et al. (<a href="references.html#ref-zhu2005" role="doc-biblioref">2005</a>)</span> compared runs with and without serial correlation. Count models with serial dependence, such as integer-valued autoregressive (INAR) processes, can replace step 2 <span class="citation" data-cites="weiss2015">(<a href="references.html#ref-weiss2015" role="doc-biblioref">Weiß 2015</a>)</span>.</li>
+<li><span class="citation" data-cites="levin2018">Levin and Finley (<a href="references.html#ref-levin2018" role="doc-biblioref">2018</a>)</span> note that a reader must take on trust that the 42 parameter sets reflect the dynamics of real infection counts.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><code>surveillance::sts_creation()</code> and the Noufaily design
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The surveillance package simulates this design with <code>sts_creation()</code>. Its source code (version 1.27.0) differs from the description above in three ways <span class="citation" data-cites="surveillance_pkg">(<a href="references.html#ref-surveillance_pkg" role="doc-biblioref">Höhle et al. 2026</a>)</span>:</p>
+<ul>
+<li><code>overdispersion</code> is the <code>size</code> of <code>rnbinom()</code>, so the variance is <span class="math inline">\(\mu + \mu^2/\text{size}\)</span>, not <span class="math inline">\(\phi\mu\)</span>.</li>
+<li>The mean outbreak size is <code>sizesOutbreak</code> times the variance of the baseline count, not its SD, and the variance is taken in the last week of the series, not in the start week.</li>
+<li>Outbreaks are added only when more than one is given, and weeks without cases inside an outbreak are closed up.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: one series of the Noufaily design
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># scenario 29: theta = 2.5, gamma = (1, 0.1), m = 1, phi = 3, trend beta = 0.001</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fl">2.5</span>; beta <span class="ot">&lt;-</span> <span class="fl">0.001</span>; gamma1 <span class="ot">&lt;-</span> <span class="dv">1</span>; gamma2 <span class="ot">&lt;-</span> <span class="fl">0.1</span>; m <span class="ot">&lt;-</span> <span class="dv">1</span>; phi <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># negative binomial with mean mu and variance phi * mu (Poisson when phi = 1)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>rnb <span class="ot">&lt;-</span> <span class="cf">function</span>(mu, phi) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (phi <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">rpois</span>(<span class="fu">length</span>(mu), mu) <span class="cf">else</span> <span class="fu">rnbinom</span>(<span class="fu">length</span>(mu), <span class="at">mu =</span> mu, <span class="at">size =</span> mu <span class="sc">/</span> (phi <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># steps 1 and 2: the mean and the baseline counts</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">624</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">map_dbl</span>(t, \(tt) <span class="fu">sum</span>(gamma1 <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> <span class="fu">seq_len</span>(m) <span class="sc">*</span> tt <span class="sc">/</span> <span class="dv">52</span>) <span class="sc">+</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                                         gamma2 <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> <span class="fu">seq_len</span>(m) <span class="sc">*</span> tt <span class="sc">/</span> <span class="dv">52</span>))),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>         <span class="at">mu =</span> <span class="fu">exp</span>(theta <span class="sc">+</span> beta <span class="sc">*</span> t <span class="sc">+</span> season),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="fu">rnb</span>(mu, phi),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">o =</span> <span class="dv">0</span>L)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># steps 3 and 4: an outbreak of N ~ Poisson(k x SD) cases that starts in week s;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># each case lands floor(D) weeks later, with log D ~ N(0, 0.5^2)</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>add_outbreak <span class="ot">&lt;-</span> <span class="cf">function</span>(sim, s, k) {</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">1</span>, k <span class="sc">*</span> <span class="fu">sqrt</span>(phi <span class="sc">*</span> sim<span class="sc">$</span>mu[s]))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  weeks <span class="ot">&lt;-</span> s <span class="sc">+</span> <span class="fu">floor</span>(<span class="fu">rlnorm</span>(n, <span class="at">meanlog =</span> <span class="dv">0</span>, <span class="at">sdlog =</span> <span class="fl">0.5</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  weeks <span class="ot">&lt;-</span> weeks[weeks <span class="sc">&lt;=</span> <span class="fu">nrow</span>(sim)]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  sim <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">o =</span> o <span class="sc">+</span> <span class="fu">tabulate</span>(weeks, <span class="at">nbins =</span> <span class="fu">nrow</span>(sim)))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> <span class="fu">sample</span>(<span class="dv">313</span><span class="sc">:</span><span class="dv">575</span>, <span class="dv">4</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)) sim <span class="ot">&lt;-</span> <span class="fu">add_outbreak</span>(sim, s, <span class="at">k =</span> <span class="dv">3</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">add_outbreak</span>(sim, <span class="fu">sample</span>(<span class="dv">576</span><span class="sc">:</span><span class="dv">624</span>, <span class="dv">1</span>), <span class="at">k =</span> <span class="dv">5</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># step 5: what a method sees, and the truth</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> sim <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">x =</span> y <span class="sc">+</span> o, <span class="at">truth =</span> o <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">fill =</span> truth), <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> mu)) <span class="sc">+</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"week"</span>, <span class="at">y =</span> <span class="st">"count"</span>, <span class="at">fill =</span> <span class="st">"outbreak week"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-sim-switch" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-sim-switch"><span class="header-section-number">7.3</span> Latent state switching</h2>
+<p>Here a hidden chain of states decides which weeks are outbreak weeks, and the state changes the distribution of the count. The truth is the hidden state of each week. The surveillance package has a generator of this kind, <code>sim.pointSource()</code>, which the examples of its detection functions use <span class="citation" data-cites="hoehle2007 surveillance_pkg">(<a href="references.html#ref-hoehle2007" role="doc-biblioref">Höhle 2007</a>; <a href="references.html#ref-surveillance_pkg" role="doc-biblioref">Höhle et al. 2026</a>)</span>. It has three steps:</p>
+<ol type="1">
+<li><strong>The hidden state.</strong> The chain starts without an outbreak, <span class="math inline">\(Z_1 = 0\)</span>. Each week, an outbreak starts with probability <span class="math inline">\(1 - p\)</span> if there is none, and goes on with probability <span class="math inline">\(r\)</span> if there is one.</li>
+<li><strong>The mean.</strong> <span class="math inline">\(\log\mu_t = A\sin\left(\omega(t + \varphi)\right) + \alpha\)</span> <span class="math inline">\(+\, \beta t + K Z_t\)</span>, with <span class="math inline">\(\omega = 2\pi/52\)</span>, so an outbreak week has its mean multiplied by <span class="math inline">\(e^{K}\)</span>.</li>
+<li><strong>Counts and truth.</strong> <span class="math inline">\(Y_t \sim \operatorname{Poisson}(\mu_t)\)</span>, and <span class="math inline">\(Z_t\)</span> is the truth.</li>
+</ol>
+<p>An outbreak therefore lasts <span class="math inline">\(1/(1 - r)\)</span> weeks on average, and the gap between outbreaks is <span class="math inline">\(1/(1 - p)\)</span> weeks on average; both lengths follow geometric distributions. The help page of <code>sim.pointSource()</code> describes <span class="math inline">\(p\)</span> and <span class="math inline">\(r\)</span> the other way round. The meanings above follow the source code (file <code>R/sim_pointSource.R</code>, version 1.27.0): a run of that code in R gave outbreaks of <span class="math inline">\(1/(1 - r)\)</span> weeks on average, as the code implies.</p>
+<div id="fig-sim-switch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sim-switch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-sim-switch" class="mem-fig sim-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-switch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: One series of 208 weeks, built in the three steps above, one row per step. In row 1, a week is an outbreak week when its random number <span class="math inline">\(U_t\)</span> (a dot) is below the chance of an outbreak (the line); the square-root axis keeps small chances visible. Amber marks the outbreak weeks, and the strip under row 3 is the truth. Point at a week, or tap it on a phone, to see how each row works out its numbers for that week. The sliders change <span class="math inline">\(p\)</span> and <span class="math inline">\(r\)</span> (step 1) and <span class="math inline">\(K\)</span> and <span class="math inline">\(A\)</span> (step 2). The starting values are those of the examples in the package’s help pages.
+</figcaption>
+</figure>
+</div>
+<div class="sim-tight">
+<div id="tbl-sim-switch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sim-switch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.5: Settings of <code>sim.pointSource()</code> in the surveillance package, version 1.27.0; all use <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(\alpha = 1\)</span>, <span class="math inline">\(\beta = 0\)</span>, <span class="math inline">\(\varphi = 0\)</span> and a frequency of 1 <span class="citation" data-cites="surveillance_pkg">(<a href="references.html#ref-surveillance_pkg" role="doc-biblioref">Höhle et al. 2026</a>)</span>. With the defaults, an outbreak starts in about 1 week in 100 and lasts one week: a point source.
+</figcaption>
+<div aria-describedby="tbl-sim-switch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th><span class="math inline">\(p\)</span></th>
+<th><span class="math inline">\(r\)</span></th>
+<th><span class="math inline">\(K\)</span></th>
+<th>Weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Defaults of <code>sim.pointSource()</code></td>
+<td>0.99</td>
+<td>0.01</td>
+<td>must be given</td>
+<td>400</td>
+</tr>
+<tr class="even">
+<td>Examples of <code>algo.rki()</code>, <code>algo.bayes()</code> and <code>earsC()</code></td>
+<td>0.99</td>
+<td>0.5</td>
+<td>1.7</td>
+<td>208</td>
+</tr>
+<tr class="odd">
+<td>Example of <code>algo.hmm()</code></td>
+<td>0.98</td>
+<td>0.8</td>
+<td>1.5</td>
+<td>156</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<p><span class="citation" data-cites="zacher2022">Zacher and Czogiel (<a href="references.html#ref-zacher2022" role="doc-biblioref">2022</a>)</span> used a chain of this kind on the baselines of 14 Noufaily scenarios. For each series they drew the probability of staying without an outbreak from a uniform distribution on 0.9 to 1, and the probability of staying in an outbreak from 0.4 to 0.6; in outbreak weeks they added a Poisson count with mean <span class="math inline">\(2\sqrt{\phi\mu_t}\)</span>, plus 2 cases. Their question was whether a supervised hidden Markov model detects outbreaks better than an unsupervised one. The simulation tested it in a controlled setting, next to real data whose outbreak labels cannot be made public for legal reasons.</p>
+<p>Two-state hidden Markov models, with an epidemic and a non-epidemic phase, have also been fitted to weekly influenza and dengue data. <span class="citation" data-cites="lestrat1999">Le Strat and Carrat (<a href="references.html#ref-lestrat1999" role="doc-biblioref">1999</a>)</span> used Gaussian observations in each state. <span class="citation" data-cites="martinezbeneito2008">Martínez-Beneito et al. (<a href="references.html#ref-martinezbeneito2008" role="doc-biblioref">2008</a>)</span> modelled the weekly differences of the rates as a first-order autoregressive process in epidemic phases and as white noise in other weeks. <span class="citation" data-cites="nunes2013">Nunes et al. (<a href="references.html#ref-nunes2013" role="doc-biblioref">2013</a>)</span> let the chance of switching depend on covariates: an early observation of the week’s rate and the number of positive tests. <span class="citation" data-cites="lim2020">Lim et al. (<a href="references.html#ref-lim2020" role="doc-biblioref">2020</a>)</span> fitted an epidemic and an endemic regime to weekly dengue counts in Singapore, 2000 to 2017, each with an autoregression of its own on the weekly differences of the counts. On average, an epidemic regime lasted about 20 weeks and an endemic one about 66 weeks, so a cycle of the two took about 86 weeks, and epidemic regimes started less than once a year. These models were built to detect or describe epidemics, but each can also generate series: simulate the chain, then the observations. A model of weekly differences with normal noise, such as that of <span class="citation" data-cites="lim2020">Lim et al. (<a href="references.html#ref-lim2020" role="doc-biblioref">2020</a>)</span>, has no floor at zero, so its series need a count model before they can serve as counts. To give one epidemic per season, the chance of switching must change with the time of year, directly or through seasonal covariates. No benchmark built in this way was found (December 2026).</p>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>Outbreak lengths are geometric: most outbreaks last a week or two, and none rises and falls like an epidemic.</li>
+<li>The chain of <code>sim.pointSource()</code> does not depend on the season, so its outbreaks are not seasonal epidemics.</li>
+<li>With a small <span class="math inline">\(K\)</span>, outbreak weeks look like any other week, but the truth still counts them.</li>
+<li>Hidden Markov detection methods share the structure of this generator, which may favour them. No study found here has tested this.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: <code>sim.pointSource()</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(surveillance)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># in the source code, p = P(no outbreak -&gt; no outbreak), r = P(outbreak -&gt; outbreak)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sim.pointSource</span>(<span class="at">p =</span> <span class="fl">0.99</span>, <span class="at">r =</span> <span class="fl">0.5</span>, <span class="at">length =</span> <span class="dv">208</span>, <span class="at">A =</span> <span class="dv">1</span>, <span class="at">alpha =</span> <span class="dv">1</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                     <span class="at">beta =</span> <span class="dv">0</span>, <span class="at">phi =</span> <span class="dv">0</span>, <span class="at">frequency =</span> <span class="dv">1</span>, <span class="at">state =</span> <span class="cn">NULL</span>, <span class="at">K =</span> <span class="fl">1.7</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">208</span>, <span class="at">cases =</span> <span class="fu">as.vector</span>(x<span class="sc">$</span>observed), <span class="at">state =</span> <span class="fu">as.vector</span>(x<span class="sc">$</span>state))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, cases, <span class="at">fill =</span> <span class="fu">factor</span>(state))) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"week"</span>, <span class="at">y =</span> <span class="st">"count"</span>, <span class="at">fill =</span> <span class="st">"hidden state"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-sim-change" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-sim-change"><span class="header-section-number">7.4</span> Change point</h2>
+<p>In a change-point design the series is in control until a change week <span class="math inline">\(\tau\)</span>, and changed from then on. The truth is <span class="math inline">\(\tau\)</span>: every week from <span class="math inline">\(\tau\)</span> on is a changed week. The design comes from statistical process control, where a method is judged by its run length, the time until it signals <span class="citation" data-cites="page1954 frisen2003">(<a href="references.html#ref-page1954" role="doc-biblioref">Page 1954</a>; <a href="references.html#ref-frisen2003" role="doc-biblioref">Frisén 2003</a>)</span>. It has two steps:</p>
+<ol type="1">
+<li><strong>The mean.</strong> The mean is <span class="math inline">\(\mu_0\)</span>, in control, until the change week <span class="math inline">\(\tau\)</span>, which is fixed or drawn at random. From week <span class="math inline">\(\tau\)</span> on, it is multiplied by <span class="math inline">\(g(t - \tau)\)</span>: a step, a linear drift or exponential growth.</li>
+<li><strong>Counts and truth.</strong> <span class="math inline">\(Y_t \sim \operatorname{Poisson}(\mu_t)\)</span>, and the truth is 1 in every week from <span class="math inline">\(\tau\)</span> on.</li>
+</ol>
+<div id="fig-sim-change" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sim-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-sim-change" class="mem-fig sim-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: One series of 80 weeks, built in the two steps above, one row per step: the mean, and the counts with the truth under the axis. Point at a week, or tap it on a phone, to see how each row works out its numbers for that week. Move <span class="math inline">\(\tau\)</span>, or change the kind or the size of the change. Counts above the top of the axis are cut and drawn paler.
+</figcaption>
+</figure>
+</div>
+<p><span class="citation" data-cites="frisen2009">Frisén and Andersson (<a href="references.html#ref-frisen2009" role="doc-biblioref">2009</a>)</span> studied a change from a constant level to a monotonically increasing regression, with a distribution from the regular exponential family, such as the Poisson, in a simulation that imitates the influenza outbreaks in Sweden, and judged the method by its timeliness and predicted value. For them an outbreak is such a change, so the design matches the question. <span class="citation" data-cites="frisen2009sweden">Frisén et al. (<a href="references.html#ref-frisen2009sweden" role="doc-biblioref">2009</a>)</span> applied the method to Swedish data on tularaemia and influenza and evaluated it by simulation.</p>
+<p>The change can also sit inside a transmission model. <span class="citation" data-cites="gostic2020"><span class="nocase">Gostic et al.</span> (<a href="references.html#ref-gostic2020" role="doc-biblioref">2020</a>)</span> made synthetic data from an SEIR model in which <span class="math inline">\(R_0\)</span> was 2.0 at first, 0.8 after control measures began and 1.15 after they were partly lifted, with abrupt changes, to test how well methods recover <span class="math inline">\(R_t\)</span> and the timing of its changes.</p>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>The change lasts to the end, so the truth has no peak and no end.</li>
+<li>A later <span class="math inline">\(\tau\)</span> leaves more in-control weeks, so the number of false alarms in a series depends on where <span class="math inline">\(\tau\)</span> is placed.</li>
+<li>When an epidemic grows slowly, its first changed weeks differ little from in-control weeks, so the delay depends on where the change is said to start.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: one series with a change point
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>mu0 <span class="ot">&lt;-</span> <span class="dv">5</span>; tau <span class="ot">&lt;-</span> <span class="dv">40</span>; growth <span class="ot">&lt;-</span> <span class="fl">0.15</span>; n_weeks <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_weeks) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mu =</span> <span class="fu">if_else</span>(t <span class="sc">&lt;</span> tau, mu0, mu0 <span class="sc">*</span> <span class="fu">exp</span>(growth <span class="sc">*</span> (t <span class="sc">-</span> tau <span class="sc">+</span> <span class="dv">1</span>))),   <span class="co"># step 1: the mean</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">cases =</span> <span class="fu">rpois</span>(<span class="fu">n</span>(), mu),                                          <span class="co"># step 2: the counts</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">truth =</span> t <span class="sc">&gt;=</span> tau)                                                <span class="co"># and the truth</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, cases, <span class="at">fill =</span> truth)) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> tau <span class="sc">-</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"week"</span>, <span class="at">y =</span> <span class="st">"count"</span>, <span class="at">fill =</span> <span class="st">"after the change"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-sim-wave" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-sim-wave"><span class="header-section-number">7.5</span> Seasonal wave</h2>
+<p>In a seasonal-wave design the seasonal epidemic itself is the signal. Each season holds one or more waves, each with its own peak week, width and height. The truth of each wave is read from its own curve before any method runs: its epidemic weeks, its peak and its level of intensity. This is what MEM and other onset and intensity methods aim at, and what additive injection cannot give.</p>
+<p>The closest published generator found for this chapter is the hierarchical model of <span class="citation" data-cites="burr2006">Burr et al. (<a href="references.html#ref-burr2006" role="doc-biblioref">2006</a>)</span>, fitted to daily respiratory counts at an emergency department: each year has a Gaussian seasonal peak with its own timing, width and height, on a baseline of its own. They used these seasons as a baseline and added outbreaks as the truth. No published benchmark was found that uses such waves as the truth for onset or intensity (December 2026). The R package aedseo has a generator of seasonal waves, <code>generate_seasonal_data()</code>, whose expected count is <span class="math display">\[
+\text{mean} + \text{amplitude} \left[\frac{(s_t + 1)^c}{2^{c-1}} - 1\right]
+\]</span> times an optional trend, with <span class="math inline">\(s_t = \sin(2\pi t/52 + \text{phase})\)</span>; it adds Poisson or negative binomial noise, and its waves keep the same phase every year <span class="citation" data-cites="aedseo_pkg">(<a href="references.html#ref-aedseo_pkg" role="doc-biblioref">Myrup Otero et al. 2026</a>)</span>. The design below is therefore a teaching design, built from the parts of the other designs:</p>
+<ol type="1">
+<li><strong>Timing.</strong> Each season has one wave, or one or two. Each wave’s peak week <span class="math inline">\(P_w\)</span> is drawn around a usual week of its season, with SD <span class="math inline">\(\sigma_P\)</span>; its width <span class="math inline">\(W_w\)</span> is drawn between 3 and 6 weeks.</li>
+<li><strong>Size.</strong> Its height <span class="math inline">\(H_w\)</span> is lognormal, with an optional cycle of 3 years that makes some years larger. Its level comes from <span class="math inline">\(F(H_w)\)</span>, the place of its height in the generator’s own distribution of heights, cut at 0.40, 0.90 and 0.975. MEM uses the same three numbers as the confidence levels of the intervals that give its intensity thresholds <span class="citation" data-cites="vega2015 lozano_mem">(<a href="references.html#ref-vega2015" role="doc-biblioref">Vega et al. 2015</a>; <a href="references.html#ref-lozano_mem" role="doc-biblioref">Lozano 2025</a>)</span>.</li>
+<li><strong>The mean.</strong> The waves are added to a baseline <span class="math inline">\(b\)</span>.</li>
+<li><strong>The counts.</strong> The counts are negative binomial.</li>
+<li><strong>Truth.</strong> The epidemic weeks of a wave are those in which it adds at least <span class="math inline">\(b\)</span>, so that the expected count is at least twice the baseline. With its level from step 2, they are the truth of the wave.</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+\mu_t &amp;= b + \textstyle\sum_{w} g_w(t) \\
+g_w(t) &amp;= H_w \exp\left(-\tfrac{1}{2}\left(\tfrac{t - P_w}{W_w}\right)^2\right) \\
+\log H_w &amp;\sim \mathcal{N}\left(\log \bar{H} + c\, s_y,\ \sigma_H^2\right) \\
+s_y &amp;= \sin(2\pi y/3) \\
+\text{epidemic}_w &amp;= \left\{t : g_w(t) \ge b\right\}
+\end{aligned}
+\]</span></p>
+<p>By construction, 60%, 10% and 2.5% of all waves lie above the three cuts: the rates that the WHO guidance asks intensity thresholds to give, as quoted by <span class="citation" data-cites="bracher2025">Bracher and Littek (<a href="references.html#ref-bracher2025" role="doc-biblioref">2025</a>)</span>. <a href="#fig-sim-wave" class="quarto-xref">Figure&nbsp;<span>7.4</span></a> builds such seasons step by step.</p>
+<div id="fig-sim-wave" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sim-wave-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-sim-wave" class="mem-fig sim-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-wave-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: Four simulated seasons (208 weeks), built in the five steps above, one row per step. Row 2 shows the heights on a log axis, with the typical height of each season (dotted), the cuts between the levels (amber) and the distribution of heights on its side; the blue area is <span class="math inline">\(F(H_w)\)</span> of the wave nearest the selected week. In row 5, blue bars are epidemic weeks, the strip under the axis is the truth, and the word above a wave gives its level. Point at a week, or tap it on a phone, to see how each row works out its numbers for the nearest wave. The controls change the number of waves and the timing spread (step 1), the size spread and the cycle (step 2), and the dispersion (step 4).
+</figcaption>
+</figure>
+</div>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>The rules for the epidemic weeks and the levels are choices of the designer. Other reasonable rules give another truth, so a benchmark should report how its results change with them.</li>
+<li>The bell shape is smooth and symmetric, while real waves often rise faster than they fall.</li>
+<li>There is no feedback: a large wave does not make the next one smaller, as it would in a transmission model.</li>
+<li>With lognormal heights, methods that work on the log scale, such as MEM, may be favoured. No study found here has tested this.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: seasons with random waves and their truth
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="dv">10</span>; h_bar <span class="ot">&lt;-</span> <span class="dv">40</span>; sd_h <span class="ot">&lt;-</span> <span class="fl">0.5</span>; cyc <span class="ot">&lt;-</span> <span class="fl">0.4</span>; sd_p <span class="ot">&lt;-</span> <span class="dv">3</span>; phi <span class="ot">&lt;-</span> <span class="dv">2</span>; n_years <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>waves <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">year =</span> <span class="dv">1</span><span class="sc">:</span>n_years) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">n_waves =</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">rbinom</span>(<span class="fu">n</span>(), <span class="dv">1</span>, <span class="fl">0.6</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">uncount</span>(n_waves, <span class="at">.id =</span> <span class="st">"wave"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">peak =</span> (year <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">52</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">42</span>)[wave] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, sd_p),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">width =</span> <span class="fu">runif</span>(<span class="fu">n</span>(), <span class="dv">3</span>, <span class="dv">6</span>),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>         <span class="at">height =</span> <span class="fu">exp</span>(<span class="fu">log</span>(h_bar) <span class="sc">+</span> cyc <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> year <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, sd_h)))</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># the levels: percentiles of the generator's own distribution of heights</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>h_all <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">log</span>(h_bar) <span class="sc">+</span> cyc <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fl">1e5</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>               <span class="fu">rnorm</span>(<span class="fl">1e5</span>, <span class="dv">0</span>, sd_h))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>cuts <span class="ot">&lt;-</span> <span class="fu">quantile</span>(h_all, <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.9</span>, <span class="fl">0.975</span>))</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>waves <span class="ot">&lt;-</span> waves <span class="sc">|&gt;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">level =</span> <span class="fu">cut</span>(height, <span class="fu">c</span>(<span class="dv">0</span>, cuts, <span class="cn">Inf</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"low"</span>, <span class="st">"medium"</span>, <span class="st">"high"</span>, <span class="st">"very high"</span>)),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">half =</span> width <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">pmax</span>(<span class="dv">1</span>, height <span class="sc">/</span> b))),   <span class="co"># the wave adds &gt;= b within peak +/- half</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>         <span class="at">onset =</span> <span class="fu">ceiling</span>(peak <span class="sc">-</span> half), <span class="at">end =</span> <span class="fu">floor</span>(peak <span class="sc">+</span> half))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>(n_years <span class="sc">*</span> <span class="dv">52</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mu =</span> b <span class="sc">+</span> <span class="fu">map_dbl</span>(t, \(tt) <span class="fu">sum</span>(waves<span class="sc">$</span>height <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> ((tt <span class="sc">-</span> waves<span class="sc">$</span>peak) <span class="sc">/</span> waves<span class="sc">$</span>width)<span class="sc">^</span><span class="dv">2</span>))),</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>         <span class="at">cases =</span> <span class="fu">rnbinom</span>(<span class="fu">n</span>(), <span class="at">mu =</span> mu, <span class="at">size =</span> mu <span class="sc">/</span> (phi <span class="sc">-</span> <span class="dv">1</span>)),</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>         <span class="at">truth =</span> <span class="fu">map_lgl</span>(t, \(tt) <span class="fu">any</span>(tt <span class="sc">&gt;=</span> waves<span class="sc">$</span>onset <span class="sc">&amp;</span> tt <span class="sc">&lt;=</span> waves<span class="sc">$</span>end)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<section id="year-types" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="year-types"><span class="header-section-number">7.5.1</span> Year types</h3>
+<p>In a year-type design, each season is first given a type, such as normal, high or low, and the type then sets the season’s wave. The types can be drawn independently, with fixed shares, or from a hidden chain over years: the <a href="#sec-sim-switch">switching design</a> run over seasons instead of weeks. The truth is the type of each season, known by construction, and the epidemic weeks by a rule fixed in advance, as in the design above. Season resampling (<a href="#sec-sim-resample" class="quarto-xref"><span>Section 7.7</span></a>) replays the real seasons of each type in their real shares; a year-type generator can also make new seasons of each type.</p>
+<p>Hydrology has used such designs since at least 2000. <span class="citation" data-cites="thyer2000">Thyer and Kuczera (<a href="references.html#ref-thyer2000" role="doc-biblioref">2000</a>)</span> treated each year as wet or dry, a hidden state, gave the rainfall of each state its own distribution, and simulated long runs of wet and dry years with a hidden Markov chain. <span class="citation" data-cites="henley2011">Henley et al. (<a href="references.html#ref-henley2011" role="doc-biblioref">2011</a>)</span> later found that a Markov chain made wet or dry runs of more than 5 years too rare; they drew the run lengths from a gamma distribution instead and simulated seasonal rainfall from a model that takes the simulated state as an input. In dengue, the types can differ in shape as well as in size: in Fortaleza, 2011 to 2015, the seasonal pattern differed between epidemic and interepidemic years, with transmission that went on after June in interepidemic years <span class="citation" data-cites="maccormackgelles2018">(<a href="references.html#ref-maccormackgelles2018" role="doc-biblioref">MacCormack-Gelles et al. 2018</a>)</span>.</p>
+<p>Fitted to a short real series, a year-type generator can be built in five steps. They combine methods from other fields; no benchmark found here has used them (December 2026).</p>
+<ol type="1">
+<li><strong>Normal years.</strong> Choose them by a rule, not by eye. A functional boxplot orders the yearly curves by depth; its central region holds the deepest half of them, and curves that leave that region widened 1.5 times are flagged as outliers <span class="citation" data-cites="sun2011">(<a href="references.html#ref-sun2011" role="doc-biblioref">Sun and Genton 2011</a>)</span>. With 10 years, the central region holds 5. <span class="citation" data-cites="vencalek2017">Vencalek and Kyncl (<a href="references.html#ref-vencalek2017" role="doc-biblioref">2017</a>)</span> took a baseline for acute respiratory infections in the Czech Republic from functional boxplots of 15 seasons.</li>
+<li><strong>Baseline.</strong> Fit the expected weekly count to the normal years only, for example with a cyclic smooth of the week.</li>
+<li><strong>Patterns.</strong> Describe each other year by its ratio to the baseline, summed up in a few numbers, such as its size, the shift of its peak and its width. A curve fitted to each season gives such numbers: Episcanner fits a Richards growth curve to each dengue and chikungunya epidemic year in every Brazilian municipality, 2010 to 2023, and stores its onset, peak week, size and duration <span class="citation" data-cites="araujo2024">(<a href="references.html#ref-araujo2024" role="doc-biblioref">Araujo et al. 2024</a>)</span>.</li>
+<li><strong>Types.</strong> Fit the distribution of these numbers for each type. With two or three seasons of a type, fit the types together, with a shift for each, so that they share information.</li>
+<li><strong>New series.</strong> Draw the type of each new season, then its numbers, then counts around the baseline times its pattern.</li>
+</ol>
+<p>A type is not an intensity level. MEM sets its intensity levels from the highest weekly values of past seasons; when the types overlap, a normal season can peak above a high one, and its type and its MEM level then disagree. A benchmark should say which of the two is its truth.</p>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>With a short series, each type is learned from a few seasons, and the generator mostly repeats them.</li>
+<li>A few seasons cannot show whether there are distinct types or one skewed distribution of sizes, such as the lognormal heights above.</li>
+<li>A chain over three types has six free transition probabilities; ten years give only nine transitions to estimate them.</li>
+<li>Drawn independently, the types lose the small season that lasting immunity can cause after a large one; fitted transmission models keep it (<a href="#sec-sim-fitted" class="quarto-xref"><span>Section 7.8</span></a>).</li>
+<li>A low season may come from a change in reporting or in behaviour, such as restrictions during a pandemic. Such a season marks a break in the series, not a type to draw again.</li>
+</ul>
+</section>
+</section>
+<section id="sec-sim-sir" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-sim-sir"><span class="header-section-number">7.6</span> Mechanistic</h2>
+<p>In a mechanistic design a transmission model makes the whole series. Nothing is placed by hand, and there is no separate baseline: the timing and the size of each epidemic come from the model, for example from the build-up and the use of susceptible people. The truth is not in the counts. It must be read from a hidden quantity of the model, by a rule fixed in advance.</p>
+<p>The figure uses an SIR model with one-week generations, births, deaths and a seasonal transmission rate, in five steps:</p>
+<ol type="1">
+<li><strong>The season.</strong> The transmission rate <span class="math inline">\(\beta_t\)</span> moves with the season around its mean <span class="math inline">\(R_0\)</span>.</li>
+<li><strong>The susceptibles.</strong> Births refill the susceptible people <span class="math inline">\(S_t\)</span>; deaths and infections remove them.</li>
+<li><strong>The infections.</strong> Each week’s infections come from those of the week before. The model first runs for 60 years, a burn-in that is then dropped, so that the starting values do not matter.</li>
+<li><strong>The reports.</strong> Thin the infections to reported cases, <span class="math inline">\(C_t \sim \operatorname{Bin}(I_t, \rho)\)</span>.</li>
+<li><strong>Truth.</strong> Read the truth from a hidden quantity by a rule fixed in advance, such as the reproduction number <span class="math inline">\(R_t = \beta_t S_t / N\)</span> or the infections <span class="math inline">\(I_t\)</span>.</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+\beta_t &amp;= R_0\left(1 + a\cos\left(2\pi(t - 14)/52\right)\right) \\
+S_{t+1} &amp;= S_t - I_{t+1} + B_t - D_t \\
+p_t &amp;= 1 - e^{-\beta_t (I_t + \iota)/N} \\
+I_{t+1} &amp;\sim \operatorname{Bin}\left(S_t,\ p_t\right) \\
+C_t &amp;\sim \operatorname{Bin}(I_t,\ \rho) \\
+R_t &amp;= \beta_t S_t / N
+\end{aligned}
+\]</span></p>
+<p>Here <span class="math inline">\(B_t \sim \operatorname{Poisson}(\nu N/52)\)</span> are the births of week <span class="math inline">\(t\)</span> and <span class="math inline">\(D_t \sim \operatorname{Bin}(S_t - I_{t+1},\ \nu/52)\)</span> the deaths of susceptible people, so the population stays near <span class="math inline">\(N\)</span> = 1,000,000; <span class="math inline">\(\iota\)</span> = 1 imported infection a week keeps the chain from dying out. The model is a teaching model: with <span class="math inline">\(R_0\)</span> = 8 it gives yearly epidemics of changing size, in which a large epidemic uses up so many susceptible people that the next one is often small. It is not fitted to any disease.</p>
+<div id="fig-sim-sir" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sim-sir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-sim-sir" class="mem-fig sim-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-sir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Five years of the model after the burn-in, built in the five steps above, one row per step. In row 2, the infections grow where the share of susceptible people is above the dashed line <span class="math inline">\(1/\beta_t\)</span>, that is, where <span class="math inline">\(R_t &gt; 1\)</span>. Under row 5, two strips show the epidemic weeks by the growth rule (<span class="math inline">\(R_t &gt; 1\)</span>) and by the excess rule (<span class="math inline">\(I_t &gt; \bar{I}\)</span>, the mean of <span class="math inline">\(I_t\)</span> over the 5 years). Switch the <strong>rule</strong>: the growth rule marks the rising weeks and also quiet weeks in which few people are infected, while the excess rule marks the weeks around each peak. Point at a week, or tap it on a phone, to see how each row works out its numbers for that week.
+</figcaption>
+</figure>
+</div>
+<p><span class="citation" data-cites="brett2018">Brett et al. (<a href="references.html#ref-brett2018" role="doc-biblioref">2018</a>)</span> used a stochastic SIR model with births and deaths, simulated with the Gillespie algorithm, with an average population of <span class="math inline">\(10^6\)</span>, 1 imported case a week, a life expectancy of 70 years and an infectious period of 7 or 30 days. In the test scenario <span class="math inline">\(R_0\)</span> rose from 0 to 1 over 20 years. Reported cases were binomial with probability <span class="math inline">\(\rho = 2^{-8x}\)</span> for <span class="math inline">\(x\)</span> from 0 to 1, with negative binomial error (dispersion 0.01, 1 or 100) and weekly or monthly totals; each setting was run 1,000 times. Their question was whether early-warning signals of the approach to <span class="math inline">\(R_0 = 1\)</span> still work with imperfect reporting; a transmission model gave series in which that approach happens at a known rate. Seven of their ten signals performed well with realistic reporting. Their “threshold” is <span class="math inline">\(R_0 = 1\)</span>, the mathematical one, not the surveillance threshold of this book. <span class="citation" data-cites="colongonzalez2018">Colón-González et al. (<a href="references.html#ref-colongonzalez2018" role="doc-biblioref">2018</a>)</span> used compartmental models only for the outbreak signal and added it to a baseline (<a href="#tbl-sim-inject-studies" class="quarto-xref">Table&nbsp;<span>7.4</span></a>).</p>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>It depends on the rule. In <a href="#fig-sim-sir" class="quarto-xref">Figure&nbsp;<span>7.5</span></a> the two rules mark different weeks of the same series.</li>
+<li>The model must be credible for the disease; a poor model gives a poor benchmark, however clean its truth.</li>
+<li>Methods that follow growth rates may be favoured by models whose epidemics grow exponentially. No study found here has tested this.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: a seasonally forced chain-binomial SIR model
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>n_pop <span class="ot">&lt;-</span> <span class="fl">1e6</span>; r0 <span class="ot">&lt;-</span> <span class="dv">8</span>; a <span class="ot">&lt;-</span> <span class="fl">0.25</span>; nu <span class="ot">&lt;-</span> <span class="fl">0.02</span>; rho <span class="ot">&lt;-</span> <span class="fl">0.15</span>; iota <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>n_weeks <span class="ot">&lt;-</span> <span class="dv">65</span> <span class="sc">*</span> <span class="dv">52</span>                           <span class="co"># 60 years of burn-in, then 5 years</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">round</span>(n_pop <span class="sc">/</span> r0); i <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>s_t <span class="ot">&lt;-</span> i_t <span class="ot">&lt;-</span> r_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_weeks)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n_weeks) {</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  beta <span class="ot">&lt;-</span> r0 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> a <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> (t <span class="sc">-</span> <span class="dv">14</span>) <span class="sc">/</span> <span class="dv">52</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  s_t[t] <span class="ot">&lt;-</span> s; i_t[t] <span class="ot">&lt;-</span> i; r_t[t] <span class="ot">&lt;-</span> beta <span class="sc">*</span> s <span class="sc">/</span> n_pop</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  new_i <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, s, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>beta <span class="sc">*</span> (i <span class="sc">+</span> iota) <span class="sc">/</span> n_pop))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> s <span class="sc">-</span> new_i <span class="sc">+</span> <span class="fu">rpois</span>(<span class="dv">1</span>, nu <span class="sc">*</span> n_pop <span class="sc">/</span> <span class="dv">52</span>) <span class="sc">-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, s <span class="sc">-</span> new_i, nu <span class="sc">/</span> <span class="dv">52</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> new_i</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_weeks, <span class="at">s =</span> s_t, <span class="at">i =</span> i_t, <span class="at">rt =</span> r_t) <span class="sc">|&gt;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&gt;</span> <span class="dv">60</span> <span class="sc">*</span> <span class="dv">52</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">reported =</span> <span class="fu">rbinom</span>(<span class="fu">n</span>(), i, rho),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">growth =</span> rt <span class="sc">&gt;</span> <span class="dv">1</span>,            <span class="co"># truth by the growth rule</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>         <span class="at">excess =</span> i <span class="sc">&gt;</span> <span class="fu">mean</span>(i))       <span class="co"># truth by the excess rule</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<section id="agent-based-models" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="agent-based-models"><span class="header-section-number">7.6.1</span> Agent-based models</h3>
+<p>An agent-based model simulates individual people, their places and contacts, and, for surveillance, when they seek care. <span class="citation" data-cites="lewis2013">Lewis et al. (<a href="references.html#ref-lewis2013" role="doc-biblioref">2013</a>)</span> built a model of the Boston area from data on individuals, places and activities, simulated 100 years of influenza-like illness, and made six surveillance streams from it, with different coverage and care seeking. They then inserted test outbreaks into the streams, which combines this design with additive injection, and found that the share of outbreaks detected ranged from 21% to 95%. BioWar simulates the people of a city as agents in social, health and work networks, together with bioattacks, and also outputs care seeking, absenteeism and pharmacy purchases for syndromic surveillance <span class="citation" data-cites="carley2006">(<a href="references.html#ref-carley2006" role="doc-biblioref">Carley et al. 2006</a>)</span>. The RAPIDD Ebola forecasting challenge of 2015 gave its teams synthetic outbreaks from a detailed spatial agent-based model, with data that mimic how cases were collected and reported in the West African epidemic of 2014 to 2015 <span class="citation" data-cites="ajelli2018">(<a href="references.html#ref-ajelli2018" role="doc-biblioref">Ajelli et al. 2018</a>)</span>.</p>
+<p>The detail has a cost: many parameters, and runs of minutes or hours each <span class="citation" data-cites="ghosh2025">(<a href="references.html#ref-ghosh2025" role="doc-biblioref">Ghosh et al. 2025</a>)</span>. It also allows a test of the assumptions that a method shares with a simpler generator. Methods for <span class="math inline">\(R_t\)</span> are usually tested on data from a simple model, often of the same kind as the method; <span class="citation" data-cites="ghosh2025">Ghosh et al. (<a href="references.html#ref-ghosh2025" role="doc-biblioref">2025</a>)</span> tested an SEIR model and a renewal model on agent-based epidemics in Northern Ireland instead, and the renewal model followed the true <span class="math inline">\(R_t\)</span> more closely when the epidemic was spatially uneven.</p>
+</section>
+<section id="renewal-equation-generators" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="renewal-equation-generators"><span class="header-section-number">7.6.2</span> Renewal-equation generators</h3>
+<p>A renewal equation makes each week’s infections from those of earlier weeks, weighted by the generation interval <span class="math inline">\(w_s\)</span>, and from a reproduction number <span class="math inline">\(R_t\)</span> that the designer sets <span class="citation" data-cites="cori2013">(<a href="references.html#ref-cori2013" role="doc-biblioref">Cori et al. 2013</a>)</span>:</p>
+<p><span class="math display">\[
+I_t \sim \operatorname{Poisson}\left(R_t \textstyle\sum_{s \ge 1} w_s I_{t-s}\right)
+\]</span></p>
+<p>Because <span class="math inline">\(R_t\)</span> is an input, the truth by the growth rule, <span class="math inline">\(R_t &gt; 1\)</span>, is known exactly. <span class="citation" data-cites="lison2024">Lison et al. (<a href="references.html#ref-lison2024" role="doc-biblioref">2024</a>)</span> simulated infections in this way, with <span class="math inline">\(R_t\)</span> on a piecewise linear path, to compare methods that estimate <span class="math inline">\(R_t\)</span> in real time. There are no susceptible people in the equation, so the size of each wave comes only from the path chosen for <span class="math inline">\(R_t\)</span>.</p>
+</section>
+<section id="random-model-structures-at-scale" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="random-model-structures-at-scale"><span class="header-section-number">7.6.3</span> Random model structures at scale</h3>
+<p>Two recent forecasting models were trained mostly on large sets of mechanistic simulations whose structure and parameters were drawn at random. CAPE was pre-trained first on simulated series and then on real series from Project Tycho. Most of its simulated series came from EpiRecipe, which builds compartmental models from 3 to 7 of 12 compartment types, with random parameters and seasonal forcing in half of the models; a fifth were drawn from Gaussian process priors instead <span class="citation" data-cites="liu2025cape">(<a href="references.html#ref-liu2025cape" role="doc-biblioref">Liu et al. 2025</a>)</span>. Mantis was trained only on simulated outbreaks: more than 400 million simulated days of respiratory, vector-borne (dengue-like) and waterborne diseases, with interventions and surveillance artefacts such as under-reporting, delays and day-of-week effects <span class="citation" data-cites="dudley2025mantis">(<a href="references.html#ref-dudley2025mantis" role="doc-biblioref">Dudley et al. 2025</a>)</span>. They were built to train forecasters, not to benchmark thresholds, but they show how a mechanistic generator can vary the model itself, not only its parameters.</p>
+</section>
+</section>
+<section id="sec-sim-resample" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-sim-resample"><span class="header-section-number">7.7</span> Season resampling</h2>
+<p>In season resampling, past seasons are drawn again at random, with replacement, and nothing is added. No week has a truth: the truth is a level for each season, from the place of its peak among all the peaks. Following <span class="citation" data-cites="bracher2025">Bracher and Littek (<a href="references.html#ref-bracher2025" role="doc-biblioref">2025</a>)</span>, the design has three steps:</p>
+<ol type="1">
+<li><strong>Data.</strong> Weekly influenza-like illness rates from 12 regions of France, 1986 to 2019, without the 2009/2010 pandemic season, each region scaled so that its mean season peak is 100: 396 season curves. A check used 209 seasons of weighted influenza-like illness in the United States.</li>
+<li><strong>Draw.</strong> 500 times, draw 15 seasons with replacement, a seasonal block bootstrap, and use the first <span class="math inline">\(m\)</span> of them, for <span class="math inline">\(m\)</span> = 5 to 15. These are the past seasons a method is given.</li>
+<li><strong>Truth.</strong> The peak of every season in the pool is a test case, and its true level is its place among all the peaks.</li>
+</ol>
+<p>They used the design for the intensity thresholds of MEM and of the WHO method. The thresholds set from each draw were judged by the share of the pool’s peaks above them, against 60%, 10% and 2.5%, the rates in the WHO guidance, and by the true level of each peak. With <span class="math inline">\(m\)</span> = 5, about 15% of peaks were above MEM’s very high threshold, where 2.5% was intended. They resampled real data instead of making synthetic data to mimic the seasonal patterns of influenza realistically: the assumptions within a season are then tested on real curves, while the assumptions between seasons hold by construction <span class="citation" data-cites="bracher2025">(<a href="references.html#ref-bracher2025" role="doc-biblioref">Bracher and Littek 2025</a>)</span>. <a href="#fig-sim-resample" class="quarto-xref">Figure&nbsp;<span>7.6</span></a> makes the data of the design from a pool of simulated seasons.</p>
+<div id="fig-sim-resample" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sim-resample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-sim-resample" class="mem-fig sim-fig"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sim-resample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: The three steps above on a pool of 40 seasons, simulated for this figure and scaled so that the mean peak is 100, one row per step: the pool, a draw of <span class="math inline">\(m\)</span> seasons, and the truth. In the figure, the true level of a season comes from the place of its peak among the 40 peaks, cut at the 16th, 36th and 39th smallest peak, so that 24, 4 and 1 peaks (60%, 10% and 2.5%) are above the three cuts. Point at a season in any row, or tap it on a phone, to follow it through the rows. <strong>New draw</strong> draws other seasons, and <span class="math inline">\(m\)</span> sets how many.
+</figcaption>
+</figure>
+</div>
+<p>The truth of this design has weak points:</p>
+<ul>
+<li>There is no week-level truth, so onset timing and timeliness cannot be tested.</li>
+<li>It needs many seasons; with few, the bootstrap repeats the same seasons.</li>
+<li>Seasons are treated as exchangeable, so trends between seasons are lost, and so is the order of high and low seasons.</li>
+<li>Every season in the pool is a test case, including the seasons drawn as past seasons, so a threshold is partly scored on the seasons it was set from. With the 396 curves of <span class="citation" data-cites="bracher2025">Bracher and Littek (<a href="references.html#ref-bracher2025" role="doc-biblioref">2025</a>)</span>, at most 15 of the test peaks are such seasons; with a pool of 40, as in <a href="#fig-sim-resample" class="quarto-xref">Figure&nbsp;<span>7.6</span></a>, up to 15 of the 40 can be.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: a pool of seasons, a draw and the truth
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># step 1: a pool of 40 seasons of 33 weeks; with real data, use the real seasons here</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>seasons <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">season =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>, <span class="at">week =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">33</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rate =</span> (<span class="dv">5</span> <span class="sc">+</span> <span class="fu">rlnorm</span>(<span class="dv">1</span>, <span class="fu">log</span>(<span class="dv">60</span>), <span class="fl">0.5</span>) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> ((week <span class="sc">-</span> <span class="fu">runif</span>(<span class="dv">1</span>, <span class="dv">11</span>, <span class="dv">21</span>)) <span class="sc">/</span> <span class="fu">runif</span>(<span class="dv">1</span>, <span class="fl">2.2</span>, <span class="fl">4.5</span>))<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">*</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>           <span class="fu">rlnorm</span>(<span class="fu">n</span>(), <span class="dv">0</span>, <span class="fl">0.12</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>peaks <span class="ot">&lt;-</span> seasons <span class="sc">|&gt;</span> <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">peak =</span> <span class="fu">max</span>(rate))</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>seasons <span class="ot">&lt;-</span> seasons <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">rate =</span> rate <span class="sc">*</span> <span class="dv">100</span> <span class="sc">/</span> <span class="fu">mean</span>(peaks<span class="sc">$</span>peak))</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>peaks <span class="ot">&lt;-</span> peaks <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">peak =</span> peak <span class="sc">*</span> <span class="dv">100</span> <span class="sc">/</span> <span class="fu">mean</span>(peak))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># step 2: one draw of m past seasons, with replacement, so a season can come twice</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>drawn <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="fu">sample</span>(peaks<span class="sc">$</span>season, m, <span class="at">replace =</span> <span class="cn">TRUE</span>), \(j) <span class="fu">filter</span>(seasons, season <span class="sc">==</span> j)) <span class="sc">|&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>(<span class="at">names_to =</span> <span class="st">"draw"</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="co"># step 3: the truth, the level of every season from the place of its peak among all the peaks</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>cuts <span class="ot">&lt;-</span> <span class="fu">quantile</span>(peaks<span class="sc">$</span>peak, <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.9</span>, <span class="fl">0.975</span>), <span class="at">type =</span> <span class="dv">1</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>peaks <span class="ot">&lt;-</span> peaks <span class="sc">|&gt;</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">level =</span> <span class="fu">cut</span>(peak, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, cuts, <span class="cn">Inf</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"low"</span>, <span class="st">"medium"</span>, <span class="st">"high"</span>, <span class="st">"very high"</span>)))</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(peaks, level)                              <span class="co"># 16, 20, 3 and 1 of the 40 seasons</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<section id="transformed-real-seasons" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="transformed-real-seasons"><span class="header-section-number">7.7.1</span> Transformed real seasons</h3>
+<p><span class="citation" data-cites="brooks2015">Brooks et al. (<a href="references.html#ref-brooks2015" role="doc-biblioref">2015</a>)</span> made new influenza seasons from past ones, as a prior for forecasting. They picked one smoothed past season at random and drew a new noise level from those of past seasons, a new peak height and a new peak week, each uniform between bounds set from past seasons, and a pace: a stretch of the curve about its peak by a factor between 0.75 and 1.25. Each new season is a real shape with known changes, so this variant sits between season resampling and the seasonal-wave design. A rule fixed in advance on the smoothed curve, such as the wave design’s rule of at least twice the baseline, could give such seasons a week-level truth; no benchmark was found that does this (December 2026).</p>
+</section>
+<section id="seasons-drawn-in-order" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="seasons-drawn-in-order"><span class="header-section-number">7.7.2</span> Seasons drawn in order</h3>
+<p>Resampling can keep the order of the seasons by drawing each season given the one before. The nearest-neighbour bootstrap of hydrology finds the past states closest to the current state and draws one of the values that followed them, so the new series keeps the dependence over time of the old one <span class="citation" data-cites="lall1996">(<a href="references.html#ref-lall1996" role="doc-biblioref">Lall and Sharma 1996</a>)</span>. The method of analogues forecasts influenza from past stretches of a series that resemble the latest weeks <span class="citation" data-cites="viboud2003">(<a href="references.html#ref-viboud2003" role="doc-biblioref">Viboud et al. 2003</a>)</span>. Drawn in this way, a large season is followed by a season like those that followed large seasons in the data. With few seasons, each state has few successors, and the same pairs repeat. No benchmark of thresholds was found that resamples seasons in order (December 2026).</p>
+</section>
+</section>
+<section id="sec-sim-fitted" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-sim-fitted"><span class="header-section-number">7.8</span> Generators fitted to data</h2>
+<p>Some generators are fitted to real series and then draw new ones. Their series look like the real data, but they do not define a truth by themselves: a benchmark built on them still needs one of the six designs to say which weeks are epidemic.</p>
+<p>The simplest kind fits a statistical model to real counts and simulates from the fit. Project Mimic simulates several series from their means, variances, lag-1 autocorrelations and covariances, adds weekly, seasonal and holiday effects and log-normal or single-day outbreaks, and can estimate these values from a real series to make similar ones; it cannot natively make non-stationary series, such as series with a trend <span class="citation" data-cites="levin2018">(<a href="references.html#ref-levin2018" role="doc-biblioref">Levin and Finley 2018</a>)</span>. Of the three sources of synthetic data that <span class="citation" data-cites="levin2018">Levin and Finley (<a href="references.html#ref-levin2018" role="doc-biblioref">2018</a>)</span> compared, they judged it the most powerful and accurate. <span class="citation" data-cites="burr2006">Burr et al. (<a href="references.html#ref-burr2006" role="doc-biblioref">2006</a>)</span> simulated from two models fitted to the same emergency department counts, and <span class="citation" data-cites="colongonzalez2018">Colón-González et al. (<a href="references.html#ref-colongonzalez2018" role="doc-biblioref">2018</a>)</span> and <span class="citation" data-cites="gopaluni2025">Gopaluni et al. (<a href="references.html#ref-gopaluni2025" role="doc-biblioref">2025</a>)</span> used fitted models as the baselines of additive injection (<a href="#tbl-sim-inject-studies" class="quarto-xref">Table&nbsp;<span>7.4</span></a>). A fitted model keeps only the features it contains. A model with one seasonal curve makes every simulated year alike, even when the real years differ, and its dispersion then also takes up the differences between years.</p>
+<p>Other fitted models let the years differ. In the two-component model of <span class="citation" data-cites="held2006">Held et al. (<a href="references.html#ref-held2006" role="doc-biblioref">2006</a>)</span>, the counts have an endemic part with a seasonal pattern and an epidemic part that depends on earlier counts, and the strength of the epidemic part changes at changepoints whose number is estimated from the data. The surveillance package fits endemic-epidemic models of this family with <code>hhh4()</code> and can simulate from the fit <span class="citation" data-cites="surveillance_pkg">(<a href="references.html#ref-surveillance_pkg" role="doc-biblioref">Höhle et al. 2026</a>)</span>. Models of whole seasons treat the curve of each year as one observation. The functional data model of <span class="citation" data-cites="hyndman2007">Hyndman and Ullah (<a href="references.html#ref-hyndman2007" role="doc-biblioref">2007</a>)</span>, which includes the Lee-Carter model of mortality as a special case, describes each year’s curve by a mean curve and principal components with one score per year, and it is robust to outlying years. A hierarchical generalised additive model fits a curve shared by all groups and a curve for each group, which a penalty keeps close to the shared one <span class="citation" data-cites="pedersen2019">(<a href="references.html#ref-pedersen2019" role="doc-biblioref">Pedersen et al. 2019</a>)</span>; with years as groups, it gives a seasonal curve and a deviation for each year. To make new seasons, one draws new scores or new deviations from their fitted distributions. These models were built for other aims, and no benchmark of thresholds found here simulates from them (December 2026).</p>
+<p>Transmission models can also be fitted to counts. The time-series SIR (TSIR) model of <span class="citation" data-cites="finkenstadt2000">Finkenstädt and Grenfell (<a href="references.html#ref-finkenstadt2000" role="doc-biblioref">2000</a>)</span> reconstructs the number of susceptible people, which is not observed, and estimates a seasonal transmission rate; the tsiR package fits it and simulates from the fit <span class="citation" data-cites="becker2017">(<a href="references.html#ref-becker2017" role="doc-biblioref">Becker and Grenfell 2017</a>)</span>. <span class="citation" data-cites="oidtman2019">Oidtman et al. (<a href="references.html#ref-oidtman2019" role="doc-biblioref">2019</a>)</span> fitted a stochastic TSIR model to daily dengue counts in Guangzhou, 2005 to 2015, a period that includes the epidemic of 2014, about 100 times the historical average, and ran simulation experiments with it to find what drove the differences in epidemic size between years. <span class="citation" data-cites="takahashi2016">Takahashi et al. (<a href="references.html#ref-takahashi2016" role="doc-biblioref">2016</a>)</span> fitted TSIR models with several serotypes to weekly reports of hand, foot and mouth disease from 31 provinces of mainland China, 2009 to 2013; the models reproduced the observed epidemic cycles, which the authors take as a sign that herd immunity drives them. In such models a large epidemic leaves fewer susceptible people, so high and low years come from the dynamics, not from a drawn type.</p>
+<p>Deep generative models learn the distribution of whole series with a neural network. TimeGAN, a generative adversarial network for time series, joins adversarial training with supervised training on the next step <span class="citation" data-cites="yoon2019">(<a href="references.html#ref-yoon2019" role="doc-biblioref"><span class="nocase">Yoon et al.</span> 2019</a>)</span>. Influpaint is a denoising diffusion model that stores each influenza season as an image of incidence by week and place; it is used for forecasting, and it worked best when 70% of its training data were simulated epidemics and 30% were surveillance data <span class="citation" data-cites="lemaitre2026">(<a href="references.html#ref-lemaitre2026" role="doc-biblioref">Lemaitre and Lessler 2026</a>)</span>. No study was found that used a deep generative model to benchmark epidemic thresholds (December 2026).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R code: new series from a model fitted to counts
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># a stand-in for real weekly counts, from the seasonal-wave design: 8 years whose</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># waves differ in timing and height; with real data, use your own series (t, y)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>(<span class="dv">8</span> <span class="sc">*</span> <span class="dv">52</span>), <span class="at">year =</span> (t <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%/%</span> <span class="dv">52</span> <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">peak =</span> (year <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">52</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">8</span>, <span class="dv">26</span>, <span class="dv">4</span>)[year],</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">height =</span> <span class="fu">rlnorm</span>(<span class="dv">8</span>, <span class="fu">log</span>(<span class="dv">60</span>), <span class="fl">0.5</span>)[year],</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">mu =</span> <span class="dv">10</span> <span class="sc">+</span> height <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> ((t <span class="sc">-</span> peak) <span class="sc">/</span> <span class="dv">4</span>)<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="fu">rnbinom</span>(<span class="fu">n</span>(), <span class="at">mu =</span> mu, <span class="at">size =</span> mu))          <span class="co"># variance 2 * mu</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># step 1: fit the form of the Noufaily baseline, a trend and two yearly</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># harmonics, by Poisson regression, and the dispersion phi from its residuals</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(y <span class="sc">~</span> t <span class="sc">+</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">52</span>) <span class="sc">+</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">52</span>) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>             <span class="fu">cos</span>(<span class="dv">4</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">52</span>) <span class="sc">+</span> <span class="fu">sin</span>(<span class="dv">4</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">52</span>),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>           <span class="at">family =</span> poisson, <span class="at">data =</span> obs)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>phi <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fl">1.01</span>, <span class="fu">sum</span>(<span class="fu">residuals</span>(fit, <span class="at">type =</span> <span class="st">"pearson"</span>)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">df.residual</span>(fit))</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co"># step 2: draw new series from the fit, negative binomial with variance phi * mu</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>sims <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, \(i) obs <span class="sc">|&gt;</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>              <span class="fu">mutate</span>(<span class="at">mu_fit =</span> <span class="fu">fitted</span>(fit),</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>                     <span class="at">y_sim =</span> <span class="fu">rnbinom</span>(<span class="fu">n</span>(), <span class="at">mu =</span> mu_fit, <span class="at">size =</span> mu_fit <span class="sc">/</span> (phi <span class="sc">-</span> <span class="dv">1</span>)))) <span class="sc">|&gt;</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>(<span class="at">names_to =</span> <span class="st">"run"</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="co"># the fit repeats one season: its mean peaks in the same week every year, and</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># phi comes out well above 2 because it also takes up the differences between years</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>obs <span class="sc">|&gt;</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> (t <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%%</span> <span class="dv">52</span> <span class="sc">+</span> <span class="dv">1</span>, <span class="at">mu_fit =</span> <span class="fu">fitted</span>(fit)) <span class="sc">|&gt;</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">real_peak =</span> week[<span class="fu">which.max</span>(y)], <span class="at">fitted_peak =</span> week[<span class="fu">which.max</span>(mu_fit)])</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>phi</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="co"># the counts (bars) and one simulated series (line)</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">filter</span>(sims, run <span class="sc">==</span> <span class="dv">1</span>), <span class="fu">aes</span>(t)) <span class="sc">+</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y =</span> y), <span class="at">width =</span> <span class="dv">1</span>, <span class="at">fill =</span> <span class="st">"grey75"</span>) <span class="sc">+</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> y_sim)) <span class="sc">+</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"week"</span>, <span class="at">y =</span> <span class="st">"count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-sim-several" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-sim-several"><span class="header-section-number">7.9</span> Using several designs</h2>
+<p>Each design answers a different question and may favour the methods that share its assumptions. A benchmark that uses several designs of different structure, and reports the results of each design separately, reduces this risk. A benchmark built on a generator fitted to one place, such as a year-type generator fitted to the last 10 years of one city, ranks methods for that place’s past; designs that are not fitted to the data show whether the ranking holds more widely.</p>
+</section>
+<section id="sec-sim-notes" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-sim-notes"><span class="header-section-number">7.10</span> Notes</h2>
+<ul>
+<li>All data in the figures are simulated in the browser, with a new draw on request. The figures draw Poisson, negative binomial and small binomial counts exactly, and use the normal approximation for binomial counts with a large mean.</li>
+<li>The data-generating parameters of the figures are set for teaching. <a href="#fig-sim-inject" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> (the 42 scenarios) and <a href="#fig-sim-switch" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> (the package’s examples) start from published values, and <a href="#fig-sim-resample" class="quarto-xref">Figure&nbsp;<span>7.6</span></a> uses the published draw: 15 seasons with replacement, of which the first <span class="math inline">\(m\)</span>, from 5 to 15, are used <span class="citation" data-cites="bracher2025">(<a href="references.html#ref-bracher2025" role="doc-biblioref">Bracher and Littek 2025</a>)</span>. Its pool of seasons is simulated.</li>
+</ul>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="js/sim-core.js"></script>
+<script src="js/sim-shared.js"></script>
+<script src="js/mem-explore.js"></script>
+<script src="js/sim-inject.js"></script>
+<script src="js/sim-switch.js"></script>
+<script src="js/sim-change.js"></script>
+<script src="js/sim-wave.js"></script>
+<script src="js/sim-sir.js"></script>
+<script src="js/sim-resample.js"></script>
+<script>
+// On phones, a table in a .sim-stack block shows one block per row
+// (assets/theme.scss); here each cell gets its column name from the header.
+document.querySelectorAll('.sim-stack table').forEach(t => {
+  const names = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (names[i]) td.dataset.label = names[i]; }));
+});
+</script>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ajelli2018" class="csl-entry" role="listitem">
+Ajelli, Marco, Qian Zhang, Kaiyuan Sun, et al. 2018. <span>“The <span>RAPIDD</span> <span>Ebola</span> Forecasting Challenge: Model Description and Synthetic Data Generation.”</span> <em>Epidemics</em> 22: 3–12. <a href="https://doi.org/10.1016/j.epidem.2017.09.001">https://doi.org/10.1016/j.epidem.2017.09.001</a>.
+</div>
+<div id="ref-araujo2024" class="csl-entry" role="listitem">
+Araujo, Eduardo C., Claudia T. Codeço, Sandro Loch, et al. 2024. <em>Large-Scale Epidemiological Modeling: Scanning for Mosquito-Borne Diseases: Spatio-Temporal Patterns in <span>Brazil</span></em>. <a href="https://arxiv.org/abs/2407.21286">https://arxiv.org/abs/2407.21286</a>.
+</div>
+<div id="ref-becker2017" class="csl-entry" role="listitem">
+Becker, Alexander D., and Bryan T. Grenfell. 2017. <span>“<span class="nocase">tsiR</span>: An <span>R</span> Package for Time-Series <span>Susceptible-Infected-Recovered</span> Models of Epidemics.”</span> <em>PLOS ONE</em> 12 (9): e0185528. <a href="https://doi.org/10.1371/journal.pone.0185528">https://doi.org/10.1371/journal.pone.0185528</a>.
+</div>
+<div id="ref-bedubourg2017" class="csl-entry" role="listitem">
+Bédubourg, Gabriel, and Yann Le Strat. 2017. <span>“Evaluation and Comparison of Statistical Methods for Early Temporal Detection of Outbreaks: A Simulation-Based Study.”</span> <em>PLOS ONE</em> 12 (7): e0181227. <a href="https://doi.org/10.1371/journal.pone.0181227">https://doi.org/10.1371/journal.pone.0181227</a>.
+</div>
+<div id="ref-bracher2025" class="csl-entry" role="listitem">
+Bracher, Johannes, and Jonas M. Littek. 2025. <span>“A Statistical Assessment of Influenza Intensity Thresholds from the Moving Epidemic and <span>WHO</span> Methods.”</span> <em>Journal of the Royal Statistical Society: Series A</em> 188 (4): 1203–30. <a href="https://doi.org/10.1093/jrsssa/qnae116">https://doi.org/10.1093/jrsssa/qnae116</a>.
+</div>
+<div id="ref-brett2018" class="csl-entry" role="listitem">
+Brett, T. S., E. B. O’Dea, É. Marty, et al. 2018. <span>“Anticipating Epidemic Transitions with Imperfect Data.”</span> <em>PLOS Computational Biology</em> 14 (6): e1006204. <a href="https://doi.org/10.1371/journal.pcbi.1006204">https://doi.org/10.1371/journal.pcbi.1006204</a>.
+</div>
+<div id="ref-brooks2015" class="csl-entry" role="listitem">
+Brooks, Logan C., David C. Farrow, Sangwon Hyun, Ryan J. Tibshirani, and Roni Rosenfeld. 2015. <span>“Flexible Modeling of Epidemics with an Empirical <span>Bayes</span> Framework.”</span> <em>PLoS Computational Biology</em> 11 (8): e1004382. <a href="https://doi.org/10.1371/journal.pcbi.1004382">https://doi.org/10.1371/journal.pcbi.1004382</a>.
+</div>
+<div id="ref-burr2006" class="csl-entry" role="listitem">
+Burr, Tom, Todd Graves, Richard Klamann, Sarah Michalak, Richard Picard, and Nicolas Hengartner. 2006. <span>“Accounting for Seasonal Patterns in Syndromic Surveillance Data for Outbreak Detection.”</span> <em>BMC Medical Informatics and Decision Making</em> 6: 40. <a href="https://doi.org/10.1186/1472-6947-6-40">https://doi.org/10.1186/1472-6947-6-40</a>.
+</div>
+<div id="ref-carley2006" class="csl-entry" role="listitem">
+Carley, Kathleen M., Douglas B. Fridsma, Elizabeth Casman, et al. 2006. <span>“<span>BioWar</span>: Scalable Agent-Based Model of Bioattacks.”</span> <em>IEEE Transactions on Systems, Man, and Cybernetics, Part A: Systems and Humans</em> 36 (2): 252–65. <a href="https://doi.org/10.1109/TSMCA.2005.851291">https://doi.org/10.1109/TSMCA.2005.851291</a>.
+</div>
+<div id="ref-colongonzalez2018" class="csl-entry" role="listitem">
+Colón-González, Felipe J., Iain R. Lake, Roger A. Morbey, Alex J. Elliot, Richard Pebody, and Gillian E. Smith. 2018. <span>“A Methodological Framework for the Evaluation of Syndromic Surveillance Systems: A Case Study of <span>England</span>.”</span> <em>BMC Public Health</em> 18: 544. <a href="https://doi.org/10.1186/s12889-018-5422-9">https://doi.org/10.1186/s12889-018-5422-9</a>.
+</div>
+<div id="ref-cori2013" class="csl-entry" role="listitem">
+Cori, Anne, Neil M. Ferguson, Christophe Fraser, and Simon Cauchemez. 2013. <span>“A New Framework and Software to Estimate Time-Varying Reproduction Numbers During Epidemics.”</span> <em>American Journal of Epidemiology</em> 178 (9): 1505–12. <a href="https://doi.org/10.1093/aje/kwt133">https://doi.org/10.1093/aje/kwt133</a>.
+</div>
+<div id="ref-debin2013" class="csl-entry" role="listitem">
+Debin, Marion, Cécile Souty, Clément Turbelin, et al. 2013. <span>“Determination of <span>French</span> Influenza Outbreaks Periods Between 1985 and 2011 Through a Web-Based <span>Delphi</span> Method.”</span> <em>BMC Medical Informatics and Decision Making</em> 13: 138. <a href="https://doi.org/10.1186/1472-6947-13-138">https://doi.org/10.1186/1472-6947-13-138</a>.
+</div>
+<div id="ref-dudley2025mantis" class="csl-entry" role="listitem">
+Dudley, Carson, Reiden Magdaleno, Christopher Harding, Ananya Sharma, Emily Martin, and Marisa Eisenberg. 2025. <em><span>Mantis</span>: A Foundation Model for Mechanistic Disease Forecasting</em>. <a href="https://arxiv.org/abs/2508.12260">https://arxiv.org/abs/2508.12260</a>.
+</div>
+<div id="ref-finkenstadt2000" class="csl-entry" role="listitem">
+Finkenstädt, Bärbel F., and Bryan T. Grenfell. 2000. <span>“Time Series Modelling of Childhood Diseases: A Dynamical Systems Approach.”</span> <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em> 49 (2): 187–205. <a href="https://doi.org/10.1111/1467-9876.00187">https://doi.org/10.1111/1467-9876.00187</a>.
+</div>
+<div id="ref-frisen2003" class="csl-entry" role="listitem">
+Frisén, Marianne. 2003. <span>“Statistical Surveillance. Optimality and Methods.”</span> <em>International Statistical Review</em> 71 (2): 403–34.
+</div>
+<div id="ref-frisen2009" class="csl-entry" role="listitem">
+Frisén, Marianne, and Eva Andersson. 2009. <span>“Semiparametric Surveillance of Monotonic Changes.”</span> <em>Sequential Analysis</em> 28 (4): 434–54. <a href="https://doi.org/10.1080/07474940903238029">https://doi.org/10.1080/07474940903238029</a>.
+</div>
+<div id="ref-frisen2009sweden" class="csl-entry" role="listitem">
+Frisén, Marianne, Eva Andersson, and Linus Schiöler. 2009. <span>“Robust Outbreak Surveillance of Epidemics in <span>Sweden</span>.”</span> <em>Statistics in Medicine</em> 28 (3): 476–93. <a href="https://doi.org/10.1002/sim.3483">https://doi.org/10.1002/sim.3483</a>.
+</div>
+<div id="ref-ghosh2025" class="csl-entry" role="listitem">
+Ghosh, Matthew, Yunli Qi, Abbie Evans, et al. 2025. <em>Assessing the Performance of Compartmental and Renewal Models for Learning <span>Rt</span> Using Spatially Heterogeneous Epidemic Simulations on Real Geographies</em>. <a href="https://arxiv.org/abs/2503.04648">https://arxiv.org/abs/2503.04648</a>.
+</div>
+<div id="ref-gopaluni2025" class="csl-entry" role="listitem">
+Gopaluni, Anuraag, Nicholas B. Link, Emma Boley, Isabel Fulcher, Muhammed Semakula, and Bethany Hedt-Gauthier. 2025. <span>“Evaluation of Rolling Surveillance Methods in Context of Prior Aberrations: A Simulation Study with Routine Data from Low- and Middle-Income Countries.”</span> <em>Statistics in Medicine</em> 44 (8-9): e70075. <a href="https://doi.org/10.1002/sim.70075">https://doi.org/10.1002/sim.70075</a>.
+</div>
+<div id="ref-gostic2020" class="csl-entry" role="listitem">
+<span class="nocase">Gostic, Katelyn M., Lauren McGough, Edward B. Baskerville, Sam Abbott, et al.</span> 2020. <span>“Practical Considerations for Measuring the Effective Reproductive Number, <span>Rt</span>.”</span> <em>PLoS Computational Biology</em> 16 (12): e1008409. <a href="https://doi.org/10.1371/journal.pcbi.1008409">https://doi.org/10.1371/journal.pcbi.1008409</a>.
+</div>
+<div id="ref-held2006" class="csl-entry" role="listitem">
+Held, Leonhard, Mathias Hofmann, Michael Höhle, and Volker Schmid. 2006. <span>“A Two-Component Model for Counts of Infectious Diseases.”</span> <em>Biostatistics</em> 7 (3): 422–37. <a href="https://doi.org/10.1093/biostatistics/kxj016">https://doi.org/10.1093/biostatistics/kxj016</a>.
+</div>
+<div id="ref-henley2011" class="csl-entry" role="listitem">
+Henley, Benjamin J., Mark A. Thyer, George Kuczera, and Stewart W. Franks. 2011. <span>“Climate-Informed Stochastic Hydrological Modeling: Incorporating Decadal-Scale Variability Using Paleo Data.”</span> <em>Water Resources Research</em> 47 (11): W11509. <a href="https://doi.org/10.1029/2010WR010034">https://doi.org/10.1029/2010WR010034</a>.
+</div>
+<div id="ref-hoehle2007" class="csl-entry" role="listitem">
+Höhle, Michael. 2007. <span>“Surveillance: An <span>R</span> Package for the Monitoring of Infectious Diseases.”</span> <em>Computational Statistics</em> 22 (4): 571–82. <a href="https://doi.org/10.1007/s00180-007-0074-8">https://doi.org/10.1007/s00180-007-0074-8</a>.
+</div>
+<div id="ref-surveillance_pkg" class="csl-entry" role="listitem">
+Höhle, Michael, Sebastian Meyer, and Michaela Paul. 2026. <em><span class="nocase">surveillance</span>: Temporal and Spatio-Temporal Modeling and Monitoring of Epidemic Phenomena</em>. <a href="https://CRAN.R-project.org/package=surveillance">https://CRAN.R-project.org/package=surveillance</a>.
+</div>
+<div id="ref-hutwagner2005" class="csl-entry" role="listitem">
+Hutwagner, Lori, Timothy Browne, G. Matthew Seeman, and Aaron T. Fleischauer. 2005. <span>“Comparing Aberration Detection Methods with Simulated Data.”</span> <em>Emerging Infectious Diseases</em> 11 (2): 314–16. <a href="https://doi.org/10.3201/eid1102.040587">https://doi.org/10.3201/eid1102.040587</a>.
+</div>
+<div id="ref-hyndman2007" class="csl-entry" role="listitem">
+Hyndman, Rob J., and Md Shahid Ullah. 2007. <span>“Robust Forecasting of Mortality and Fertility Rates: A Functional Data Approach.”</span> <em>Computational Statistics &amp; Data Analysis</em> 51 (10): 4942–56. <a href="https://ideas.repec.org/a/eee/csdana/v51y2007i10p4942-4956.html">https://ideas.repec.org/a/eee/csdana/v51y2007i10p4942-4956.html</a>.
+</div>
+<div id="ref-jackson2007" class="csl-entry" role="listitem">
+Jackson, Michael L., Atar Baer, Ian Painter, and Jeff Duchin. 2007. <span>“A Simulation Study Comparing Aberration Detection Algorithms for Syndromic Surveillance.”</span> <em>BMC Medical Informatics and Decision Making</em> 7: 6. <a href="https://doi.org/10.1186/1472-6947-7-6">https://doi.org/10.1186/1472-6947-7-6</a>.
+</div>
+<div id="ref-kulldorff2003" class="csl-entry" role="listitem">
+Kulldorff, Martin, Toshiro Tango, and Peter J. Park. 2003. <span>“Power Comparisons for Disease Clustering Tests.”</span> <em>Computational Statistics &amp; Data Analysis</em> 42 (4): 665–84.
+</div>
+<div id="ref-lall1996" class="csl-entry" role="listitem">
+Lall, Upmanu, and Ashish Sharma. 1996. <span>“A Nearest Neighbor Bootstrap for Resampling Hydrologic Time Series.”</span> <em>Water Resources Research</em> 32 (3): 679–93. <a href="https://doi.org/10.1029/95WR02966">https://doi.org/10.1029/95WR02966</a>.
+</div>
+<div id="ref-lestrat1999" class="csl-entry" role="listitem">
+Le Strat, Yann, and Fabrice Carrat. 1999. <span>“Monitoring Epidemiologic Surveillance Data Using Hidden <span>Markov</span> Models.”</span> <em>Statistics in Medicine</em> 18 (24): 3463–78.
+</div>
+<div id="ref-lemaitre2026" class="csl-entry" role="listitem">
+Lemaitre, Joseph, and Justin Lessler. 2026. <em>Generative Diffusion Models for Spatiotemporal Influenza Forecasting</em>. <a href="https://arxiv.org/abs/2604.24913">https://arxiv.org/abs/2604.24913</a>.
+</div>
+<div id="ref-levin2018" class="csl-entry" role="listitem">
+Levin, Drew, and Patrick D. Finley. 2018. <em>Synthetic Data Generators for the Evaluation of Biosurveillance Outbreak Detection Algorithms</em>. Nos. SAND2018-11533. Sandia National Laboratories. <a href="https://www.osti.gov/servlets/purl/1481598">https://www.osti.gov/servlets/purl/1481598</a>.
+</div>
+<div id="ref-lewis2013" class="csl-entry" role="listitem">
+Lewis, Bryan, Stephen Eubank, Allyson M. Abrams, and Ken Kleinman. 2013. <span>“<span class="nocase">in silico</span> Surveillance: Evaluating Outbreak Detection with Simulation Models.”</span> <em>BMC Medical Informatics and Decision Making</em> 13: 12. <a href="https://doi.org/10.1186/1472-6947-13-12">https://doi.org/10.1186/1472-6947-13-12</a>.
+</div>
+<div id="ref-lim2020" class="csl-entry" role="listitem">
+Lim, Jue Tao, Borame Sue Dickens, Sun Haoyang, Ng Lee Ching, and Alex R. Cook. 2020. <span>“Inference on Dengue Epidemics with <span>Bayesian</span> Regime Switching Models.”</span> <em>PLOS Computational Biology</em> 16 (5): e1007839. <a href="https://doi.org/10.1371/journal.pcbi.1007839">https://doi.org/10.1371/journal.pcbi.1007839</a>.
+</div>
+<div id="ref-lison2024" class="csl-entry" role="listitem">
+Lison, Adrian, Sam Abbott, Jana S. Huisman, and Tanja Stadler. 2024. <span>“Generative <span>Bayesian</span> Modeling to Nowcast the Effective Reproduction Number from Line List Data with Missing Symptom Onset Dates.”</span> <em>PLoS Computational Biology</em> 20 (4): e1012021. <a href="https://doi.org/10.1371/journal.pcbi.1012021">https://doi.org/10.1371/journal.pcbi.1012021</a>.
+</div>
+<div id="ref-liu2025cape" class="csl-entry" role="listitem">
+Liu, Zewen, Juntong Ni, Bohan Wang, Max S. Y. Lau, and Wei Jin. 2025. <em>Pre-Training Epidemic Time Series Forecasters with Compartmental Prototypes</em>. <a href="https://arxiv.org/abs/2502.03393">https://arxiv.org/abs/2502.03393</a>.
+</div>
+<div id="ref-lozano_mem" class="csl-entry" role="listitem">
+Lozano, Jose E. 2025. <em><span class="nocase">mem</span>: The Moving Epidemic Method</em>. <a href="https://github.com/lozalojo/mem">https://github.com/lozalojo/mem</a>.
+</div>
+<div id="ref-maccormackgelles2018" class="csl-entry" role="listitem">
+MacCormack-Gelles, Benjamin, Antonio S. Lima Neto, Geziel S. Sousa, et al. 2018. <span>“Epidemiological Characteristics and Determinants of Dengue Transmission During Epidemic and Non-Epidemic Years in <span>Fortaleza, Brazil</span>: 2011-2015.”</span> <em>PLOS Neglected Tropical Diseases</em> 12 (12): e0006990. <a href="https://doi.org/10.1371/journal.pntd.0006990">https://doi.org/10.1371/journal.pntd.0006990</a>.
+</div>
+<div id="ref-mandl2004" class="csl-entry" role="listitem">
+Mandl, Kenneth D., B. Reis, and C. Cassa. 2004. <span>“Measuring Outbreak-Detection Performance by Using Controlled Feature Set Simulations.”</span> <em>MMWR. Morbidity and Mortality Weekly Report</em> 53 (Suppl): 130–36.
+</div>
+<div id="ref-martinezbeneito2008" class="csl-entry" role="listitem">
+Martínez-Beneito, Miguel A., David Conesa, Antonio López-Quílez, and Aurora López-Maside. 2008. <span>“Bayesian <span>Markov</span> Switching Models for the Early Detection of Influenza Epidemics.”</span> <em>Statistics in Medicine</em> 27 (22): 4455–68. <a href="https://doi.org/10.1002/sim.3320">https://doi.org/10.1002/sim.3320</a>.
+</div>
+<div id="ref-morris2019" class="csl-entry" role="listitem">
+Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. <span>“Using Simulation Studies to Evaluate Statistical Methods.”</span> <em>Statistics in Medicine</em> 38 (11): 2074–102. <a href="https://doi.org/10.1002/sim.8086">https://doi.org/10.1002/sim.8086</a>.
+</div>
+<div id="ref-aedseo_pkg" class="csl-entry" role="listitem">
+Myrup Otero, Sofia, Kasper Schou Telkamp, and Lasse Engbo Christiansen. 2026. <em><span class="nocase">aedseo</span>: Automated and Early Detection of Seasonal Epidemic Onset and Burden Levels</em>. <a href="https://CRAN.R-project.org/package=aedseo">https://CRAN.R-project.org/package=aedseo</a>.
+</div>
+<div id="ref-noufaily2013" class="csl-entry" role="listitem">
+Noufaily, Angela, Doyo G. Enki, Paddy Farrington, Paul Garthwaite, Nick Andrews, and Andre Charlett. 2013. <span>“An Improved Algorithm for Outbreak Detection in Multiple Surveillance Systems.”</span> <em>Statistics in Medicine</em> 32 (7): 1206–22. <a href="https://doi.org/10.1002/sim.5595">https://doi.org/10.1002/sim.5595</a>.
+</div>
+<div id="ref-noufaily2019" class="csl-entry" role="listitem">
+Noufaily, Angela, Roger A. Morbey, Felipe J. Colón-González, et al. 2019. <span>“Comparison of Statistical Algorithms for Daily Syndromic Surveillance Aberration Detection.”</span> <em>Bioinformatics</em> 35 (17): 3110–18. <a href="https://doi.org/10.1093/bioinformatics/bty997">https://doi.org/10.1093/bioinformatics/bty997</a>.
+</div>
+<div id="ref-nunes2013" class="csl-entry" role="listitem">
+Nunes, Baltazar, Isabel Natário, and M. Lucília Carvalho. 2013. <span>“Nowcasting Influenza Epidemics Using Non-Homogeneous Hidden <span>Markov</span> Models.”</span> <em>Statistics in Medicine</em> 32 (15): 2643–60. <a href="https://doi.org/10.1002/sim.5670">https://doi.org/10.1002/sim.5670</a>.
+</div>
+<div id="ref-oidtman2019" class="csl-entry" role="listitem">
+Oidtman, Rachel J., Shengjie Lai, Zhoujie Huang, et al. 2019. <span>“Inter-Annual Variation in Seasonal Dengue Epidemics Driven by Multiple Interacting Factors in <span>Guangzhou, China</span>.”</span> <em>Nature Communications</em> 10: 1148. <a href="https://doi.org/10.1038/s41467-019-09035-x">https://doi.org/10.1038/s41467-019-09035-x</a>.
+</div>
+<div id="ref-page1954" class="csl-entry" role="listitem">
+Page, E. S. 1954. <span>“Continuous Inspection Schemes.”</span> <em>Biometrika</em> 41 (1/2): 100–115. <a href="https://doi.org/10.2307/2333009">https://doi.org/10.2307/2333009</a>.
+</div>
+<div id="ref-pedersen2019" class="csl-entry" role="listitem">
+Pedersen, Eric J., David L. Miller, Gavin L. Simpson, and Noam Ross. 2019. <span>“Hierarchical Generalized Additive Models in Ecology: An Introduction with <span class="nocase">mgcv</span>.”</span> <em>PeerJ</em> 7: e6876. <a href="https://doi.org/10.7717/peerj.6876">https://doi.org/10.7717/peerj.6876</a>.
+</div>
+<div id="ref-souty2018" class="csl-entry" role="listitem">
+Souty, Cécile, Rana Jreich, Yann Le Strat, et al. 2018. <span>“Performances of Statistical Methods for the Detection of Seasonal Influenza Epidemics Using a Consensus-Based Gold Standard.”</span> <em>Epidemiology and Infection</em> 146 (2): 168–76. <a href="https://doi.org/10.1017/S095026881700276X">https://doi.org/10.1017/S095026881700276X</a>.
+</div>
+<div id="ref-sun2011" class="csl-entry" role="listitem">
+Sun, Ying, and Marc G. Genton. 2011. <span>“Functional Boxplots.”</span> <em>Journal of Computational and Graphical Statistics</em> 20 (2): 316–34. <a href="https://doi.org/10.1198/jcgs.2011.09224">https://doi.org/10.1198/jcgs.2011.09224</a>.
+</div>
+<div id="ref-takahashi2016" class="csl-entry" role="listitem">
+Takahashi, Saki, Qiaohong Liao, Thomas P. Van Boeckel, et al. 2016. <span>“Hand, Foot, and Mouth Disease in <span>China</span>: Modeling Epidemic Dynamics of Enterovirus Serotypes and Implications for Vaccination.”</span> <em>PLOS Medicine</em> 13 (2): e1001958. <a href="https://doi.org/10.1371/journal.pmed.1001958">https://doi.org/10.1371/journal.pmed.1001958</a>.
+</div>
+<div id="ref-texier2017" class="csl-entry" role="listitem">
+Texier, Gaetan, Michael L. Jackson, Leonel Siwe, Jean-Baptiste Meynard, Xavier Deparis, and Herve Chaudet. 2017. <span>“Building Test Data from Real Outbreaks for Evaluating Detection Algorithms.”</span> <em>PLOS ONE</em> 12 (9): e0183992. <a href="https://doi.org/10.1371/journal.pone.0183992">https://doi.org/10.1371/journal.pone.0183992</a>.
+</div>
+<div id="ref-thyer2000" class="csl-entry" role="listitem">
+Thyer, Mark, and George Kuczera. 2000. <span>“Modeling Long-Term Persistence in Hydroclimatic Time Series Using a Hidden State <span>Markov</span> Model.”</span> <em>Water Resources Research</em> 36 (11): 3301–10. <a href="https://doi.org/10.1029/2000WR900157">https://doi.org/10.1029/2000WR900157</a>.
+</div>
+<div id="ref-vega2015" class="csl-entry" role="listitem">
+Vega, Tomás, José E. Lozano, Tamara Meerhoff, et al. 2015. <span>“Influenza Surveillance in <span>Europe</span>: Comparing Intensity Levels Calculated Using the Moving Epidemic Method.”</span> <em>Influenza and Other Respiratory Viruses</em> 9 (5): 234–46. <a href="https://doi.org/10.1111/irv.12330">https://doi.org/10.1111/irv.12330</a>.
+</div>
+<div id="ref-vencalek2017" class="csl-entry" role="listitem">
+Vencalek, Ondrej, and Jan Kyncl. 2017. <span>“Analysis of the Seasonal Incidence of Acute Respiratory Infections Including Influenza (<span>ARI</span>) in the <span>Czech Republic</span>: Possible Contribution of the Functional Data Boxplot in Epidemiology.”</span> <em>Biomedical Papers</em> 161 (4): 381–88. <a href="https://doi.org/10.5507/bp.2017.042">https://doi.org/10.5507/bp.2017.042</a>.
+</div>
+<div id="ref-viboud2003" class="csl-entry" role="listitem">
+Viboud, Cécile, Pierre-Yves Boëlle, Fabrice Carrat, Alain-Jacques Valleron, and Antoine Flahault. 2003. <span>“Prediction of the Spread of Influenza Epidemics by the Method of Analogues.”</span> <em>American Journal of Epidemiology</em> 158 (10): 996–1006. <a href="https://doi.org/10.1093/aje/kwg239">https://doi.org/10.1093/aje/kwg239</a>.
+</div>
+<div id="ref-wallstrom2005" class="csl-entry" role="listitem">
+Wallstrom, Garrick L., M. Wagner, and W. Hogan. 2005. <span>“High-Fidelity Injection Detectability Experiments: A Tool for Evaluating Syndromic Surveillance Systems.”</span> <em>Morbidity and Mortality Weekly Report</em> 54 (Suppl): 85–91. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3586808">https://pmc.ncbi.nlm.nih.gov/articles/PMC3586808</a>.
+</div>
+<div id="ref-watkins2006" class="csl-entry" role="listitem">
+Watkins, Rochelle E., Serryn Eagleson, Robert G. Hall, Lynne Dailey, and Aileen J. Plant. 2006. <span>“Approaches to the Evaluation of Outbreak Detection Methods.”</span> <em>BMC Public Health</em> 6: 263. <a href="https://doi.org/10.1186/1471-2458-6-263">https://doi.org/10.1186/1471-2458-6-263</a>.
+</div>
+<div id="ref-weiss2015" class="csl-entry" role="listitem">
+Weiß, Christian H. 2015. <span>“<span>SPC</span> Methods for Time-Dependent Processes of Counts: A Literature Review.”</span> <em>Cogent Mathematics</em> 2 (1): 1111116. <a href="https://doi.org/10.1080/23311835.2015.1111116">https://doi.org/10.1080/23311835.2015.1111116</a>.
+</div>
+<div id="ref-yang2018" class="csl-entry" role="listitem">
+Yang, E., H. W. Park, Y. H. Choi, et al. 2018. <span>“A Simulation-Based Study on the Comparison of Statistical and Time Series Forecasting Methods for Early Detection of Infectious Disease Outbreaks.”</span> <em>International Journal of Environmental Research and Public Health</em> 15 (5): 966. <a href="https://doi.org/10.3390/ijerph15050966">https://doi.org/10.3390/ijerph15050966</a>.
+</div>
+<div id="ref-yoon2019" class="csl-entry" role="listitem">
+<span class="nocase">Yoon, Jinsung, Daniel Jarrett, and Mihaela van der Schaar</span>. 2019. <span>“Time-Series Generative Adversarial Networks.”</span> <em>Advances in Neural Information Processing Systems 32 (<span>NeurIPS</span> 2019)</em>, 5508–18.
+</div>
+<div id="ref-zacher2022" class="csl-entry" role="listitem">
+Zacher, Benedikt, and Irina Czogiel. 2022. <span>“Supervised Learning Using Routine Surveillance Data Improves Outbreak Detection of <span>Salmonella</span> and <span>Campylobacter</span> Infections in <span>Germany</span>.”</span> <em>PLOS ONE</em> 17 (5): e0267510. <a href="https://doi.org/10.1371/journal.pone.0267510">https://doi.org/10.1371/journal.pone.0267510</a>.
+</div>
+<div id="ref-zhu2005" class="csl-entry" role="listitem">
+Zhu, Yiliang, W. Wang, D. Atrubin, and Y. Wu. 2005. <span>“Initial Evaluation of the <span>Early Aberration Reporting System</span>, <span>Florida</span>.”</span> <em>MMWR Supplements</em> 54: 123–30.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/drthinhong\.com\/epr\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./serfling.html" class="pagination-link" aria-label="Serfling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

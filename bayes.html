@@ -2,10 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Quan Truong">
+<meta name="author" content="Thinh Ong">
 
 <title>3&nbsp; Bayesian – Epidemic Preparedness and Response</title>
 <style>
@@ -99,10 +101,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e2b0d26dc907153b9b7d894772c108f8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a7cb90c065d046423a8f5743c76c7ca1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5f9b59e6de23ed6ad5113df15f56b44.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a92a8294d9eaf7c38bb49cf818c9335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -133,6 +135,49 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<!-- Added by i18n/lang.lua to bilingual pages only. Chooses the language before the page is drawn, so there is no flash. -->
+<style>
+  html:not([data-lang="vi"]) .lang-vi { display: none !important; }
+  html[data-lang="vi"] .lang-en { display: none !important; }
+  .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .25rem 0 1.75rem; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface, #f1f6fd);
+    border: 1px solid var(--border-strong, #cfe0f2); border-radius: var(--radius-pill, 999px); }
+  .lang-switch button { border: 0; background: transparent; color: var(--ox-blue, #002147); font: inherit;
+    font-size: .9rem; font-weight: 600; line-height: 1; padding: .55rem 1rem; min-height: 38px;
+    border-radius: var(--radius-pill, 999px); cursor: pointer; touch-action: manipulation;
+    transition: background var(--dur-fast, 180ms) var(--ease, ease), color var(--dur-fast, 180ms) var(--ease, ease); }
+  .lang-switch button:hover { background: var(--surface-2, #e6f0fb); }
+  .lang-switch button[aria-pressed="true"] { background: var(--cobalt, #1B4DC7); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--cobalt, #1B4DC7); outline-offset: 2px; }
+  .lang-pdf { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; text-align: left;
+    border-radius: var(--radius-pill, 999px); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 575.98px) { .lang-switch button, .lang-pdf { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lang-switch button { transition: none; } }
+  @media print { .lang-bar { display: none; } }
+  /* Phones: one card per table row, each value under its column name (labels set by lang-switch.html). */
+  @media (max-width: 575.98px) {
+    table.epr-stack thead { display: none; }
+    table.epr-stack, table.epr-stack tbody, table.epr-stack tr, table.epr-stack td { display: block; width: auto !important; }
+    table.epr-stack tr { padding: .55rem .75rem; border-bottom: 1px solid var(--border-strong, #cfe0f2); }
+    table.epr-stack td { padding: .1rem 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    table.epr-stack tbody tr:nth-child(odd) { background: var(--surface, #f1f6fd); }
+    table.epr-stack td:first-child { font-weight: 600; color: var(--ox-blue, #002147); padding-bottom: .25rem !important; }
+    table.epr-stack td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .75rem;
+      font-weight: 600; letter-spacing: .02em; color: var(--ink-3, #647587); margin-top: .2rem; }
+    html[data-lang="vi"] table.epr-stack td[data-label-vi]:not(:first-child)::before { content: attr(data-label-vi); }
+  }
+</style>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('epr-lang'); } catch (e) {}
+    var l = (p === 'vi' || p === 'en') ? p : (s === 'vi' ? 'vi' : 'en');
+    if (p === 'vi' || p === 'en') { try { localStorage.setItem('epr-lang', p); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<style>html[data-lang="vi"] h1.title:not([data-title-ready]){visibility:hidden}</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -255,6 +300,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -273,14 +324,16 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-bayes-limits" id="toc-sec-bayes-limits" class="nav-link active" data-scroll-target="#sec-bayes-limits"><span class="header-section-number">3.1</span> What a reference set leaves behind</a></li>
-  <li><a href="#sec-bayes-threshold" id="toc-sec-bayes-threshold" class="nav-link" data-scroll-target="#sec-bayes-threshold"><span class="header-section-number">3.2</span> Computing an epidemic threshold with BODA</a>
+  <li><a href="#sec-bayes-origin" id="toc-sec-bayes-origin" class="nav-link active" data-scroll-target="#sec-bayes-origin"><span class="header-section-number">3.1</span> <span class="lang-en" lang="en">Where the Bayesian method comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của phương pháp Bayes</span></a></li>
+  <li><a href="#sec-bayes-idea" id="toc-sec-bayes-idea" class="nav-link" data-scroll-target="#sec-bayes-idea"><span class="header-section-number">3.2</span> <span class="lang-en" lang="en">What is the predictive distribution?</span><span class="lang-vi" lang="vi">Phân phối dự báo là gì?</span></a></li>
+  <li><a href="#sec-bayes-threshold" id="toc-sec-bayes-threshold" class="nav-link" data-scroll-target="#sec-bayes-threshold"><span class="header-section-number">3.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with a Bayesian method</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng phương pháp Bayes</span></a>
   <ul class="collapse">
-  <li><a href="#sec-bayes-variance" id="toc-sec-bayes-variance" class="nav-link" data-scroll-target="#sec-bayes-variance"><span class="header-section-number">3.2.1</span> Why the Bayesian threshold sits higher</a></li>
+  <li><a href="#sec-bayes-boda" id="toc-sec-bayes-boda" class="nav-link" data-scroll-target="#sec-bayes-boda"><span class="header-section-number">3.3.1</span> <span class="lang-en" lang="en">BODA: adding trend, season and outside factors</span><span class="lang-vi" lang="vi">BODA: thêm xu hướng, mùa và yếu tố bên ngoài</span></a></li>
   </ul></li>
-  <li><a href="#sec-bayes-delay" id="toc-sec-bayes-delay" class="nav-link" data-scroll-target="#sec-bayes-delay"><span class="header-section-number">3.3</span> When this week’s count is not yet this week’s count</a></li>
-  <li><a href="#sec-bayes-practice" id="toc-sec-bayes-practice" class="nav-link" data-scroll-target="#sec-bayes-practice"><span class="header-section-number">3.4</span> Practical notes</a></li>
-  <li><a href="#sec-bayes-evaluation" id="toc-sec-bayes-evaluation" class="nav-link" data-scroll-target="#sec-bayes-evaluation"><span class="header-section-number">3.5</span> Measuring whether it works</a></li>
+  <li><a href="#sec-bayes-delay" id="toc-sec-bayes-delay" class="nav-link" data-scroll-target="#sec-bayes-delay"><span class="header-section-number">3.4</span> <span class="lang-en" lang="en">When reports are late</span><span class="lang-vi" lang="vi">Khi báo cáo bị trễ</span></a></li>
+  <li><a href="#sec-bayes-r" id="toc-sec-bayes-r" class="nav-link" data-scroll-target="#sec-bayes-r"><span class="header-section-number">3.5</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy phương pháp Bayes trong R</span></a></li>
+  <li><a href="#sec-bayes-practice" id="toc-sec-bayes-practice" class="nav-link" data-scroll-target="#sec-bayes-practice"><span class="header-section-number">3.6</span> <span class="lang-en" lang="en">Using it in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></a></li>
+  <li><a href="#bayes-key-points" id="toc-bayes-key-points" class="nav-link" data-scroll-target="#bayes-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></a></li>
   </ul>
 </nav>
     </div>
@@ -296,6 +349,13 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Quan Truong </p>
+             <p>Thinh Ong </p>
+          </div>
+  </div>
     
   
     
@@ -306,142 +366,310 @@ window.Quarto = {
 </header>
 
 
-<p>Every method so far has answered “how high is too high” by looking up comparable weeks and asking how far above them this week sits. This one answers it differently. It writes down a full probability distribution for what next week’s count could be, then cuts that distribution at a high quantile and calls everything above the cut a signal.</p>
-<p>The difference lives entirely in the tail. A distribution built from parameters you pretend to know is narrower than one built from parameters you admit you had to estimate, and a narrower distribution puts the threshold lower than it should be. Raise the uncertainty slider below and watch the two thresholds come apart.</p>
-<div id="fig-predictive" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-predictive"></div>
+<div class="lang-bar" data-title-vi="Phương pháp Bayes"><div class="lang-switch" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-set-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div><a class="btn btn-outline-primary lang-pdf lang-vi" lang="vi" href="downloads/vi/bayes.pdf" download="EPR-bayes-vi.pdf"><i class="bi bi-download" aria-hidden="true"></i> Tải bản PDF</a></div>
+<section id="sec-bayes-origin" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-bayes-origin"><span class="header-section-number">3.1</span> <span class="lang-en" lang="en">Where the Bayesian method comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của phương pháp Bayes</span></h2>
+<div class="lang-en" lang="en">
+<p>To judge whether the cases of a week are unusual, we need to know how many cases a normal week would have. <a href="./cusum.html">CUSUM</a> and <a href="./rki.html">RKI</a> estimate this number from past weeks but do not allow for the error of the estimate, although an estimate from a few weeks can be quite far off. Bayesian statistics describes this unknown value with a probability distribution, so the uncertainty of the estimate is included in the epidemic threshold.</p>
+<p>In 2004, Riebler used this idea to build a simple method for disease surveillance <span class="citation" data-cites="riebler2004">(<a href="references.html#ref-riebler2004" role="doc-biblioref">Riebler 2004</a>)</span>, now the function <code>bayes</code> in R’s <code>surveillance</code> package <span class="citation" data-cites="hoehle2007">(<a href="references.html#ref-hoehle2007" role="doc-biblioref">Höhle 2007</a>)</span>. In 2013, Manitz and Höhle proposed BODA (Bayesian outbreak detection algorithm), which also handles trend, season and outside factors such as humidity <span class="citation" data-cites="manitz2013">(<a href="references.html#ref-manitz2013" role="doc-biblioref">Manitz and Höhle 2013</a>)</span>. In 2015, Salmon and colleagues developed a version for data that are reported late <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>.</p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: Two predictive distributions for the same week. The grey outline fixes the parameters at their estimates; the blue one averages over what they might be. The shaded band is the gap between the thresholds they produce.
+<div class="lang-vi" lang="vi">
+<p>Muốn biết số ca của một tuần có bất thường hay không, cần biết một tuần bình thường có bao nhiêu ca. <a href="./cusum.html">CUSUM</a> và <a href="./rki.html">RKI</a> ước lượng con số này từ những tuần đã qua nhưng không tính đến sai số của ước lượng, dù ước lượng từ vài tuần có thể lệch khá nhiều so với mức thật. Thống kê Bayes mô tả giá trị chưa biết này bằng một phân phối xác suất, nhờ đó phần chưa chắc chắn của ước lượng cũng được tính vào ngưỡng dịch.</p>
+<p>Năm 2004, Riebler dùng ý tưởng này để xây dựng một phương pháp đơn giản cho giám sát dịch <span class="citation" data-cites="riebler2004">(<a href="references.html#ref-riebler2004" role="doc-biblioref">Riebler 2004</a>)</span>, nay là hàm <code>bayes</code> trong gói <code>surveillance</code> của R <span class="citation" data-cites="hoehle2007">(<a href="references.html#ref-hoehle2007" role="doc-biblioref">Höhle 2007</a>)</span>. Năm 2013, Manitz và Höhle đề xuất BODA (Bayesian outbreak detection algorithm), tính thêm được xu hướng, mùa và các yếu tố bên ngoài như độ ẩm không khí <span class="citation" data-cites="manitz2013">(<a href="references.html#ref-manitz2013" role="doc-biblioref">Manitz and Höhle 2013</a>)</span>. Năm 2015, Salmon và cộng sự phát triển một phiên bản cho số liệu báo cáo trễ <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>.</p>
+</div>
+</section>
+<section id="sec-bayes-idea" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-bayes-idea"><span class="header-section-number">3.2</span> <span class="lang-en" lang="en">What is the predictive distribution?</span><span class="lang-vi" lang="vi">Phân phối dự báo là gì?</span></h2>
+<div class="lang-en" lang="en">
+<p>Based on past data, the <strong>predictive distribution</strong> gives the probability of every number of cases that a coming week could have if nothing unusual happens: how likely 7 cases are, how likely 8 cases are, and so on. Two things are uncertain:</p>
+<ul>
+<li><strong>Random variation.</strong> Even if the average is 8 cases, some weeks have more and some have fewer.</li>
+<li><strong>The expected count is only an estimate.</strong> The number of cases expected in a normal week is calculated from past data, and the fewer data there are, the less certain it is.</li>
+</ul>
+<p>In a Bayesian method, the expected count has a probability distribution of its own, and the predictive distribution is an average over all its possible values.</p>
+<p>The Bayesian method takes a high quantile of the predictive distribution, usually the 95% quantile, as the <strong>epidemic threshold</strong>. If the assumptions of the model hold, a normal week exceeds it with a probability of at most 5%. This 5% is written <span class="math inline">\(\alpha\)</span>.</p>
+<p><a href="#fig-bayes-predictive" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> draws the predictive distribution upright beside the weekly cases, so the cases of a week can be compared directly with the threshold. The distribution is drawn as 100 dots. Think of them as the cases of 100 normal weeks, one dot for each week: at most 5 of these weeks are above the threshold.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Dựa trên số liệu đã có, <strong>phân phối dự báo (predictive distribution)</strong> cho biết xác suất của từng số ca có thể xảy ra trong một tuần sắp tới nếu không có gì bất thường: xác suất có 7 ca là bao nhiêu, có 8 ca là bao nhiêu, v.v. Có hai điều chưa chắc chắn cần tính đến:</p>
+<ul>
+<li><strong>Dao động ngẫu nhiên.</strong> Dù trung bình là 8 ca, vẫn có tuần nhiều hơn, có tuần ít hơn.</li>
+<li><strong>Số ca kỳ vọng chỉ là ước lượng.</strong> Số ca dự kiến trong một tuần bình thường được tính từ số liệu quá khứ, càng ít số liệu thì càng kém chắc chắn.</li>
+</ul>
+<p>Trong phương pháp Bayes, số ca kỳ vọng có phân phối xác suất riêng, và phân phối dự báo là trung bình trên mọi giá trị có thể của số ca kỳ vọng.</p>
+<p>Phương pháp Bayes lấy một phân vị cao của phân phối dự báo, thường là phân vị 95%, làm <strong>ngưỡng dịch</strong>. Nếu các giả định của mô hình đúng, xác suất để một tuần bình thường vượt ngưỡng không quá 5%. Mức 5% này được ký hiệu là <span class="math inline">\(\alpha\)</span>.</p>
+<p>Hình <a href="#fig-bayes-predictive" class="quarto-xref"><span>3.1</span></a> vẽ phân phối dự báo theo chiều dọc, ngay bên cạnh số ca hằng tuần, nên có thể so trực tiếp số ca của một tuần với ngưỡng. Phân phối được vẽ bằng 100 chấm. Có thể hình dung đó là số ca của 100 tuần bình thường, mỗi chấm là một tuần, và không quá 5 tuần trong số này vượt ngưỡng.</p>
+</div>
+<div id="fig-bayes-predictive" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-bayes-predictive"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: <span class="lang-en" lang="en">Weekly cases (simulated data) and the predictive distribution of week 21. Each dot is 1% of the probability, and the red dots are above the threshold. The teal bar next to week 21 is the 95% range of the expected count, calculated from the 6 weeks before. Week 21 has 17 cases, above the threshold of 13, so it signals.</span><span class="lang-vi" lang="vi">Số ca theo tuần (số liệu mô phỏng) và phân phối dự báo của tuần 21. Mỗi chấm ứng với 1% xác suất, các chấm đỏ là những số ca vượt ngưỡng. Vạch đứng màu xanh ngọc cạnh tuần 21 là khoảng 95% của số ca kỳ vọng, tính từ 6 tuần trước đó. Tuần 21 có 17 ca, cao hơn ngưỡng 13 ca, nên báo động.</span>
 </figcaption>
 </figure>
 </div>
-<p>The algorithm is BODA, the Bayesian Outbreak Detection Algorithm of Manitz and Höhle <span class="citation" data-cites="manitz2013">(<a href="references.html#ref-manitz2013" role="doc-biblioref">Manitz and Höhle 2013</a>)</span>, implemented in R’s <code>surveillance</code> package as <code>boda()</code> <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. Salmon and colleagues later extended it to handle reporting delay <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>, which is <code>bodaDelay()</code>.</p>
-<section id="sec-bayes-limits" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="sec-bayes-limits"><span class="header-section-number">3.1</span> What a reference set leaves behind</h2>
-<p>Before the method, the complaint it answers. Reference-value methods — the CUSUM and RKI chapters both belong here — pay for their simplicity in four ways.</p>
-<div class="algo-step">
-<p><strong>They use a sliver of the data.</strong> A handful of weeks from a handful of years decides the threshold. The rest of the series still carries information about trend and seasonality, and none of it is read.</p>
-</div>
-<div class="algo-step">
-<p><strong>The answer depends on a window you chose.</strong> How many years back, how many weeks either side. <a href="rki.html#sec-rki-size" class="quarto-xref"><span>Section 2.1.1</span></a> showed those choices fixing the size of the comparison before any data is read, and nothing in the method tells you which choice is right.</p>
-</div>
-<div class="algo-step">
-<p><strong>They act as though the estimate were the truth.</strong> The reference mean is substituted straight into the predictive distribution, as if it were known rather than estimated. This is the plug-in step, and it is what narrows the distribution and drops the threshold.</p>
-</div>
-<div class="algo-step">
-<p><strong>There is nowhere to put a cause.</strong> Cases rise for reasons — weather, population movement, a change in who gets tested. A reference set has no slot for any of them.</p>
-</div>
-<p>One clarification is worth making before going further, because the chapter title invites the wrong reading. The line that separates these two families is not frequentist against Bayesian. It is <strong>reference values against a regression model</strong>. The Bayesian framework by itself fixes only the third complaint, the plug-in step. The other three fall only because the method moves to a full regression on the whole series.</p>
-<p>The package makes the point for you. <code>surveillance</code> also ships <code>algo.bayes</code>, which is Bayesian and still reference-value based — and still has all three of the other problems.</p>
 </section>
-<section id="sec-bayes-threshold" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="sec-bayes-threshold"><span class="header-section-number">3.2</span> Computing an epidemic threshold with BODA</h2>
-<p><code>boda()</code> runs in six steps. The first three build a model, the fourth fits it, and the last two turn the fit into a number you can compare a count against.</p>
-<div class="algo-step">
-<p><strong>1. Choose the distribution.</strong> Case counts almost always vary more than their own mean, because transmission clusters and so the observations are not independent. <a href="rki.html#sec-rki-dispersion" class="quarto-xref"><span>Section 2.3</span></a> made that case in full; BODA takes it as the starting point and uses a negative binomial throughout:</p>
-<p><span class="math display">\[ y_t \mid \mu_t, \nu \;\sim\; \mathrm{NB}(\mu_t, \nu), \qquad \operatorname{Var}(y_t) = \mu_t + \frac{\mu_t^2}{\nu}. \]</span></p>
-<p>Watch the direction of <span class="math inline">\(\nu\)</span>, which is easy to read backwards. A <strong>larger</strong> <span class="math inline">\(\nu\)</span> means <strong>less</strong> spread; as <span class="math inline">\(\nu \to \infty\)</span> the distribution collapses to Poisson. It measures the inverse of overdispersion.</p>
+<section id="sec-bayes-threshold" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-bayes-threshold"><span class="header-section-number">3.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with a Bayesian method</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng phương pháp Bayes</span></h2>
+<div class="lang-en" lang="en">
+<p>The function <code>bayes</code> works in three steps. The numbers below are for week 21 in <a href="#fig-bayes-predictive" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>bayes</code> tính theo ba bước sau. Các con số minh họa là của tuần 21 trong Hình <a href="#fig-bayes-predictive" class="quarto-xref"><span>3.1</span></a>.</p>
 </div>
 <div class="algo-step">
-<p><strong>2. Model the expected count.</strong> Everything that should move the expectation goes into a linear predictor on the log scale:</p>
-<p><span class="math display">\[ \log \mu_t \;=\; \log P_t + \alpha_{0t} + \beta t + \gamma_t + X_t^{\!\top}\delta + \zeta z_t. \]</span></p>
-<p>Each term has one job. <span class="math inline">\(\log P_t\)</span> is a population offset, so the model works on rates rather than raw counts and districts of different sizes can be compared. <span class="math inline">\(\alpha_{0t}\)</span> is an intercept free to drift, smoothing the baseline level. <span class="math inline">\(\beta t\)</span> is long-run trend. <span class="math inline">\(\gamma_t\)</span> is the seasonal cycle, period 52 for weekly data. <span class="math inline">\(X_t^{\!\top}\delta\)</span> is where covariates enter — temperature, absolute humidity, rainfall, usually lagged. And <span class="math inline">\(\zeta z_t\)</span> marks weeks already flagged as aberrant, so that old epidemic peaks are not learned as ordinary baseline.</p>
+<div class="lang-en" lang="en">
+<p><strong>Step 1. Choose the reference weeks.</strong> These are weeks considered normal, by default the 6 weeks just before the week being checked, as in <a href="./rki.html#sec-rki-size">RKI 1</a>. For a seasonal disease, use the same time of year in past years, as in RKI 3. Let <span class="math inline">\(n\)</span> be the number of reference weeks and <span class="math inline">\(S\)</span> their total number of cases. For week 21, <span class="math inline">\(n = 6\)</span> and <span class="math inline">\(S = 9 + 6 + 5 + 11 + 8 + 9 = 48\)</span>.</p>
 </div>
-<p>That last term deserves a second look, because it sounds like the objection raised against reference methods: doesn’t somebody have to decide in advance which weeks were epidemic? No.&nbsp;In the implementation <code>z_t</code> is not supplied by the user. With <code>pastAberrations = TRUE</code>, it is read from the alarms the algorithm itself raised at earlier time points. The loop closes on its own.</p>
-<div class="algo-step">
-<p><strong>3. Put a prior on everything.</strong> In a Bayesian model every parameter is a random variable and needs a distribution before the data arrives. This model is a <strong>latent Gaussian model</strong>, which splits the parameters into two tiers: a latent field <span class="math inline">\(x = (\alpha_{0t}, \beta, \gamma_t, \delta, \zeta)\)</span> of regression coefficients and random effects, assumed jointly Gaussian; and a small set of hyperparameters <span class="math inline">\(\theta = (\nu, \tau)\)</span> controlling dispersion and how smooth each effect is.</p>
-<p>The split is not bookkeeping. Keeping the hyperparameters few — under about fifteen — is the condition that makes step 4 possible <span class="citation" data-cites="rue2009">(<a href="references.html#ref-rue2009" role="doc-biblioref">Rue et al. 2009</a>)</span>.</p>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 1. Chọn các tuần tham chiếu.</strong> Đây là những tuần được coi là bình thường, mặc định là 6 tuần ngay trước tuần đang xét, giống <a href="./rki.html#sec-rki-size">RKI 1</a>. Với bệnh có tính mùa, nên chọn các tuần cùng thời điểm của những năm trước, giống RKI 3. Gọi <span class="math inline">\(n\)</span> là số tuần tham chiếu và <span class="math inline">\(S\)</span> là tổng số ca của các tuần này. Với tuần 21, <span class="math inline">\(n = 6\)</span> và <span class="math inline">\(S = 9 + 6 + 5 + 11 + 8 + 9 = 48\)</span>.</p>
 </div>
-<p>In practice: the drifting intercept is declared through <code>f(time, model = ...)</code>, where <code>rw1</code> (a first-order random walk, a slowly wandering baseline) is a sensible default for weekly data, with <code>iid</code> and <code>rw2</code> as the looser and smoother alternatives. Setting <code>season = TRUE</code> gives the seasonal term a cyclic spline, so the end of one year joins the start of the next. Fixed coefficients get vague Gaussian priors and let the data speak. For the hyperparameters INLA defaults to log-Gamma; on short series or thin ward-level counts, a PC prior is less sensitive to how you set it. Run the whole thing under at least two prior choices and check the answer does not move.</p>
-<div class="algo-step">
-<p><strong>4. Fit it.</strong> With weeks <span class="math inline">\(1\)</span> to <span class="math inline">\(T-1\)</span> in hand, Bayes’ theorem gives</p>
-<p><span class="math display">\[ p(x, \theta \mid y_{1:T-1}) \;\propto\; p(y_{1:T-1} \mid x, \theta)\, p(x \mid \theta)\, p(\theta). \]</span></p>
-<p>The normalising constant is an integral with no closed form. MCMC would sample it accurately and take hours for one series — impossible for a system that runs weekly across hundreds of units. BODA uses INLA instead <span class="citation" data-cites="rue2009">(<a href="references.html#ref-rue2009" role="doc-biblioref">Rue et al. 2009</a>)</span>, a deterministic approximation built for exactly this class of model, which matches MCMC closely and runs orders of magnitude faster.</p>
 </div>
 <div class="algo-step">
-<p><strong>5. Average over what you do not know.</strong> The parameters were never the point. What is wanted is <span class="math inline">\(y_T\)</span>, and the distribution for it integrates the model away:</p>
-<p><span class="math display">\[ p(y_T \mid y_{1:T-1}) \;=\; \int p(y_T \mid x, \theta)\, p(x, \theta \mid y_{1:T-1})\, \mathrm{d}x\, \mathrm{d}\theta. \]</span></p>
-<p>This single line is the whole argument of the chapter. It folds together two different uncertainties: counts bounce around even when the parameters are known exactly, <strong>and</strong> the parameters are not known exactly. Plug-in methods carry only the first.</p>
+<div class="lang-en" lang="en">
+<p><strong>Step 2. Estimate the expected count.</strong> The cases of each week are assumed to follow a Poisson distribution with mean <span class="math inline">\(\lambda\)</span>, the expected count. Before the data are seen, <span class="math inline">\(\lambda\)</span> has a prior distribution that carries almost no information. With the data of the reference weeks, it is updated to a posterior distribution with mean</p>
+<p><span class="math display">\[ \hat\lambda = \frac{S + 1/2}{n}. \]</span></p>
+<p>Here <span class="math inline">\(\hat\lambda = 48.5/6 \approx 8.1\)</span> cases, and <span class="math inline">\(\lambda\)</span> lies between 6.0 and 10.5 cases with a probability of 95%.</p>
 </div>
-<p>One implementation detail follows directly from step 4 and is easy to get wrong. INLA returns the <strong>marginal</strong> posterior of each parameter, not their joint distribution. <code>boda()</code> therefore takes a <code>samplingMethod</code> argument, and it should be set to <code>'joint'</code>. Sampling each marginal independently discards the correlations between parameters and narrows the predictive distribution — reintroducing, by the back door, the exact defect the method exists to remove.</p>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 2. Ước lượng số ca kỳ vọng.</strong> Số ca mỗi tuần được giả định theo phân phối Poisson với trung bình <span class="math inline">\(\lambda\)</span>, chính là số ca kỳ vọng. Khi chưa xem số liệu, <span class="math inline">\(\lambda\)</span> có phân phối tiên nghiệm (prior) gần như không mang thông tin. Sau khi có số liệu của các tuần tham chiếu, phân phối này được cập nhật thành phân phối hậu nghiệm (posterior) với trung bình</p>
+<p><span class="math display">\[ \hat\lambda = \frac{S + 1/2}{n}. \]</span></p>
+<p>Ở đây <span class="math inline">\(\hat\lambda = \text{48,5/6} \approx \text{8,1}\)</span> ca, và xác suất <span class="math inline">\(\lambda\)</span> nằm trong khoảng từ 6,0 đến 10,5 ca là 95%.</p>
+</div>
+</div>
 <div class="algo-step">
-<p><strong>6. Cut the tail.</strong> The threshold is the <span class="math inline">\((1-\alpha)\)</span> quantile of that predictive distribution. Counts are whole numbers, so the honest definition is the smallest integer whose cumulative probability reaches <span class="math inline">\(1-\alpha\)</span>:</p>
-<p><span class="math display">\[ \xi_{1-\alpha} \;=\; \min\Bigl\{ k \in \{0,1,2,\dots\} \;:\; \textstyle\sum_{j=0}^{k} p(y_T = j \mid y_{1:T-1}) \;\ge\; 1-\alpha \Bigr\}. \]</span></p>
-<p>A week signals when <span class="math inline">\(y_T^{\text{obs}} &gt; \xi_{1-\alpha}\)</span>.</p>
+<div class="lang-en" lang="en">
+<p><strong>Step 3. Calculate the threshold.</strong> Let <span class="math inline">\(y_t\)</span> be the number of cases in the week being checked. Its predictive distribution is a negative binomial distribution with mean <span class="math inline">\(\hat\lambda\)</span> and variance</p>
+<p><span class="math display">\[ \mathrm{Var}(y_t) = \hat\lambda + \frac{\hat\lambda}{n}. \]</span></p>
+<p>The first part is random variation. The second part is there because the expected count is only an estimate, and it shrinks as <span class="math inline">\(n\)</span> grows. The threshold <span class="math inline">\(U_t\)</span> is the smallest number of cases for which <span class="math inline">\(P(y_t \le U_t) \ge 1 - \alpha\)</span>. Week <span class="math inline">\(t\)</span> signals when <span class="math inline">\(y_t &gt; U_t\)</span>. Here <span class="math inline">\(P(y_t \le 12)\)</span> = 91.7% and <span class="math inline">\(P(y_t \le 13)\)</span> = 95.1%, so <span class="math inline">\(U_t = 13\)</span>. Week 21 has 17 cases, so it signals.</p>
 </div>
-<section id="sec-bayes-variance" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="sec-bayes-variance"><span class="header-section-number">3.2.1</span> Why the Bayesian threshold sits higher</h3>
-<p>The claim that the predictive distribution is wider can be made exact. Split its variance by conditioning on the parameters first:</p>
-<p><span class="math display">\[ \operatorname{Var}(y_T \mid \text{data}) \;=\; \operatorname{E}\!\bigl[\operatorname{Var}(y_T \mid \mu)\bigr] \;+\; \operatorname{Var}\!\bigl(\operatorname{E}[y_T \mid \mu]\bigr). \]</span></p>
-<p>The first term is how much the counts would scatter if you knew where they were centred. The second is how much the centre itself could move.</p>
-<p>Substitute the negative binomial, for which <span class="math inline">\(\operatorname{Var}(y \mid \mu) = \mu +
-\mu^2/\nu\)</span> and <span class="math inline">\(\operatorname{E}[y \mid \mu] = \mu\)</span>:</p>
-<p><span class="math display">\[ \operatorname{Var}(y_T \mid \text{data}) \;=\; \operatorname{E}[\mu] + \frac{\operatorname{E}[\mu^2]}{\nu} + \operatorname{Var}(\mu). \]</span></p>
-<p>Write <span class="math inline">\(\hat\mu = \operatorname{E}[\mu]\)</span> and <span class="math inline">\(s^2 = \operatorname{Var}(\mu)\)</span>, and use <span class="math inline">\(\operatorname{E}[\mu^2] = \hat\mu^2 + s^2\)</span>:</p>
-<p><span class="math display">\[ \operatorname{Var}(y_T \mid \text{data}) \;=\; \underbrace{\hat\mu + \frac{\hat\mu^2}{\nu}}_{\text{plug-in}} \;+\; s^2\Bigl(1 + \frac{1}{\nu}\Bigr). \]</span></p>
-<p>The brace is exactly what a plug-in method computes. Everything after it is what a plug-in method discards, and it has a shape worth reading. The penalty grows with the <strong>square</strong> of how uncertain the expected count is, so it stays negligible until the estimate is genuinely shaky and then grows fast. And it is <strong>larger when <span class="math inline">\(\nu\)</span> is small</strong>: the more overdispersed the counts already are, the more parameter uncertainty piles on top.</p>
-<p><a href="#fig-predictive" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> opens at <span class="math inline">\(\hat\mu = 15\)</span>, <span class="math inline">\(\nu = 6\)</span> and 30% uncertainty. The plug-in variance is 52.50, the formula adds about 24.7, and the total is 77.17. In cases, the plug-in threshold is 28 and the Bayesian one is 32 — and a threshold of 28 that advertises a 5% false alarm rate delivers 7.6%.</p>
-</section>
-</section>
-<section id="sec-bayes-delay" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="sec-bayes-delay"><span class="header-section-number">3.3</span> When this week’s count is not yet this week’s count</h2>
-<p>For ward-level surveillance this is not a refinement. It is the main problem.</p>
-<p>A week’s count is never finished when the week is. Cases have to present, be tested, be confirmed and be entered, and all of that takes time. So at the moment the algorithm runs, the current week is <strong>under-reported</strong> — while the threshold it is compared against was calibrated on historical weeks that have long since filled in. The comparison is between an incomplete number and a complete-number threshold, and it fails in the worst possible direction: outbreaks are missed precisely when detecting them matters most.</p>
-<div id="fig-delay" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 3. Tính ngưỡng.</strong> Gọi <span class="math inline">\(y_t\)</span> là số ca của tuần đang xét. Phân phối dự báo của <span class="math inline">\(y_t\)</span> là phân phối nhị thức âm (negative binomial) với trung bình <span class="math inline">\(\hat\lambda\)</span> và phương sai</p>
+<p><span class="math display">\[ \mathrm{Var}(y_t) = \hat\lambda + \frac{\hat\lambda}{n}. \]</span></p>
+<p>Phần thứ nhất là dao động ngẫu nhiên. Phần thứ hai là do số ca kỳ vọng chỉ là ước lượng, và giảm dần khi <span class="math inline">\(n\)</span> tăng. Ngưỡng <span class="math inline">\(U_t\)</span> là số ca nhỏ nhất sao cho <span class="math inline">\(P(y_t \le U_t) \ge 1 - \alpha\)</span>. Tuần <span class="math inline">\(t\)</span> báo động khi <span class="math inline">\(y_t &gt; U_t\)</span>. Ở đây <span class="math inline">\(P(y_t \le 12)\)</span> = 91,7% và <span class="math inline">\(P(y_t \le 13)\)</span> = 95,1% nên <span class="math inline">\(U_t = 13\)</span>. Tuần 21 có 17 ca nên báo động.</p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p>In R, step 3 is <code>qnbinom(0.95, size = 48.5, prob = 6/7)</code>, where <code>size</code> is <span class="math inline">\(S + 1/2\)</span> and <code>prob</code> is <span class="math inline">\(n/(n + 1)\)</span>. Like the thresholds in the chapter <a href="./epithreshold.html#sec-thr-build">Epidemic threshold</a>, <span class="math inline">\(U_t\)</span> is the normal level plus a safety margin, but this margin also covers the uncertainty in the normal level itself.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Trong R, bước 3 là <code>qnbinom(0.95, size = 48.5, prob = 6/7)</code>, với <code>size</code> là <span class="math inline">\(S + 1/2\)</span> và <code>prob</code> là <span class="math inline">\(n/(n + 1)\)</span>. Giống các ngưỡng trong chương <a href="./epithreshold.html#sec-thr-build">Ngưỡng dịch</a>, <span class="math inline">\(U_t\)</span> bằng mức bình thường cộng một biên an toàn. Điểm khác là biên an toàn này tính cả phần chưa chắc chắn của chính mức bình thường.</p>
+</div>
+<section id="sec-bayes-boda" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="sec-bayes-boda"><span class="header-section-number">3.3.1</span> <span class="lang-en" lang="en">BODA: adding trend, season and outside factors</span><span class="lang-vi" lang="vi">BODA: thêm xu hướng, mùa và yếu tố bên ngoài</span></h3>
+<div class="lang-en" lang="en">
+<p>The function <code>bayes</code> ignores the trend and adjusts poorly for season <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. BODA replaces the average in step 2 with a regression model fitted to all earlier weeks <span class="citation" data-cites="manitz2013 salmon2016">(<a href="references.html#ref-manitz2013" role="doc-biblioref">Manitz and Höhle 2013</a>; <a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+y_t &amp;\sim \mathrm{NB}(\mu_t, \nu), \\
+\log \mu_t &amp;= \alpha_{0t} + \beta t + \gamma_t + x_t^\top \delta + \xi z_t.
+\end{aligned}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\alpha_{0t}\)</span> is the baseline level, which may change over time.</li>
+<li><span class="math inline">\(\beta t\)</span> is the long-term trend, and <span class="math inline">\(\gamma_t\)</span> is the seasonal component.</li>
+<li><span class="math inline">\(x_t^\top \delta\)</span> is the effect of outside factors (covariates), such as humidity or the weeks around New Year.</li>
+<li><span class="math inline">\(\xi z_t\)</span> is the effect of past outbreaks: <span class="math inline">\(z_t\)</span> is 1 in an outbreak week and 0 in the others. It keeps old outbreaks from raising the baseline.</li>
+</ul>
+<p>The counts follow a negative binomial distribution (NB), so they may vary more than Poisson counts (see the <a href="./rki.html#sec-rki-dispersion">RKI chapter</a>). The threshold no longer has a simple formula: the function <code>boda</code> generates many counts from the predictive distribution and takes their <span class="math inline">\(1 - \alpha\)</span> quantile.</p>
+<p><a href="#fig-bayes-boda" class="quarto-xref">Figure&nbsp;<span>3.2</span></a> shows BODA on real data. The threshold follows the season, so the high counts of summer are not treated as unusual. There are 8 signals in 261 weeks. With <span class="math inline">\(\alpha = 0.025\)</span>, random variation alone gives about 6 or 7, so a signal is not always an outbreak. For example, the two signals in late May 2011 came during the <em>E. coli</em> O104:H4 outbreak in Germany, when more patients were tested for gut infections. More <em>Campylobacter</em> cases were found, possibly without more people being infected <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>bayes</code> không tính đến xu hướng và điều chỉnh theo mùa chưa tốt <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. BODA thay số trung bình ở bước 2 bằng một mô hình hồi quy, ước lượng từ tất cả các tuần trước đó <span class="citation" data-cites="manitz2013 salmon2016">(<a href="references.html#ref-manitz2013" role="doc-biblioref">Manitz and Höhle 2013</a>; <a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+y_t &amp;\sim \mathrm{NB}(\mu_t, \nu), \\
+\log \mu_t &amp;= \alpha_{0t} + \beta t + \gamma_t + x_t^\top \delta + \xi z_t.
+\end{aligned}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\alpha_{0t}\)</span> là mức nền, có thể thay đổi theo thời gian.</li>
+<li><span class="math inline">\(\beta t\)</span> là xu hướng dài hạn, còn <span class="math inline">\(\gamma_t\)</span> là thành phần theo mùa.</li>
+<li><span class="math inline">\(x_t^\top \delta\)</span> là ảnh hưởng của các yếu tố bên ngoài (hiệp biến), ví dụ độ ẩm không khí hoặc những tuần nghỉ lễ cuối năm.</li>
+<li><span class="math inline">\(\xi z_t\)</span> là ảnh hưởng của các đợt dịch cũ: <span class="math inline">\(z_t\)</span> bằng 1 ở tuần có dịch và bằng 0 ở các tuần khác. Nhờ vậy, dịch cũ không làm tăng mức nền.</li>
+</ul>
+<p>Số ca theo phân phối nhị thức âm (NB) nên có thể dao động mạnh hơn phân phối Poisson (xem <a href="./rki.html#sec-rki-dispersion">chương RKI</a>). Ngưỡng của mô hình này không có công thức đơn giản, nên hàm <code>boda</code> tạo ngẫu nhiên nhiều số ca từ phân phối dự báo rồi lấy phân vị <span class="math inline">\(1 - \alpha\)</span>.</p>
+<p>Hình <a href="#fig-bayes-boda" class="quarto-xref"><span>3.2</span></a> là kết quả của BODA trên số liệu thật. Ngưỡng tăng giảm theo mùa nên số ca cao vào mùa hè không bị coi là bất thường. Trong 261 tuần có 8 tuần báo động. Với <span class="math inline">\(\alpha = \text{0,025}\)</span>, chỉ riêng dao động ngẫu nhiên đã gây ra khoảng 6 đến 7 báo động, nên có báo động chưa chắc đã có dịch. Ví dụ, hai tuần báo động cuối tháng 5/2011 rơi vào lúc đang có dịch <em>E. coli</em> O104:H4 ở Đức. Khi đó, nhiều bệnh nhân được xét nghiệm tìm tác nhân gây bệnh đường ruột hơn nên số ca <em>Campylobacter</em> được phát hiện cũng tăng, dù có thể số người nhiễm không tăng <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</p>
+</div>
+<div id="fig-bayes-boda" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-delay"></div>
+<div aria-describedby="fig-bayes-boda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-bayes-boda"></div>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.2: The same forty weeks under two rules. Hollow outlines are the counts once every case has arrived; solid bars are what is visible when the week is judged. Rings mark exceedances the rule fails to see.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-boda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: <span class="lang-en" lang="en"><em>Campylobacter</em> cases reported each week in Germany from 2007 to 2011, one row for each year, and the threshold of BODA (red line) with trend, season and <span class="math inline">\(\alpha = 0.025\)</span>. Weeks that signal are red, with a dot on top. The data and the thresholds come from the <code>surveillance</code> package <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</span><span class="lang-vi" lang="vi">Số ca nhiễm <em>Campylobacter</em> được báo cáo mỗi tuần ở Đức từ năm 2007 đến năm 2011, mỗi hàng là một năm, và ngưỡng của BODA (đường đỏ) khi mô hình có xu hướng, có mùa và <span class="math inline">\(\alpha = \text{0,025}\)</span>. Các tuần báo động có màu đỏ, với dấu chấm ở trên. Số liệu và ngưỡng lấy từ gói <code>surveillance</code> <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</span>
 </figcaption>
 </figure>
 </div>
-<p>Set the wait to zero and read the figure as reported: only about a third of each week’s cases exist yet, and all three genuine exceedances slip under the threshold. Wait two weeks and all three are caught — but every alarm now arrives two weeks after the week it describes, which for a vector-borne outbreak is most of the window in which a response would have helped.</p>
-<p>The second tab is the way out. If you know what share of a week’s cases has usually arrived by a given delay, you can scale the partial count back up and judge the week immediately. That is what delay correction does, and at a wait of zero it recovers all three.</p>
-<p>Salmon and colleagues built this into the model rather than bolting it on <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>. The data are treated as a two-way table — week of onset against reporting delay — with the lower right corner missing, and that table is modelled with negative binomial regression. The implementation is <code>bodaDelay()</code>, and using it means preparing a <strong>reporting triangle</strong> rather than a plain weekly series.</p>
-<p>Worth knowing before you plan around it: <code>bodaDelay()</code> combines the Manitz–Höhle algorithm with Noufaily’s <span class="citation" data-cites="noufaily2013">(<a href="references.html#ref-noufaily2013" role="doc-biblioref">Noufaily et al. 2013</a>)</span>, and so it still takes reference-window arguments <code>b</code> and <code>w</code>. The dependence on a chosen window, the second complaint in <a href="#sec-bayes-limits" class="quarto-xref"><span>Section 3.1</span></a>, is therefore <strong>not</strong> fully removed. That is a deliberate trade of theoretical tidiness for something that runs.</p>
 </section>
-<section id="sec-bayes-practice" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="sec-bayes-practice"><span class="header-section-number">3.4</span> Practical notes</h2>
-<p><strong>The software is experimental.</strong> <code>boda()</code> says so in its own documentation. It depends on INLA, which is not on CRAN and installs from its own repository:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"INLA"</span>, <span class="at">repos =</span> <span class="st">"https://inla.r-inla-download.org/R/stable"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It is slow, because a Bayesian model is fitted at every time point. And results are not reproducible under INLA’s default parallelism; for a reproducible run, set <code>INLA::inla.setOption(num.threads = "1:1")</code> before <code>set.seed()</code>.</p>
-<p><strong>Many units at once is a different problem.</strong> This is the easiest thing to overlook when moving from one series to a whole city. Run the algorithm across <span class="math inline">\(N\)</span> units at level <span class="math inline">\(\alpha\)</span> and, with no outbreak anywhere, the expected number of false alarms per week is <span class="math inline">\(N\alpha\)</span>. For 168 units at <span class="math inline">\(\alpha = 0.05\)</span> that is about <strong>eight false alarms every week</strong> — enough to exhaust a response team’s trust within a few months. The options are to lower <span class="math inline">\(\alpha\)</span> and accept the loss of sensitivity, to control a false discovery rate rather than each alarm separately, or to require a signal to repeat across weeks or cluster in space before it triggers fieldwork. Whichever you pick, write down why.</p>
-<p><strong>Use the population offset.</strong> When units differ greatly in size, <span class="math inline">\(\log P_t\)</span> has to enter the model as an offset. Without it, dense wards carry permanently high thresholds and sparse ones alarm constantly, and neither reflects real risk. Check whether the version of <code>boda()</code> you are running accepts an offset, since its <code>X</code> argument takes covariates as fixed effects only.</p>
 </section>
-<section id="sec-bayes-evaluation" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="sec-bayes-evaluation"><span class="header-section-number">3.5</span> Measuring whether it works</h2>
-<p>A detection algorithm is worth only what it can be shown to do. The minimum set: <strong>sensitivity</strong> (the share of real outbreaks detected), <strong>specificity</strong> and the false alarm rate, and <strong>timeliness</strong> — an algorithm that detects everything four weeks late detects nothing useful. Because the output here is a whole distribution rather than a yes-or-no verdict, add a <strong>proper scoring rule</strong>, which grades the probability forecast itself.</p>
-<p>Evaluate on both simulated data, where the true outbreaks are known by construction, and on real historical series, which is how Manitz and Höhle assessed BODA <span class="citation" data-cites="manitz2013">(<a href="references.html#ref-manitz2013" role="doc-biblioref">Manitz and Höhle 2013</a>)</span>. Unkel and colleagues give a fuller comparison framework <span class="citation" data-cites="unkel2012">(<a href="references.html#ref-unkel2012" role="doc-biblioref">Unkel et al. 2012</a>)</span>.</p>
+<section id="sec-bayes-delay" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-bayes-delay"><span class="header-section-number">3.4</span> <span class="lang-en" lang="en">When reports are late</span><span class="lang-vi" lang="vi">Khi báo cáo bị trễ</span></h2>
+<div class="lang-en" lang="en">
+<p>The counts of the latest weeks are usually incomplete, because it takes time for a case to be reported. If these counts are compared with a threshold for complete counts, an outbreak is easily missed. The function <code>bodaDelay</code> calculates a separate threshold for the cases reported so far <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>. From past data, it estimates the share of cases reported in the same week, 1 week later, 2 weeks later, and so on. The more recent the week, the fewer cases have been reported, and the lower the threshold.</p>
+<p>In <a href="#fig-bayes-delay" class="quarto-xref">Figure&nbsp;<span>3.3</span></a>, only 10 cases of week 23 have been reported by the end of that week, far below 19, the threshold for complete counts. In a normal week, however, only about 4 cases would have been reported by then. The threshold that allows for the delay is therefore 8, and week 23 signals. If the delay is ignored, the first signal comes one week later.</p>
+<p>In the simulations of Salmon and colleagues, this adjustment shortened the median time to the first signal from 2 weeks to 1 week, but gave more false alarms in the latest weeks <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Số ca của những tuần gần nhất thường chưa đầy đủ, vì từ lúc mắc bệnh đến lúc được báo cáo phải mất một thời gian. Nếu so số ca này với ngưỡng dành cho số liệu đầy đủ thì dễ bỏ sót dịch. Hàm <code>bodaDelay</code> tính ngưỡng riêng cho số ca đã báo cáo đến hiện tại <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>. Từ số liệu quá khứ, hàm này ước lượng tỷ lệ số ca được báo cáo ngay trong tuần, sau 1 tuần, sau 2 tuần, v.v. Tuần càng mới thì số ca đã báo cáo càng ít và ngưỡng càng thấp.</p>
+<p>Trong Hình <a href="#fig-bayes-delay" class="quarto-xref"><span>3.3</span></a>, đến cuối tuần 23 mới có 10 ca của tuần này được báo cáo, thấp hơn nhiều so với ngưỡng 19 ca dành cho số liệu đầy đủ. Tuy nhiên, ở một tuần bình thường, đến lúc này chỉ có khoảng 4 ca được báo cáo. Vì vậy, ngưỡng có tính độ trễ là 8 ca và tuần 23 báo động. Nếu không tính độ trễ thì một tuần sau mới có báo động đầu tiên.</p>
+<p>Trong mô phỏng của Salmon và cộng sự, cách tính này rút ngắn thời gian trung vị đến khi báo động từ 2 tuần xuống 1 tuần, nhưng có nhiều báo động giả hơn ở những tuần mới nhất <span class="citation" data-cites="salmon2015">(<a href="references.html#ref-salmon2015" role="doc-biblioref">Salmon et al. 2015</a>)</span>.</p>
+</div>
+<div id="fig-bayes-delay" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-bayes-delay"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: <span class="lang-en" lang="en">Weekly cases at the end of week 23 (simulated data). The threshold allowing for delays (solid red line) is for the cases reported so far, and the threshold ignoring delays (dashed grey line) is for complete counts. The two lines differ only in the last few weeks. Weeks above the red line are red. The outbreak starts in week 21.</span><span class="lang-vi" lang="vi">Số ca theo tuần vào cuối tuần 23 (số liệu mô phỏng). Ngưỡng có tính độ trễ (đường liền màu đỏ) dành cho số ca đã báo cáo, ngưỡng không tính độ trễ (đường đứt màu xám) dành cho số liệu đầy đủ. Hai đường chỉ khác nhau ở vài tuần cuối. Các tuần vượt đường đỏ có màu đỏ. Dịch bắt đầu từ tuần 21.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-bayes-r" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-bayes-r"><span class="header-section-number">3.5</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy phương pháp Bayes trong R</span></h2>
+<div class="lang-en" lang="en">
+<p>The <code>surveillance</code> package has three functions that use a Bayesian method. Choose by purpose:</p>
+<ul>
+<li><code>bayes</code> is for a quick check, or when there are few past data.</li>
+<li><code>boda</code> is for a detailed study of a few important series. It is slow and needs the <a href="https://www.r-inla.org/download-install">INLA</a> package <span class="citation" data-cites="rue2009">(<a href="references.html#ref-rue2009" role="doc-biblioref">Rue et al. 2009</a>)</span>. The code for <a href="#fig-bayes-boda" class="quarto-xref">Figure&nbsp;<span>3.2</span></a> is in the document that comes with the package: <code>vignette("monitoringCounts")</code>.</li>
+<li><code>bodaDelay</code> is for weekly work, when the latest counts are incomplete.</li>
+</ul>
+<p>The code below runs <code>bayes</code> on the data of <a href="#fig-bayes-predictive" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>:</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Gói <code>surveillance</code> có ba hàm dùng phương pháp Bayes. Nên chọn hàm theo mục đích:</p>
+<ul>
+<li><code>bayes</code> dùng khi cần kiểm tra nhanh, hoặc khi có ít số liệu quá khứ.</li>
+<li><code>boda</code> dùng khi cần phân tích kỹ một vài chuỗi số liệu quan trọng. Hàm này chạy chậm và cần gói <a href="https://www.r-inla.org/download-install">INLA</a> <span class="citation" data-cites="rue2009">(<a href="references.html#ref-rue2009" role="doc-biblioref">Rue et al. 2009</a>)</span>. Đoạn mã cho Hình <a href="#fig-bayes-boda" class="quarto-xref"><span>3.2</span></a> có trong tài liệu kèm theo gói: <code>vignette("monitoringCounts")</code>.</li>
+<li><code>bodaDelay</code> dùng khi theo dõi hằng tuần mà số liệu các tuần gần nhất chưa đầy đủ.</li>
+</ul>
+<p>Đoạn mã dưới đây chạy hàm <code>bayes</code> với số liệu của Hình <a href="#fig-bayes-predictive" class="quarto-xref"><span>3.1</span></a>:</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(surveillance)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cases <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">11</span>, <span class="dv">8</span>, <span class="dv">9</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>           <span class="dv">17</span>, <span class="dv">20</span>, <span class="dv">18</span>, <span class="dv">15</span>, <span class="dv">13</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">6</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>weeks <span class="ot">&lt;-</span> <span class="dv">7</span><span class="sc">:</span><span class="dv">30</span>                         <span class="co"># weeks to check</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># reference weeks: the 6 weeks just before (b = 0, w = 6, actY = TRUE)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># same time of year in the past 2 years, as in RKI 3: b = 2, w = 4, actY = FALSE</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">sts</span>(<span class="at">observed =</span> cases, <span class="at">frequency =</span> <span class="dv">52</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bayes</span>(<span class="at">control =</span> <span class="fu">list</span>(<span class="at">range =</span> weeks, <span class="at">b =</span> <span class="dv">0</span>, <span class="at">w =</span> <span class="dv">6</span>, <span class="at">actY =</span> <span class="cn">TRUE</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy.sts</span>(res) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> weeks) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(alarm <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(week, observed, upperbound)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   week observed upperbound</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   21       17         13</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   22       20         15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>The function <code>bodaDelay</code> needs a <strong>reporting triangle</strong>: a table with one row per week of onset and one column per week of delay. The code below makes it from a list of cases, <code>linelist</code>, then calculates the thresholds of the last 3 weeks. The list has one row per case and two dates: the Monday of the week of onset (<code>onset_week</code>) and of the week of report (<code>report_week</code>). The result shown is for the data of <a href="#fig-bayes-delay" class="quarto-xref">Figure&nbsp;<span>3.3</span></a>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>bodaDelay</code> cần có <strong>tam giác báo cáo (reporting triangle)</strong>, là bảng số ca với mỗi hàng là một tuần mắc bệnh và mỗi cột là một số tuần trễ. Đoạn mã dưới đây tạo bảng này từ danh sách ca bệnh <code>linelist</code>, rồi tính ngưỡng cho 3 tuần gần nhất. Mỗi hàng của danh sách là một ca, với hai ngày là thứ Hai của tuần mắc bệnh (<code>onset_week</code>) và thứ Hai của tuần báo cáo (<code>report_week</code>). Kết quả in ra là của số liệu trong Hình <a href="#fig-bayes-delay" class="quarto-xref"><span>3.3</span></a>.</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>weeks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(linelist<span class="sc">$</span>onset_week), <span class="fu">max</span>(linelist<span class="sc">$</span>report_week), <span class="at">by =</span> <span class="st">"week"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>triangle <span class="ot">&lt;-</span> linelist <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">week  =</span> <span class="fu">factor</span>(<span class="fu">as.character</span>(onset_week), <span class="fu">as.character</span>(weeks)),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">delay =</span> <span class="fu">factor</span>((report_week <span class="sc">-</span> onset_week) <span class="sc">/</span> <span class="dv">7</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)) <span class="sc">|&gt;</span>  <span class="co"># 0 to 5 weeks</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">table</span>(week, delay)) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unclass</span>()</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># reports that are still to come are unknown (NA), not 0</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>triangle[<span class="fu">row</span>(triangle) <span class="sc">+</span> <span class="fu">col</span>(triangle) <span class="sc">-</span> <span class="dv">1</span> <span class="sc">&gt;</span> <span class="fu">length</span>(weeks)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>weekly <span class="ot">&lt;-</span> <span class="fu">sts</span>(<span class="at">observed =</span> <span class="fu">rowSums</span>(triangle, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">epoch =</span> weeks)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>weekly<span class="sc">@</span>control<span class="sc">$</span>reportingTriangle <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">n =</span> triangle)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">bodaDelay</span>(weekly, <span class="at">control =</span> <span class="fu">list</span>(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">range =</span> <span class="fu">length</span>(weeks) <span class="sc">-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">0</span>,        <span class="co"># the last 3 weeks</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">delay =</span> <span class="cn">TRUE</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">b =</span> <span class="dv">4</span>, <span class="at">w =</span> <span class="dv">3</span>, <span class="at">noPeriods =</span> <span class="dv">10</span>,       <span class="co"># past 4 years, 10-level season</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">pastWeeksNotIncluded =</span> <span class="dv">26</span>,          <span class="co"># leave out the last 26 weeks</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">mc.munu =</span> <span class="dv">1000</span>, <span class="at">mc.y =</span> <span class="dv">100</span>          <span class="co"># 1000 x 100 simulated counts</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy.sts</span>(res) <span class="sc">|&gt;</span> <span class="fu">select</span>(date, observed, upperbound, alarm)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         date observed upperbound alarm</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 2026-05-18       10         16 FALSE</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 2026-05-25       18         14  TRUE</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 2026-06-01       10          8  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-bayes-practice" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-bayes-practice"><span class="header-section-number">3.6</span> <span class="lang-en" lang="en">Using it in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li><code>bayes</code> assumes Poisson counts. If the variance is twice the mean, about 10% of normal weeks exceed the threshold, instead of at most 5%. In a simulation study of 21 methods, <code>bayes</code> was among the methods that detected the most outbreaks (about 80%), but it gave false alarms in 9% to 11% of the weeks without an outbreak <span class="citation" data-cites="bedubourg2017">(<a href="references.html#ref-bedubourg2017" role="doc-biblioref">Bédubourg and Le Strat 2017</a>)</span>. For such counts, use <code>boda</code> or <code>bodaDelay</code>, which are based on the negative binomial distribution.</li>
+<li>By default, <code>bayes</code> and <code>bodaDelay</code> do not leave out outbreak weeks. In <a href="#fig-bayes-predictive" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>, weeks 21 and 22 are among the reference weeks of week 23 and raise its threshold to 18 cases, so week 23, with 18 cases, does not signal. If the counts of these two weeks are replaced with <code>NA</code>, the threshold is 14 cases and week 23 signals. With <code>boda</code>, mark outbreak weeks in <code>state</code>.</li>
+<li>These functions look at each week on its own, so an outbreak that grows slowly is easily missed. On the data of the <a href="./cusum.html#sec-cusum-ut">CUSUM chapter</a>, <code>bayes</code> with its default settings never signals, while CUSUM signals from week 25.</li>
+<li>The authors of the package still describe <code>boda</code> as experimental. Before using it officially, try several choices of <code>prior</code> and outside factors on past years of local data and on <a href="./simulation.html">simulated data</a>.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li><code>bayes</code> giả định số ca theo phân phối Poisson. Nếu phương sai gấp đôi trung bình thì khoảng 10% số tuần bình thường vượt ngưỡng, thay vì không quá 5%. Trong một nghiên cứu mô phỏng so sánh 21 phương pháp, <code>bayes</code> thuộc nhóm phát hiện được nhiều đợt dịch nhất (khoảng 80%), nhưng báo động giả ở 9% đến 11% số tuần không có dịch <span class="citation" data-cites="bedubourg2017">(<a href="references.html#ref-bedubourg2017" role="doc-biblioref">Bédubourg and Le Strat 2017</a>)</span>. Với số liệu như vậy, nên dùng <code>boda</code> hoặc <code>bodaDelay</code>, là hai hàm dựa trên phân phối nhị thức âm.</li>
+<li>Mặc định, <code>bayes</code> và <code>bodaDelay</code> không loại các tuần có dịch. Trong Hình <a href="#fig-bayes-predictive" class="quarto-xref"><span>3.1</span></a>, tuần 21 và 22 nằm trong các tuần tham chiếu của tuần 23 và làm ngưỡng tăng lên 18 ca, nên tuần 23 có 18 ca mà không báo động. Nếu thay số ca của hai tuần này bằng <code>NA</code> thì ngưỡng là 14 ca và tuần 23 báo động. Với <code>boda</code>, cần đánh dấu các tuần có dịch trong <code>state</code>.</li>
+<li>Các hàm này xét từng tuần riêng lẻ nên dễ bỏ sót đợt dịch tăng chậm. Với số liệu của <a href="./cusum.html#sec-cusum-ut">chương CUSUM</a>, <code>bayes</code> ở cài đặt mặc định không báo động tuần nào, còn CUSUM báo động từ tuần 25.</li>
+<li>Nhóm tác giả của gói vẫn coi <code>boda</code> là hàm thử nghiệm. Trước khi dùng chính thức, nên thử vài lựa chọn <code>prior</code> và yếu tố bên ngoài trên số liệu những năm trước của địa phương và trên <a href="./simulation.html">số liệu mô phỏng</a>.</li>
+</ul>
+</div>
+</section>
+<section id="bayes-key-points" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bayes-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>The predictive distribution gives the probability of every number of cases in a coming week. The Bayesian method takes a high quantile of this distribution as the epidemic threshold.</li>
+<li>A Bayesian threshold covers both the random variation of the counts and the uncertainty in the expected count. The second matters most when there are few past data.</li>
+<li><code>bayes</code> is simple and fast, but it assumes Poisson counts and no trend. <code>boda</code> adds trend, season and outside factors, but it is slow and needs INLA.</li>
+<li>When the latest counts are incomplete, use <code>bodaDelay</code> to compare the cases reported so far with their own threshold.</li>
+<li>Use CUSUM as well to detect outbreaks that grow slowly.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>Phân phối dự báo cho biết xác suất của từng số ca có thể xảy ra trong một tuần sắp tới. Phương pháp Bayes lấy một phân vị cao của phân phối này làm ngưỡng dịch.</li>
+<li>Ngưỡng của phương pháp Bayes tính cả dao động ngẫu nhiên của số ca lẫn phần chưa chắc chắn của số ca kỳ vọng. Phần sau đáng kể nhất khi có ít số liệu quá khứ.</li>
+<li><code>bayes</code> đơn giản và nhanh, nhưng giả định số ca theo phân phối Poisson và không có xu hướng. <code>boda</code> tính thêm xu hướng, mùa và các yếu tố bên ngoài, nhưng chạy chậm và cần gói INLA.</li>
+<li>Khi số liệu các tuần gần nhất chưa đầy đủ, dùng <code>bodaDelay</code> để so số ca đã báo cáo với ngưỡng dành riêng cho số ca này.</li>
+<li>Nên dùng thêm CUSUM để phát hiện những đợt dịch tăng chậm.</li>
+</ul>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
 <script src="js/bayes-core.js"></script>
 <script src="js/bayes-predictive.js"></script>
+<script src="js/bayes-boda.js"></script>
 <script src="js/bayes-delay.js"></script>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bedubourg2017" class="csl-entry" role="listitem">
+Bédubourg, Gabriel, and Yann Le Strat. 2017. <span>“Evaluation and Comparison of Statistical Methods for Early Temporal Detection of Outbreaks: A Simulation-Based Study.”</span> <em>PLOS ONE</em> 12 (7): e0181227. <a href="https://doi.org/10.1371/journal.pone.0181227">https://doi.org/10.1371/journal.pone.0181227</a>.
+</div>
+<div id="ref-hoehle2007" class="csl-entry" role="listitem">
+Höhle, Michael. 2007. <span>“Surveillance: An <span>R</span> Package for the Monitoring of Infectious Diseases.”</span> <em>Computational Statistics</em> 22 (4): 571–82. <a href="https://doi.org/10.1007/s00180-007-0074-8">https://doi.org/10.1007/s00180-007-0074-8</a>.
+</div>
 <div id="ref-manitz2013" class="csl-entry" role="listitem">
 Manitz, Juliane, and Michael Höhle. 2013. <span>“Bayesian Outbreak Detection Algorithm for Monitoring Reported Cases of Campylobacteriosis in <span>Germany</span>.”</span> <em>Biometrical Journal</em> 55 (4): 509–26. <a href="https://doi.org/10.1002/bimj.201200141">https://doi.org/10.1002/bimj.201200141</a>.
 </div>
-<div id="ref-noufaily2013" class="csl-entry" role="listitem">
-Noufaily, Angela, Doyo G. Enki, Paddy Farrington, Paul Garthwaite, Nick Andrews, and Andre Charlett. 2013. <span>“An Improved Algorithm for Outbreak Detection in Multiple Surveillance Systems.”</span> <em>Statistics in Medicine</em> 32 (7): 1206–22.
+<div id="ref-riebler2004" class="csl-entry" role="listitem">
+Riebler, Andrea. 2004. <span>“Empirischer <span>Vergleich</span> von statistischen <span>Methoden</span> zur <span>Ausbruchserkennung</span> bei <span>Surveillance</span> <span>Daten</span>.”</span> Bachelor's thesis, Department of Statistics, University of Munich.
 </div>
 <div id="ref-rue2009" class="csl-entry" role="listitem">
 Rue, Håvard, Sara Martino, and Nicolas Chopin. 2009. <span>“Approximate <span>Bayesian</span> Inference for Latent <span>Gaussian</span> Models by Using Integrated Nested <span>Laplace</span> Approximations.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 71 (2): 319–92. <a href="https://doi.org/10.1111/j.1467-9868.2008.00700.x">https://doi.org/10.1111/j.1467-9868.2008.00700.x</a>.
 </div>
 <div id="ref-salmon2016" class="csl-entry" role="listitem">
-Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35.
+Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35. <a href="https://doi.org/10.18637/jss.v070.i10">https://doi.org/10.18637/jss.v070.i10</a>.
 </div>
 <div id="ref-salmon2015" class="csl-entry" role="listitem">
-Salmon, Maëlle, Dirk Schumacher, Klaus Stark, and Michael Höhle. 2015. <span>“Bayesian Outbreak Detection in the Presence of Reporting Delays.”</span> <em>Biometrical Journal</em> 57 (6): 1051–67.
-</div>
-<div id="ref-unkel2012" class="csl-entry" role="listitem">
-Unkel, Steffen, C. Paddy Farrington, Paul H. Garthwaite, Chris Robertson, and Nick Andrews. 2012. <span>“Statistical Methods for the Prospective Detection of Infectious Disease Outbreaks: A Review.”</span> <em>Journal of the Royal Statistical Society: Series A</em> 175 (1): 49–82. <a href="https://doi.org/10.1111/j.1467-985X.2011.00714.x">https://doi.org/10.1111/j.1467-985X.2011.00714.x</a>.
+Salmon, Maëlle, Dirk Schumacher, Klaus Stark, and Michael Höhle. 2015. <span>“Bayesian Outbreak Detection in the Presence of Reporting Delays.”</span> <em>Biometrical Journal</em> 57 (6): 1051–67. <a href="https://doi.org/10.1002/bimj.201400159">https://doi.org/10.1002/bimj.201400159</a>.
 </div>
 </div>
 </section>
@@ -520,7 +748,7 @@ Unkel, Steffen, C. Paddy Farrington, Paul H. Garthwaite, Chris Robertson, and Ni
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/thinhong\.github\.io\/epr\/");
+        var filterRegex = new RegExp("https:\/\/drthinhong\.com\/epr\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -936,6 +1164,128 @@ Unkel, Steffen, C. Paddy Farrington, Paul H. Garthwaite, Chris Robertson, and Ni
   </div>
 </nav>
 </div> <!-- /content -->
+<!-- Added by i18n/lang.lua to bilingual pages only. Runs the English | Tiếng Việt switch. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'epr-lang';
+    // Labels that Quarto writes once for the page (English), swapped when Vietnamese is chosen.
+    var WORD = { vi: { 'Figure': 'Hình', 'Table': 'Bảng' }, en: { 'Hình': 'Figure', 'Bảng': 'Table' } };
+    var TOC = { en: 'Table of contents', vi: 'Mục lục' };
+    var prefixes = [];
+    document.querySelectorAll('figcaption').forEach(function (c) {
+      var t = c.firstChild;
+      if (t && t.nodeType === 3) prefixes.push(t);
+    });
+    var tocTitle = document.getElementById('toc-title');
+    // The author of a chapter (author: in its YAML) stands under the title, with an English label.
+    // The home page also shows the date of the book: 26 June 2026, or 26/6/2026 in Vietnamese.
+    var META = { 'Author': 'Tác giả', 'Authors': 'Tác giả', 'Published': 'Ngày công bố' };
+    var metaLabels = [].filter.call(document.querySelectorAll('.quarto-title-meta-heading'), function (d) {
+      return META[d.textContent.trim()];
+    }).map(function (d) { return { node: d, en: d.textContent, vi: META[d.textContent.trim()] }; });
+    var date = document.querySelector('.quarto-title-meta .date');
+    var iso = document.querySelector('meta[name="dcterms.date"]');
+    var ymd = date && iso && /^(\d{4})-(\d\d)-(\d\d)/.exec(iso.content);
+    if (ymd) metaLabels.push({ node: date, en: date.textContent, vi: +ymd[3] + '/' + +ymd[2] + '/' + ymd[1] });
+    // Page title: the YAML title is English; title-vi arrives on the language bar.
+    var bar = document.querySelector('.lang-bar[data-title-vi]');
+    var h1 = document.querySelector('h1.title');
+    var titleEl = h1 && (h1.querySelector('.chapter-title') || h1);
+    var TITLE = (bar && titleEl) ? { en: titleEl.textContent, vi: bar.getAttribute('data-title-vi') } : null;
+    var docTitle = document.title;
+    // Phones show the page title again in the top bar (Quarto's breadcrumb).
+    // In a numbered chapter only the title changes, not the number before it.
+    // On the home page it is the heading in the text (Preface), which has both languages.
+    var own = document.querySelector('main h1 > .lang-vi');
+    var CRUMB = TITLE || (own && { en: own.parentNode.querySelector('.lang-en').textContent, vi: own.textContent });
+    var crumbs = CRUMB ? [].map.call(document.querySelectorAll('.breadcrumb-item a'), function (a) {
+      return a.querySelector('.chapter-title') || a;
+    }).filter(function (a) { return a.textContent.trim() === CRUMB.en.trim(); }) : [];
+
+    // Phones: each table row becomes a card (CSS in lang-head.html). Give every cell
+    // its column name in both languages, for the small label shown above it.
+    document.querySelectorAll('main table.table').forEach(function (t) {
+      var head = t.tHead && t.tHead.rows[0];
+      if (!head) return;
+      var labels = [].map.call(head.cells, function (c) {
+        var en = c.querySelector('.lang-en'), vi = c.querySelector('.lang-vi');
+        return { en: (en || c).textContent.trim(), vi: vi ? vi.textContent.trim() : '' };
+      });
+      [].forEach.call(t.tBodies, function (b) {
+        [].forEach.call(b.rows, function (r) {
+          [].forEach.call(r.cells, function (c, j) {
+            var l = labels[j];
+            if (!l) return;
+            if (l.en) c.setAttribute('data-label', l.en);
+            if (l.vi) c.setAttribute('data-label-vi', l.vi);
+          });
+        });
+      });
+      t.classList.add('epr-stack');
+    });
+
+    // Callouts in the Vietnamese text: Quarto writes their screen-reader label in English.
+    var CALLOUT = { 'Note': 'Ghi chú', 'Tip': 'Mẹo', 'Important': 'Quan trọng', 'Warning': 'Lưu ý', 'Caution': 'Thận trọng' };
+    document.querySelectorAll('.lang-vi .callout .screen-reader-only').forEach(function (s) {
+      var w = s.textContent.trim();
+      if (CALLOUT[w]) s.textContent = CALLOUT[w];
+    });
+
+    // Citations are written once, in English. In Vietnamese text "Vega et al." becomes "Vega và cộng sự"
+    // and "Bracher and Littek" becomes "Bracher và Littek". Names of organisations keep their "and".
+    function citeVi(s) {
+      s = s.replace(/\bet\sal\./g, 'và cộng sự');
+      return /\b(for|of)\b/.test(s) ? s : s.replace(/ and (?=\S)/, ' và ');
+    }
+    var cites = [];   // citations outside the language blocks, such as those in table cells
+    document.querySelectorAll('main .citation').forEach(function (c) {
+      if (c.closest('.lang-en')) return;
+      var inVi = c.closest('.lang-vi');
+      var walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t;
+      while ((t = walk.nextNode())) {
+        var en = t.nodeValue, vi = citeVi(en);
+        if (vi === en) continue;
+        if (inVi) t.nodeValue = vi; else cites.push({ node: t, en: en, vi: vi });
+      }
+    });
+
+    function apply(lang, byUser) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      prefixes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/^(\s*)(Figure|Table|Hình|Bảng)/, function (m, sp, w) {
+          return sp + (WORD[lang][w] || w);
+        });
+      });
+      cites.forEach(function (c) { c.node.nodeValue = c[lang]; });
+      if (tocTitle) tocTitle.textContent = TOC[lang];
+      metaLabels.forEach(function (m) { m.node.textContent = m[lang]; });
+      if (TITLE) {
+        titleEl.textContent = TITLE[lang];
+        document.title = docTitle.replace(TITLE.en, TITLE[lang]);
+        h1.setAttribute('data-title-ready', '');
+      }
+      crumbs.forEach(function (a) { a.textContent = CRUMB[lang]; });
+      if (byUser) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u);
+      }
+      // Figures listen for this event to redraw their labels in the chosen language.
+      document.dispatchEvent(new CustomEvent('epr:lang', { detail: { lang: lang } }));
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang'), true); });
+    });
+    apply(root.getAttribute('data-lang') || 'en', false);
+  })();
+</script>
 
 
 

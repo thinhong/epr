@@ -2,10 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Thinh Ong">
 
 <title>1&nbsp; CUSUM – Epidemic Preparedness and Response</title>
 <style>
@@ -25,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -64,10 +100,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e2b0d26dc907153b9b7d894772c108f8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a7cb90c065d046423a8f5743c76c7ca1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5f9b59e6de23ed6ad5113df15f56b44.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a92a8294d9eaf7c38bb49cf818c9335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -98,6 +134,48 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<!-- Added by i18n/lang.lua to bilingual pages only. Chooses the language before the page is drawn, so there is no flash. -->
+<style>
+  html:not([data-lang="vi"]) .lang-vi { display: none !important; }
+  html[data-lang="vi"] .lang-en { display: none !important; }
+  .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .25rem 0 1.75rem; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface, #f1f6fd);
+    border: 1px solid var(--border-strong, #cfe0f2); border-radius: var(--radius-pill, 999px); }
+  .lang-switch button { border: 0; background: transparent; color: var(--ox-blue, #002147); font: inherit;
+    font-size: .9rem; font-weight: 600; line-height: 1; padding: .55rem 1rem; min-height: 38px;
+    border-radius: var(--radius-pill, 999px); cursor: pointer; touch-action: manipulation;
+    transition: background var(--dur-fast, 180ms) var(--ease, ease), color var(--dur-fast, 180ms) var(--ease, ease); }
+  .lang-switch button:hover { background: var(--surface-2, #e6f0fb); }
+  .lang-switch button[aria-pressed="true"] { background: var(--cobalt, #1B4DC7); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--cobalt, #1B4DC7); outline-offset: 2px; }
+  .lang-pdf { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; text-align: left;
+    border-radius: var(--radius-pill, 999px); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 575.98px) { .lang-switch button, .lang-pdf { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lang-switch button { transition: none; } }
+  @media print { .lang-bar { display: none; } }
+  /* Phones: one card per table row, each value under its column name (labels set by lang-switch.html). */
+  @media (max-width: 575.98px) {
+    table.epr-stack thead { display: none; }
+    table.epr-stack, table.epr-stack tbody, table.epr-stack tr, table.epr-stack td { display: block; width: auto !important; }
+    table.epr-stack tr { padding: .55rem .75rem; border-bottom: 1px solid var(--border-strong, #cfe0f2); }
+    table.epr-stack td { padding: .1rem 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    table.epr-stack tbody tr:nth-child(odd) { background: var(--surface, #f1f6fd); }
+    table.epr-stack td:first-child { font-weight: 600; color: var(--ox-blue, #002147); padding-bottom: .25rem !important; }
+    table.epr-stack td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .75rem;
+      font-weight: 600; letter-spacing: .02em; color: var(--ink-3, #647587); margin-top: .2rem; }
+    html[data-lang="vi"] table.epr-stack td[data-label-vi]:not(:first-child)::before { content: attr(data-label-vi); }
+  }
+</style>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('epr-lang'); } catch (e) {}
+    var l = (p === 'vi' || p === 'en') ? p : (s === 'vi' ? 'vi' : 'en');
+    if (p === 'vi' || p === 'en') { try { localStorage.setItem('epr-lang', p); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -220,6 +298,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -238,7 +322,16 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#computing-an-epidemic-threshold-with-cusum" id="toc-computing-an-epidemic-threshold-with-cusum" class="nav-link active" data-scroll-target="#computing-an-epidemic-threshold-with-cusum"><span class="header-section-number">1.1</span> Computing an epidemic threshold with CUSUM</a></li>
+  <li><a href="#sec-cusum-origin" id="toc-sec-cusum-origin" class="nav-link active" data-scroll-target="#sec-cusum-origin"><span class="header-section-number">1.1</span> <span class="lang-en" lang="en">Where CUSUM comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của CUSUM</span></a></li>
+  <li><a href="#sec-cusum-idea" id="toc-sec-cusum-idea" class="nav-link" data-scroll-target="#sec-cusum-idea"><span class="header-section-number">1.2</span> <span class="lang-en" lang="en">What is CUSUM?</span><span class="lang-vi" lang="vi">CUSUM là gì?</span></a></li>
+  <li><a href="#computing-an-epidemic-threshold-with-cusum" id="toc-computing-an-epidemic-threshold-with-cusum" class="nav-link" data-scroll-target="#computing-an-epidemic-threshold-with-cusum"><span class="header-section-number">1.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with CUSUM</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng CUSUM</span></a>
+  <ul class="collapse">
+  <li><a href="#sec-cusum-ut" id="toc-sec-cusum-ut" class="nav-link" data-scroll-target="#sec-cusum-ut"><span class="header-section-number">1.3.1</span> <span class="lang-en" lang="en">How many cases give a signal?</span><span class="lang-vi" lang="vi">Bao nhiêu ca thì báo động?</span></a></li>
+  </ul></li>
+  <li><a href="#sec-cusum-kh" id="toc-sec-cusum-kh" class="nav-link" data-scroll-target="#sec-cusum-kh"><span class="header-section-number">1.4</span> <span class="lang-en" lang="en">Choosing <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span></span><span class="lang-vi" lang="vi">Chọn <span class="math inline">\(k\)</span> và <span class="math inline">\(h\)</span></span></a></li>
+  <li><a href="#sec-cusum-r" id="toc-sec-cusum-r" class="nav-link" data-scroll-target="#sec-cusum-r"><span class="header-section-number">1.5</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy CUSUM trong R</span></a></li>
+  <li><a href="#sec-cusum-apply" id="toc-sec-cusum-apply" class="nav-link" data-scroll-target="#sec-cusum-apply"><span class="header-section-number">1.6</span> <span class="lang-en" lang="en">Using CUSUM in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></a></li>
+  <li><a href="#cusum-key-points" id="toc-cusum-key-points" class="nav-link" data-scroll-target="#cusum-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></a></li>
   </ul>
 </nav>
     </div>
@@ -254,6 +347,12 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Thinh Ong </p>
+          </div>
+  </div>
     
   
     
@@ -264,54 +363,356 @@ window.Quarto = {
 </header>
 
 
-<p>CUSUM adds up how far each reading strays from its target. Small shifts that no single reading would catch still pile up, so it spots a slow, steady change early, like the start of an outbreak. Click through the vaccine line in <a href="#fig-cusum-line" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>: each vial is measured, and the CUSUM climbs until it signals.</p>
+<div class="lang-bar"><div class="lang-switch" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-set-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div><a class="btn btn-outline-primary lang-pdf lang-vi" lang="vi" href="downloads/vi/cusum.pdf" download="EPR-cusum-vi.pdf"><i class="bi bi-download" aria-hidden="true"></i> Tải bản PDF</a></div>
+<section id="sec-cusum-origin" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-cusum-origin"><span class="header-section-number">1.1</span> <span class="lang-en" lang="en">Where CUSUM comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của CUSUM</span></h2>
+<div class="lang-en" lang="en">
+<p>CUSUM (short for <em>cumulative sum</em>) was first proposed in 1954 by E. S. Page, to check a production process while it was running <span class="citation" data-cites="page1954">(<a href="references.html#ref-page1954" role="doc-biblioref">Page 1954</a>)</span>. Before CUSUM, to know whether something was wrong with a production line, people relied only on the last few measurements, sometimes only on the latest one <span class="citation" data-cites="aue2024">(<a href="references.html#ref-aue2024" role="doc-biblioref">Aue and Kirch 2024</a>)</span>. If the machine was only slightly off, each measurement still looked normal, so the fault could go unnoticed for a long time. Page proposed adding up the deviations of all the measurements from the start until now. When the machine runs well, the deviations are sometimes positive and sometimes negative, so they largely cancel out. When something is wrong with it, the deviations lean to one side and the total keeps growing. Once the total reaches a limit set in advance, the machine is stopped and checked.</p>
+<p>Disease surveillance has a similar difficulty. When an epidemic is just starting, weekly cases may be only slightly above normal, which is hard to notice when each week is looked at on its own <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. In 1982, Tillett and Spencer used CUSUM to follow influenza in England and Wales <span class="citation" data-cites="tillett1982">(<a href="references.html#ref-tillett1982" role="doc-biblioref">Tillett and Spencer 1982</a>)</span>. They took weekly data, such as deaths, claims for sickness benefit and reports from general practitioners, and plotted them as CUSUM charts. On these charts, small epidemics were easier to see. In 1995, by running CUSUM every week on laboratory data, the CDC in the United States detected a <em>Salmonella</em> outbreak early and traced it to contaminated alfalfa sprouts <span class="citation" data-cites="hutwagner1997">(<a href="references.html#ref-hutwagner1997" role="doc-biblioref">Hutwagner et al. 1997</a>)</span>.</p>
+<p>At first, CUSUM was mostly used for continuous measurements such as weight or volume, whereas cases are counts. In 1985, Lucas described how to build a CUSUM for counts <span class="citation" data-cites="lucas1985">(<a href="references.html#ref-lucas1985" role="doc-biblioref">Lucas 1985</a>)</span>. In 1999, Rossi and colleagues proposed an approximate version for monitoring health events: Poisson counts are first transformed to be close to a normal distribution, then added up <span class="citation" data-cites="rossi1999">(<a href="references.html#ref-rossi1999" role="doc-biblioref">Rossi et al. 1999</a>)</span>. The function <code>algo.cusum</code> in R’s <code>surveillance</code> package is based on this method.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Thuật toán CUSUM (viết tắt của <em>cumulative sum</em>, nghĩa là tổng tích lũy) được đề xuất lần đầu vào năm 1954 bởi E. S. Page để kiểm tra theo thời gian thực quy trình sản xuất <span class="citation" data-cites="page1954">(<a href="references.html#ref-page1954" role="doc-biblioref">Page 1954</a>)</span>. Trước khi có CUSUM, để biết dây chuyền sản xuất có trục trặc gì hay không, người ta chỉ dựa vào vài lần đo gần nhất, có khi chỉ một lần đo mới nhất <span class="citation" data-cites="aue2024">(<a href="references.html#ref-aue2024" role="doc-biblioref">Aue and Kirch 2024</a>)</span>. Nếu máy chỉ lệch một chút thì từng lần đo vẫn trông bình thường, nên có thể rất lâu sau mới phát hiện ra. Page đề xuất cộng dồn độ lệch của tất cả các lần đo từ đầu đến hiện tại. Khi máy chạy tốt, độ lệch lúc dương lúc âm nên gần như bù trừ cho nhau. Khi máy có trục trặc, độ lệch nghiêng hẳn về một phía và tổng cứ tăng dần. Đến khi tổng chạm một giới hạn đã định trước thì dừng máy để kiểm tra.</p>
+<p>Giám sát dịch cũng gặp khó khăn tương tự. Lúc dịch mới bắt đầu, số ca mỗi tuần có thể chỉ cao hơn bình thường một ít, nên nếu chỉ nhìn từng tuần thì khó nhận ra <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. Năm 1982, Tillett và Spencer áp dụng CUSUM để theo dõi dịch cúm ở Anh và xứ Wales <span class="citation" data-cites="tillett1982">(<a href="references.html#ref-tillett1982" role="doc-biblioref">Tillett and Spencer 1982</a>)</span>. Hai tác giả lấy những số liệu hằng tuần như số ca tử vong, số đơn xin trợ cấp ốm đau và báo cáo của bác sĩ gia đình, rồi vẽ thành biểu đồ CUSUM. Trên biểu đồ này, những đợt dịch nhỏ dễ nhận ra hơn. Năm 1995, nhờ chạy CUSUM hằng tuần trên số liệu xét nghiệm, CDC Hoa Kỳ phát hiện sớm một đợt dịch <em>Salmonella</em> và tìm ra nguồn lây là rau mầm nhiễm khuẩn <span class="citation" data-cites="hutwagner1997">(<a href="references.html#ref-hutwagner1997" role="doc-biblioref">Hutwagner et al. 1997</a>)</span>.</p>
+<p>Ban đầu, CUSUM chủ yếu được dùng cho số đo liên tục như cân nặng hay thể tích, trong khi số ca bệnh là số đếm. Năm 1985, Lucas hướng dẫn cách xây dựng CUSUM cho số đếm <span class="citation" data-cites="lucas1985">(<a href="references.html#ref-lucas1985" role="doc-biblioref">Lucas 1985</a>)</span>. Đến năm 1999, Rossi và cộng sự đề xuất một cách tính gần đúng dùng trong giám sát y tế: số ca theo phân phối Poisson được biến đổi cho gần với phân phối chuẩn, rồi mới cộng dồn <span class="citation" data-cites="rossi1999">(<a href="references.html#ref-rossi1999" role="doc-biblioref">Rossi et al. 1999</a>)</span>. Hàm <code>algo.cusum</code> trong gói <code>surveillance</code> của R được viết dựa trên phương pháp này.</p>
+</div>
+</section>
+<section id="sec-cusum-idea" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-cusum-idea"><span class="header-section-number">1.2</span> <span class="lang-en" lang="en">What is CUSUM?</span><span class="lang-vi" lang="vi">CUSUM là gì?</span></h2>
+<div class="lang-en" lang="en">
+<p>CUSUM is the running total of the differences between the data and the normal level. Each time a new value arrives, we work out how far it is above the normal level and add that to the total. When the total reaches a limit set in advance, CUSUM signals.</p>
+<p>The calculation needs three values:</p>
+<ul>
+<li>The <strong>target</strong> <span class="math inline">\(\mu_0\)</span> is the value when everything is normal. In a vaccine factory, it is the volume that each vial should hold. In surveillance, it is the usual number of cases in a week.</li>
+<li>The <strong>slack</strong> <span class="math inline">\(K\)</span> is the small variation that can be ignored. Every series goes up and down a little around its target, so <span class="math inline">\(K\)</span> is subtracted each time to keep this ordinary variation from adding up to a false alarm.</li>
+<li>The <strong>limit</strong> <span class="math inline">\(H\)</span> says how large the total must be before CUSUM signals.</li>
+</ul>
+<p>Let <span class="math inline">\(x_t\)</span> be the value of measurement <span class="math inline">\(t\)</span>. The total <span class="math inline">\(S_t\)</span> starts from <span class="math inline">\(S_0 = 0\)</span> and is calculated as follows:</p>
+<p><span class="math display">\[ S_t = \max\left(0,\: S_{t-1} + (x_t - \mu_0 - K)\right). \]</span></p>
+<p>CUSUM signals when <span class="math inline">\(S_t \ge H\)</span>. The max function keeps the total from falling below 0. Without it, the total would be far below 0 after a long normal period, and a real outbreak would need many more weeks to make up for this before CUSUM could signal.</p>
+<p><a href="#fig-cusum-line" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> shows this calculation on a vaccine filling line, where each vial should hold 3.0&nbsp;mL. <span>Press <strong>Fill next vial</strong> to fill the vials one at a time.</span> At some point, the machine starts to overfill each vial by 0.18&nbsp;mL. This is hard to see in any single vial, but the total keeps growing, and when it reaches the limit the line stops.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>CUSUM là tổng tích lũy của phần chênh lệch giữa số liệu và mức bình thường. Mỗi khi có số liệu mới, ta tính xem số liệu đó cao hơn mức bình thường bao nhiêu rồi cộng vào tổng đang có. Khi tổng lớn đến một giới hạn đã định trước thì CUSUM báo động.</p>
+<p>Để tính CUSUM, cần xác định ba giá trị:</p>
+<ul>
+<li><strong>Mục tiêu (target)</strong> <span class="math inline">\(\mu_0\)</span> là giá trị khi mọi thứ bình thường. Trong nhà máy vắc xin, đó là thể tích cần chiết vào mỗi lọ. Trong giám sát dịch, đó là số ca thường gặp trong một tuần.</li>
+<li><strong>Độ chênh cho phép (slack)</strong> <span class="math inline">\(K\)</span> là phần dao động nhỏ có thể bỏ qua. Số liệu nào cũng dao động ít nhiều quanh mục tiêu, nên mỗi lần tính cần trừ đi <span class="math inline">\(K\)</span> để những dao động này không bị cộng dồn thành báo động giả.</li>
+<li><strong>Giới hạn (limit)</strong> <span class="math inline">\(H\)</span> cho biết tổng phải lớn đến mức nào thì báo động (signal).</li>
+</ul>
+<p>Gọi <span class="math inline">\(x_t\)</span> là số liệu ở lần đo thứ <span class="math inline">\(t\)</span>. Tổng tích lũy <span class="math inline">\(S_t\)</span> bắt đầu từ <span class="math inline">\(S_0 = 0\)</span> và được tính như sau:</p>
+<p><span class="math display">\[ S_t = \max\left(0,\: S_{t-1} + (x_t - \mu_0 - K)\right). \]</span></p>
+<p>CUSUM báo động khi <span class="math inline">\(S_t \ge H\)</span>. Hàm max giữ cho tổng không xuống dưới 0. Nếu không có hàm này, sau một thời gian dài bình thường tổng sẽ âm rất nhiều, và khi có dịch thật thì phải mất thêm nhiều tuần để bù hết phần âm rồi mới báo động được.</p>
+<p>Hình <a href="#fig-cusum-line" class="quarto-xref"><span>1.1</span></a> minh họa cách tính này trên một dây chuyền chiết rót vắc xin, trong đó mỗi lọ cần chứa 3,0&nbsp;mL. <span>Bấm nút <strong>Fill next vial</strong> để chiết từng lọ.</span> Đến một lúc nào đó, máy bắt đầu chiết dư 0,18&nbsp;mL ở mỗi lọ. Nhìn từng lọ thì khó nhận ra, nhưng tổng tích lũy cứ tăng dần, và khi tổng chạm giới hạn thì dây chuyền dừng lại.</p>
+</div>
 <div id="fig-cusum-line" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cusum-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div id="viz-cusum-line"></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cusum-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.1: A vaccine filling line with a target of 3.0 mL. Each vial adds its fill minus 3.05 mL (the target plus a slack <span class="math inline">\(K = 0.05\)</span> mL) to the CUSUM, which never drops below 0, and the line stops once the CUSUM reaches <span class="math inline">\(H = 0.5\)</span>. Somewhere after vial 3 the filler starts to overfill by 0.18 mL, too little to stand out in any single vial. The fills are simulated.
+Figure&nbsp;1.1: <span class="lang-en" lang="en">A vaccine filling line with a target of 3.0&nbsp;mL per vial. For each vial, 3.05&nbsp;mL (the target plus a slack <span class="math inline">\(K = 0.05\)</span>&nbsp;mL) is subtracted from the volume filled, and the result is added to the total. The line stops when the total reaches the limit <span class="math inline">\(H = 0.5\)</span>&nbsp;mL. The machine starts to overfill by 0.18&nbsp;mL from the 4th, 5th or 6th vial. The data are simulated.</span><span class="lang-vi" lang="vi">Dây chuyền chiết rót vắc xin với mục tiêu 3,0&nbsp;mL mỗi lọ. Với mỗi lọ, lấy thể tích đã chiết trừ đi 3,05&nbsp;mL (mục tiêu cộng độ chênh cho phép <span class="math inline">\(K = \text{0,05}\)</span>&nbsp;mL) rồi cộng vào tổng. Dây chuyền dừng khi tổng chạm giới hạn <span class="math inline">\(H = \text{0,5}\)</span>&nbsp;mL. Máy bắt đầu chiết dư 0,18&nbsp;mL từ lọ thứ 4, thứ 5 hoặc thứ 6. Số liệu được tạo bằng mô phỏng.</span>
 </figcaption>
 </figure>
 </div>
-<p>E.S. Page invented CUSUM in 1954 for factory quality control <span class="citation" data-cites="page1954">(<a href="references.html#ref-page1954" role="doc-biblioref">Page 1954</a>)</span>. Tillett and Spencer brought it into disease surveillance in 1982, with weekly influenza “cusum graphs” for England and Wales <span class="citation" data-cites="tillett1982">(<a href="references.html#ref-tillett1982" role="doc-biblioref">Tillett and Spencer 1982</a>)</span>. Page tracked one parameter of a distribution, usually the mean, and set a rule for when a change was big enough to act on.</p>
-<section id="computing-an-epidemic-threshold-with-cusum" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="computing-an-epidemic-threshold-with-cusum"><span class="header-section-number">1.1</span> Computing an epidemic threshold with CUSUM</h2>
-<p>For weekly case counts, the standard tool is the CUSUM in R’s <code>surveillance</code> package (<a href="https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.cusum"><code>algo.cusum</code></a>) <span class="citation" data-cites="rossi1999">(<a href="references.html#ref-rossi1999" role="doc-biblioref">Rossi et al. 1999</a>)</span>, building on counted-data CUSUMs <span class="citation" data-cites="lucas1985">(<a href="references.html#ref-lucas1985" role="doc-biblioref">Lucas 1985</a>)</span>. It runs in three steps, using the package defaults.</p>
-<div class="algo-step">
-<p><strong>1. Expected level.</strong> Take the in-control mean <span class="math inline">\(m\)</span>, the count you expect in a normal week. By default the package uses the mean of the weeks before monitoring starts.</p>
+<div class="lang-en" lang="en">
+<p>This formula signals only when the values rise, so it is called a one-sided CUSUM. Surveillance is concerned with rising cases, so this chapter uses only this form.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Công thức trên chỉ báo động khi số liệu tăng, nên được gọi là CUSUM một phía (one-sided CUSUM). Giám sát dịch quan tâm đến số ca tăng, vì vậy chương này chỉ dùng dạng một phía.</p>
+</div>
+</section>
+<section id="computing-an-epidemic-threshold-with-cusum" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="computing-an-epidemic-threshold-with-cusum"><span class="header-section-number">1.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with CUSUM</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng CUSUM</span></h2>
+<div class="lang-en" lang="en">
+<p>Weekly cases are handled in the same way, with one extra step: standardising the counts. A rise of 10 cases is worrying in a place that normally has 8 cases a week, but it means little in a place that normally has 800. After standardising, the counts are measured in standard deviations, so the slack and the limit (now written <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span>) mean the same whether the normal level is 8 cases or 800. The function <a href="https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.cusum"><code>algo.cusum</code></a> works in three steps.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Với số ca bệnh theo tuần, cách tính cũng tương tự nhưng có thêm bước chuẩn hóa. Cùng là tăng 10 ca, nhưng ở nơi bình thường có 8 ca mỗi tuần thì rất đáng lo, còn ở nơi bình thường có 800 ca thì không đáng kể. Sau khi chuẩn hóa, số ca được tính theo độ lệch chuẩn, nên độ chênh cho phép và giới hạn (lúc này viết là <span class="math inline">\(k\)</span> và <span class="math inline">\(h\)</span>) có cùng ý nghĩa dù bình thường có 8 ca hay 800 ca. Hàm <a href="https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.cusum"><code>algo.cusum</code></a> tính theo ba bước sau.</p>
 </div>
 <div class="algo-step">
-<p><strong>2. Standardise.</strong> Turn each count into a standardised deviation,</p>
-<p><span class="math display">\[ z_t = \frac{x_t - m}{\sqrt{m}}, \]</span></p>
-<p>so a normal week sits near <span class="math inline">\(z_t \approx 0\)</span> whatever the size of <span class="math inline">\(m\)</span>.</p>
+<div class="lang-en" lang="en">
+<p><strong>Step 1. Find the expected count.</strong> The expected count <span class="math inline">\(m\)</span> is the number of cases expected in a normal week. By default, <span class="math inline">\(m\)</span> is the mean of all the weeks before monitoring starts.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 1. Tính số ca kỳ vọng.</strong> Số ca kỳ vọng (expected count) <span class="math inline">\(m\)</span> là số ca dự kiến trong một tuần bình thường. Mặc định, <span class="math inline">\(m\)</span> là trung bình số ca của tất cả các tuần trước khi bắt đầu theo dõi.</p>
+</div>
 </div>
 <div class="algo-step">
-<p><strong>3. Accumulate.</strong> Add up these deviations minus a reference value <span class="math inline">\(k\)</span>, floored at zero, and signal once the sum reaches the boundary <span class="math inline">\(h\)</span>:</p>
-<p><span class="math display">\[ S_t = \max\!\left(0,\; S_{t-1} + (z_t - k)\right), \qquad \text{signal when } S_t \ge h. \]</span></p>
+<div class="lang-en" lang="en">
+<p><strong>Step 2. Standardise the counts.</strong> Subtract <span class="math inline">\(m\)</span> from the cases of each week and divide by the standard deviation. For Poisson counts the standard deviation is <span class="math inline">\(\sqrt{m}\)</span>, so</p>
+<p><span class="math display">\[ z_t = \frac{x_t - m}{\sqrt{m}}. \]</span></p>
+<p>The value <span class="math inline">\(z_t\)</span> says how many standard deviations this week is above (or below) normal.</p>
 </div>
-<p>The defaults are <span class="math inline">\(k = 1.04\)</span> and <span class="math inline">\(h = 2.26\)</span>, and <span class="math inline">\(S_t\)</span> is not reset after a signal, so a whole outbreak stays flagged.</p>
-<p>The same rule reads as a threshold on the raw count. To see where that threshold comes from, look at the accumulate step at the exact moment a week trips the alarm. At that point <span class="math inline">\(S_t = h\)</span>, and the running sum is positive, so the floor does nothing:</p>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 2. Chuẩn hóa số ca.</strong> Lấy số ca của mỗi tuần trừ đi <span class="math inline">\(m\)</span> rồi chia cho độ lệch chuẩn. Khi số ca theo phân phối Poisson, độ lệch chuẩn bằng <span class="math inline">\(\sqrt{m}\)</span>, nên</p>
+<p><span class="math display">\[ z_t = \frac{x_t - m}{\sqrt{m}}. \]</span></p>
+<p>Giá trị <span class="math inline">\(z_t\)</span> cho biết số ca tuần này cao hơn (hoặc thấp hơn) bình thường bao nhiêu độ lệch chuẩn.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 3. Add up.</strong> Subtract <span class="math inline">\(k\)</span> from <span class="math inline">\(z_t\)</span> and add the result to last week’s total. If this gives a negative number, the total is set to 0:</p>
+<p><span class="math display">\[ S_t = \max\left(0,\: S_{t-1} + (z_t - k)\right). \]</span></p>
+<p>When the total reaches <span class="math inline">\(h\)</span>, that is, when <span class="math inline">\(S_t \ge h\)</span>, CUSUM signals.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 3. Cộng dồn.</strong> Lấy <span class="math inline">\(z_t\)</span> trừ đi <span class="math inline">\(k\)</span> rồi cộng vào tổng của tuần trước. Nếu kết quả là số âm thì tính là 0:</p>
+<p><span class="math display">\[ S_t = \max\left(0,\: S_{t-1} + (z_t - k)\right). \]</span></p>
+<p>Khi tổng đạt đến <span class="math inline">\(h\)</span>, tức là <span class="math inline">\(S_t \ge h\)</span>, thì báo động.</p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p>Unless other values are given, the <code>surveillance</code> package uses <span class="math inline">\(k = 1.04\)</span> and <span class="math inline">\(h = 2.26\)</span>. After a signal, the total does not go back to 0 but keeps being updated, so the following weeks also signal until the total falls below <span class="math inline">\(h\)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Nếu không khai báo gì thêm, gói <code>surveillance</code> dùng <span class="math inline">\(k = \text{1,04}\)</span> và <span class="math inline">\(h = \text{2,26}\)</span>. Sau khi báo động, tổng không trở về 0 mà vẫn được tính tiếp, nên các tuần sau vẫn báo động cho đến khi tổng xuống dưới <span class="math inline">\(h\)</span>.</p>
+</div>
+<section id="sec-cusum-ut" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="sec-cusum-ut"><span class="header-section-number">1.3.1</span> <span class="lang-en" lang="en">How many cases give a signal?</span><span class="lang-vi" lang="vi">Bao nhiêu ca thì báo động?</span></h3>
+<div class="lang-en" lang="en">
+<p>In weekly work, the practical question is how many cases this week would give a signal. This number is the <strong>epidemic threshold</strong> <span class="math inline">\(U_t\)</span>, and it can be worked out backwards from step 3.</p>
+<p>Week <span class="math inline">\(t\)</span> just reaches the limit when <span class="math inline">\(S_t = h\)</span>, that is, when</p>
 <p><span class="math display">\[ h = S_{t-1} + (z_t - k). \]</span></p>
-<p>Rearrange for the standardised deviation that just reaches the boundary:</p>
-<p><span class="math display">\[ z_t = h + k - S_{t-1}. \]</span></p>
-<p>Now put back <span class="math inline">\(z_t = (x_t - m)/\sqrt{m}\)</span> from step 2:</p>
+<p>Rearrange to find <span class="math inline">\(z_t\)</span>, then replace <span class="math inline">\(z_t\)</span> with the formula in step 2:</p>
 <p><span class="math display">\[ \frac{x_t - m}{\sqrt{m}} = h + k - S_{t-1}. \]</span></p>
-<p>Multiply through by <span class="math inline">\(\sqrt{m}\)</span> and add <span class="math inline">\(m\)</span> to isolate the count:</p>
+<p>Multiply both sides by <span class="math inline">\(\sqrt{m}\)</span> and add <span class="math inline">\(m\)</span> to get the number of cases:</p>
 <p><span class="math display">\[ x_t = m + \sqrt{m}\,(h + k - S_{t-1}). \]</span></p>
-<p>Cases are whole numbers, so the smallest count that reaches the boundary is this value rounded up. A week signals exactly when</p>
-<p><span class="math display">\[ x_t \ge U_t = \left\lceil m + \sqrt{m}\,(h + k - S_{t-1}) \right\rceil, \]</span></p>
-<p>the package’s <code>upperbound</code>. This <span class="math inline">\(U_t\)</span> is the <strong>epidemic threshold in cases</strong>. It starts high and falls as evidence builds, so a steady rise is caught even when no single week looks extreme. Hover across <a href="#fig-cusum-threshold" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> to see each week’s numbers.</p>
+<p>Cases are whole numbers, so the result is rounded up. Week <span class="math inline">\(t\)</span> therefore signals when</p>
+<p><span class="math display">\[ x_t \ge U_t = \left\lceil m + \sqrt{m}\,(h + k - S_{t-1}) \right\rceil. \]</span></p>
+<p>In the <code>surveillance</code> package, this value is called <code>upperbound</code>. Like the thresholds in the chapter <a href="./epithreshold.html#sec-thr-build">Epidemic threshold</a>, <span class="math inline">\(U_t\)</span> is the normal level <span class="math inline">\(m\)</span> plus a safety margin. The difference is that the margin of CUSUM depends on the total of the previous weeks: the larger the total, the smaller the margin and the lower the threshold.</p>
+<p><a href="#fig-cusum-threshold" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> shows how the threshold changes during an outbreak. <span>Hover over or tap a week to see its calculation.</span></p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Trong công việc hằng tuần, điều cần biết là tuần này phải có bao nhiêu ca thì mới báo động. Con số này chính là <strong>ngưỡng dịch</strong> <span class="math inline">\(U_t\)</span> và có thể tính ngược lại từ bước 3.</p>
+<p>Tuần <span class="math inline">\(t\)</span> vừa chạm giới hạn khi <span class="math inline">\(S_t = h\)</span>, tức là khi</p>
+<p><span class="math display">\[ h = S_{t-1} + (z_t - k). \]</span></p>
+<p>Chuyển vế để tìm <span class="math inline">\(z_t\)</span>, rồi thay <span class="math inline">\(z_t\)</span> bằng công thức ở bước 2:</p>
+<p><span class="math display">\[ \frac{x_t - m}{\sqrt{m}} = h + k - S_{t-1}. \]</span></p>
+<p>Nhân hai vế với <span class="math inline">\(\sqrt{m}\)</span> rồi cộng thêm <span class="math inline">\(m\)</span>, ta được số ca cần tìm:</p>
+<p><span class="math display">\[ x_t = m + \sqrt{m}\,(h + k - S_{t-1}). \]</span></p>
+<p>Số ca là số nguyên nên kết quả này được làm tròn lên. Như vậy, tuần <span class="math inline">\(t\)</span> báo động khi</p>
+<p><span class="math display">\[ x_t \ge U_t = \left\lceil m + \sqrt{m}\,(h + k - S_{t-1}) \right\rceil. \]</span></p>
+<p>Trong gói <code>surveillance</code>, giá trị này có tên là <code>upperbound</code>. Giống các ngưỡng trong chương <a href="./epithreshold.html#sec-thr-build">Ngưỡng dịch</a>, <span class="math inline">\(U_t\)</span> bằng mức bình thường <span class="math inline">\(m\)</span> cộng một biên an toàn. Điểm khác là biên an toàn của CUSUM phụ thuộc vào tổng tích lũy của các tuần trước: tổng càng lớn thì biên càng nhỏ và ngưỡng càng thấp.</p>
+<p>Hình <a href="#fig-cusum-threshold" class="quarto-xref"><span>1.2</span></a> cho thấy ngưỡng thay đổi thế nào khi có dịch. <span>Di chuột hoặc chạm vào một tuần để xem cách tính.</span></p>
+</div>
 <div id="fig-cusum-threshold" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cusum-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div id="viz-cusum-threshold"></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cusum-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.2: Simulated weekly cases. Weeks 1 to 13 set the expected count <span class="math inline">\(m = 8\)</span>. From week 14 the CUSUM <span class="math inline">\(S_t\)</span> (bottom) builds up during the outbreak, and the case threshold <span class="math inline">\(U_t\)</span> (red dashed step, top) falls as it does. Weeks that signal are red. Hover over or tap a week to see its numbers.
+Figure&nbsp;1.2: <span class="lang-en" lang="en">Simulated weekly cases. Weeks 1 to 13 are used to calculate the expected count <span class="math inline">\(m = 8\)</span>, and monitoring starts in week 14. During the outbreak the total <span class="math inline">\(S_t\)</span> (bottom) grows and the threshold <span class="math inline">\(U_t\)</span> (red dashed line, top) comes down. Weeks that signal are red.</span><span class="lang-vi" lang="vi">Số ca theo tuần (số liệu mô phỏng). Tuần 1 đến tuần 13 được dùng để tính số ca kỳ vọng <span class="math inline">\(m = 8\)</span>, và việc theo dõi bắt đầu từ tuần 14. Khi có dịch, tổng tích lũy <span class="math inline">\(S_t\)</span> (phía dưới) tăng lên và ngưỡng <span class="math inline">\(U_t\)</span> (đường đỏ nét đứt, phía trên) hạ xuống. Các tuần báo động có màu đỏ.</span>
 </figcaption>
 </figure>
+</div>
+<div class="lang-en" lang="en">
+<p>With <span class="math inline">\(m = 8\)</span>, if nothing has been added up yet (<span class="math inline">\(S_{t-1} = 0\)</span>), it takes 18 cases in one week to give a signal. Each week with 11 cases or more raises the total and pulls the threshold down. So when cases rise only a little but the rise lasts, the threshold keeps coming down until the cases cross it. In <a href="#fig-cusum-threshold" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>, the threshold has come down from 18 to 15 cases by week 25, so the 16 cases of that week are enough to give a signal.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Với <span class="math inline">\(m = 8\)</span>, nếu trước đó chưa tích lũy được gì (<span class="math inline">\(S_{t-1} = 0\)</span>) thì phải có 18 ca trong một tuần mới báo động. Mỗi tuần có từ 11 ca trở lên sẽ làm tổng tăng thêm và kéo ngưỡng xuống. Vì vậy, khi số ca tăng nhẹ nhưng kéo dài, ngưỡng sẽ hạ dần cho đến lúc số ca vượt qua. Trong Hình <a href="#fig-cusum-threshold" class="quarto-xref"><span>1.2</span></a>, đến tuần 25 ngưỡng đã hạ từ 18 xuống còn 15 ca, nên 16 ca của tuần này là đủ để báo động.</p>
+</div>
+</section>
+</section>
+<section id="sec-cusum-kh" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-cusum-kh"><span class="header-section-number">1.4</span> <span class="lang-en" lang="en">Choosing <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span></span><span class="lang-vi" lang="vi">Chọn <span class="math inline">\(k\)</span> và <span class="math inline">\(h\)</span></span></h2>
+<div class="lang-en" lang="en">
+<p>The value of <span class="math inline">\(k\)</span> is chosen from the size of rise you want to detect. It is usually set to half of that rise, in standard deviations <span class="citation" data-cites="nist_cusum">(<a href="references.html#ref-nist_cusum" role="doc-biblioref">NIST/SEMATECH 2012</a>)</span>. The default <span class="math inline">\(k = 1.04\)</span> corresponds to a rise of about 2 standard deviations. For example, a place that normally has 8 cases a week has a standard deviation of about 2.8 cases, so this is a rise from 8 to about 14 cases a week. To detect smaller rises, lower <span class="math inline">\(k\)</span>, but there will be more false alarms.</p>
+<p>The value of <span class="math inline">\(h\)</span> is chosen from the number of false alarms you can accept. A larger <span class="math inline">\(h\)</span> gives fewer false alarms, but outbreaks are also detected later.</p>
+<p>To see whether a pair of <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span> is suitable, look at how many weeks it takes on average for CUSUM to signal. This number is called the ARL (average run length) and was also introduced by Page <span class="citation" data-cites="page1954">(<a href="references.html#ref-page1954" role="doc-biblioref">Page 1954</a>)</span>. It is calculated for two situations:</p>
+<ul>
+<li><span class="math inline">\(\text{ARL}_0\)</span> is for a period without an outbreak. It says how long it takes, on average, to get a false alarm. The longer <span class="math inline">\(\text{ARL}_0\)</span> is, the better.</li>
+<li><span class="math inline">\(\text{ARL}_1\)</span> is for a period in which cases have already risen. It says how long it takes, on average, to detect the rise. The shorter <span class="math inline">\(\text{ARL}_1\)</span> is, the better.</li>
+</ul>
+<p>With the default values and <span class="math inline">\(m = 8\)</span>, <span class="math inline">\(\text{ARL}_0\)</span> is about 280 weeks, so there is one false alarm in a little over 5 years. If cases rise to 12 a week, <span class="math inline">\(\text{ARL}_1\)</span> is about 6 weeks. If they double to 16 a week, <span class="math inline">\(\text{ARL}_1\)</span> is only about 2 weeks.</p>
+<p>These numbers assume that the counts follow a Poisson distribution, in which the variance equals the mean. Real counts often vary more than this (see the <a href="./rki.html#sec-rki-dispersion">RKI chapter</a>), and then there are many more false alarms. As <a href="#tbl-cusum-arl" class="quarto-xref">Table&nbsp;<span>1.1</span></a> shows, if the variance is twice the mean, there is a false alarm about every 32 weeks. In this case, raise <span class="math inline">\(h\)</span>. With <span class="math inline">\(h = 6\)</span>, it takes about 540 weeks to get a false alarm, but in return a doubling of cases takes about 4 weeks to detect instead of 2.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Giá trị <span class="math inline">\(k\)</span> được chọn theo mức tăng muốn phát hiện. Thông thường, <span class="math inline">\(k\)</span> bằng một nửa mức tăng này, tính theo độ lệch chuẩn <span class="citation" data-cites="nist_cusum">(<a href="references.html#ref-nist_cusum" role="doc-biblioref">NIST/SEMATECH 2012</a>)</span>. Giá trị mặc định <span class="math inline">\(k = \text{1,04}\)</span> ứng với mức tăng khoảng 2 độ lệch chuẩn. Ví dụ, nơi bình thường có 8 ca mỗi tuần thì độ lệch chuẩn khoảng 2,8 ca, nên đây là mức tăng từ 8 lên khoảng 14 ca mỗi tuần. Nếu muốn phát hiện mức tăng nhỏ hơn thì giảm <span class="math inline">\(k\)</span>, nhưng báo động giả sẽ nhiều hơn.</p>
+<p>Giá trị <span class="math inline">\(h\)</span> được chọn theo số báo động giả có thể chấp nhận. Chọn <span class="math inline">\(h\)</span> lớn thì báo động giả ít đi, nhưng dịch cũng được phát hiện muộn hơn.</p>
+<p>Muốn biết một cặp <span class="math inline">\(k\)</span> và <span class="math inline">\(h\)</span> có phù hợp hay không, cần xem trung bình sau bao nhiêu tuần thì CUSUM báo động. Con số này gọi là ARL (average run length), cũng do Page đưa ra <span class="citation" data-cites="page1954">(<a href="references.html#ref-page1954" role="doc-biblioref">Page 1954</a>)</span>. ARL được tính cho hai trường hợp:</p>
+<ul>
+<li><span class="math inline">\(\text{ARL}_0\)</span> tính cho giai đoạn không có dịch, cho biết trung bình bao lâu thì có một báo động giả. <span class="math inline">\(\text{ARL}_0\)</span> càng dài càng tốt.</li>
+<li><span class="math inline">\(\text{ARL}_1\)</span> tính cho giai đoạn số ca đã tăng, cho biết trung bình mất bao lâu để phát hiện. <span class="math inline">\(\text{ARL}_1\)</span> càng ngắn càng tốt.</li>
+</ul>
+<p>Với giá trị mặc định và <span class="math inline">\(m = 8\)</span>, <span class="math inline">\(\text{ARL}_0\)</span> khoảng 280 tuần, tức là hơn 5 năm mới có một báo động giả. Nếu số ca tăng lên 12 ca mỗi tuần thì <span class="math inline">\(\text{ARL}_1\)</span> khoảng 6 tuần. Nếu số ca tăng gấp đôi lên 16 ca thì <span class="math inline">\(\text{ARL}_1\)</span> chỉ khoảng 2 tuần.</p>
+<p>Các con số trên được tính với giả định số ca theo phân phối Poisson, trong đó phương sai bằng trung bình. Số ca thực tế thường dao động mạnh hơn (xem <a href="./rki.html#sec-rki-dispersion">chương RKI</a>), và khi đó báo động giả sẽ nhiều hơn hẳn. Như trong Bảng <a href="#tbl-cusum-arl" class="quarto-xref"><span>1.1</span></a>, nếu phương sai gấp đôi trung bình thì cứ khoảng 32 tuần đã có một báo động giả. Trường hợp này nên tăng <span class="math inline">\(h\)</span>. Với <span class="math inline">\(h = 6\)</span>, khoảng 540 tuần mới có một báo động giả, nhưng đổi lại, khi số ca tăng gấp đôi thì mất khoảng 4 tuần mới phát hiện được, thay vì 2 tuần.</p>
+</div>
+<div id="tbl-cusum-arl" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cusum-arl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: <span class="lang-en" lang="en">Average number of weeks until CUSUM signals when <span class="math inline">\(m = 8\)</span>. Unless stated, <span class="math inline">\(k = 1.04\)</span>, <span class="math inline">\(h = 2.26\)</span> and the counts are standardised as in step 2; <code>trans = "rossi"</code> is explained in the next section. The value of <span class="math inline">\(m\)</span> is assumed to be known exactly. When the variance is twice the mean, the counts follow a negative binomial distribution.</span><span class="lang-vi" lang="vi">Số tuần trung bình đến khi CUSUM báo động, với <span class="math inline">\(m = 8\)</span>. Nếu không ghi gì thêm thì <span class="math inline">\(k = \text{1,04}\)</span>, <span class="math inline">\(h = \text{2,26}\)</span> và số ca được chuẩn hóa như ở bước 2; <code>trans = "rossi"</code> được giải thích ở phần sau. Giá trị <span class="math inline">\(m\)</span> được coi là đã biết chính xác. Khi phương sai gấp đôi trung bình, số ca theo phân phối nhị thức âm.</span>
+</figcaption>
+<div aria-describedby="tbl-cusum-arl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 16%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="lang-en" lang="en">Case</span><span class="lang-vi" lang="vi">Trường hợp</span></th>
+<th style="text-align: right;"><span class="lang-en" lang="en">False alarm (ARL₀)</span><span class="lang-vi" lang="vi">Báo động giả (ARL₀)</span></th>
+<th style="text-align: right;"><span class="lang-en" lang="en">Detecting a rise to 12 cases (ARL₁)</span><span class="lang-vi" lang="vi">Phát hiện mức tăng lên 12 ca (ARL₁)</span></th>
+<th style="text-align: right;"><span class="lang-en" lang="en">Detecting a rise to 16 cases (ARL₁)</span><span class="lang-vi" lang="vi">Phát hiện mức tăng lên 16 ca (ARL₁)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">Poisson counts</span><span class="lang-vi" lang="vi">Số ca theo phân phối Poisson</span></td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">Poisson counts, <code>trans = "rossi"</code></span><span class="lang-vi" lang="vi">Số ca theo phân phối Poisson, <code>trans = "rossi"</code></span></td>
+<td style="text-align: right;">515</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">Variance twice the mean</span><span class="lang-vi" lang="vi">Phương sai gấp đôi trung bình</span></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">Variance twice the mean, <span class="math inline">\(h = 6\)</span></span><span class="lang-vi" lang="vi">Phương sai gấp đôi trung bình, <span class="math inline">\(h = 6\)</span></span></td>
+<td style="text-align: right;">537</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-cusum-r" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-cusum-r"><span class="header-section-number">1.5</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy CUSUM trong R</span></h2>
+<div class="lang-en" lang="en">
+<p>The function <code>cusum()</code> in the <code>surveillance</code> package carries out all three steps. The code below uses the data of <a href="#fig-cusum-threshold" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>. As in the figure, CUSUM signals for 5 weeks in a row, from week 25 (22 June) to week 29 (20 July).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>cusum()</code> trong gói <code>surveillance</code> thực hiện cả ba bước trên. Đoạn mã dưới đây dùng số liệu của Hình <a href="#fig-cusum-threshold" class="quarto-xref"><span>1.2</span></a>. Giống như trong hình, CUSUM báo động 5 tuần liên tiếp, từ tuần 25 (ngày 22/6) đến tuần 29 (ngày 20/7).</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(surveillance)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># one row per week: the first day of the week and the number of cases</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>weekly <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">date  =</span> <span class="fu">seq</span>(<span class="fu">as.Date</span>(<span class="st">"2026-01-05"</span>), <span class="at">by =</span> <span class="st">"week"</span>, <span class="at">length.out =</span> <span class="dv">40</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">cases =</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">9</span>, <span class="dv">9</span>, <span class="dv">11</span>, <span class="dv">7</span>, <span class="dv">8</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">8</span>, <span class="dv">14</span>, <span class="dv">16</span>, <span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">8</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># monitor weeks 14 to 40</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">sts</span>(<span class="at">observed =</span> weekly<span class="sc">$</span>cases, <span class="at">epoch =</span> weekly<span class="sc">$</span>date, <span class="at">frequency =</span> <span class="dv">52</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cusum</span>(<span class="at">control =</span> <span class="fu">list</span>(<span class="at">range =</span> <span class="dv">14</span><span class="sc">:</span><span class="dv">40</span>, <span class="at">k =</span> <span class="fl">1.04</span>, <span class="at">h =</span> <span class="fl">2.26</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">tidy.sts</span>(res)     <span class="co"># one row per monitored week; upperbound is U_t</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>out <span class="sc">|&gt;</span> <span class="fu">filter</span>(alarm <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(date, observed, upperbound)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         date observed upperbound</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 2026-06-22       16         15</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 2026-06-29       12         10</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 2026-07-06       13          9</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 2026-07-13       10          7</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 2026-07-20        8          8</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(out, <span class="fu">aes</span>(date, observed)) <span class="sc">+</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">fill =</span> alarm <span class="sc">==</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_step</span>(<span class="fu">aes</span>(<span class="at">y =</span> upperbound), <span class="at">direction =</span> <span class="st">"mid"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"grey70"</span>, <span class="st">"firebrick"</span>)) <span class="sc">+</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Cases"</span>, <span class="at">fill =</span> <span class="st">"Signal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>To use your own data, replace the table <code>weekly</code> and set <code>range</code> to the weeks you want to monitor. The weeks before <code>range</code> are used to calculate <span class="math inline">\(m\)</span>. Besides <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span>, three settings in <code>control</code> need attention:</p>
+<ul>
+<li><code>m</code> is how the expected count is calculated. By default (<code>NULL</code>), every week uses the same mean. With <code>"glm"</code>, <span class="math inline">\(m\)</span> changes with the season and is estimated by a Poisson regression with one pair of sine and cosine terms with a period of one year, and no trend over time. You can also calculate the expected count for each week yourself and supply it.</li>
+<li><code>trans</code> is how the counts are standardised. <code>"standard"</code> is the formula in step 2. <code>"rossi"</code> is the formula of Rossi and colleagues, which suits small counts better. With <span class="math inline">\(m = 8\)</span>, it nearly halves the number of false alarms, while a rise to 12 cases a week is detected only about 1 week later (<a href="#tbl-cusum-arl" class="quarto-xref">Table&nbsp;<span>1.1</span></a>).</li>
+<li><code>reset</code> says whether the total goes back to 0 after a signal. The default is no (<code>FALSE</code>), so that the following weeks still signal while an outbreak goes on. In factories the total is usually set back to 0, because the machine has been repaired and monitoring starts again. This setting is available from version 1.25.0 of the package.</li>
+</ul>
+<p>The values in <a href="#tbl-cusum-arl" class="quarto-xref">Table&nbsp;<span>1.1</span></a> are only for <span class="math inline">\(m = 8\)</span>. For your own data, <span class="math inline">\(\text{ARL}_0\)</span> can be estimated by simulation:</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Khi dùng số liệu của địa phương, chỉ cần thay bảng <code>weekly</code> và chọn lại các tuần cần theo dõi trong <code>range</code>. Các tuần đứng trước <code>range</code> được dùng để tính <span class="math inline">\(m\)</span>. Ngoài <span class="math inline">\(k\)</span> và <span class="math inline">\(h\)</span>, có ba tham số trong <code>control</code> cần chú ý:</p>
+<ul>
+<li><code>m</code> là cách tính số ca kỳ vọng. Mặc định (<code>NULL</code>), mọi tuần dùng chung một giá trị trung bình. Nếu chọn <code>"glm"</code>, <span class="math inline">\(m\)</span> thay đổi theo mùa và được ước lượng bằng hồi quy Poisson với một cặp sin, cos có chu kỳ một năm, không có xu hướng theo thời gian. Cũng có thể tự tính số ca kỳ vọng cho từng tuần rồi đưa vào.</li>
+<li><code>trans</code> là cách chuẩn hóa số ca. <code>"standard"</code> là công thức ở bước 2. <code>"rossi"</code> là công thức của Rossi và cộng sự, phù hợp hơn khi số ca ít. Với <span class="math inline">\(m = 8\)</span>, công thức này làm giảm gần một nửa số báo động giả, trong khi mức tăng lên 12 ca mỗi tuần chỉ được phát hiện chậm hơn khoảng 1 tuần (Bảng <a href="#tbl-cusum-arl" class="quarto-xref"><span>1.1</span></a>).</li>
+<li><code>reset</code> cho biết có đưa tổng về 0 sau khi báo động hay không. Mặc định là không (<code>FALSE</code>), để các tuần sau vẫn báo động khi dịch còn kéo dài. Trong nhà máy, tổng thường được đưa về 0, vì máy đã được sửa và việc theo dõi bắt đầu lại từ đầu. Tham số này có từ phiên bản 1.25.0 của gói.</li>
+</ul>
+<p>Các giá trị trong Bảng <a href="#tbl-cusum-arl" class="quarto-xref"><span>1.1</span></a> chỉ dành cho <span class="math inline">\(m = 8\)</span>. Với số liệu của địa phương, có thể ước lượng <span class="math inline">\(\text{ARL}_0\)</span> bằng mô phỏng:</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># average number of weeks to a false alarm</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># draw() gives the number of cases in one normal week</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>arl0 <span class="ot">&lt;-</span> <span class="cf">function</span>(draw, m, <span class="at">k =</span> <span class="fl">1.04</span>, <span class="at">h =</span> <span class="fl">2.26</span>, <span class="at">runs =</span> <span class="dv">2000</span>) {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  one_run <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    s <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    weeks <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> (s <span class="sc">&lt;</span> h) {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      weeks <span class="ot">&lt;-</span> weeks <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      s <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">0</span>, s <span class="sc">+</span> (<span class="fu">draw</span>() <span class="sc">-</span> m) <span class="sc">/</span> <span class="fu">sqrt</span>(m) <span class="sc">-</span> k)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    weeks</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">replicate</span>(runs, <span class="fu">one_run</span>()))</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">arl0</span>(\() <span class="fu">rpois</span>(<span class="dv">1</span>, <span class="dv">8</span>), <span class="at">m =</span> <span class="dv">8</span>)                           <span class="co"># about 280</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># variance twice the mean</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">arl0</span>(\() <span class="fu">rnbinom</span>(<span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">8</span>, <span class="at">size =</span> <span class="dv">8</span>), <span class="at">m =</span> <span class="dv">8</span>)          <span class="co"># about 32</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">arl0</span>(\() <span class="fu">rnbinom</span>(<span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">8</span>, <span class="at">size =</span> <span class="dv">8</span>), <span class="at">m =</span> <span class="dv">8</span>, <span class="at">h =</span> <span class="dv">6</span>)   <span class="co"># about 540</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>Replace <code>rpois</code> or <code>rnbinom</code> with a distribution close to your own data, then raise <span class="math inline">\(h\)</span> until <span class="math inline">\(\text{ARL}_0\)</span> is long enough. For the negative binomial distribution, the variance is <span class="math inline">\(m + m^2/\text{size}\)</span>. The value of <code>size</code> can be estimated from the weeks without outbreaks with the function <code>MASS::glm.nb()</code> (the value <code>theta</code>).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Thay <code>rpois</code> hoặc <code>rnbinom</code> bằng phân phối gần với số liệu của địa phương, rồi tăng <span class="math inline">\(h\)</span> cho đến khi <span class="math inline">\(\text{ARL}_0\)</span> đủ dài. Với phân phối nhị thức âm, phương sai bằng <span class="math inline">\(m + m^2/\text{size}\)</span>. Có thể ước lượng <code>size</code> từ các tuần không có dịch bằng hàm <code>MASS::glm.nb()</code> (giá trị <code>theta</code>).</p>
+</div>
+</section>
+<section id="sec-cusum-apply" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-cusum-apply"><span class="header-section-number">1.6</span> <span class="lang-en" lang="en">Using CUSUM in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>For a seasonal disease such as dengue, calculate <span class="math inline">\(m\)</span> according to the purpose of surveillance (see the <a href="./epithreshold.html#sec-thr-expected">two meanings of the normal level</a>). To detect more cases than in other years, calculate <span class="math inline">\(m\)</span> by season, with <code>m = "glm"</code> or with your own value for each week. To find when the epidemic season starts, calculate <span class="math inline">\(m\)</span> from the weeks outside the season. Do not use the mean of the whole year as <span class="math inline">\(m\)</span>: it is higher than the usual number of cases in the low season, so CUSUM can easily miss an outbreak at that time.</li>
+<li>Calculate <span class="math inline">\(m\)</span> only from weeks without outbreaks. If the data include an old outbreak, <span class="math inline">\(m\)</span> is pushed up, the threshold goes up with it, and the next outbreak is harder to detect. Unlike Farrington, CUSUM does not reduce the influence of old outbreaks by itself.</li>
+<li>When CUSUM signals for several weeks in a row, the outbreak was detected in the first of these weeks. In <a href="#fig-cusum-threshold" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>, CUSUM signals from week 25 to week 29, but by week 29 cases are back to the normal level of 8. This week still signals only because the total has not yet fallen below the limit.</li>
+<li>The counts of the last few weeks are often incomplete because of late reports, so CUSUM may signal late.</li>
+<li>A signal does not always mean that there is an outbreak. Check the data first, then look for the reason why cases have risen.</li>
+<li>Before using CUSUM officially, try <span class="math inline">\(m\)</span>, <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span> on past years of local data and on <a href="./simulation.html">simulated data</a>.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>Với bệnh có tính mùa như sốt xuất huyết, cần tính <span class="math inline">\(m\)</span> theo mục đích giám sát (xem <a href="./epithreshold.html#sec-thr-expected">hai cách hiểu mức bình thường</a>). Muốn phát hiện số ca cao hơn mọi năm thì tính <span class="math inline">\(m\)</span> theo mùa, bằng <code>m = "glm"</code> hoặc tự tính cho từng tuần. Muốn biết khi nào mùa dịch bắt đầu thì tính <span class="math inline">\(m\)</span> từ các tuần ngoài mùa dịch. Không nên lấy trung bình của cả năm làm <span class="math inline">\(m\)</span>, vì giá trị này cao hơn số ca thường gặp vào mùa thấp điểm, nên dễ bỏ sót đợt dịch xảy ra vào mùa đó.</li>
+<li>Chỉ nên tính <span class="math inline">\(m\)</span> từ những tuần không có dịch. Nếu số liệu có lẫn một đợt dịch cũ, <span class="math inline">\(m\)</span> sẽ bị đẩy lên cao, ngưỡng cũng cao theo và đợt dịch sau khó được phát hiện hơn. Khác với Farrington, CUSUM không tự giảm ảnh hưởng của các đợt dịch cũ.</li>
+<li>Khi CUSUM báo động nhiều tuần liền, thời điểm phát hiện dịch là tuần báo động đầu tiên. Trong Hình <a href="#fig-cusum-threshold" class="quarto-xref"><span>1.2</span></a>, CUSUM báo động từ tuần 25 đến tuần 29, nhưng đến tuần 29 số ca đã trở về mức bình thường là 8 ca. Tuần này vẫn báo động chỉ vì tổng chưa kịp giảm xuống dưới giới hạn.</li>
+<li>Số ca của vài tuần gần nhất thường chưa đầy đủ do báo cáo trễ, nên CUSUM có thể báo động muộn.</li>
+<li>Có báo động chưa chắc đã có dịch. Trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân khiến số ca tăng.</li>
+<li>Trước khi dùng chính thức, nên chạy thử <span class="math inline">\(m\)</span>, <span class="math inline">\(k\)</span> và <span class="math inline">\(h\)</span> trên số liệu những năm trước của địa phương và trên <a href="./simulation.html">số liệu mô phỏng</a>.</li>
+</ul>
+</div>
+</section>
+<section id="cusum-key-points" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="cusum-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>CUSUM adds up the cases above normal from week to week and signals when the total reaches its limit. It can therefore detect an epidemic early, while the cases of each week have not yet risen much.</li>
+<li>In cases, the epidemic threshold is <span class="math inline">\(U_t = \lceil m + \sqrt{m}\,(h + k - S_{t-1}) \rceil\)</span>. It comes down when cases stay high for many weeks in a row.</li>
+<li>Set <span class="math inline">\(k\)</span> to half of the rise you want to detect, in standard deviations. Choose <span class="math inline">\(h\)</span> from the number of false alarms you can accept, then check it by simulation with counts that vary like the real ones.</li>
+<li>Calculate <span class="math inline">\(m\)</span> only from weeks without outbreaks. For a seasonal disease, calculate <span class="math inline">\(m\)</span> by season if you want to know whether cases are higher than in other years.</li>
+<li>After a signal, check the data before concluding that there is an outbreak.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>CUSUM cộng dồn phần số ca cao hơn bình thường qua các tuần và báo động khi tổng đạt đến giới hạn. Nhờ vậy, CUSUM có thể phát hiện dịch từ sớm, khi số ca của từng tuần chưa tăng nhiều.</li>
+<li>Tính theo số ca, ngưỡng dịch là <span class="math inline">\(U_t = \lceil m + \sqrt{m}\,(h + k - S_{t-1}) \rceil\)</span>. Ngưỡng này hạ dần khi số ca ở mức cao trong nhiều tuần liên tiếp.</li>
+<li>Lấy <span class="math inline">\(k\)</span> bằng một nửa mức tăng muốn phát hiện, tính theo độ lệch chuẩn. Chọn <span class="math inline">\(h\)</span> theo số báo động giả có thể chấp nhận, rồi kiểm tra lại bằng mô phỏng với số ca dao động giống thực tế.</li>
+<li>Chỉ tính <span class="math inline">\(m\)</span> từ những tuần không có dịch. Với bệnh có tính mùa, cần tính <span class="math inline">\(m\)</span> theo mùa nếu muốn biết số ca có cao hơn mọi năm hay không.</li>
+<li>Khi có báo động, cần kiểm tra lại số liệu trước khi kết luận là có dịch.</li>
+</ul>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
@@ -321,14 +722,26 @@ Figure&nbsp;1.2: Simulated weekly cases. Weeks 1 to 13 set the expected count <s
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-aue2024" class="csl-entry" role="listitem">
+Aue, Alexander, and Claudia Kirch. 2024. <span>“The State of Cumulative Sum Sequential Changepoint Testing 70 Years After <span>Page</span>.”</span> <em>Biometrika</em> 111 (2): 367–91. <a href="https://doi.org/10.1093/biomet/asad079">https://doi.org/10.1093/biomet/asad079</a>.
+</div>
+<div id="ref-hutwagner1997" class="csl-entry" role="listitem">
+Hutwagner, L. C., E. K. Maloney, N. H. Bean, L. Slutsker, and S. M. Martin. 1997. <span>“Using Laboratory-Based Surveillance Data for Prevention: An Algorithm for Detecting <span>Salmonella</span> Outbreaks.”</span> <em>Emerging Infectious Diseases</em> 3 (3): 395–400. <a href="https://doi.org/10.3201/eid0303.970322">https://doi.org/10.3201/eid0303.970322</a>.
+</div>
 <div id="ref-lucas1985" class="csl-entry" role="listitem">
 Lucas, James M. 1985. <span>“Counted Data CUSUM’s.”</span> <em>Technometrics</em> 27 (2): 129–44. <a href="https://doi.org/10.1080/00401706.1985.10488030">https://doi.org/10.1080/00401706.1985.10488030</a>.
+</div>
+<div id="ref-nist_cusum" class="csl-entry" role="listitem">
+NIST/SEMATECH. 2012. <em><span class="nocase">e-Handbook of Statistical Methods</span>, Section 6.3.2.3: <span>CUSUM</span> Control Charts</em>. <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm">https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm</a>.
 </div>
 <div id="ref-page1954" class="csl-entry" role="listitem">
 Page, E. S. 1954. <span>“Continuous Inspection Schemes.”</span> <em>Biometrika</em> 41 (1/2): 100–115. <a href="https://doi.org/10.2307/2333009">https://doi.org/10.2307/2333009</a>.
 </div>
 <div id="ref-rossi1999" class="csl-entry" role="listitem">
 Rossi, G., L. Lampugnani, and M. Marchi. 1999. <span>“An Approximate CUSUM Procedure for Surveillance of Health Events.”</span> <em>Statistics in Medicine</em> 18 (16): 2111–22. <a href="https://doi.org/10.1002/(SICI)1097-0258(19990830)18:16<2111::AID-SIM171>3.0.CO;2-Q">https://doi.org/10.1002/(SICI)1097-0258(19990830)18:16&lt;2111::AID-SIM171&gt;3.0.CO;2-Q</a>.
+</div>
+<div id="ref-salmon2016" class="csl-entry" role="listitem">
+Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35. <a href="https://doi.org/10.18637/jss.v070.i10">https://doi.org/10.18637/jss.v070.i10</a>.
 </div>
 <div id="ref-tillett1982" class="csl-entry" role="listitem">
 Tillett, H. E., and I. L. Spencer. 1982. <span>“Influenza Surveillance in England and Wales Using Routine Statistics. Development of ’Cusum’ Graphs to Compare 12 Previous Winters and to Monitor the 1980/81 Winter.”</span> <em>The Journal of Hygiene</em> 88 (1): 83–94. <a href="https://doi.org/10.1017/s0022172400069928">https://doi.org/10.1017/s0022172400069928</a>.
@@ -410,7 +823,7 @@ Tillett, H. E., and I. L. Spencer. 1982. <span>“Influenza Surveillance in Engl
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/thinhong\.github\.io\/epr\/");
+        var filterRegex = new RegExp("https:\/\/drthinhong\.com\/epr\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -826,6 +1239,128 @@ Tillett, H. E., and I. L. Spencer. 1982. <span>“Influenza Surveillance in Engl
   </div>
 </nav>
 </div> <!-- /content -->
+<!-- Added by i18n/lang.lua to bilingual pages only. Runs the English | Tiếng Việt switch. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'epr-lang';
+    // Labels that Quarto writes once for the page (English), swapped when Vietnamese is chosen.
+    var WORD = { vi: { 'Figure': 'Hình', 'Table': 'Bảng' }, en: { 'Hình': 'Figure', 'Bảng': 'Table' } };
+    var TOC = { en: 'Table of contents', vi: 'Mục lục' };
+    var prefixes = [];
+    document.querySelectorAll('figcaption').forEach(function (c) {
+      var t = c.firstChild;
+      if (t && t.nodeType === 3) prefixes.push(t);
+    });
+    var tocTitle = document.getElementById('toc-title');
+    // The author of a chapter (author: in its YAML) stands under the title, with an English label.
+    // The home page also shows the date of the book: 26 June 2026, or 26/6/2026 in Vietnamese.
+    var META = { 'Author': 'Tác giả', 'Authors': 'Tác giả', 'Published': 'Ngày công bố' };
+    var metaLabels = [].filter.call(document.querySelectorAll('.quarto-title-meta-heading'), function (d) {
+      return META[d.textContent.trim()];
+    }).map(function (d) { return { node: d, en: d.textContent, vi: META[d.textContent.trim()] }; });
+    var date = document.querySelector('.quarto-title-meta .date');
+    var iso = document.querySelector('meta[name="dcterms.date"]');
+    var ymd = date && iso && /^(\d{4})-(\d\d)-(\d\d)/.exec(iso.content);
+    if (ymd) metaLabels.push({ node: date, en: date.textContent, vi: +ymd[3] + '/' + +ymd[2] + '/' + ymd[1] });
+    // Page title: the YAML title is English; title-vi arrives on the language bar.
+    var bar = document.querySelector('.lang-bar[data-title-vi]');
+    var h1 = document.querySelector('h1.title');
+    var titleEl = h1 && (h1.querySelector('.chapter-title') || h1);
+    var TITLE = (bar && titleEl) ? { en: titleEl.textContent, vi: bar.getAttribute('data-title-vi') } : null;
+    var docTitle = document.title;
+    // Phones show the page title again in the top bar (Quarto's breadcrumb).
+    // In a numbered chapter only the title changes, not the number before it.
+    // On the home page it is the heading in the text (Preface), which has both languages.
+    var own = document.querySelector('main h1 > .lang-vi');
+    var CRUMB = TITLE || (own && { en: own.parentNode.querySelector('.lang-en').textContent, vi: own.textContent });
+    var crumbs = CRUMB ? [].map.call(document.querySelectorAll('.breadcrumb-item a'), function (a) {
+      return a.querySelector('.chapter-title') || a;
+    }).filter(function (a) { return a.textContent.trim() === CRUMB.en.trim(); }) : [];
+
+    // Phones: each table row becomes a card (CSS in lang-head.html). Give every cell
+    // its column name in both languages, for the small label shown above it.
+    document.querySelectorAll('main table.table').forEach(function (t) {
+      var head = t.tHead && t.tHead.rows[0];
+      if (!head) return;
+      var labels = [].map.call(head.cells, function (c) {
+        var en = c.querySelector('.lang-en'), vi = c.querySelector('.lang-vi');
+        return { en: (en || c).textContent.trim(), vi: vi ? vi.textContent.trim() : '' };
+      });
+      [].forEach.call(t.tBodies, function (b) {
+        [].forEach.call(b.rows, function (r) {
+          [].forEach.call(r.cells, function (c, j) {
+            var l = labels[j];
+            if (!l) return;
+            if (l.en) c.setAttribute('data-label', l.en);
+            if (l.vi) c.setAttribute('data-label-vi', l.vi);
+          });
+        });
+      });
+      t.classList.add('epr-stack');
+    });
+
+    // Callouts in the Vietnamese text: Quarto writes their screen-reader label in English.
+    var CALLOUT = { 'Note': 'Ghi chú', 'Tip': 'Mẹo', 'Important': 'Quan trọng', 'Warning': 'Lưu ý', 'Caution': 'Thận trọng' };
+    document.querySelectorAll('.lang-vi .callout .screen-reader-only').forEach(function (s) {
+      var w = s.textContent.trim();
+      if (CALLOUT[w]) s.textContent = CALLOUT[w];
+    });
+
+    // Citations are written once, in English. In Vietnamese text "Vega et al." becomes "Vega và cộng sự"
+    // and "Bracher and Littek" becomes "Bracher và Littek". Names of organisations keep their "and".
+    function citeVi(s) {
+      s = s.replace(/\bet\sal\./g, 'và cộng sự');
+      return /\b(for|of)\b/.test(s) ? s : s.replace(/ and (?=\S)/, ' và ');
+    }
+    var cites = [];   // citations outside the language blocks, such as those in table cells
+    document.querySelectorAll('main .citation').forEach(function (c) {
+      if (c.closest('.lang-en')) return;
+      var inVi = c.closest('.lang-vi');
+      var walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t;
+      while ((t = walk.nextNode())) {
+        var en = t.nodeValue, vi = citeVi(en);
+        if (vi === en) continue;
+        if (inVi) t.nodeValue = vi; else cites.push({ node: t, en: en, vi: vi });
+      }
+    });
+
+    function apply(lang, byUser) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      prefixes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/^(\s*)(Figure|Table|Hình|Bảng)/, function (m, sp, w) {
+          return sp + (WORD[lang][w] || w);
+        });
+      });
+      cites.forEach(function (c) { c.node.nodeValue = c[lang]; });
+      if (tocTitle) tocTitle.textContent = TOC[lang];
+      metaLabels.forEach(function (m) { m.node.textContent = m[lang]; });
+      if (TITLE) {
+        titleEl.textContent = TITLE[lang];
+        document.title = docTitle.replace(TITLE.en, TITLE[lang]);
+        h1.setAttribute('data-title-ready', '');
+      }
+      crumbs.forEach(function (a) { a.textContent = CRUMB[lang]; });
+      if (byUser) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u);
+      }
+      // Figures listen for this event to redraw their labels in the chosen language.
+      document.dispatchEvent(new CustomEvent('epr:lang', { detail: { lang: lang } }));
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang'), true); });
+    });
+    apply(root.getAttribute('data-lang') || 'en', false);
+  })();
+</script>
 
 
 

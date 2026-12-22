@@ -2,10 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Quan Truong">
+<meta name="author" content="Thinh Ong">
 
 <title>2&nbsp; RKI – Epidemic Preparedness and Response</title>
 <style>
@@ -99,10 +101,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e2b0d26dc907153b9b7d894772c108f8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a7cb90c065d046423a8f5743c76c7ca1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5f9b59e6de23ed6ad5113df15f56b44.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a92a8294d9eaf7c38bb49cf818c9335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -133,6 +135,48 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<!-- Added by i18n/lang.lua to bilingual pages only. Chooses the language before the page is drawn, so there is no flash. -->
+<style>
+  html:not([data-lang="vi"]) .lang-vi { display: none !important; }
+  html[data-lang="vi"] .lang-en { display: none !important; }
+  .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .25rem 0 1.75rem; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface, #f1f6fd);
+    border: 1px solid var(--border-strong, #cfe0f2); border-radius: var(--radius-pill, 999px); }
+  .lang-switch button { border: 0; background: transparent; color: var(--ox-blue, #002147); font: inherit;
+    font-size: .9rem; font-weight: 600; line-height: 1; padding: .55rem 1rem; min-height: 38px;
+    border-radius: var(--radius-pill, 999px); cursor: pointer; touch-action: manipulation;
+    transition: background var(--dur-fast, 180ms) var(--ease, ease), color var(--dur-fast, 180ms) var(--ease, ease); }
+  .lang-switch button:hover { background: var(--surface-2, #e6f0fb); }
+  .lang-switch button[aria-pressed="true"] { background: var(--cobalt, #1B4DC7); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--cobalt, #1B4DC7); outline-offset: 2px; }
+  .lang-pdf { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; text-align: left;
+    border-radius: var(--radius-pill, 999px); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 575.98px) { .lang-switch button, .lang-pdf { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lang-switch button { transition: none; } }
+  @media print { .lang-bar { display: none; } }
+  /* Phones: one card per table row, each value under its column name (labels set by lang-switch.html). */
+  @media (max-width: 575.98px) {
+    table.epr-stack thead { display: none; }
+    table.epr-stack, table.epr-stack tbody, table.epr-stack tr, table.epr-stack td { display: block; width: auto !important; }
+    table.epr-stack tr { padding: .55rem .75rem; border-bottom: 1px solid var(--border-strong, #cfe0f2); }
+    table.epr-stack td { padding: .1rem 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    table.epr-stack tbody tr:nth-child(odd) { background: var(--surface, #f1f6fd); }
+    table.epr-stack td:first-child { font-weight: 600; color: var(--ox-blue, #002147); padding-bottom: .25rem !important; }
+    table.epr-stack td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .75rem;
+      font-weight: 600; letter-spacing: .02em; color: var(--ink-3, #647587); margin-top: .2rem; }
+    html[data-lang="vi"] table.epr-stack td[data-label-vi]:not(:first-child)::before { content: attr(data-label-vi); }
+  }
+</style>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('epr-lang'); } catch (e) {}
+    var l = (p === 'vi' || p === 'en') ? p : (s === 'vi' ? 'vi' : 'en');
+    if (p === 'vi' || p === 'en') { try { localStorage.setItem('epr-lang', p); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -255,6 +299,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -273,18 +323,14 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-rki-threshold" id="toc-sec-rki-threshold" class="nav-link active" data-scroll-target="#sec-rki-threshold"><span class="header-section-number">2.1</span> Computing an epidemic threshold with RKI</a>
-  <ul class="collapse">
-  <li><a href="#sec-rki-size" id="toc-sec-rki-size" class="nav-link" data-scroll-target="#sec-rki-size"><span class="header-section-number">2.1.1</span> How many weeks the comparison uses</a></li>
-  <li><a href="#sec-rki-branches" id="toc-sec-rki-branches" class="nav-link" data-scroll-target="#sec-rki-branches"><span class="header-section-number">2.1.2</span> Where the two branches come from</a></li>
-  <li><a href="#sec-rki-example" id="toc-sec-rki-example" class="nav-link" data-scroll-target="#sec-rki-example"><span class="header-section-number">2.1.3</span> The example in Figure&nbsp;<span>2.1</span></a></li>
-  </ul></li>
-  <li><a href="#sec-rki-variants" id="toc-sec-rki-variants" class="nav-link" data-scroll-target="#sec-rki-variants"><span class="header-section-number">2.2</span> RKI 1, RKI 2 and RKI 3</a></li>
-  <li><a href="#sec-rki-dispersion" id="toc-sec-rki-dispersion" class="nav-link" data-scroll-target="#sec-rki-dispersion"><span class="header-section-number">2.3</span> Poisson or negative binomial</a>
-  <ul class="collapse">
-  <li><a href="#sec-rki-inflation" id="toc-sec-rki-inflation" class="nav-link" data-scroll-target="#sec-rki-inflation"><span class="header-section-number">2.3.1</span> What it costs to get this wrong</a></li>
-  <li><a href="#sec-rki-phi" id="toc-sec-rki-phi" class="nav-link" data-scroll-target="#sec-rki-phi"><span class="header-section-number">2.3.2</span> Choosing</a></li>
-  </ul></li>
+  <li><a href="#sec-rki-origin" id="toc-sec-rki-origin" class="nav-link active" data-scroll-target="#sec-rki-origin"><span class="header-section-number">2.1</span> <span class="lang-en" lang="en">Where the RKI method comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của phương pháp RKI</span></a></li>
+  <li><a href="#sec-rki-size" id="toc-sec-rki-size" class="nav-link" data-scroll-target="#sec-rki-size"><span class="header-section-number">2.2</span> <span class="lang-en" lang="en">What is the RKI method?</span><span class="lang-vi" lang="vi">Phương pháp RKI là gì?</span></a></li>
+  <li><a href="#sec-rki-threshold" id="toc-sec-rki-threshold" class="nav-link" data-scroll-target="#sec-rki-threshold"><span class="header-section-number">2.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with RKI</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng RKI</span></a></li>
+  <li><a href="#sec-rki-variants" id="toc-sec-rki-variants" class="nav-link" data-scroll-target="#sec-rki-variants"><span class="header-section-number">2.4</span> <span class="lang-en" lang="en">How do RKI 1, RKI 2 and RKI 3 differ?</span><span class="lang-vi" lang="vi">RKI 1, RKI 2 và RKI 3 khác nhau thế nào?</span></a></li>
+  <li><a href="#sec-rki-dispersion" id="toc-sec-rki-dispersion" class="nav-link" data-scroll-target="#sec-rki-dispersion"><span class="header-section-number">2.5</span> <span class="lang-en" lang="en">When counts vary more than Poisson counts</span><span class="lang-vi" lang="vi">Khi số ca dao động mạnh hơn phân phối Poisson</span></a></li>
+  <li><a href="#sec-rki-r" id="toc-sec-rki-r" class="nav-link" data-scroll-target="#sec-rki-r"><span class="header-section-number">2.6</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy RKI trong R</span></a></li>
+  <li><a href="#sec-rki-apply" id="toc-sec-rki-apply" class="nav-link" data-scroll-target="#sec-rki-apply"><span class="header-section-number">2.7</span> <span class="lang-en" lang="en">Using RKI in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></a></li>
+  <li><a href="#rki-key-points" id="toc-rki-key-points" class="nav-link" data-scroll-target="#rki-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></a></li>
   </ul>
 </nav>
     </div>
@@ -300,6 +346,13 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Quan Truong </p>
+             <p>Thinh Ong </p>
+          </div>
+  </div>
     
   
     
@@ -310,237 +363,400 @@ window.Quarto = {
 </header>
 
 
-<p>The RKI method asks a narrower question than a control chart does. Not “is this week high?”, but “is this week high <em>for this week of the year</em>?” It gathers a handful of comparable weeks — the same week in earlier years, and the weeks just gone — and treats what happened in them as what should happen now. It is the instinct behind judging a June electricity bill against last June rather than against the yearly average. Set the three parameters below and watch which weeks get pulled into the comparison.</p>
-<div id="fig-refset" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-refset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-refset"></div>
+<div class="lang-bar"><div class="lang-switch" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-set-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div><a class="btn btn-outline-primary lang-pdf lang-vi" lang="vi" href="downloads/vi/rki.pdf" download="EPR-rki-vi.pdf"><i class="bi bi-download" aria-hidden="true"></i> Tải bản PDF</a></div>
+<section id="sec-rki-origin" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-rki-origin"><span class="header-section-number">2.1</span> <span class="lang-en" lang="en">Where the RKI method comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của phương pháp RKI</span></h2>
+<div class="lang-en" lang="en">
+<p>RKI stands for the Robert Koch Institute, the national public health institute of Germany. In the 2000s, the institute ran an algorithm every week on the cases reported to it, to find weeks with cases above a threshold <span class="citation" data-cites="straetemans2008">(<a href="references.html#ref-straetemans2008" role="doc-biblioref">Straetemans et al. 2008</a>)</span>. This algorithm was a slightly modified version of the method of Stroup and colleagues at the CDC in the United States <span class="citation" data-cites="hulth2010">(<a href="references.html#ref-hulth2010" role="doc-biblioref">Hulth et al. 2010</a>)</span>, which compares the cases of the last 4 weeks with the same time of year in the previous 5 years <span class="citation" data-cites="stroup1989">(<a href="references.html#ref-stroup1989" role="doc-biblioref">Stroup et al. 1989</a>)</span>.</p>
+<p>The details of the algorithm have not been published in an article <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>. The authors of the <code>surveillance</code> package in R programmed it from information that the institute gave them directly in 2003 <span class="citation" data-cites="hoehle2007">(<a href="references.html#ref-hoehle2007" role="doc-biblioref">Höhle 2007</a>)</span>, so this chapter follows their function <a href="https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.rki"><code>algo.rki</code></a>. In 2013, the institute moved to a new system <span class="citation" data-cites="salmon2016system">(<a href="references.html#ref-salmon2016system" role="doc-biblioref">Salmon, Schumacher, Burmann, et al. 2016</a>)</span> that uses the improved <a href="./farrington.html">Farrington</a> algorithm <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>. The RKI method is still worth learning, because it is simple, needs little data and uses the same main idea as Farrington: comparing with the same time of year in past years.</p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-refset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: Building the reference set for one week. Selected weeks are shaded; the week under assessment is outlined.
-</figcaption>
-</figure>
+<div class="lang-vi" lang="vi">
+<p>RKI là tên viết tắt của Viện Robert Koch (Robert Koch Institute), viện y tế công cộng quốc gia của Đức. Trong thập niên 2000, hằng tuần viện chạy một thuật toán trên số ca bệnh được báo cáo về để tìm những tuần có số ca vượt ngưỡng <span class="citation" data-cites="straetemans2008">(<a href="references.html#ref-straetemans2008" role="doc-biblioref">Straetemans et al. 2008</a>)</span>. Thuật toán này được sửa đổi đôi chút từ phương pháp của Stroup và cộng sự ở CDC Hoa Kỳ <span class="citation" data-cites="hulth2010">(<a href="references.html#ref-hulth2010" role="doc-biblioref">Hulth et al. 2010</a>)</span>. Phương pháp gốc so số ca của 4 tuần gần nhất với số ca cùng thời điểm của 5 năm trước đó <span class="citation" data-cites="stroup1989">(<a href="references.html#ref-stroup1989" role="doc-biblioref">Stroup et al. 1989</a>)</span>.</p>
+<p>Chi tiết của thuật toán chưa được công bố trong bài báo nào <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>. Nhóm tác giả gói <code>surveillance</code> của R lập trình lại thuật toán từ thông tin mà viện trao đổi trực tiếp năm 2003 <span class="citation" data-cites="hoehle2007">(<a href="references.html#ref-hoehle2007" role="doc-biblioref">Höhle 2007</a>)</span>, nên chương này trình bày theo hàm <a href="https://www.rdocumentation.org/packages/surveillance/versions/1.25.0/topics/algo.rki"><code>algo.rki</code></a> của gói. Từ năm 2013, viện đã chuyển sang một hệ thống mới <span class="citation" data-cites="salmon2016system">(<a href="references.html#ref-salmon2016system" role="doc-biblioref">Salmon, Schumacher, Burmann, et al. 2016</a>)</span>, dùng thuật toán <a href="./farrington.html">Farrington</a> cải tiến <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>. Dù vậy, phương pháp RKI vẫn đáng tìm hiểu, vì cách tính đơn giản, cần ít số liệu và có cùng ý tưởng chính với Farrington: so với cùng thời điểm của các năm trước.</p>
 </div>
-<p>The Robert Koch Institute built this into SurvNet, Germany’s national electronic notification system, in 2001 <span class="citation" data-cites="faensen2006 rki_practical">(<a href="references.html#ref-faensen2006" role="doc-biblioref">Faensen et al. 2006</a>; <a href="references.html#ref-rki_practical" role="doc-biblioref">Robert Koch Institute, n.d.</a>)</span>. It follows the CDC method of Stroup and colleagues <span class="citation" data-cites="stroup1989">(<a href="references.html#ref-stroup1989" role="doc-biblioref">Stroup et al. 1989</a>)</span>, which introduced the idea of judging a week against the equivalent weeks of earlier years rather than against one overall average. Höhle’s <code>surveillance</code> package implements it as <code>algo.rki</code> <span class="citation" data-cites="hoehle2007 hoehle_riebler_surveillance">(<a href="references.html#ref-hoehle2007" role="doc-biblioref">Höhle 2007</a>; <a href="references.html#ref-hoehle_riebler_surveillance" role="doc-biblioref">Höhle and Riebler, n.d.</a>)</span>.</p>
-<section id="sec-rki-threshold" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="sec-rki-threshold"><span class="header-section-number">2.1</span> Computing an epidemic threshold with RKI</h2>
-<p>For weekly case counts the tool is <code>algo.rki</code> in R’s <code>surveillance</code> package, with <code>algo.rki1</code>, <code>algo.rki2</code> and <code>algo.rki3</code> as named presets <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. It runs in three steps.</p>
-<div class="algo-step">
-<p><strong>1. Reference set.</strong> Collect the weeks that count as comparable to week <span class="math inline">\(t\)</span>. They come from two places: a window of width <span class="math inline">\(2w+1\)</span> centred on the equivalent week in each of the <span class="math inline">\(b\)</span> previous years, and the <span class="math inline">\(w_0\)</span> weeks immediately before <span class="math inline">\(t\)</span> in the current year.</p>
-<p><span class="math display">\[
-R_{w,w_0,b} \;=\; \left(\bigcup_{i=1}^{b}\ \bigcup_{j=-w}^{w} y_{\,t-52i+j}\right)
-\;\cup\; \left(\bigcup_{k=1}^{w_0} y_{\,t-k}\right)
-\]</span></p>
-<p>Here <span class="math inline">\(y_t\)</span> is the number of cases notified in week <span class="math inline">\(t\)</span>, and 52 is the number of weeks the package assumes in a year.</p>
-</div>
-<div class="algo-step">
-<p><strong>2. Expected level.</strong> Average them.</p>
-<p><span class="math display">\[ \hat\mu = \frac{1}{n}\sum_{y \,\in\, R_{w,w_0,b}} y, \qquad n = \bigl|R_{w,w_0,b}\bigr|. \]</span></p>
-<p>There is no fitted curve and no trend term. The reference weeks <em>are</em> the model.</p>
-</div>
-<div class="algo-step">
-<p><strong>3. Threshold.</strong> Take the upper limit of a two-sided 95% interval for a count of that size. <code>algo.rki</code> picks the interval two different ways, depending on how large <span class="math inline">\(\hat\mu\)</span> is:</p>
-<p><span class="math display">\[
-U_t \;=\;
-\begin{cases}
-\hat\mu + 2\hat\sigma, &amp; \hat\mu &gt; 20,\\[4pt]
-\tfrac{1}{2}\,\chi^2_{0.975}\bigl(2(\lfloor\hat\mu\rfloor+1)\bigr), &amp; \hat\mu \le 20,
-\end{cases}
-\]</span></p>
-<p>with <span class="math inline">\(\hat\sigma\)</span> the sample standard deviation of the reference values. A week signals when <span class="math inline">\(N_t &gt; U_t\)</span>.</p>
-</div>
-<p>The defaults are <span class="math inline">\(b=2\)</span>, <span class="math inline">\(w=4\)</span> and <code>actY = FALSE</code> — the RKI 3 system — the comparison is strict, so a week that exactly meets the threshold stays quiet, and <span class="math inline">\(U_t\)</span> is never rounded to a whole case, so 24 notifications against a threshold of 23.49 is a signal.</p>
-<section id="sec-rki-size" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="sec-rki-size"><span class="header-section-number">2.1.1</span> How many weeks the comparison uses</h3>
-<p>The two sources of reference weeks never overlap, provided <span class="math inline">\(w_0 &lt; 52 - w\)</span>, so the size of the set is just the two pieces added together. Count each one.</p>
-<p>The current year contributes a single week for each <span class="math inline">\(k\)</span> from 1 to <span class="math inline">\(w_0\)</span>:</p>
-<p><span class="math display">\[ n_{\text{current}} = w_0. \]</span></p>
-<p>Each past year contributes a single week for each <span class="math inline">\(j\)</span> from <span class="math inline">\(-w\)</span> to <span class="math inline">\(w\)</span>, which is <span class="math inline">\(2w+1\)</span> weeks, and there are <span class="math inline">\(b\)</span> such years:</p>
-<p><span class="math display">\[ n_{\text{past}} = b\,(2w+1). \]</span></p>
-<p>Add them:</p>
-<p><span class="math display">\[ n = w_0 + b\,(2w+1). \]</span></p>
-<p>Nothing here depends on the case counts. The <strong>size of the comparison is fixed by the calendar alone</strong>, decided before any data is read, which is what makes the three published systems directly comparable.</p>
-<p>One implementation detail matters when you go to run it. In <code>algo.rki</code> the two widths are not independent: the current-year window is switched on by <code>actY</code> and reuses the same <span class="math inline">\(w\)</span>, so</p>
-<p><span class="math display">\[ w_0 = w \cdot \mathbf{1}\{\texttt{actY}\}, \]</span></p>
-<p>and the package labels its output <code>rki(w, w0, b)</code> accordingly. A setting like <span class="math inline">\(w=1\)</span> with <span class="math inline">\(w_0=2\)</span> is expressible in the definition above but not through <code>algo.rki</code>; it needs a hand-rolled reference set.</p>
 </section>
-<section id="sec-rki-branches" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="sec-rki-branches"><span class="header-section-number">2.1.2</span> Where the two branches come from</h3>
-<p>Both branches answer one question: how large can a count get before it stops looking like a draw from the reference level?</p>
-<p>When the expected count is large, the reference values are roughly symmetric about their mean, and the upper limit of a two-sided 95% interval sits about two standard deviations above it. The package rounds 1.96 to 2 and takes</p>
-<p><span class="math display">\[ U_t = \hat\mu + 2\hat\sigma. \]</span></p>
-<p>When the expected count is small that approximation fails: counts are discrete, the distribution is skewed, and a symmetric interval can reach below zero. So the package uses the exact Poisson limit instead. For an observation <span class="math inline">\(x\)</span>, the upper limit is the rate at which <span class="math inline">\(x\)</span> or fewer cases would be seen only 2.5% of the time:</p>
-<p><span class="math display">\[ \Pr\bigl(X \le x \mid \lambda = U\bigr) = 0.025, \]</span></p>
-<p>which has a closed form in terms of the chi-square quantile,</p>
-<p><span class="math display">\[ U = \tfrac{1}{2}\,\chi^2_{0.975}\bigl(2(x+1)\bigr). \]</span></p>
-<p><code>algo.rki</code> reads this out of a stored table (<code>CIdata</code>, tabulated by Sachs <span class="citation" data-cites="sachs1991">(<a href="references.html#ref-sachs1991" role="doc-biblioref">Sachs 1991</a>)</span>) at <span class="math inline">\(x = \lfloor\hat\mu\rfloor\)</span>, the reference mean rounded down to a whole case. That floor is why <span class="math inline">\(U_t\)</span> is a <strong>step function</strong>: it holds still while the reference mean drifts, then jumps the moment the mean crosses an integer.</p>
-<p>A quicker approximation is sometimes quoted for this step, <span class="math inline">\(\hat\mu +
-1.96\sqrt{\hat\mu}\)</span>, which treats the reference mean as a Poisson rate. It lands close, but it is not what the package computes, and it is the more permissive of the two — on the example below it gives 23.16 where the table gives 24.74.</p>
-</section>
-<section id="sec-rki-example" class="level3" data-number="2.1.3">
-<h3 data-number="2.1.3" class="anchored" data-anchor-id="sec-rki-example"><span class="header-section-number">2.1.3</span> The example in <a href="#fig-refset" class="quarto-xref">Figure&nbsp;<span>2.1</span></a></h3>
-<p>The figure opens on a worked case. Week 25 of 2026 is assessed with <span class="math inline">\(b=3\)</span>, <span class="math inline">\(w=1\)</span> and <span class="math inline">\(w_0=2\)</span>, so the reference set is the three weeks around week 25 in each of 2025, 2024 and 2023, plus weeks 23 and 24 of 2026 — eleven weeks in all, from the formula <span class="math inline">\(n = 2 + 3(2\cdot 1 + 1) = 11\)</span>. They average 15.45 cases. That is below 20, so the Poisson branch applies: <span class="math inline">\(\lfloor 15.45 \rfloor = 15\)</span>, and the table gives <span class="math inline">\(U = 24.74\)</span>. Twenty-one notifications would pass; twenty-six would signal.</p>
-<p>Raising <span class="math inline">\(w_0\)</span> pulls more of the current year into the comparison, and lowering it pushes the method back onto earlier years. That single trade is what separates the three published systems.</p>
-</section>
-</section>
-<section id="sec-rki-variants" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="sec-rki-variants"><span class="header-section-number">2.2</span> RKI 1, RKI 2 and RKI 3</h2>
-<div class="algo-step">
-<p><strong>RKI 1</strong> — <span class="math inline">\(b=0\)</span>, <span class="math inline">\(w=6\)</span>, <code>actY = TRUE</code>, six reference weeks. The six weeks just gone, and nothing else. It has no memory of previous years, so it cannot know what time of year it is; what it can do is react within six weeks of a change.</p>
-</div>
-<div class="algo-step">
-<p><strong>RKI 2</strong> — <span class="math inline">\(b=1\)</span>, <span class="math inline">\(w=6\)</span>, <code>actY = TRUE</code>, nineteen reference weeks. The same six recent weeks, plus the thirteen weeks centred on the equivalent week one year ago. Roughly half recent, half seasonal.</p>
-</div>
-<div class="algo-step">
-<p><strong>RKI 3</strong> — <span class="math inline">\(b=2\)</span>, <span class="math inline">\(w=4\)</span>, <code>actY = FALSE</code>, eighteen reference weeks. The current year is dropped entirely; nine weeks are taken around the equivalent week in each of the two previous years. Every reference week is seasonal.</p>
-</div>
-<div id="fig-series" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-series"></div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.2: The same simulated series under all three systems. Hover a week to see the reference weeks behind it.
-</figcaption>
-</figure>
-</div>
-<p>The consequence is visible in <a href="#fig-series" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>. Because RKI 1 and RKI 2 include the weeks immediately before <span class="math inline">\(t\)</span>, a rise that lasts more than a few weeks <strong>enters its own reference set</strong> and lifts its own threshold behind it. The simulated rise in the fourth year of the figure spans weeks 14 to 25 of 2025: RKI 1 flags two of those weeks, RKI 2 flags four, and RKI 3 — which never looks at the current year — flags six.</p>
-<p>That is not a ranking. It is a trade, and it runs in both directions. RKI 3 keeps a baseline no ongoing outbreak can inflate, but it cannot report at all until two full years of history exist behind it; in the figure it stays silent until week 5 of 2024, while RKI 1 is running by week 7 of 2022. A short memory buys speed and a short warm-up and pays for it in seasonal blindness. A long one buys a seasonal baseline and pays for it in start-up time and in slower recognition that the baseline itself has shifted.</p>
-<p>The series in <a href="#fig-series" class="quarto-xref">Figure&nbsp;<span>2.2</span></a> is simulated, not observed. It is there to show how the threshold behaves, not how dengue behaves.</p>
-</section>
-<section id="sec-rki-dispersion" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="sec-rki-dispersion"><span class="header-section-number">2.3</span> Poisson or negative binomial</h2>
-<p>Every threshold so far has assumed that a week’s count varies about as much as its own average. That is what lets <span class="math inline">\(\sqrt{\hat\mu}\)</span> carry the whole of step 3: Poisson counts have variance equal to their mean, so the mean alone fixes the spread, and no separate variance has to be estimated.</p>
-<p>The choice between the two distributions is not a choice about which disease you are watching. It comes down to one question about the reference weeks: do they vary more than their own mean?</p>
-<p>Poisson says no. It holds when cases arrive independently, at a rate that does not move across the reference weeks. Three things break that, and any one is enough:</p>
+<section id="sec-rki-size" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-rki-size"><span class="header-section-number">2.2</span> <span class="lang-en" lang="en">What is the RKI method?</span><span class="lang-vi" lang="vi">Phương pháp RKI là gì?</span></h2>
+<div class="lang-en" lang="en">
+<p>To know whether this week has many cases, we compare it with a normal level. The RKI method takes this level from a group of past weeks, called <strong>reference weeks</strong>. The normal level is the mean number of cases in the reference weeks. When this week is far enough above it, RKI signals.</p>
+<p>Reference weeks come from two sources:</p>
 <ul>
-<li><strong>Cases are not independent.</strong> One case produces others, so they arrive in lumps rather than one at a time.</li>
-<li><strong>The rate itself moves.</strong> Whatever drives transmission changes across the reference weeks, so they are not draws from a single distribution.</li>
-<li><strong>Reporting is uneven.</strong> A delayed week followed by a double week adds variance that has nothing to do with transmission.</li>
+<li><strong>The weeks just before this week.</strong> The number of weeks taken from here is <span class="math inline">\(w_0\)</span>.</li>
+<li><strong>The same time of year in past years.</strong> In each of the <span class="math inline">\(b\)</span> previous years, take the week with the same number as this week, together with the <span class="math inline">\(w\)</span> weeks before it and the <span class="math inline">\(w\)</span> weeks after it.</li>
 </ul>
-<p>All three inflate the variance and leave the mean alone — the one failure Poisson cannot express, because it has no parameter for it.</p>
-<section id="sec-rki-inflation" class="level3" data-number="2.3.1">
-<h3 data-number="2.3.1" class="anchored" data-anchor-id="sec-rki-inflation"><span class="header-section-number">2.3.1</span> What it costs to get this wrong</h3>
-<p>Write the excess as a dispersion factor <span class="math inline">\(\varphi = \operatorname{Var}(y) /
-\operatorname{E}(y)\)</span>, so <span class="math inline">\(\varphi = 1\)</span> under Poisson. A negative binomial with mean <span class="math inline">\(\mu\)</span> and dispersion <span class="math inline">\(\varphi\)</span> has variance <span class="math inline">\(\varphi\mu\)</span>, so its standard deviation is</p>
-<p><span class="math display">\[ \sqrt{\varphi\mu} \;=\; \sqrt{\varphi}\,\sqrt{\mu}. \]</span></p>
-<p>The distance from the mean up to any quantile is a multiple of the standard deviation, so it widens by <span class="math inline">\(\sqrt{\varphi}\)</span>, not by <span class="math inline">\(\varphi\)</span>. Doubling the variance moves the threshold out by about 41%.</p>
-<p>Small in the threshold, large in the alarm rate. The <code>algo.rki</code> Poisson branch starts out conservative — a confidence limit read from a table, not a predictive quantile — so on true Poisson counts it fires on about one normal week in a hundred, not the one in twenty its 95% label suggests. Hold that threshold fixed and let the counts be overdispersed:</p>
-<div id="tbl-rki-dispersion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>The number of reference weeks is therefore</p>
+<p><span class="math display">\[ n = w_0 + b\,(2w + 1). \]</span></p>
+<p>The <code>surveillance</code> package has three versions, RKI 1, RKI 2 and RKI 3, which differ only in their reference weeks (<a href="#tbl-rki-versions" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). The default is RKI 3.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Muốn biết tuần này có nhiều ca hay không, cần so với một mức bình thường. Phương pháp RKI lấy mức này từ một nhóm tuần trong quá khứ, gọi là các <strong>tuần tham chiếu (reference weeks)</strong>. Mức bình thường là trung bình số ca của các tuần tham chiếu. Nếu số ca tuần này cao hơn mức bình thường một khoảng đủ lớn thì RKI báo động.</p>
+<p>Các tuần tham chiếu được lấy từ hai nguồn:</p>
+<ul>
+<li><strong>Những tuần ngay trước tuần đang xét.</strong> Số tuần lấy từ nguồn này là <span class="math inline">\(w_0\)</span>.</li>
+<li><strong>Cùng thời điểm của các năm trước.</strong> Trong mỗi năm của <span class="math inline">\(b\)</span> năm trước, lấy tuần có cùng số thứ tự với tuần đang xét, thêm <span class="math inline">\(w\)</span> tuần đứng trước và <span class="math inline">\(w\)</span> tuần đứng sau.</li>
+</ul>
+<p>Như vậy, số tuần tham chiếu là</p>
+<p><span class="math display">\[ n = w_0 + b\,(2w + 1). \]</span></p>
+<p>Gói <code>surveillance</code> có ba phiên bản là RKI 1, RKI 2 và RKI 3, chỉ khác nhau ở cách chọn tuần tham chiếu (Bảng <a href="#tbl-rki-versions" class="quarto-xref"><span>2.1</span></a>). Nếu không khai báo gì thêm, gói dùng RKI 3.</p>
+</div>
+<div id="tbl-rki-versions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rki-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.1: Chance that one ordinary week trips the alarm, holding the RKI threshold fixed and varying only the dispersion of the counts underneath it.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rki-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: <span class="lang-en" lang="en">The three versions of the RKI method in the <code>surveillance</code> package.</span><span class="lang-vi" lang="vi">Ba phiên bản của phương pháp RKI trong gói <code>surveillance</code>.</span>
 </figcaption>
-<div aria-describedby="tbl-rki-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-rki-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 13%">
+<col style="width: 36%">
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;">Reference mean <span class="math inline">\(\hat\mu\)</span></th>
-<th style="text-align: right;">Threshold <span class="math inline">\(U_t\)</span></th>
-<th style="text-align: right;">Poisson</th>
-<th style="text-align: right;"><span class="math inline">\(\varphi = 2\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\varphi = 3\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\varphi = 5\)</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Version</span><span class="lang-vi" lang="vi">Phiên bản</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Reference weeks</span><span class="lang-vi" lang="vi">Tuần tham chiếu</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Settings</span><span class="lang-vi" lang="vi">Tham số</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Weeks</span><span class="lang-vi" lang="vi">Số tuần</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Data needed</span><span class="lang-vi" lang="vi">Số liệu cần có</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">11.67</td>
-<td style="text-align: right;">0.6%</td>
-<td style="text-align: right;">3.8%</td>
-<td style="text-align: right;">6.7%</td>
-<td style="text-align: right;">10.2%</td>
+<td style="text-align: left;">RKI 1</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">The 6 weeks just before</span><span class="lang-vi" lang="vi">6 tuần ngay trước</span></td>
+<td style="text-align: left;"><span class="math inline">\(w_0 = 6,\)</span> <span class="math inline">\(b = 0\)</span></td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">6 weeks</span><span class="lang-vi" lang="vi">6 tuần</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">18.39</td>
-<td style="text-align: right;">0.7%</td>
-<td style="text-align: right;">4.4%</td>
-<td style="text-align: right;">7.6%</td>
-<td style="text-align: right;">11.7%</td>
+<td style="text-align: left;">RKI 2</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">The 6 weeks just before, and 13 weeks around the same week of last year</span><span class="lang-vi" lang="vi">6 tuần ngay trước và 13 tuần quanh cùng tuần của năm trước</span></td>
+<td style="text-align: left;"><span class="math inline">\(w_0 = 6,\)</span> <span class="math inline">\(b = 1,\)</span> <span class="math inline">\(w = 6\)</span></td>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">1 year and 6 weeks</span><span class="lang-vi" lang="vi">1 năm và 6 tuần</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">24.74</td>
-<td style="text-align: right;">1.1%</td>
-<td style="text-align: right;">5.4%</td>
-<td style="text-align: right;">9.0%</td>
-<td style="text-align: right;">13.4%</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">30.89</td>
-<td style="text-align: right;">1.4%</td>
-<td style="text-align: right;">6.0%</td>
-<td style="text-align: right;">9.7%</td>
-<td style="text-align: right;">14.4%</td>
+<td style="text-align: left;">RKI 3</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">9 weeks around the same week in each of the last 2 years</span><span class="lang-vi" lang="vi">9 tuần quanh cùng tuần của mỗi năm trong 2 năm trước</span></td>
+<td style="text-align: left;"><span class="math inline">\(w_0 = 0,\)</span> <span class="math inline">\(b = 2,\)</span> <span class="math inline">\(w = 4\)</span></td>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">2 years and 4 weeks</span><span class="lang-vi" lang="vi">2 năm và 4 tuần</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>At <span class="math inline">\(\varphi = 3\)</span>, a threshold meant to fire on about 1% of normal weeks fires on 9%: a false alarm every eleven weeks in place of one every two years. In cases, the worked example’s threshold of 24.74 would have to sit at 33.</p>
-<p>The error runs one way only. Assuming Poisson when <span class="math inline">\(\varphi &gt; 1\)</span> costs specificity, never sensitivity.</p>
 </section>
-<section id="sec-rki-phi" class="level3" data-number="2.3.2">
-<h3 data-number="2.3.2" class="anchored" data-anchor-id="sec-rki-phi"><span class="header-section-number">2.3.2</span> Choosing</h3>
-<p><span class="math inline">\(\varphi\)</span> is estimated, not assumed. Estimate it from a long stretch of non-epidemic weeks — <strong>not</strong> from the reference set, whose 18 or 19 values are far too few. The usual estimator is the Pearson dispersion of a quasi-Poisson fit with the seasonality left in:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(cases <span class="sc">~</span> t <span class="sc">+</span> <span class="fu">sin</span>(<span class="dv">2</span><span class="sc">*</span>pi<span class="sc">*</span>week<span class="sc">/</span><span class="dv">52</span>) <span class="sc">+</span> <span class="fu">cos</span>(<span class="dv">2</span><span class="sc">*</span>pi<span class="sc">*</span>week<span class="sc">/</span><span class="dv">52</span>),</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">family =</span> quasipoisson, <span class="at">data =</span> baseline)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)<span class="sc">$</span>dispersion</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Near 1, stay with Poisson.</strong> <code>algo.rki</code> works as it stands, needs no second estimate, and a badly fitted dispersion is its own source of error.</p>
-<p><strong>Above about 2, move to the negative binomial.</strong> <a href="#tbl-rki-dispersion" class="quarto-xref">Table&nbsp;<span>2.1</span></a> applies, and the Poisson threshold is delivering several times the alarm rate it claims.</p>
-<p><strong>In between, prefer Poisson when the baseline is short.</strong> A <span class="math inline">\(\hat\varphi\)</span> drawn from two years of weekly data is itself uncertain, and over-estimating it raises the threshold and hides outbreaks Poisson would have caught.</p>
-<p><code>algo.rki</code> has no negative binomial option. The smallest change keeps its reference set and replaces only the last step: a negative binomial with mean <span class="math inline">\(\hat\mu\)</span> and variance <span class="math inline">\(\hat\varphi\hat\mu\)</span> has size parameter <span class="math inline">\(k = \hat\mu / (\hat\varphi - 1)\)</span>, so</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">qnbinom</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">mu =</span> mu_hat, <span class="at">size =</span> mu_hat <span class="sc">/</span> (phi_hat <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The reference weeks, the calendar and the decision rule are unchanged; only the tail is. Beyond that, <code>farringtonFlexible</code> estimates dispersion as part of fitting and downweights past outbreaks so they cannot inflate the baseline <span class="citation" data-cites="farrington1996 noufaily2013">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>; <a href="references.html#ref-noufaily2013" role="doc-biblioref">Noufaily et al. 2013</a>)</span>, and <code>boda</code> fits a negative binomial outright <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span> — both at far more computation than RKI.</p>
+<section id="sec-rki-threshold" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-rki-threshold"><span class="header-section-number">2.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with RKI</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng RKI</span></h2>
+<div class="lang-en" lang="en">
+<p>The function <code>algo.rki</code> works in three steps. The example in each step uses RKI 3 and the weekly hepatitis A cases in Germany, a data set that comes with the package. The week to check is week 33 of 2004 (mid-August), when cases rose sharply because of an outbreak among tourists returning from Egypt <span class="citation" data-cites="frank2007">(<a href="references.html#ref-frank2007" role="doc-biblioref"><span class="nocase">Frank et al.</span> 2007</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>algo.rki</code> tính theo ba bước. Ví dụ ở mỗi bước dùng RKI&nbsp;3 và số ca viêm gan A hằng tuần ở Đức, có sẵn trong gói <code>surveillance</code>. Tuần đang xét là tuần 33 năm 2004 (giữa tháng 8), khi số ca tăng vọt do một đợt dịch ở khách du lịch trở về từ Ai Cập <span class="citation" data-cites="frank2007">(<a href="references.html#ref-frank2007" role="doc-biblioref"><span class="nocase">Frank et al.</span> 2007</a>)</span>.</p>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 1. Collect the reference weeks.</strong> Take the number of cases in each of the <span class="math inline">\(n\)</span> reference weeks. <em>Example:</em> weeks 29 to 37 of 2003 and of 2002, 18 weeks in all.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 1. Lấy các tuần tham chiếu.</strong> Lấy số ca của <span class="math inline">\(n\)</span> tuần tham chiếu. <em>Ví dụ:</em> tuần 29 đến tuần 37 của năm 2003 và của năm 2002, tổng cộng 18 tuần.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 2. Find the normal level.</strong> The normal level <span class="math inline">\(m\)</span> is the mean of these counts. <em>Example:</em> the 18 weeks have 374 cases, so <span class="math inline">\(m = 374/18 = 20.8\)</span> cases.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 2. Tính mức bình thường.</strong> Mức bình thường <span class="math inline">\(m\)</span> là trung bình của các số ca này. <em>Ví dụ:</em> 18 tuần có tổng cộng 374 ca, nên <span class="math inline">\(m = 374/18 = \text{20,8}\)</span> ca.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 3. Set the threshold.</strong> The formula depends on <span class="math inline">\(m\)</span>:</p>
+<ul>
+<li>When <span class="math inline">\(m &gt; 20\)</span>, the threshold is <span class="math inline">\(U_t = m + 2s\)</span>, where <span class="math inline">\(s\)</span> is the standard deviation of the reference weeks.</li>
+<li>When <span class="math inline">\(m \le 20\)</span>, round <span class="math inline">\(m\)</span> down to a whole number and look up <span class="math inline">\(U_t\)</span> in the table at the bottom of <a href="#fig-rki-steps" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>.</li>
+</ul>
+<p>Week <span class="math inline">\(t\)</span> signals when its number of cases is above the threshold, that is, when <span class="math inline">\(x_t &gt; U_t\)</span>. <em>Example:</em> <span class="math inline">\(m\)</span> is above 20 and <span class="math inline">\(s = 10.0\)</span>, so <span class="math inline">\(U_t = 20.8 + 2 \times 10.0 = 40.8\)</span>. Week 33 has 54 cases, so RKI signals.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 3. Tính ngưỡng.</strong> Cách tính tùy thuộc vào <span class="math inline">\(m\)</span>:</p>
+<ul>
+<li>Khi <span class="math inline">\(m &gt; 20\)</span>, ngưỡng là <span class="math inline">\(U_t = m + 2s\)</span>, trong đó <span class="math inline">\(s\)</span> là độ lệch chuẩn của các tuần tham chiếu.</li>
+<li>Khi <span class="math inline">\(m \le 20\)</span>, làm tròn <span class="math inline">\(m\)</span> xuống số nguyên rồi tra <span class="math inline">\(U_t\)</span> trong bảng ở cuối Hình <a href="#fig-rki-steps" class="quarto-xref"><span>2.1</span></a>.</li>
+</ul>
+<p>Tuần <span class="math inline">\(t\)</span> báo động khi số ca lớn hơn ngưỡng, tức là <span class="math inline">\(x_t &gt; U_t\)</span>. <em>Ví dụ:</em> <span class="math inline">\(m\)</span> lớn hơn 20 và <span class="math inline">\(s = \text{10,0}\)</span>, nên <span class="math inline">\(U_t = \text{20,8} + 2 \times \text{10,0} = \text{40,8}\)</span>. Tuần 33 có 54 ca nên RKI báo động.</p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p><a href="#fig-rki-steps" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> shows the three steps on the data. <span>Press <strong>Show each step</strong> to follow them one by one, or move the slider to check another week. Choose RKI 1 or RKI 2 to see which weeks these versions use.</span></p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hình <a href="#fig-rki-steps" class="quarto-xref"><span>2.1</span></a> minh họa ba bước này. <span>Bấm <strong>Xem từng bước</strong> để xem lần lượt cách tính, hoặc kéo thanh trượt để xét tuần khác. Chọn RKI&nbsp;1 hoặc RKI&nbsp;2 để xem hai phiên bản này lấy những tuần nào.</span></p>
+</div>
+<div id="fig-rki-steps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rki-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-rki-steps"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rki-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: <span class="lang-en" lang="en">The three steps of RKI 3 for week 33 of 2004. Top: weekly hepatitis A cases in Germany, one row a year. The box marks the reference weeks. Bottom: the reference weeks next to week 33, on one case axis. The solid line is their mean, each shaded band is one standard deviation, and the dashed line is the threshold. Data: SurvStat@RKI, from the <code>surveillance</code> package.</span><span class="lang-vi" lang="vi">Ba bước của RKI&nbsp;3 cho tuần 33 năm 2004. Phía trên: số ca viêm gan A hằng tuần ở Đức, mỗi hàng là một năm, các tuần tham chiếu nằm trong khung. Phía dưới: các tuần tham chiếu xếp cạnh tuần 33, trên cùng một trục số ca. Đường liền là trung bình của các tuần tham chiếu, mỗi dải màu ứng với một độ lệch chuẩn, đường nét đứt là ngưỡng. Số liệu: SurvStat@RKI, lấy từ gói <code>surveillance</code>.</span>
+</figcaption>
+</figure>
+</div>
+<div class="lang-en" lang="en">
+<p>Like the thresholds in the chapter <a href="./epithreshold.html#sec-thr-build">Epidemic threshold</a>, <span class="math inline">\(U_t\)</span> is the normal level plus a safety margin. For large counts, the margin is 2 standard deviations. Small counts have a skewed distribution, so this rule does not fit them well and the table is used instead. It gives the upper limit of the 95% confidence interval for a Poisson mean <span class="citation" data-cites="sachs1991 crow1959">(<a href="references.html#ref-sachs1991" role="doc-biblioref">Sachs 1991</a>; <a href="references.html#ref-crow1959" role="doc-biblioref">Crow and Gardner 1959</a>)</span>. For example, if the mean is 5, 10 or 15 cases, a signal takes at least 12, 18 or 24 cases. If the mean is below 1 case, it takes at least 4.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Giống các ngưỡng trong chương <a href="./epithreshold.html#sec-thr-build">Ngưỡng dịch</a>, <span class="math inline">\(U_t\)</span> bằng mức bình thường cộng một biên an toàn. Khi số ca nhiều, biên này là 2 độ lệch chuẩn. Khi số ca ít, phân phối của số ca lệch phải nên quy tắc này không còn phù hợp, và phải tra bảng. Bảng này ghi giới hạn trên của khoảng tin cậy 95% cho trung bình của phân phối Poisson <span class="citation" data-cites="sachs1991 crow1959">(<a href="references.html#ref-sachs1991" role="doc-biblioref">Sachs 1991</a>; <a href="references.html#ref-crow1959" role="doc-biblioref">Crow and Gardner 1959</a>)</span>. Ví dụ, nếu trung bình là 5, 10 hoặc 15 ca thì phải có ít nhất 12, 18 hoặc 24 ca mới báo động. Nếu trung bình dưới 1 ca thì phải có ít nhất 4 ca.</p>
+</div>
+</section>
+<section id="sec-rki-variants" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-rki-variants"><span class="header-section-number">2.4</span> <span class="lang-en" lang="en">How do RKI 1, RKI 2 and RKI 3 differ?</span><span class="lang-vi" lang="vi">RKI 1, RKI 2 và RKI 3 khác nhau thế nào?</span></h2>
+<div class="lang-en" lang="en">
+<p>Repeating the three steps for every week gives a threshold line. <a href="#fig-rki-versions" class="quarto-xref">Figure&nbsp;<span>2.2</span></a> shows this line for the three versions in 2003 and 2004. In 2003, cases rose in late summer and autumn, as in the two years before. There were two outbreaks in 2004. The first was linked to contaminated pastries and was noticed in April <span class="citation" data-cites="schenkel2006">(<a href="references.html#ref-schenkel2006" role="doc-biblioref"><span class="nocase">Schenkel et al.</span> 2006</a>)</span>; cases jumped in week 14. The second was the outbreak among tourists; cases jumped in week 33. <span>Choose one of the four situations above the plot to see why the versions differ.</span></p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Lặp lại ba bước trên cho từng tuần thì được một đường ngưỡng. Hình <a href="#fig-rki-versions" class="quarto-xref"><span>2.2</span></a> cho thấy đường ngưỡng của ba phiên bản trong năm 2003 và 2004. Năm 2003, số ca tăng vào cuối mùa hè và mùa thu, giống hai năm trước đó. Năm 2004 có hai đợt dịch. Đợt đầu liên quan đến bánh nhiễm virus, được phát hiện trong tháng 4 <span class="citation" data-cites="schenkel2006">(<a href="references.html#ref-schenkel2006" role="doc-biblioref"><span class="nocase">Schenkel et al.</span> 2006</a>)</span>, với số ca tăng vọt ở tuần 14. Đợt sau là đợt dịch ở khách du lịch, với số ca tăng vọt từ tuần 33. <span>Chọn từng tình huống ở phía trên hình để xem vì sao ba phiên bản khác nhau.</span></p>
+</div>
+<div id="fig-rki-versions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rki-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-rki-versions"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rki-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: <span class="lang-en" lang="en">Weekly hepatitis A cases in Germany and the threshold of each version (red line) in 2003 and 2004. Weeks that signal are red with a dot. The boxes show the reference weeks of the week being checked, and the horizontal line is their mean. The dotted amber lines mark the weeks in which the cases of the two outbreaks first jumped. RKI 3 needs 2 years and 4 weeks of data, so it starts in week 5 of 2003. Data: SurvStat@RKI, from the <code>surveillance</code> package.</span><span class="lang-vi" lang="vi">Số ca viêm gan A hằng tuần ở Đức và ngưỡng của từng phiên bản (đường màu đỏ) trong năm 2003 và 2004. Tuần báo động có màu đỏ và dấu chấm. Khung cho biết các tuần tham chiếu của tuần đang xét, đường ngang là trung bình của các tuần này. Vạch chấm màu cam là tuần số ca tăng vọt của mỗi đợt dịch. RKI&nbsp;3 cần 2 năm và 4 tuần số liệu nên bắt đầu từ tuần 5 năm 2003. Số liệu: SurvStat@RKI, lấy từ gói <code>surveillance</code>.</span>
+</figcaption>
+</figure>
+</div>
+<div class="lang-en" lang="en">
+<p>All three versions signal as soon as cases jump, in weeks 14 and 33. They differ in the other weeks:</p>
+<ul>
+<li><strong>RKI 1</strong> also signals during an ordinary seasonal rise: 6 of its 7 signals in 2003 fall in this rise. During a long outbreak, the outbreak weeks become reference weeks themselves and raise the threshold. Week 35 of 2004 has 86 cases, more than 3 times the mean of the same time in the two previous years, but RKI 1 does not signal because its threshold has risen from 36 to 103 cases.</li>
+<li><strong>RKI 3</strong> uses only past years, so it avoids both problems. It gives no signal in 2003. However, it needs more than 2 years of data, and it signals often when the whole year is higher than the two years before, as in 2004 (15 weeks).</li>
+<li><strong>RKI 2</strong> uses both sources. In this example, its number of signals lies between the other two.</li>
+</ul>
+<p>In a simulation study of 21 methods <span class="citation" data-cites="bedubourg2017">(<a href="references.html#ref-bedubourg2017" role="doc-biblioref">Bédubourg and Le Strat 2017</a>)</span>, RKI 1, RKI 2 and RKI 3 gave false alarms in 8.3%, 5.5% and 7.0% of the weeks without an outbreak, and detected 68%, 68% and 71% of the outbreaks. The improved Farrington algorithm gave false alarms in only 1.0% of the weeks, but it also detected only 43% of the outbreaks.</p>
+<p>For a seasonal disease, use RKI 2 (which needs a little more than 1 year of data) or RKI 3 (a little more than 2 years). Use RKI 1 only when there are no data from past years. With 5 years of data or more, use the improved Farrington algorithm, which the authors of the <code>surveillance</code> package recommend over RKI <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Cả ba phiên bản đều báo động ngay khi số ca tăng vọt, ở tuần 14 và tuần 33. Điểm khác nhau nằm ở những tuần còn lại:</p>
+<ul>
+<li><strong>RKI 1</strong> báo động cả khi số ca chỉ tăng theo mùa: 6 trong 7 tuần báo động của năm 2003 nằm trong đợt tăng này. Khi dịch kéo dài, chính các tuần có dịch lại trở thành tuần tham chiếu và làm ngưỡng tăng theo. Tuần 35 năm 2004 có 86 ca, gấp hơn 3 lần trung bình cùng thời điểm của hai năm trước, nhưng RKI 1 không báo động vì ngưỡng đã tăng từ 36 lên 103 ca.</li>
+<li><strong>RKI 3</strong> chỉ dùng số liệu của các năm trước nên tránh được cả hai vấn đề này. Năm 2003, RKI 3 không báo động tuần nào. Đổi lại, RKI 3 cần hơn 2 năm số liệu, và báo động nhiều khi số ca của cả năm cao hơn hai năm trước, như năm 2004 (15 tuần).</li>
+<li><strong>RKI 2</strong> dùng cả hai nguồn. Trong ví dụ này, số tuần báo động của RKI 2 nằm giữa hai phiên bản trên.</li>
+</ul>
+<p>Trong một nghiên cứu mô phỏng so sánh 21 phương pháp <span class="citation" data-cites="bedubourg2017">(<a href="references.html#ref-bedubourg2017" role="doc-biblioref">Bédubourg and Le Strat 2017</a>)</span>, RKI 1, RKI 2 và RKI 3 báo động giả lần lượt ở 8,3%, 5,5% và 7,0% số tuần không có dịch, và phát hiện được 68%, 68% và 71% số đợt dịch. Farrington cải tiến chỉ báo động giả ở 1,0% số tuần, nhưng cũng chỉ phát hiện được 43% số đợt dịch.</p>
+<p>Với bệnh có tính mùa, nên dùng RKI 2 (cần hơn 1 năm số liệu) hoặc RKI 3 (cần hơn 2 năm). Chỉ dùng RKI 1 khi chưa có số liệu của các năm trước. Khi có từ 5 năm số liệu trở lên, nên dùng Farrington cải tiến, phương pháp mà nhóm tác giả gói <code>surveillance</code> khuyên dùng thay cho RKI <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>.</p>
+</div>
+</section>
+<section id="sec-rki-dispersion" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-rki-dispersion"><span class="header-section-number">2.5</span> <span class="lang-en" lang="en">When counts vary more than Poisson counts</span><span class="lang-vi" lang="vi">Khi số ca dao động mạnh hơn phân phối Poisson</span></h2>
+<div class="lang-en" lang="en">
+<p>The table in step 3 assumes a Poisson distribution, in which the variance equals the mean. Real counts often vary more than this <span class="citation" data-cites="enki2013">(<a href="references.html#ref-enki2013" role="doc-biblioref">Enki et al. 2013</a>)</span>, because one patient can infect several others and cases tend to come in clusters. This is called <strong>overdispersion</strong>, and it is measured by <span class="math inline">\(\varphi\)</span>, the ratio of the variance to the mean. A Poisson distribution has <span class="math inline">\(\varphi = 1\)</span>. For the hepatitis A cases of 2001 to 2003, <span class="math inline">\(\varphi\)</span> is about 3.5 after allowing for season and trend.</p>
+<p>When <span class="math inline">\(m\)</span> is 20 or less, the threshold depends only on the mean, so false alarms increase quickly with <span class="math inline">\(\varphi\)</span> (<a href="#tbl-rki-dispersion" class="quarto-xref">Table&nbsp;<span>2.2</span></a>). For example, with a mean of 10 cases and <span class="math inline">\(\varphi = 3\)</span>, 11.7% of normal weeks are above the threshold, which is about 6 false alarms a year. For Poisson counts, it is only a little more than 1 a year. When <span class="math inline">\(m\)</span> is above 20, the threshold uses the standard deviation of the reference weeks. This already includes the extra variation, so false alarms stay at about 4% to 5% of the weeks.</p>
+<p>If cases are usually 20 a week or fewer and <span class="math inline">\(\varphi\)</span> is clearly above 1, use <a href="./farrington.html">Farrington</a> or the Bayesian method <a href="./bayes.html">BODA</a>. Both estimate the variation from the data.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Bảng tra ở bước 3 giả định số ca theo phân phối Poisson, trong đó phương sai bằng trung bình. Số ca thực tế thường dao động mạnh hơn <span class="citation" data-cites="enki2013">(<a href="references.html#ref-enki2013" role="doc-biblioref">Enki et al. 2013</a>)</span>, vì một người bệnh có thể lây cho nhiều người khác và ca bệnh hay xuất hiện theo chùm. Hiện tượng này gọi là <strong>quá phân tán (overdispersion)</strong> và được đo bằng tỷ số giữa phương sai và trung bình, ký hiệu là <span class="math inline">\(\varphi\)</span>. Phân phối Poisson có <span class="math inline">\(\varphi = 1\)</span>. Với số ca viêm gan A từ năm 2001 đến năm 2003, <span class="math inline">\(\varphi\)</span> vào khoảng 3,5 sau khi đã tính đến mùa và xu hướng.</p>
+<p>Khi <span class="math inline">\(m\)</span> không quá 20, ngưỡng chỉ phụ thuộc vào trung bình, nên báo động giả tăng nhanh theo <span class="math inline">\(\varphi\)</span> (Bảng <a href="#tbl-rki-dispersion" class="quarto-xref"><span>2.2</span></a>). Ví dụ, với trung bình 10 ca và <span class="math inline">\(\varphi = 3\)</span>, có 11,7% số tuần bình thường vượt ngưỡng, tức là mỗi năm có khoảng 6 báo động giả. Nếu số ca theo phân phối Poisson thì mỗi năm chỉ có hơn 1 lần. Khi <span class="math inline">\(m\)</span> lớn hơn 20, ngưỡng được tính từ độ lệch chuẩn của chính các tuần tham chiếu, trong đó đã có phần dao động thêm này, nên báo động giả chỉ khoảng 4% đến 5% số tuần.</p>
+<p>Nếu số ca thường không quá 20 mỗi tuần và <span class="math inline">\(\varphi\)</span> lớn hơn 1 rõ rệt, nên dùng <a href="./farrington.html">Farrington</a> hoặc phương pháp Bayes <a href="./bayes.html">BODA</a>. Cả hai đều ước lượng mức dao động từ số liệu.</p>
+</div>
+<div id="tbl-rki-dispersion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rki-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: <span class="lang-en" lang="en">Share of normal weeks in which RKI 3 gives a false alarm, from a simulation with a constant normal level and no outbreak in the reference weeks. When <span class="math inline">\(\varphi &gt; 1\)</span>, the counts follow a negative binomial distribution.</span><span class="lang-vi" lang="vi">Tỷ lệ tuần bình thường bị RKI 3 báo động giả, tính bằng mô phỏng với mức bình thường không đổi và không có dịch trong các tuần tham chiếu. Khi <span class="math inline">\(\varphi &gt; 1\)</span>, số ca theo phân phối nhị thức âm.</span>
+</figcaption>
+<div aria-describedby="tbl-rki-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="lang-en" lang="en">Mean cases per week</span><span class="lang-vi" lang="vi">Trung bình số ca mỗi tuần</span></th>
+<th style="text-align: right;">φ = 1 (Poisson)</th>
+<th style="text-align: right;">φ = 2</th>
+<th style="text-align: right;">φ = 3</th>
+<th style="text-align: right;">φ = 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">5 cases</span><span class="lang-vi" lang="vi">5 ca</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">1.9%</span><span class="lang-vi" lang="vi">1,9%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">6.6%</span><span class="lang-vi" lang="vi">6,6%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">9.8%</span><span class="lang-vi" lang="vi">9,8%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">13.3%</span><span class="lang-vi" lang="vi">13,3%</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">10 cases</span><span class="lang-vi" lang="vi">10 ca</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">2.4%</span><span class="lang-vi" lang="vi">2,4%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">8.0%</span><span class="lang-vi" lang="vi">8,0%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">11.7%</span><span class="lang-vi" lang="vi">11,7%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">15.8%</span><span class="lang-vi" lang="vi">15,8%</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="lang-en" lang="en">15 cases</span><span class="lang-vi" lang="vi">15 ca</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">2.7%</span><span class="lang-vi" lang="vi">2,7%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">8.3%</span><span class="lang-vi" lang="vi">8,3%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">12.1%</span><span class="lang-vi" lang="vi">12,1%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">16.4%</span><span class="lang-vi" lang="vi">16,4%</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="lang-en" lang="en">30 cases</span><span class="lang-vi" lang="vi">30 ca</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">3.9%</span><span class="lang-vi" lang="vi">3,9%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">4.5%</span><span class="lang-vi" lang="vi">4,5%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">4.8%</span><span class="lang-vi" lang="vi">4,8%</span></td>
+<td style="text-align: right;"><span class="lang-en" lang="en">5.3%</span><span class="lang-vi" lang="vi">5,3%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-rki-r" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-rki-r"><span class="header-section-number">2.6</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy RKI trong R</span></h2>
+<div class="lang-en" lang="en">
+<p>The function <code>rki()</code> in the <code>surveillance</code> package carries out all three steps. The code below runs RKI 3 for the 52 weeks of 2004, which are weeks 157 to 208 of the series.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Hàm <code>rki()</code> trong gói <code>surveillance</code> thực hiện cả ba bước trên. Đoạn mã dưới đây chạy RKI&nbsp;3 cho 52 tuần của năm 2004, tức là tuần 157 đến tuần 208 của chuỗi số liệu.</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(surveillance)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># weekly hepatitis A cases in Germany, 2001 to 2004 (208 weeks)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"hepatitisA"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>hepA <span class="ot">&lt;-</span> <span class="fu">disProg2sts</span>(hepatitisA)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># RKI 3</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">rki</span>(hepA, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">range =</span> <span class="dv">157</span><span class="sc">:</span><span class="dv">208</span>, <span class="at">b =</span> <span class="dv">2</span>, <span class="at">w =</span> <span class="dv">4</span>, <span class="at">actY =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">tidy.sts</span>(res)     <span class="co"># one row per week; upperbound is U_t</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>out <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(alarm <span class="sc">==</span> <span class="dv">1</span>, epochInYear <span class="sc">&gt;=</span> <span class="dv">33</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, epochInYear, observed, upperbound)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   year epochInYear observed upperbound</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 2004          33       54   40.76078</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 2004          34       99   44.19933</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 2004          35       86   52.21087</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 2004          36       99   53.63122</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 2004          38       82   64.38026</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 2004          40       69   61.09647</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>The setting <code>actY</code> says whether the weeks just before are used. If it is <code>TRUE</code>, their number <span class="math inline">\(w_0\)</span> is equal to <code>w</code>. For RKI 1, use <code>b = 0, w = 6, actY = TRUE</code>. For RKI 2, use <code>b = 1, w = 6, actY = TRUE</code>.</p>
+<p>For your own data, prepare a table <code>weekly</code> with one row per week and replace <code>hepA</code> with <code>sts(observed = weekly$cases, start = c(2022, 1), frequency = 52)</code>, where <code>start</code> is the year and the week of the first row. The function goes back exactly 52 weeks for each year. After a year with 53 weeks, such as 2026, the reference weeks are therefore shifted by one week.</p>
+<p>The value of <span class="math inline">\(\varphi\)</span> can be estimated from weeks without outbreaks, with a quasi-Poisson regression that has a trend and a seasonal term:</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Tham số <code>actY</code> cho biết có dùng những tuần ngay trước hay không. Nếu là <code>TRUE</code> thì số tuần <span class="math inline">\(w_0\)</span> bằng <code>w</code>. Muốn chạy RKI 1 thì khai báo <code>b = 0, w = 6, actY = TRUE</code>. Muốn chạy RKI 2 thì khai báo <code>b = 1, w = 6, actY = TRUE</code>.</p>
+<p>Khi dùng số liệu của địa phương, chuẩn bị bảng <code>weekly</code> có mỗi dòng là một tuần, rồi thay <code>hepA</code> bằng <code>sts(observed = weekly$cases, start = c(2022, 1), frequency = 52)</code>, trong đó <code>start</code> là năm và số thứ tự tuần của dòng đầu tiên. Hàm luôn lùi đúng 52 tuần cho mỗi năm. Vì vậy, sau một năm có 53 tuần, ví dụ năm 2026, các tuần tham chiếu bị lệch 1 tuần.</p>
+<p>Có thể ước lượng <span class="math inline">\(\varphi\)</span> từ các tuần không có dịch, bằng hồi quy quasi-Poisson có xu hướng và thành phần theo mùa:</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># weeks 1 to 156: 2001 to 2003</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">week =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">156</span>, <span class="at">cases =</span> <span class="fu">as.vector</span>(<span class="fu">observed</span>(hepA))[week])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(cases <span class="sc">~</span> week <span class="sc">+</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> week <span class="sc">/</span> <span class="dv">52</span>) <span class="sc">+</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> week <span class="sc">/</span> <span class="dv">52</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">family =</span> quasipoisson, <span class="at">data =</span> base)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)<span class="sc">$</span>dispersion</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 3.528723</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-rki-apply" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-rki-apply"><span class="header-section-number">2.7</span> <span class="lang-en" lang="en">Using RKI in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li><strong>Old outbreaks.</strong> RKI does not reduce their influence by itself <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>. If the hepatitis A outbreak of 2004 is kept in the data, the RKI 3 threshold for week 37 rises from 63 cases in 2004 to 106 cases in 2005. Replace the cases of outbreak weeks with their usual level before running RKI, or use Farrington.</li>
+<li><strong>Trends and early seasons.</strong> RKI 2 and RKI 3 assume that all years are alike. If cases increase from year to year, or if the season starts early, they signal more often even without an unusual outbreak.</li>
+<li><strong>Small rises that last.</strong> RKI checks each week on its own, so it can miss such rises. Use <a href="./cusum.html">CUSUM</a> as well to detect them.</li>
+<li><strong>Signals and outbreaks.</strong> A signal does not always mean that there is an outbreak. In Germany in 2005 and 2006, only 6% of the signals for <em>Campylobacter</em> matched an outbreak reported by local health departments, compared with 76% for norovirus <span class="citation" data-cites="straetemans2008">(<a href="references.html#ref-straetemans2008" role="doc-biblioref">Straetemans et al. 2008</a>)</span>. Check the data first, then look for the reason why cases have risen.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li><strong>Đợt dịch cũ.</strong> RKI không tự giảm ảnh hưởng của các đợt dịch cũ <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon, Schumacher, and Höhle 2016</a>)</span>. Nếu giữ nguyên đợt dịch viêm gan A năm 2004 trong số liệu, ngưỡng RKI&nbsp;3 của tuần 37 sẽ tăng từ 63 ca (năm 2004) lên 106 ca (năm 2005). Nên thay số ca của các tuần có dịch bằng mức thường gặp trước khi chạy RKI, hoặc dùng Farrington.</li>
+<li><strong>Xu hướng và mùa dịch đến sớm.</strong> RKI 2 và RKI 3 giả định các năm giống nhau. Nếu số ca tăng dần qua các năm hoặc mùa dịch đến sớm, hai phiên bản này báo động nhiều hơn, dù không có đợt dịch bất thường.</li>
+<li><strong>Mức tăng nhẹ nhưng kéo dài.</strong> RKI xét riêng từng tuần nên dễ bỏ sót những đợt tăng như vậy. Để phát hiện, nên dùng thêm <a href="./cusum.html">CUSUM</a>.</li>
+<li><strong>Báo động và đợt dịch.</strong> Có báo động chưa chắc đã có dịch. Ở Đức năm 2005 và 2006, chỉ 6% số lần báo động với <em>Campylobacter</em> ứng với một đợt dịch do cơ quan y tế địa phương báo cáo, còn với norovirus là 76% <span class="citation" data-cites="straetemans2008">(<a href="references.html#ref-straetemans2008" role="doc-biblioref">Straetemans et al. 2008</a>)</span>. Khi có báo động, trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân khiến số ca tăng.</li>
+</ul>
+</div>
+</section>
+<section id="rki-key-points" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="rki-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>RKI compares this week with the mean of its reference weeks: the weeks just before, the same time of year in past years, or both.</li>
+<li>When the mean <span class="math inline">\(m\)</span> is above 20, the threshold is <span class="math inline">\(U_t = m + 2s\)</span>. Otherwise it comes from a table for Poisson counts.</li>
+<li>RKI 1 needs the least data, but it also signals during a seasonal rise, and a long outbreak raises its threshold. RKI 3 avoids both problems but needs more than 2 years of data.</li>
+<li>When the mean is 20 cases or fewer and counts vary more than Poisson counts, RKI gives many more false alarms.</li>
+<li>With 5 years of data or more, use the improved Farrington algorithm. The Robert Koch Institute has also changed to this method.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>RKI so số ca của tuần đang xét với trung bình của các tuần tham chiếu. Đó là những tuần ngay trước, cùng thời điểm của các năm trước, hoặc cả hai.</li>
+<li>Khi trung bình <span class="math inline">\(m\)</span> lớn hơn 20, ngưỡng là <span class="math inline">\(U_t = m + 2s\)</span>. Nếu không, ngưỡng được tra từ một bảng dành cho phân phối Poisson.</li>
+<li>RKI 1 cần ít số liệu nhất, nhưng báo động cả khi số ca chỉ tăng theo mùa, và dịch kéo dài sẽ làm ngưỡng tăng theo. RKI 3 tránh được hai vấn đề này nhưng cần hơn 2 năm số liệu.</li>
+<li>Khi trung bình không quá 20 ca và số ca dao động mạnh hơn phân phối Poisson, RKI báo động giả nhiều hơn hẳn.</li>
+<li>Khi có từ 5 năm số liệu trở lên, nên dùng Farrington cải tiến. Viện Robert Koch cũng đã chuyển sang phương pháp này.</li>
+</ul>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
+<script src="js/bayes-core.js"></script>
 <script src="js/rki-core.js"></script>
-<script src="js/rki-reference-set.js"></script>
-<script src="js/rki-series.js"></script>
+<script src="js/rki-steps.js"></script>
+<script src="js/rki-versions.js"></script>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
-<div id="ref-faensen2006" class="csl-entry" role="listitem">
-Faensen, Daniel, Hermann Claus, Justus Benzler, et al. 2006. <span>“<span>SurvNet@RKI</span> — a Multistate Electronic Reporting System for Communicable Diseases.”</span> <em>Eurosurveillance</em> 11 (4): 100–103.
+<div id="ref-bedubourg2017" class="csl-entry" role="listitem">
+Bédubourg, Gabriel, and Yann Le Strat. 2017. <span>“Evaluation and Comparison of Statistical Methods for Early Temporal Detection of Outbreaks: A Simulation-Based Study.”</span> <em>PLOS ONE</em> 12 (7): e0181227. <a href="https://doi.org/10.1371/journal.pone.0181227">https://doi.org/10.1371/journal.pone.0181227</a>.
 </div>
-<div id="ref-farrington1996" class="csl-entry" role="listitem">
-Farrington, C. P., N. J. Andrews, A. D. Beale, and M. A. Catchpole. 1996. <span>“A Statistical Algorithm for the Early Detection of Outbreaks of Infectious Disease.”</span> <em>Journal of the Royal Statistical Society: Series A</em> 159 (3): 547–63.
+<div id="ref-crow1959" class="csl-entry" role="listitem">
+Crow, Edwin L., and Robert S. Gardner. 1959. <span>“Confidence Intervals for the Expectation of a <span>Poisson</span> Variable.”</span> <em>Biometrika</em> 46 (3/4): 441–53. <a href="https://doi.org/10.2307/2333541">https://doi.org/10.2307/2333541</a>.
+</div>
+<div id="ref-enki2013" class="csl-entry" role="listitem">
+Enki, Doyo G., Angela Noufaily, Paul H. Garthwaite, et al. 2013. <span>“Automated Biosurveillance Data from <span>England</span> and <span>Wales</span>, 1991–2011.”</span> <em>Emerging Infectious Diseases</em> 19 (1): 35–42. <a href="https://doi.org/10.3201/eid1901.120493">https://doi.org/10.3201/eid1901.120493</a>.
+</div>
+<div id="ref-frank2007" class="csl-entry" role="listitem">
+<span class="nocase">Frank, Christina, Jan Walter, Marion Muehlen, et al.</span> 2007. <span>“Major Outbreak of Hepatitis <span>A</span> Associated with Orange Juice Among Tourists, <span>Egypt</span>, 2004.”</span> <em>Emerging Infectious Diseases</em> 13 (1): 156–58. <a href="https://doi.org/10.3201/eid1301.060487">https://doi.org/10.3201/eid1301.060487</a>.
 </div>
 <div id="ref-hoehle2007" class="csl-entry" role="listitem">
-Höhle, Michael. 2007. <span>“Surveillance: An <span>R</span> Package for the Monitoring of Infectious Diseases.”</span> <em>Computational Statistics</em> 22 (4): 571–82.
+Höhle, Michael. 2007. <span>“Surveillance: An <span>R</span> Package for the Monitoring of Infectious Diseases.”</span> <em>Computational Statistics</em> 22 (4): 571–82. <a href="https://doi.org/10.1007/s00180-007-0074-8">https://doi.org/10.1007/s00180-007-0074-8</a>.
 </div>
-<div id="ref-hoehle_riebler_surveillance" class="csl-entry" role="listitem">
-Höhle, Michael, and Andrea Riebler. n.d. <em>The <span>R</span>-Package Surveillance</em>. <a href="https://epub.ub.uni-muenchen.de/1791/1/paper_422.pdf">https://epub.ub.uni-muenchen.de/1791/1/paper_422.pdf</a>.
-</div>
-<div id="ref-noufaily2013" class="csl-entry" role="listitem">
-Noufaily, Angela, Doyo G. Enki, Paddy Farrington, Paul Garthwaite, Nick Andrews, and Andre Charlett. 2013. <span>“An Improved Algorithm for Outbreak Detection in Multiple Surveillance Systems.”</span> <em>Statistics in Medicine</em> 32 (7): 1206–22.
-</div>
-<div id="ref-rki_practical" class="csl-entry" role="listitem">
-Robert Koch Institute. n.d. <em>Practical Usage of Computer-Supported Outbreak Detection in Five European Countries</em>. <a href="https://edoc.rki.de/bitstream/handle/176904/708/22bTApqx1ow.pdf?sequence=1&amp;isAllowed=y">https://edoc.rki.de/bitstream/handle/176904/708/22bTApqx1ow.pdf?sequence=1&amp;isAllowed=y</a>.
+<div id="ref-hulth2010" class="csl-entry" role="listitem">
+Hulth, Anette, Nick Andrews, Steen Ethelberg, et al. 2010. <span>“Practical Usage of Computer-Supported Outbreak Detection in Five <span>European</span> Countries.”</span> <em>Eurosurveillance</em> 15 (36): 19658. <a href="https://doi.org/10.2807/ese.15.36.19658-en">https://doi.org/10.2807/ese.15.36.19658-en</a>.
 </div>
 <div id="ref-sachs1991" class="csl-entry" role="listitem">
-Sachs, Lothar. 1991. <em>Angewandte Statistik</em>. 7th ed. Springer.
+Sachs, Lothar. 1991. <em>Angewandte Statistik</em>. 7. Auflage. Springer.
+</div>
+<div id="ref-salmon2016system" class="csl-entry" role="listitem">
+Salmon, Maëlle, Dirk Schumacher, Hendrik Burmann, Christina Frank, Hermann Claus, and Michael Höhle. 2016. <span>“A System for Automated Outbreak Detection of Communicable Diseases in <span>Germany</span>.”</span> <em>Eurosurveillance</em> 21 (13): 30180. <a href="https://doi.org/10.2807/1560-7917.ES.2016.21.13.30180">https://doi.org/10.2807/1560-7917.ES.2016.21.13.30180</a>.
 </div>
 <div id="ref-salmon2016" class="csl-entry" role="listitem">
-Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35.
+Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35. <a href="https://doi.org/10.18637/jss.v070.i10">https://doi.org/10.18637/jss.v070.i10</a>.
+</div>
+<div id="ref-schenkel2006" class="csl-entry" role="listitem">
+<span class="nocase">Schenkel, K., V. Bremer, C. Grabe, et al.</span> 2006. <span>“Outbreak of Hepatitis <span>A</span> in Two Federal States of <span>Germany</span>: Bakery Products as Vehicle of Infection.”</span> <em>Epidemiology and Infection</em> 134 (6): 1292–98. <a href="https://doi.org/10.1017/S0950268806006212">https://doi.org/10.1017/S0950268806006212</a>.
+</div>
+<div id="ref-straetemans2008" class="csl-entry" role="listitem">
+Straetemans, Masja, Doris Altmann, Tim Eckmanns, and Gérard Krause. 2008. <span>“Automatic Outbreak Detection Algorithm Versus Electronic Reporting System.”</span> <em>Emerging Infectious Diseases</em> 14 (10): 1610–12. <a href="https://doi.org/10.3201/eid1410.071354">https://doi.org/10.3201/eid1410.071354</a>.
 </div>
 <div id="ref-stroup1989" class="csl-entry" role="listitem">
-Stroup, Donna F., G. David Williamson, Joy L. Herndon, and John M. Karon. 1989. <span>“Detection of Aberrations in the Occurrence of Notifiable Diseases Surveillance Data.”</span> <em>Statistics in Medicine</em> 8 (3): 323–29.
+Stroup, Donna F., G. David Williamson, Joy L. Herndon, and John M. Karon. 1989. <span>“Detection of Aberrations in the Occurrence of Notifiable Diseases Surveillance Data.”</span> <em>Statistics in Medicine</em> 8 (3): 323–29. <a href="https://doi.org/10.1002/sim.4780080312">https://doi.org/10.1002/sim.4780080312</a>.
 </div>
 </div>
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -617,7 +833,7 @@ Stroup, Donna F., G. David Williamson, Joy L. Herndon, and John M. Karon. 1989. 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/thinhong\.github\.io\/epr\/");
+        var filterRegex = new RegExp("https:\/\/drthinhong\.com\/epr\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1033,6 +1249,128 @@ Stroup, Donna F., G. David Williamson, Joy L. Herndon, and John M. Karon. 1989. 
   </div>
 </nav>
 </div> <!-- /content -->
+<!-- Added by i18n/lang.lua to bilingual pages only. Runs the English | Tiếng Việt switch. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'epr-lang';
+    // Labels that Quarto writes once for the page (English), swapped when Vietnamese is chosen.
+    var WORD = { vi: { 'Figure': 'Hình', 'Table': 'Bảng' }, en: { 'Hình': 'Figure', 'Bảng': 'Table' } };
+    var TOC = { en: 'Table of contents', vi: 'Mục lục' };
+    var prefixes = [];
+    document.querySelectorAll('figcaption').forEach(function (c) {
+      var t = c.firstChild;
+      if (t && t.nodeType === 3) prefixes.push(t);
+    });
+    var tocTitle = document.getElementById('toc-title');
+    // The author of a chapter (author: in its YAML) stands under the title, with an English label.
+    // The home page also shows the date of the book: 26 June 2026, or 26/6/2026 in Vietnamese.
+    var META = { 'Author': 'Tác giả', 'Authors': 'Tác giả', 'Published': 'Ngày công bố' };
+    var metaLabels = [].filter.call(document.querySelectorAll('.quarto-title-meta-heading'), function (d) {
+      return META[d.textContent.trim()];
+    }).map(function (d) { return { node: d, en: d.textContent, vi: META[d.textContent.trim()] }; });
+    var date = document.querySelector('.quarto-title-meta .date');
+    var iso = document.querySelector('meta[name="dcterms.date"]');
+    var ymd = date && iso && /^(\d{4})-(\d\d)-(\d\d)/.exec(iso.content);
+    if (ymd) metaLabels.push({ node: date, en: date.textContent, vi: +ymd[3] + '/' + +ymd[2] + '/' + ymd[1] });
+    // Page title: the YAML title is English; title-vi arrives on the language bar.
+    var bar = document.querySelector('.lang-bar[data-title-vi]');
+    var h1 = document.querySelector('h1.title');
+    var titleEl = h1 && (h1.querySelector('.chapter-title') || h1);
+    var TITLE = (bar && titleEl) ? { en: titleEl.textContent, vi: bar.getAttribute('data-title-vi') } : null;
+    var docTitle = document.title;
+    // Phones show the page title again in the top bar (Quarto's breadcrumb).
+    // In a numbered chapter only the title changes, not the number before it.
+    // On the home page it is the heading in the text (Preface), which has both languages.
+    var own = document.querySelector('main h1 > .lang-vi');
+    var CRUMB = TITLE || (own && { en: own.parentNode.querySelector('.lang-en').textContent, vi: own.textContent });
+    var crumbs = CRUMB ? [].map.call(document.querySelectorAll('.breadcrumb-item a'), function (a) {
+      return a.querySelector('.chapter-title') || a;
+    }).filter(function (a) { return a.textContent.trim() === CRUMB.en.trim(); }) : [];
+
+    // Phones: each table row becomes a card (CSS in lang-head.html). Give every cell
+    // its column name in both languages, for the small label shown above it.
+    document.querySelectorAll('main table.table').forEach(function (t) {
+      var head = t.tHead && t.tHead.rows[0];
+      if (!head) return;
+      var labels = [].map.call(head.cells, function (c) {
+        var en = c.querySelector('.lang-en'), vi = c.querySelector('.lang-vi');
+        return { en: (en || c).textContent.trim(), vi: vi ? vi.textContent.trim() : '' };
+      });
+      [].forEach.call(t.tBodies, function (b) {
+        [].forEach.call(b.rows, function (r) {
+          [].forEach.call(r.cells, function (c, j) {
+            var l = labels[j];
+            if (!l) return;
+            if (l.en) c.setAttribute('data-label', l.en);
+            if (l.vi) c.setAttribute('data-label-vi', l.vi);
+          });
+        });
+      });
+      t.classList.add('epr-stack');
+    });
+
+    // Callouts in the Vietnamese text: Quarto writes their screen-reader label in English.
+    var CALLOUT = { 'Note': 'Ghi chú', 'Tip': 'Mẹo', 'Important': 'Quan trọng', 'Warning': 'Lưu ý', 'Caution': 'Thận trọng' };
+    document.querySelectorAll('.lang-vi .callout .screen-reader-only').forEach(function (s) {
+      var w = s.textContent.trim();
+      if (CALLOUT[w]) s.textContent = CALLOUT[w];
+    });
+
+    // Citations are written once, in English. In Vietnamese text "Vega et al." becomes "Vega và cộng sự"
+    // and "Bracher and Littek" becomes "Bracher và Littek". Names of organisations keep their "and".
+    function citeVi(s) {
+      s = s.replace(/\bet\sal\./g, 'và cộng sự');
+      return /\b(for|of)\b/.test(s) ? s : s.replace(/ and (?=\S)/, ' và ');
+    }
+    var cites = [];   // citations outside the language blocks, such as those in table cells
+    document.querySelectorAll('main .citation').forEach(function (c) {
+      if (c.closest('.lang-en')) return;
+      var inVi = c.closest('.lang-vi');
+      var walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t;
+      while ((t = walk.nextNode())) {
+        var en = t.nodeValue, vi = citeVi(en);
+        if (vi === en) continue;
+        if (inVi) t.nodeValue = vi; else cites.push({ node: t, en: en, vi: vi });
+      }
+    });
+
+    function apply(lang, byUser) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      prefixes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/^(\s*)(Figure|Table|Hình|Bảng)/, function (m, sp, w) {
+          return sp + (WORD[lang][w] || w);
+        });
+      });
+      cites.forEach(function (c) { c.node.nodeValue = c[lang]; });
+      if (tocTitle) tocTitle.textContent = TOC[lang];
+      metaLabels.forEach(function (m) { m.node.textContent = m[lang]; });
+      if (TITLE) {
+        titleEl.textContent = TITLE[lang];
+        document.title = docTitle.replace(TITLE.en, TITLE[lang]);
+        h1.setAttribute('data-title-ready', '');
+      }
+      crumbs.forEach(function (a) { a.textContent = CRUMB[lang]; });
+      if (byUser) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u);
+      }
+      // Figures listen for this event to redraw their labels in the chosen language.
+      document.dispatchEvent(new CustomEvent('epr:lang', { detail: { lang: lang } }));
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang'), true); });
+    });
+    apply(root.getAttribute('data-lang') || 'en', false);
+  })();
+</script>
 
 
 

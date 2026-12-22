@@ -2,10 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Quan Truong">
+<meta name="author" content="Thinh Ong">
 
 <title>4&nbsp; Farrington – Epidemic Preparedness and Response</title>
 <style>
@@ -99,10 +101,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e2b0d26dc907153b9b7d894772c108f8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a7cb90c065d046423a8f5743c76c7ca1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5f9b59e6de23ed6ad5113df15f56b44.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a92a8294d9eaf7c38bb49cf818c9335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -133,6 +135,48 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<!-- Added by i18n/lang.lua to bilingual pages only. Chooses the language before the page is drawn, so there is no flash. -->
+<style>
+  html:not([data-lang="vi"]) .lang-vi { display: none !important; }
+  html[data-lang="vi"] .lang-en { display: none !important; }
+  .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .25rem 0 1.75rem; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface, #f1f6fd);
+    border: 1px solid var(--border-strong, #cfe0f2); border-radius: var(--radius-pill, 999px); }
+  .lang-switch button { border: 0; background: transparent; color: var(--ox-blue, #002147); font: inherit;
+    font-size: .9rem; font-weight: 600; line-height: 1; padding: .55rem 1rem; min-height: 38px;
+    border-radius: var(--radius-pill, 999px); cursor: pointer; touch-action: manipulation;
+    transition: background var(--dur-fast, 180ms) var(--ease, ease), color var(--dur-fast, 180ms) var(--ease, ease); }
+  .lang-switch button:hover { background: var(--surface-2, #e6f0fb); }
+  .lang-switch button[aria-pressed="true"] { background: var(--cobalt, #1B4DC7); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--cobalt, #1B4DC7); outline-offset: 2px; }
+  .lang-pdf { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; text-align: left;
+    border-radius: var(--radius-pill, 999px); font-size: .9rem; font-weight: 600; }
+  @media (max-width: 575.98px) { .lang-switch button, .lang-pdf { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lang-switch button { transition: none; } }
+  @media print { .lang-bar { display: none; } }
+  /* Phones: one card per table row, each value under its column name (labels set by lang-switch.html). */
+  @media (max-width: 575.98px) {
+    table.epr-stack thead { display: none; }
+    table.epr-stack, table.epr-stack tbody, table.epr-stack tr, table.epr-stack td { display: block; width: auto !important; }
+    table.epr-stack tr { padding: .55rem .75rem; border-bottom: 1px solid var(--border-strong, #cfe0f2); }
+    table.epr-stack td { padding: .1rem 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    table.epr-stack tbody tr:nth-child(odd) { background: var(--surface, #f1f6fd); }
+    table.epr-stack td:first-child { font-weight: 600; color: var(--ox-blue, #002147); padding-bottom: .25rem !important; }
+    table.epr-stack td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .75rem;
+      font-weight: 600; letter-spacing: .02em; color: var(--ink-3, #647587); margin-top: .2rem; }
+    html[data-lang="vi"] table.epr-stack td[data-label-vi]:not(:first-child)::before { content: attr(data-label-vi); }
+  }
+</style>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('epr-lang'); } catch (e) {}
+    var l = (p === 'vi' || p === 'en') ? p : (s === 'vi' ? 'vi' : 'en');
+    if (p === 'vi' || p === 'en') { try { localStorage.setItem('epr-lang', p); } catch (e) {} }
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -255,6 +299,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Serfling</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Simulated benchmark data</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -273,16 +323,13 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-farr-threshold" id="toc-sec-farr-threshold" class="nav-link active" data-scroll-target="#sec-farr-threshold"><span class="header-section-number">4.1</span> Computing an epidemic threshold with Farrington</a>
-  <ul class="collapse">
-  <li><a href="#sec-farr-reference" id="toc-sec-farr-reference" class="nav-link" data-scroll-target="#sec-farr-reference"><span class="header-section-number">4.1.1</span> Step 1: choose comparable weeks</a></li>
-  <li><a href="#sec-farr-model" id="toc-sec-farr-model" class="nav-link" data-scroll-target="#sec-farr-model"><span class="header-section-number">4.1.2</span> Step 2: fit a line through the windows</a></li>
-  <li><a href="#sec-farr-upper" id="toc-sec-farr-upper" class="nav-link" data-scroll-target="#sec-farr-upper"><span class="header-section-number">4.1.3</span> Step 3: set the threshold</a></li>
-  <li><a href="#sec-farr-reweight" id="toc-sec-farr-reweight" class="nav-link" data-scroll-target="#sec-farr-reweight"><span class="header-section-number">4.1.4</span> Step 4: discount old outbreaks</a></li>
-  </ul></li>
-  <li><a href="#sec-farr-2013" id="toc-sec-farr-2013" class="nav-link" data-scroll-target="#sec-farr-2013"><span class="header-section-number">4.2</span> The 2013 revision</a></li>
-  <li><a href="#sec-farr-package" id="toc-sec-farr-package" class="nav-link" data-scroll-target="#sec-farr-package"><span class="header-section-number">4.3</span> Running it in R</a></li>
-  <li><a href="#sec-farr-interpretation" id="toc-sec-farr-interpretation" class="nav-link" data-scroll-target="#sec-farr-interpretation"><span class="header-section-number">4.4</span> What an alarm means</a></li>
+  <li><a href="#sec-farr-origin" id="toc-sec-farr-origin" class="nav-link active" data-scroll-target="#sec-farr-origin"><span class="header-section-number">4.1</span> <span class="lang-en" lang="en">Where the Farrington method comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của phương pháp Farrington</span></a></li>
+  <li><a href="#sec-farr-idea" id="toc-sec-farr-idea" class="nav-link" data-scroll-target="#sec-farr-idea"><span class="header-section-number">4.2</span> <span class="lang-en" lang="en">What is the Farrington method?</span><span class="lang-vi" lang="vi">Phương pháp Farrington là gì?</span></a></li>
+  <li><a href="#sec-farr-threshold" id="toc-sec-farr-threshold" class="nav-link" data-scroll-target="#sec-farr-threshold"><span class="header-section-number">4.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with Farrington</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng Farrington</span></a></li>
+  <li><a href="#sec-farr-2013" id="toc-sec-farr-2013" class="nav-link" data-scroll-target="#sec-farr-2013"><span class="header-section-number">4.4</span> <span class="lang-en" lang="en">Old outbreaks and the improved version of 2013</span><span class="lang-vi" lang="vi">Đợt dịch cũ và bản cải tiến năm 2013</span></a></li>
+  <li><a href="#sec-farr-r" id="toc-sec-farr-r" class="nav-link" data-scroll-target="#sec-farr-r"><span class="header-section-number">4.5</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy Farrington trong R</span></a></li>
+  <li><a href="#sec-farr-apply" id="toc-sec-farr-apply" class="nav-link" data-scroll-target="#sec-farr-apply"><span class="header-section-number">4.6</span> <span class="lang-en" lang="en">Using it in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></a></li>
+  <li><a href="#farr-key-points" id="toc-farr-key-points" class="nav-link" data-scroll-target="#farr-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></a></li>
   </ul>
 </nav>
     </div>
@@ -298,6 +345,13 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Quan Truong </p>
+             <p>Thinh Ong </p>
+          </div>
+  </div>
     
   
     
@@ -308,202 +362,331 @@ window.Quarto = {
 </header>
 
 
-<p>Farrington asks the same question as RKI: is this week high <em>for this time of year</em>? RKI averages comparable weeks from past years. Farrington fits a regression line through them instead, so the expected count can follow a trend, and the scatter of ordinary weeks is measured, not assumed. It was built in England and Wales to screen weekly laboratory reports <span class="citation" data-cites="farrington1996">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>)</span>, and <span class="citation" data-cites="salmon2016">Salmon et al. (<a href="references.html#ref-salmon2016" role="doc-biblioref">2016</a>)</span> call it the method of choice at European public health institutes.</p>
-<section id="sec-farr-threshold" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="sec-farr-threshold"><span class="header-section-number">4.1</span> Computing an epidemic threshold with Farrington</h2>
-<p>The method runs in four steps, and each one has a figure to play with.</p>
-<section id="sec-farr-reference" class="level3" data-number="4.1.1">
-<h3 data-number="4.1.1" class="anchored" data-anchor-id="sec-farr-reference"><span class="header-section-number">4.1.1</span> Step 1: choose comparable weeks</h3>
-<p>Counts rise and fall with the seasons, so this week is compared only with the same time of year in past years. If this is week <span class="math inline">\(x\)</span> of year <span class="math inline">\(y\)</span>, the <strong>baseline</strong> is weeks <span class="math inline">\(x-w\)</span> to <span class="math inline">\(x+w\)</span> of the years <span class="math inline">\(y-b\)</span> to <span class="math inline">\(y-1\)</span>: <span class="math inline">\(b\)</span> years back, <span class="math inline">\(w\)</span> weeks either side. That gives</p>
-<p><span class="math display">\[ n = b\,(2w+1) \]</span></p>
-<p>baseline weeks. Farrington and colleagues used <span class="math inline">\(b = 5\)</span> and <span class="math inline">\(w = 3\)</span>, so <span class="math inline">\(n = 35\)</span>.</p>
-<div id="fig-farr-reference" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-farr-reference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-farr-reference"></div>
+<div class="lang-bar"><div class="lang-switch" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-set-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div><a class="btn btn-outline-primary lang-pdf lang-vi" lang="vi" href="downloads/vi/farrington.pdf" download="EPR-farrington-vi.pdf"><i class="bi bi-download" aria-hidden="true"></i> Tải bản PDF</a></div>
+<section id="sec-farr-origin" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-farr-origin"><span class="header-section-number">4.1</span> <span class="lang-en" lang="en">Where the Farrington method comes from</span><span class="lang-vi" lang="vi">Nguồn gốc của phương pháp Farrington</span></h2>
+<div class="lang-en" lang="en">
+<p>In the early 1990s, the disease surveillance centre of England and Wales received laboratory reports every week for several hundred kinds of organisms <span class="citation" data-cites="enki2013">(<a href="references.html#ref-enki2013" role="doc-biblioref">Enki et al. 2013</a>)</span>. No one could go through that many series to look for outbreaks, so the centre needed an algorithm that runs by itself and works for both rare and common diseases. Farrington and colleagues published this algorithm in 1996 <span class="citation" data-cites="farrington1996">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>)</span>. It does not have to be tuned for each organism, so many other public health institutes in Europe use it as well <span class="citation" data-cites="hulth2010 salmon2016">(<a href="references.html#ref-hulth2010" role="doc-biblioref">Hulth et al. 2010</a>; <a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</p>
+<p>The main weakness of the original version is that it gives too many false alarms. In 2013, Noufaily and colleagues proposed an improved version to correct this <span class="citation" data-cites="noufaily2013">(<a href="references.html#ref-noufaily2013" role="doc-biblioref">Noufaily et al. 2013</a>)</span>. The Robert Koch Institute in Germany and the UK Health Security Agency (UKHSA) now use the improved version <span class="citation" data-cites="salmon2016 simms2025">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>; <a href="references.html#ref-simms2025" role="doc-biblioref">Simms et al. 2025</a>)</span>.</p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-farr-reference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: The baseline for week 25 of 2026. Each row is one year of weekly counts, and the teal bars are the baseline weeks. Change <span class="math inline">\(b\)</span> and <span class="math inline">\(w\)</span>. The counts are simulated.
+<div class="lang-vi" lang="vi">
+<p>Đầu thập niên 1990, mỗi tuần trung tâm giám sát bệnh truyền nhiễm của Anh và xứ Wales nhận báo cáo xét nghiệm của hàng trăm loại mầm bệnh <span class="citation" data-cites="enki2013">(<a href="references.html#ref-enki2013" role="doc-biblioref">Enki et al. 2013</a>)</span>. Không ai có thể xem hết từng ấy chuỗi số liệu để tìm dịch, nên trung tâm cần một thuật toán chạy tự động, dùng chung được cho cả bệnh hiếm lẫn bệnh thường gặp. Năm 1996, Farrington và cộng sự công bố thuật toán này <span class="citation" data-cites="farrington1996">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>)</span>. Thuật toán không cần chỉnh riêng cho từng mầm bệnh, nên nhiều viện y tế công cộng khác ở châu Âu cũng sử dụng <span class="citation" data-cites="hulth2010 salmon2016">(<a href="references.html#ref-hulth2010" role="doc-biblioref">Hulth et al. 2010</a>; <a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</p>
+<p>Nhược điểm chính của bản gốc là có quá nhiều báo động giả. Năm 2013, Noufaily và cộng sự đề xuất một bản cải tiến để khắc phục điều này <span class="citation" data-cites="noufaily2013">(<a href="references.html#ref-noufaily2013" role="doc-biblioref">Noufaily et al. 2013</a>)</span>. Hiện nay, Viện Robert Koch của Đức và Cơ quan An ninh Y tế Vương quốc Anh (UKHSA) đều dùng bản cải tiến <span class="citation" data-cites="salmon2016 simms2025">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>; <a href="references.html#ref-simms2025" role="doc-biblioref">Simms et al. 2025</a>)</span>.</p>
+</div>
+</section>
+<section id="sec-farr-idea" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-farr-idea"><span class="header-section-number">4.2</span> <span class="lang-en" lang="en">What is the Farrington method?</span><span class="lang-vi" lang="vi">Phương pháp Farrington là gì?</span></h2>
+<div class="lang-en" lang="en">
+<p>Like <a href="./rki.html#sec-rki-size">RKI</a>, Farrington compares this week with <strong>reference weeks</strong>, the weeks at the same time of year in past years. The two methods differ in how they get the normal level from these weeks.</p>
+<p>RKI takes the mean of the reference weeks. This works well when the years are much alike. But if cases have been falling from year to year, the mean is higher than what is normal this year, and an outbreak is hard to detect. If cases have been rising, the mean is too low and gives many false alarms.</p>
+<p>Farrington therefore fits a <strong>regression line</strong> through the reference weeks and extends it to this week. The line ends at the <strong>expected count</strong>, which is the normal level with the rise or fall over the years taken into account. In <a href="#fig-farr-line" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, <em>Salmonella</em> Hadar cases in Germany tended to fall from 2001 to 2005, so the mean of the reference weeks (5.0 cases) is much higher than the expected count for 2006 (1.8 cases). <span>Press <strong>Show how</strong> to see the working.</span></p>
+<p>Farrington also reduces the influence of old outbreaks by itself, which RKI does not do.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Giống <a href="./rki.html#sec-rki-size">RKI</a>, Farrington so số ca của tuần đang xét với các <strong>tuần tham chiếu (reference weeks)</strong>, tức là những tuần cùng thời điểm của các năm trước. Hai phương pháp khác nhau ở cách tính mức bình thường từ những tuần này.</p>
+<p>RKI lấy trung bình của các tuần tham chiếu. Cách này phù hợp khi số ca của các năm gần giống nhau. Nhưng nếu số ca đang giảm dần qua các năm, trung bình sẽ cao hơn mức bình thường của năm nay, nên có dịch cũng khó phát hiện. Ngược lại, nếu số ca đang tăng dần, trung bình sẽ quá thấp và gây nhiều báo động giả.</p>
+<p>Vì vậy, Farrington vẽ một <strong>đường hồi quy (regression line)</strong> qua các tuần tham chiếu rồi kéo dài đến tuần đang xét. Điểm cuối của đường này là <strong>số ca kỳ vọng (expected count)</strong>, tức là mức bình thường đã tính đến xu hướng tăng hoặc giảm qua các năm. Trong Hình <a href="#fig-farr-line" class="quarto-xref"><span>4.1</span></a>, số ca nhiễm <em>Salmonella</em> Hadar ở Đức có xu hướng giảm từ năm 2001 đến năm 2005, nên trung bình của các tuần tham chiếu (5,0 ca) cao hơn nhiều so với số ca kỳ vọng của năm 2006 (1,8 ca). <span>Bấm <strong>Xem từng bước</strong> để xem cách tính.</span></p>
+<p>Farrington còn tự giảm ảnh hưởng của những đợt dịch cũ, điều mà RKI không làm được.</p>
+</div>
+<div id="fig-farr-line" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-farr-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-farr-line"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-farr-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: <span class="lang-en" lang="en">The normal level of one week in 2006, found in two ways: the mean of the 35 reference weeks (dotted), and the regression line through them, extended to that week (dashed). The bars are the weekly <em>Salmonella</em> Hadar cases in Germany. Data: SurvStat@RKI, from the <code>surveillance</code> package.</span><span class="lang-vi" lang="vi">Mức bình thường của một tuần năm 2006 tính theo hai cách: trung bình của 35 tuần tham chiếu (đường chấm) và đường hồi quy qua các tuần này, kéo dài đến tuần đang xét (đoạn nét đứt). Các cột là số ca nhiễm <em>Salmonella</em> Hadar hằng tuần ở Đức. Số liệu: SurvStat@RKI, lấy từ gói <code>surveillance</code>.</span>
 </figcaption>
 </figure>
 </div>
-<p>This choice of weeks is how the method handles seasonality, so the model needs no seasonal term. A wider window, or more years, gives more weeks to learn from. But a wide window reaches into another part of the season, and old years may reflect old reporting habits or laboratory methods <span class="citation" data-cites="farrington1996">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>)</span>. The current year is never used, so an outbreak in progress cannot raise its own baseline.</p>
 </section>
-<section id="sec-farr-model" class="level3" data-number="4.1.2">
-<h3 data-number="4.1.2" class="anchored" data-anchor-id="sec-farr-model"><span class="header-section-number">4.1.2</span> Step 2: fit a line through the windows</h3>
-<p>Each baseline count <span class="math inline">\(y_i\)</span>, in week <span class="math inline">\(t_i\)</span>, has mean <span class="math inline">\(\mu_i\)</span> and variance <span class="math inline">\(\varphi\mu_i\)</span>. This is a quasi-Poisson model: a Poisson model in which the variance may be larger than the mean. The only systematic effect is a straight-line trend on the log scale:</p>
-<p><span class="math display">\[ \log \mu_i = \alpha + \beta\, t_i. \]</span></p>
-<p>Weeks are counted from the first baseline week, so the baseline weeks are <span class="math inline">\(t = 1\)</span> to <span class="math inline">\(7\)</span>, <span class="math inline">\(53\)</span> to <span class="math inline">\(59\)</span>, and so on, and this week is <span class="math inline">\(t_0 = 264\)</span>. The line carried forward to <span class="math inline">\(t_0\)</span> gives the <strong>expected count</strong>, <span class="math inline">\(\hat\mu_0 = \exp(\hat\alpha + \hat\beta\, t_0)\)</span>. The scatter around the line gives the <strong>dispersion</strong>, with Poisson scatter as the floor (<a href="rki.html#sec-rki-dispersion" class="quarto-xref"><span>Section 2.3</span></a>):</p>
-<p><span class="math display">\[ \hat\varphi = \max\left\{1,\ \frac{1}{n-p}\sum_{i=1}^{n} \omega_i\,
-\frac{(y_i - \hat\mu_i)^2}{\hat\mu_i}\right\}, \]</span></p>
-<p>where <span class="math inline">\(p\)</span> is 2 with the trend and 1 without. Every weight <span class="math inline">\(\omega_i\)</span> is 1 until step 4.</p>
-<div id="fig-farr-fit" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-farr-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-farr-fit"></div>
+<section id="sec-farr-threshold" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-farr-threshold"><span class="header-section-number">4.3</span> <span class="lang-en" lang="en">Computing an epidemic threshold with Farrington</span><span class="lang-vi" lang="vi">Tính ngưỡng dịch bằng Farrington</span></h2>
+<div class="lang-en" lang="en">
+<p>The original version of 1996 works in five steps. The example in each step is week 26 of 2006 in <a href="#fig-farr-line" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, which has 13 cases.</p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-farr-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.2: The 35 baseline weeks of <a href="#fig-farr-reference" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> on the time axis, with the fitted line carried forward to this week. Drag a year up or down: the line, <span class="math inline">\(\hat\varphi\)</span> and the three trend checks update. The red dashed mark is the threshold <span class="math inline">\(U\)</span> from step 3.
+<div class="lang-vi" lang="vi">
+<p>Bản gốc năm 1996 tính ngưỡng theo năm bước. Ví dụ ở mỗi bước là tuần 26 năm 2006 trong Hình <a href="#fig-farr-line" class="quarto-xref"><span>4.1</span></a>, tuần này có 13 ca.</p>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 1. Choose the reference weeks.</strong> In each of the <span class="math inline">\(b\)</span> previous years, take the week with the same number as this week, together with the <span class="math inline">\(w\)</span> weeks before it and the <span class="math inline">\(w\)</span> weeks after it. This gives <span class="math inline">\(n = b\,(2w + 1)\)</span> reference weeks. <em>Example:</em> with <span class="math inline">\(b = 5\)</span> and <span class="math inline">\(w = 3\)</span>, these are weeks 23 to 29 of the 5 years from 2001 to 2005, 35 weeks in all.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 1. Chọn các tuần tham chiếu.</strong> Trong mỗi năm của <span class="math inline">\(b\)</span> năm trước, lấy tuần có cùng số thứ tự với tuần đang xét, thêm <span class="math inline">\(w\)</span> tuần đứng trước và <span class="math inline">\(w\)</span> tuần đứng sau. Số tuần tham chiếu là <span class="math inline">\(n = b\,(2w + 1)\)</span>. <em>Ví dụ:</em> với <span class="math inline">\(b = 5\)</span> và <span class="math inline">\(w = 3\)</span>, các tuần tham chiếu là tuần 23 đến tuần 29 của 5 năm từ 2001 đến 2005, tổng cộng 35 tuần.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 2. Fit the regression line.</strong> Let <span class="math inline">\(\mu_i\)</span> be the expected count of reference week <span class="math inline">\(t_i\)</span>. Its logarithm is assumed to rise or fall steadily over time:</p>
+<p><span class="math display">\[ \log \mu_i = \beta_0 + \beta_1 t_i. \]</span></p>
+<p>The number of cases of each week varies around <span class="math inline">\(\mu_i\)</span> with the variance <span class="math inline">\(\varphi\mu_i\)</span>. The coefficient <span class="math inline">\(\varphi\)</span> tells how many times larger this variance is than for Poisson counts (see the <a href="./rki.html#sec-rki-dispersion">RKI chapter</a>). It is estimated from the data, and values below 1 are replaced by 1. <em>Example:</em> <span class="math inline">\(\hat\varphi = 1.5\)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 2. Vẽ đường hồi quy.</strong> Gọi <span class="math inline">\(\mu_i\)</span> là số ca kỳ vọng của tuần tham chiếu <span class="math inline">\(t_i\)</span>. Logarit của <span class="math inline">\(\mu_i\)</span> được giả định là tăng hoặc giảm đều theo thời gian:</p>
+<p><span class="math display">\[ \log \mu_i = \beta_0 + \beta_1 t_i. \]</span></p>
+<p>Số ca của mỗi tuần dao động quanh <span class="math inline">\(\mu_i\)</span> với phương sai <span class="math inline">\(\varphi\mu_i\)</span>. Hệ số <span class="math inline">\(\varphi\)</span> cho biết phương sai này lớn gấp mấy lần so với phân phối Poisson (xem <a href="./rki.html#sec-rki-dispersion">chương RKI</a>). Hệ số này được ước lượng từ số liệu, nếu nhỏ hơn 1 thì lấy bằng 1. <em>Ví dụ:</em> <span class="math inline">\(\hat\varphi = \text{1,5}\)</span>.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 3. Reduce the influence of unusually high weeks.</strong> A week far above the regression line may belong to an old outbreak. The Anscombe residual <span class="math inline">\(s_i\)</span> tells about how many standard deviations a week is above the line. If <span class="math inline">\(s_i &gt; 1\)</span>, the weight of the week drops from 1 to <span class="math inline">\(1/s_i^2\)</span>, so the higher the week, the less it affects the result. The weights are then scaled to add up to <span class="math inline">\(n\)</span>, and the line is fitted again. <em>Example:</em> week 28 of 2001 has 20 cases and <span class="math inline">\(s = 2.9\)</span>, so its weight is only about 0.12. After the second fit, <span class="math inline">\(\hat\varphi = 1.05\)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 3. Giảm ảnh hưởng của những tuần cao bất thường.</strong> Tuần nào có số ca cao hơn hẳn đường hồi quy thì có thể nằm trong một đợt dịch cũ. Phần dư Anscombe <span class="math inline">\(s_i\)</span> cho biết mỗi tuần cao hơn đường hồi quy khoảng bao nhiêu độ lệch chuẩn. Nếu <span class="math inline">\(s_i &gt; 1\)</span>, trọng số của tuần giảm từ 1 xuống <span class="math inline">\(1/s_i^2\)</span>, nên tuần càng cao thì càng ít ảnh hưởng đến kết quả. Sau đó, chỉnh các trọng số để có tổng bằng <span class="math inline">\(n\)</span> rồi vẽ lại đường hồi quy. <em>Ví dụ:</em> tuần 28 năm 2001 có 20 ca và <span class="math inline">\(s = \text{2,9}\)</span>, nên trọng số chỉ còn khoảng 0,12. Sau khi vẽ lại, <span class="math inline">\(\hat\varphi = \text{1,05}\)</span>.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 4. Find the expected count.</strong> Extend the line to this week, week <span class="math inline">\(t\)</span>, to get the expected count <span class="math inline">\(\hat\mu_t\)</span>. To avoid extending a trend that is only due to chance, the trend is kept only if it is significant at the 5% level, there are at least 3 past years, and <span class="math inline">\(\hat\mu_t\)</span> is not above the highest count of the reference weeks. If one of these fails, set <span class="math inline">\(\beta_1 = 0\)</span>, which makes the line flat, and repeat steps 2 and 3. <em>Example:</em> cases fall by 25% a year, and this trend is significant (<span class="math inline">\(p &lt; 0.001\)</span>), so it is kept and <span class="math inline">\(\hat\mu_t = 1.8\)</span> cases.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 4. Tính số ca kỳ vọng.</strong> Kéo dài đường hồi quy đến tuần đang xét, tức tuần <span class="math inline">\(t\)</span>, để có số ca kỳ vọng <span class="math inline">\(\hat\mu_t\)</span>. Để không kéo dài một xu hướng chỉ do ngẫu nhiên, Farrington chỉ giữ xu hướng khi nó có ý nghĩa thống kê ở mức 5%, có số liệu của ít nhất 3 năm trước và <span class="math inline">\(\hat\mu_t\)</span> không vượt quá số ca cao nhất của các tuần tham chiếu. Nếu thiếu một điều kiện thì cho <span class="math inline">\(\beta_1 = 0\)</span> để có đường nằm ngang, rồi làm lại bước 2 và bước 3. <em>Ví dụ:</em> số ca giảm 25% mỗi năm, xu hướng này có ý nghĩa thống kê (<span class="math inline">\(p &lt; \text{0,001}\)</span>) nên được giữ, và <span class="math inline">\(\hat\mu_t = \text{1,8}\)</span> ca.</p>
+</div>
+</div>
+<div class="algo-step">
+<div class="lang-en" lang="en">
+<p><strong>Step 5. Calculate the threshold.</strong> Like the thresholds in the chapter <a href="./epithreshold.html#sec-thr-build">Epidemic threshold</a>, <span class="math inline">\(U_t\)</span> is the expected count plus a safety margin:</p>
+<p><span class="math display">\[ U_t = \hat\mu_t \left(1 + \frac{2}{3}\, z\, \frac{\sqrt{V}}{\hat\mu_t}\right)^{3/2} \approx \hat\mu_t + z\sqrt{V}, \]</span></p>
+<p>where <span class="math inline">\(V = \hat\varphi\hat\mu_t + \mathrm{Var}(\hat\mu_t)\)</span> includes the random variation of the cases and the error of the expected count itself. When there are few cases, their distribution is right-skewed, so the full formula gives a slightly higher threshold than the short one on the right. With <span class="math inline">\(z = 1.96\)</span>, in theory only about 2.5% of the weeks without an outbreak are above the threshold.</p>
+<p>Week <span class="math inline">\(t\)</span> signals when its number of cases is above <span class="math inline">\(U_t\)</span> and the last 4 weeks, including week <span class="math inline">\(t\)</span>, have at least 5 cases in total. The second condition avoids signals from one or two cases of a rare disease. <em>Example:</em> <span class="math inline">\(V = 2.0\)</span> and <span class="math inline">\(U_t = 5.2\)</span> cases. Week 26 has 13 cases, so Farrington signals.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p><strong>Bước 5. Tính ngưỡng.</strong> Giống các ngưỡng trong chương <a href="./epithreshold.html#sec-thr-build">Ngưỡng dịch</a>, <span class="math inline">\(U_t\)</span> bằng số ca kỳ vọng cộng một biên an toàn:</p>
+<p><span class="math display">\[ U_t = \hat\mu_t \left(1 + \frac{2}{3}\, z\, \frac{\sqrt{V}}{\hat\mu_t}\right)^{3/2} \approx \hat\mu_t + z\sqrt{V}, \]</span></p>
+<p>trong đó <span class="math inline">\(V = \hat\varphi\hat\mu_t + \mathrm{Var}(\hat\mu_t)\)</span>, gồm dao động ngẫu nhiên của số ca và sai số của chính số ca kỳ vọng. Khi có ít ca, phân phối của số ca lệch phải, nên công thức đầy đủ cho ngưỡng cao hơn một chút so với công thức rút gọn ở vế phải. Với <span class="math inline">\(z = \text{1,96}\)</span>, theo lý thuyết chỉ có khoảng 2,5% số tuần không có dịch vượt ngưỡng.</p>
+<p>Tuần <span class="math inline">\(t\)</span> báo động khi số ca lớn hơn <span class="math inline">\(U_t\)</span> và 4 tuần gần nhất, tính cả tuần <span class="math inline">\(t\)</span>, có tổng cộng ít nhất 5 ca. Điều kiện thứ hai giúp tránh báo động chỉ vì một hai ca bệnh hiếm. <em>Ví dụ:</em> <span class="math inline">\(V = \text{2,0}\)</span> và <span class="math inline">\(U_t = \text{5,2}\)</span> ca. Tuần 26 có 13 ca nên Farrington báo động.</p>
+</div>
+</div>
+<div class="lang-en" lang="en">
+<p>These five steps are repeated every week, as soon as the new count is in (<a href="#fig-farr-watch" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>). In 2006, Farrington signals for the first time in week 20, in the middle of May, and then every week until week 32. This was a real outbreak: by September, more than 100 cases since May had been reported to the Robert Koch Institute <span class="citation" data-cites="bfr2006">(<a href="references.html#ref-bfr2006" role="doc-biblioref">German Federal Institute for Risk Assessment 2006</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Mỗi khi có số ca của tuần mới, ta làm lại năm bước này (Hình <a href="#fig-farr-watch" class="quarto-xref"><span>4.2</span></a>). Trong năm 2006, Farrington báo động lần đầu ở tuần 20, tức giữa tháng 5, rồi báo động liên tục đến tuần 32. Đây là một đợt dịch có thật: đến tháng 9, Viện Robert Koch đã nhận báo cáo hơn 100 ca tính từ tháng 5 <span class="citation" data-cites="bfr2006">(<a href="references.html#ref-bfr2006" role="doc-biblioref">German Federal Institute for Risk Assessment 2006</a>)</span>.</p>
+</div>
+<div id="fig-farr-watch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-farr-watch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-farr-watch"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-farr-watch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: <span class="lang-en" lang="en"><em>Salmonella</em> Hadar cases in Germany in 2006, with the expected count and the threshold of each week. The curve beside the week being checked is the distribution of its number of cases if there is no outbreak, with 97.5% of it below the threshold. Data: SurvStat@RKI, from the <code>surveillance</code> package.</span><span class="lang-vi" lang="vi"><span>Số ca nhiễm <em>Salmonella</em> Hadar ở Đức năm 2006, cùng số ca kỳ vọng và ngưỡng của từng tuần. Đường cong bên cạnh tuần đang xét là phân phối của số ca nếu không có dịch, trong đó 97,5% nằm dưới ngưỡng.</span> Số liệu: SurvStat@RKI, lấy từ gói <code>surveillance</code>.</span>
 </figcaption>
 </figure>
 </div>
-<p>The trend is kept only if all three checks pass <span class="citation" data-cites="farrington1996">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>)</span>:</p>
-<ol type="1">
-<li>the baseline spans at least 3 years;</li>
-<li><span class="math inline">\(\beta\)</span> is significant at the 5% level;</li>
-<li><span class="math inline">\(\hat\mu_0\)</span> is no larger than the largest baseline count.</li>
-</ol>
-<p>The third check stops a steep line from running away when it is carried a year past the data. If any check fails, the model is fitted again as a flat line.</p>
 </section>
-<section id="sec-farr-upper" class="level3" data-number="4.1.3">
-<h3 data-number="4.1.3" class="anchored" data-anchor-id="sec-farr-upper"><span class="header-section-number">4.1.3</span> Step 3: set the threshold</h3>
-<p>The threshold <span class="math inline">\(U\)</span> is the top of a prediction interval: the range this week’s count should fall in if nothing unusual is happening. It allows for the scatter of the count (<span class="math inline">\(\hat\varphi\hat\mu_0\)</span>) and for the uncertainty in <span class="math inline">\(\hat\mu_0\)</span>. It is built on the <span class="math inline">\(2/3\)</span> power scale, where counts are close to symmetric:</p>
-<p><span class="math display">\[ U = \hat\mu_0\left(1 + \frac{2}{3}\, z\,
-\sqrt{\frac{\hat\varphi\hat\mu_0 + \operatorname{Var}(\hat\mu_0)}{\hat\mu_0^{2}}}\,\right)^{3/2}. \]</span></p>
-<p>By default <code>farrington()</code> uses <span class="math inline">\(z = 1.96\)</span>, the top of a two-sided 95% interval <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>. The week raises an alarm when its count is above <span class="math inline">\(U\)</span>, unless fewer than 5 cases were reported in the last 4 weeks <span class="citation" data-cites="farrington1996">(<a href="references.html#ref-farrington1996" role="doc-biblioref">Farrington et al. 1996</a>)</span>.</p>
-</section>
-<section id="sec-farr-reweight" class="level3" data-number="4.1.4">
-<h3 data-number="4.1.4" class="anchored" data-anchor-id="sec-farr-reweight"><span class="header-section-number">4.1.4</span> Step 4: discount old outbreaks</h3>
-<p>An old outbreak in the baseline pulls the line up and inflates <span class="math inline">\(\hat\varphi\)</span>, so the threshold rises and the next outbreak is harder to see. Farrington therefore fits the model again, with less weight on weeks far above the line. Each week gets a standardised residual <span class="math inline">\(s_i\)</span> (an Anscombe residual: its distance from the line on the <span class="math inline">\(2/3\)</span> power scale, divided by its standard deviation), and</p>
-<p><span class="math display">\[
-\omega_i =
-\begin{cases}
-\gamma\, s_i^{-2}, &amp; s_i &gt; c,\\
-\gamma, &amp; s_i \le c,
-\end{cases}
-\]</span></p>
-<p>where <span class="math inline">\(\gamma\)</span> makes the weights add up to <span class="math inline">\(n\)</span>. Only weeks above the line can lose weight. In the package, this refit comes straight after the first fit, before the trend checks and the threshold.</p>
-<div id="fig-farr-reweight" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-farr-reweight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="viz-farr-reweight"></div>
+<section id="sec-farr-2013" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-farr-2013"><span class="header-section-number">4.4</span> <span class="lang-en" lang="en">Old outbreaks and the improved version of 2013</span><span class="lang-vi" lang="vi">Đợt dịch cũ và bản cải tiến năm 2013</span></h2>
+<div class="lang-en" lang="en">
+<p><a href="#fig-farr-outbreak" class="quarto-xref">Figure&nbsp;<span>4.3</span></a> shows why step 3 is needed. In October and November 2011, Germany had a large outbreak of <em>Salmonella</em> Newport linked to bean sprouts <span class="citation" data-cites="bayer2014">(<a href="references.html#ref-bayer2014" role="doc-biblioref"><span class="nocase">Bayer et al.</span> 2014</a>)</span>. One year later, the weeks of this outbreak become reference weeks. With their full weight, they push the threshold up to 51 to 54 cases, above even the highest week of the outbreak (45 cases), so the same outbreak could come back without a single signal. With the reduced weights of step 3, the threshold of the original version is only 17 to 18 cases, and 2 of the 4 weeks signal.</p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-farr-reweight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: The baseline of <a href="#fig-farr-fit" class="quarto-xref">Figure&nbsp;<span>4.2</span></a> with an outbreak added to 2023. Hollow circles have lost weight, and the paler the circle, the smaller its weight. The grey dashed line is the fit with every week at full weight. Hover over or tap a circle to see <span class="math inline">\(s_i\)</span> and its weight.
+<div class="lang-vi" lang="vi">
+<p>Hình <a href="#fig-farr-outbreak" class="quarto-xref"><span>4.3</span></a> cho thấy vì sao cần bước 3. Tháng 10 và tháng 11 năm 2011, Đức có một đợt dịch <em>Salmonella</em> Newport lớn, liên quan đến giá đỗ <span class="citation" data-cites="bayer2014">(<a href="references.html#ref-bayer2014" role="doc-biblioref"><span class="nocase">Bayer et al.</span> 2014</a>)</span>. Một năm sau, những tuần có dịch này trở thành tuần tham chiếu. Nếu giữ nguyên trọng số, chúng đẩy ngưỡng lên 51 đến 54 ca, cao hơn cả tuần nhiều ca nhất của đợt dịch (45 ca), nên dịch có quay lại y như cũ cũng không tuần nào báo động. Nhờ giảm trọng số ở bước 3, ngưỡng của bản gốc chỉ còn 17 đến 18 ca và có 2 trong 4 tuần báo động.</p>
+</div>
+<div id="fig-farr-outbreak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-farr-outbreak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="viz-farr-outbreak"></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-farr-outbreak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: <span class="lang-en" lang="en">Left: the 4 peak weeks of the <em>Salmonella</em> Newport outbreak in Germany in 2011, with the threshold of the original version. Right: the same 4 weeks of 2012, if the outbreak came back with the same number of cases. Solid bars are weeks that signal, hollow bars are weeks that do not. Data: SurvStat@RKI, from the <code>surveillance</code> package.</span><span class="lang-vi" lang="vi">Bên trái: 4 tuần cao điểm của đợt dịch <em>Salmonella</em> Newport ở Đức năm 2011 và ngưỡng theo bản gốc. Bên phải: cũng 4 tuần này của năm 2012, giả sử dịch quay lại với số ca như cũ. Cột tô kín là tuần báo động, cột rỗng là tuần không báo động. Số liệu: SurvStat@RKI, lấy từ gói <code>surveillance</code>.</span>
 </figcaption>
 </figure>
 </div>
-<p>The cut-off <span class="math inline">\(c\)</span> decides how much of the past is believed. For ordinary weeks <span class="math inline">\(s_i\)</span> is roughly standard normal, so the 1996 cut-off <span class="math inline">\(c = 1\)</span> also shrinks about 1 ordinary week in 6. Those weeks carry the ordinary scatter, so <span class="math inline">\(\hat\varphi\)</span> and the threshold fall: choose <em>No outbreak</em> and <em>c = 1</em> to see it. <span class="citation" data-cites="noufaily2013">Noufaily et al. (<a href="references.html#ref-noufaily2013" role="doc-biblioref">2013</a>)</span> raised the cut-off to <span class="math inline">\(c = 2.58\)</span>, which touches about 1 ordinary week in 200. In a 35-week baseline, though, 2.58 can miss much of an old outbreak: the outbreak inflates <span class="math inline">\(\hat\varphi\)</span>, and a larger <span class="math inline">\(\hat\varphi\)</span> shrinks every residual, including its own. Noufaily and colleagues paired the higher cut-off with a much longer baseline.</p>
-</section>
-</section>
-<section id="sec-farr-2013" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="sec-farr-2013"><span class="header-section-number">4.2</span> The 2013 revision</h2>
-<p><span class="citation" data-cites="noufaily2013">Noufaily et al. (<a href="references.html#ref-noufaily2013" role="doc-biblioref">2013</a>)</span> kept the four steps and changed the settings to reduce false alarms.</p>
+<div class="lang-en" lang="en">
+<p>The original version still gives many false alarms, for two reasons <span class="citation" data-cites="enki2016">(<a href="references.html#ref-enki2016" role="doc-biblioref">Enki et al. 2016</a>)</span>. First, it reduces the weight of too many weeks. Even without an outbreak, about 1 week in 7 has <span class="math inline">\(s_i &gt; 1\)</span> just by chance, and less weight on these weeks makes the threshold too low. Second, 35 reference weeks are too few. The improved version of 2013 changes both points, and a few others (<a href="#tbl-farr-versions" class="quarto-xref">Table&nbsp;<span>4.1</span></a>).</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Tuy vậy, bản gốc vẫn có nhiều báo động giả vì hai lý do <span class="citation" data-cites="enki2016">(<a href="references.html#ref-enki2016" role="doc-biblioref">Enki et al. 2016</a>)</span>. Thứ nhất, quá nhiều tuần bị giảm trọng số. Ngay cả khi không có dịch, khoảng 1/7 số tuần vẫn có <span class="math inline">\(s_i &gt; 1\)</span> do ngẫu nhiên, và khi những tuần này bị giảm trọng số thì ngưỡng trở nên quá thấp. Thứ hai, 35 tuần tham chiếu là quá ít. Bản cải tiến năm 2013 thay đổi cả hai điểm này, cùng vài điểm khác (Bảng <a href="#tbl-farr-versions" class="quarto-xref"><span>4.1</span></a>).</p>
+</div>
 <div id="tbl-farr-versions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-farr-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: The two versions of the method, with <span class="math inline">\(b = 5\)</span> and <span class="math inline">\(w = 3\)</span>.
+Table&nbsp;4.1: <span class="lang-en" lang="en">The two versions of the Farrington method.</span><span class="lang-vi" lang="vi">Hai bản của phương pháp Farrington.</span>
 </figcaption>
 <div aria-describedby="tbl-farr-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 24%">
+<col style="width: 30%">
+<col style="width: 45%">
 </colgroup>
 <thead>
 <tr class="header">
-<th></th>
-<th>1996</th>
-<th>2013</th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Setting</span><span class="lang-vi" lang="vi">Nội dung</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Original version (1996)</span><span class="lang-vi" lang="vi">Bản gốc (1996)</span></th>
+<th style="text-align: left;"><span class="lang-en" lang="en">Improved version (2013)</span><span class="lang-vi" lang="vi">Bản cải tiến (2013)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Baseline weeks</td>
-<td>35</td>
-<td>237</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Reference weeks</span><span class="lang-vi" lang="vi">Tuần tham chiếu</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">35 weeks: the same time of year in the past 5 years</span><span class="lang-vi" lang="vi">35 tuần: cùng thời điểm của 5 năm trước</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">237 weeks: all weeks of the past 5 years, except the last 26</span><span class="lang-vi" lang="vi">237 tuần: mọi tuần của 5 năm trước, trừ 26 tuần gần nhất</span></td>
 </tr>
 <tr class="even">
-<td>Seasonality</td>
-<td>the windows only</td>
-<td>the windows, plus a 10-level seasonal factor for the weeks between them</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Season</span><span class="lang-vi" lang="vi">Tính mùa</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Not in the regression</span><span class="lang-vi" lang="vi">Không đưa vào hồi quy</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">In the regression, with 10 periods in a year</span><span class="lang-vi" lang="vi">Đưa vào hồi quy, chia năm thành 10 giai đoạn</span></td>
 </tr>
 <tr class="odd">
-<td>Weeks just before this one</td>
-<td>not used</td>
-<td>used, except the last 26</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Trend</span><span class="lang-vi" lang="vi">Xu hướng</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Kept only under the conditions of step 4</span><span class="lang-vi" lang="vi">Chỉ giữ khi đủ điều kiện ở bước 4</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Always kept</span><span class="lang-vi" lang="vi">Luôn giữ</span></td>
 </tr>
 <tr class="even">
-<td>Trend</td>
-<td>kept if all three checks pass</td>
-<td>kept if checks 1 and 3 pass</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Reduced weight</span><span class="lang-vi" lang="vi">Giảm trọng số</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">When <span class="math inline">\(s_i &gt; 1\)</span></span><span class="lang-vi" lang="vi">Khi <span class="math inline">\(s_i &gt; 1\)</span></span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">When <span class="math inline">\(s_i &gt; 2.58\)</span></span><span class="lang-vi" lang="vi">Khi <span class="math inline">\(s_i &gt; \text{2,58}\)</span></span></td>
 </tr>
 <tr class="odd">
-<td>Cut-off <span class="math inline">\(c\)</span></td>
-<td>1</td>
-<td>2.58</td>
-</tr>
-<tr class="even">
-<td>Threshold</td>
-<td>the formula in step 3</td>
-<td>a negative binomial quantile</td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Threshold</span><span class="lang-vi" lang="vi">Ngưỡng</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">Formula in step 5</span><span class="lang-vi" lang="vi">Công thức ở bước 5</span></td>
+<td style="text-align: left;"><span class="lang-en" lang="en">97.5% negative binomial quantile</span><span class="lang-vi" lang="vi">Phân vị 97,5% của phân phối nhị thức âm</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>In a test on weekly counts of more than 2000 diseases, the false alarm rate fell from 1.63% to below 0.9%. The share of outbreaks detected also fell, from 57% to 51% (negative binomial) and 53% (quasi-Poisson) <span class="citation" data-cites="enki2016">(<a href="references.html#ref-enki2016" role="doc-biblioref">Enki et al. 2016</a>)</span>. Public Health England replaced the original algorithm with the negative binomial version.</p>
+<div class="lang-en" lang="en">
+<p>The improved version leaves out the last 26 weeks so that an outbreak that has just begun does not raise the threshold, and always keeps the trend so that the threshold does not jump. In <a href="#fig-farr-watch" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>, the original version drops the trend in week 31, and its threshold jumps from 7.8 to 10.2 cases.</p>
+<p>On data from England and Wales, where the threshold is usually set at the 0.5% level instead of 2.5%, the improved version lowered false alarms from 1.63% to below 0.9% of the weeks. In return, it detected slightly fewer outbreaks: 51% to 53%, compared with 57% <span class="citation" data-cites="enki2016">(<a href="references.html#ref-enki2016" role="doc-biblioref">Enki et al. 2016</a>)</span>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Bản cải tiến bỏ 26 tuần gần nhất để đợt dịch vừa bắt đầu không làm ngưỡng tăng theo, và luôn giữ xu hướng để ngưỡng không thay đổi đột ngột. Trong Hình <a href="#fig-farr-watch" class="quarto-xref"><span>4.2</span></a>, bản gốc bỏ xu hướng ở tuần 31 nên ngưỡng tăng vọt từ 7,8 lên 10,2 ca.</p>
+<p>Trên số liệu của Anh và xứ Wales, nơi ngưỡng thường được đặt ở mức 0,5% thay vì 2,5%, bản cải tiến giảm tỷ lệ tuần báo động giả từ 1,63% xuống dưới 0,9%. Đổi lại, bản này phát hiện được ít đợt dịch hơn một chút: 51% đến 53%, so với 57% của bản gốc <span class="citation" data-cites="enki2016">(<a href="references.html#ref-enki2016" role="doc-biblioref">Enki et al. 2016</a>)</span>.</p>
+</div>
 </section>
-<section id="sec-farr-package" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="sec-farr-package"><span class="header-section-number">4.3</span> Running it in R</h2>
-<p>Both versions are in R’s <code>surveillance</code> package <span class="citation" data-cites="salmon2016">(<a href="references.html#ref-salmon2016" role="doc-biblioref">Salmon et al. 2016</a>)</span>.</p>
+<section id="sec-farr-r" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-farr-r"><span class="header-section-number">4.5</span> <span class="lang-en" lang="en">Running it in R</span><span class="lang-vi" lang="vi">Chạy Farrington trong R</span></h2>
+<div class="lang-en" lang="en">
+<p>The <code>surveillance</code> package has both versions: <code>farrington()</code> is the original one and <code>farringtonFlexible()</code> the improved one. The code below runs them on the data of <a href="#fig-farr-watch" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Gói <code>surveillance</code> có sẵn cả hai bản: hàm <code>farrington()</code> là bản gốc, còn <code>farringtonFlexible()</code> là bản cải tiến. Đoạn mã dưới đây chạy hai hàm này trên số liệu của Hình <a href="#fig-farr-watch" class="quarto-xref"><span>4.2</span></a>.</p>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(surveillance)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># weekly: one row per week, with columns date (a Date) and cases</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>cases <span class="ot">&lt;-</span> <span class="fu">sts</span>(<span class="at">observed =</span> weekly<span class="sc">$</span>cases, <span class="at">epoch =</span> weekly<span class="sc">$</span>date, <span class="at">frequency =</span> <span class="dv">52</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>res96 <span class="ot">&lt;-</span> cases <span class="sc">|&gt;</span> <span class="fu">farrington</span>(<span class="at">control =</span> <span class="fu">list</span>(<span class="at">b =</span> <span class="dv">5</span>, <span class="at">w =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># weekly Salmonella Hadar cases in Germany, week 1 of 2001 to week 35 of 2006</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"shadar"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>hadar <span class="ot">&lt;-</span> <span class="fu">disProg2sts</span>(shadar)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>weeks <span class="ot">&lt;-</span> <span class="dv">280</span><span class="sc">:</span><span class="dv">295</span>                      <span class="co"># weeks 20 to 35 of 2006</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>res13 <span class="ot">&lt;-</span> cases <span class="sc">|&gt;</span> <span class="fu">farringtonFlexible</span>(<span class="at">control =</span> <span class="fu">list</span>(</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">b =</span> <span class="dv">5</span>, <span class="at">w =</span> <span class="dv">3</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">noPeriods =</span> <span class="dv">10</span>,               <span class="co"># 10-level seasonal factor</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">pastWeeksNotIncluded =</span> <span class="dv">26</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">pThresholdTrend =</span> <span class="dv">1</span>,          <span class="co"># no significance test for the trend</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">weightsThreshold =</span> <span class="fl">2.58</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">thresholdMethod =</span> <span class="st">"nbPlugin"</span>,</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>                  <span class="co"># one-sided in this function</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(res13)                 <span class="co"># counts, threshold and alarms (ggplot2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Two things catch people out:</p>
-<ul>
-<li><code>alpha</code> is two-sided in <code>farrington()</code> but one-sided in <code>farringtonFlexible()</code>, so the same value gives a lower threshold, and more alarms, in the newer function.</li>
-<li>The defaults of <code>farringtonFlexible()</code> are neither version: the 1996 baseline, trend test and threshold, with the 2013 cut-off of 2.58. A misspelled name in <code>control</code> is ignored without a warning, so copy the names exactly.</li>
-</ul>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># original version: alpha is two-sided here, so 2.5% above the threshold</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>original <span class="ot">&lt;-</span> hadar <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">farrington</span>(<span class="at">control =</span> <span class="fu">list</span>(<span class="at">range =</span> weeks, <span class="at">b =</span> <span class="dv">5</span>, <span class="at">w =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># improved version: alpha is one-sided here</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>improved <span class="ot">&lt;-</span> hadar <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">farringtonFlexible</span>(<span class="at">control =</span> <span class="fu">list</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">range =</span> weeks, <span class="at">b =</span> <span class="dv">5</span>, <span class="at">w =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.025</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">noPeriods =</span> <span class="dv">10</span>,                   <span class="co"># 10 periods in a year</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">pastWeeksNotIncluded =</span> <span class="dv">26</span>,        <span class="co"># leave out the last 26 weeks</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">pThresholdTrend =</span> <span class="dv">1</span>,              <span class="co"># keep the trend for any p value</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">weightsThreshold =</span> <span class="fl">2.58</span>,          <span class="co"># reduce the weight when s &gt; 2.58</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">thresholdMethod =</span> <span class="st">"nbPlugin"</span>      <span class="co"># negative binomial quantile</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">week =</span> <span class="dv">20</span><span class="sc">:</span><span class="dv">35</span>, <span class="at">cases =</span> <span class="fu">observed</span>(hadar)[weeks],</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>       <span class="at">original =</span> <span class="fu">upperbound</span>(original)[, <span class="dv">1</span>],</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>       <span class="at">improved =</span> <span class="fu">upperbound</span>(improved)[, <span class="dv">1</span>]) <span class="sc">|&gt;</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(week <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">26</span>, <span class="dv">31</span>))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    week cases original improved</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    20    13     8.31        5</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    26    13     5.21        6</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    31    16    10.2         7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="lang-en" lang="en">
+<p>To use your own data, replace <code>hadar</code> with <code>sts(observed = weekly$cases, epoch = weekly$date, frequency = 52)</code>. The table <code>weekly</code> has one row for each week, with its Monday (<code>date</code>) and its number of cases (<code>cases</code>). There must be 5 years and 3 weeks of data before the first week you want to check.</p>
+<p>Set every value of <code>farringtonFlexible()</code> as above. Its defaults are not the improved version, and if a name in <code>control</code> is misspelled, the function still runs without a warning.</p>
+</div>
+<div class="lang-vi" lang="vi">
+<p>Để dùng số liệu của địa phương, thay <code>hadar</code> bằng <code>sts(observed = weekly$cases, epoch = weekly$date, frequency = 52)</code>. Trong đó, <code>weekly</code> là bảng có mỗi dòng là một tuần, gồm ngày thứ Hai của tuần (<code>date</code>) và số ca (<code>cases</code>). Trước tuần đầu tiên cần xét, phải có đủ 5 năm và 3 tuần số liệu.</p>
+<p>Với <code>farringtonFlexible()</code>, cần khai báo đủ các tham số như trên. Giá trị mặc định của hàm không phải là bản cải tiến, và nếu viết sai tên một tham số trong <code>control</code> thì hàm vẫn chạy mà không cảnh báo gì.</p>
+</div>
 </section>
-<section id="sec-farr-interpretation" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="sec-farr-interpretation"><span class="header-section-number">4.4</span> What an alarm means</h2>
-<p>An alarm means this week’s count is higher than the model predicted for this time of year, at the chosen error rate. It is a prompt to check, not a confirmed outbreak: at a one-sided 5% level, 100 series give about 5 chance alarms every week. The design also has limits:</p>
+<section id="sec-farr-apply" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-farr-apply"><span class="header-section-number">4.6</span> <span class="lang-en" lang="en">Using it in routine surveillance</span><span class="lang-vi" lang="vi">Lưu ý khi dùng trong giám sát thường quy</span></h2>
+<div class="lang-en" lang="en">
 <ul>
-<li>It judges each week alone, so a slow, sustained rise can slip through. <a href="./cusum.html">CUSUM</a> adds up that evidence.</li>
-<li>It assumes the season comes at the same time every year. An early or late season is compared with the wrong weeks.</li>
-<li>It has no place for covariates (other drivers of the counts, such as rainfall). BODA adds them (<a href="bayes.html#sec-bayes-threshold" class="quarto-xref"><span>Section 3.2</span></a>).</li>
+<li><strong>Years with unusual data.</strong> Even with less weight, an old outbreak still raises the threshold a little. Years with unusually few cases, for example during the COVID-19 pandemic, make it too low. Replace the cases of these weeks with <code>NA</code> and run <code>farringtonFlexible()</code>. In <a href="#fig-farr-outbreak" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>, this brings the threshold down to 7 cases, and all 4 weeks signal.</li>
+<li><strong>Early seasons.</strong> Farrington assumes that the season comes at the same time every year. For a disease whose timing changes, such as dengue <span class="citation" data-cites="brady2015">(<a href="references.html#ref-brady2015" role="doc-biblioref">Brady et al. 2015</a>)</span>, an early season signals even if it is no larger than usual.</li>
+<li><strong>Slow rises and late reports.</strong> Farrington looks at each week on its own, so it can miss an outbreak that grows slowly. Use <a href="./cusum.html">CUSUM</a> as well. If the reports of the latest weeks are not complete, use <a href="./bayes.html#sec-bayes-delay"><code>bodaDelay</code></a>.</li>
+<li><strong>Many diseases at once.</strong> At the 2.5% level, 100 series give about 2 or 3 false alarms every week. UKHSA uses 0.5%, so it gets fewer <span class="citation" data-cites="simms2025">(<a href="references.html#ref-simms2025" role="doc-biblioref">Simms et al. 2025</a>)</span>. When many series signal together, start with the highest exceedance score, which is <span class="math inline">\((y_t - \hat\mu_t)/(U_t - \hat\mu_t)\)</span> for a week with <span class="math inline">\(y_t\)</span> cases <span class="citation" data-cites="enki2013 enki2016">(<a href="references.html#ref-enki2013" role="doc-biblioref">Enki et al. 2013</a>, <a href="references.html#ref-enki2016" role="doc-biblioref">2016</a>)</span>.</li>
+<li><strong>Signals and outbreaks.</strong> A signal does not always mean that there is an outbreak. Check the data first, then look for the reason why cases have risen.</li>
 </ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li><strong>Những năm có số liệu bất thường.</strong> Dù đã được giảm trọng số, đợt dịch cũ vẫn làm ngưỡng tăng ít nhiều. Ngược lại, những năm ít ca bất thường, ví dụ trong đại dịch COVID-19, làm ngưỡng quá thấp. Nên thay số ca của những tuần này bằng <code>NA</code> rồi chạy <code>farringtonFlexible()</code>. Trong Hình <a href="#fig-farr-outbreak" class="quarto-xref"><span>4.3</span></a>, cách này đưa ngưỡng xuống còn 7 ca và cả 4 tuần đều báo động.</li>
+<li><strong>Mùa dịch đến sớm.</strong> Farrington giả định mùa dịch đến vào cùng thời điểm mỗi năm. Với bệnh có thời điểm này thay đổi qua các năm, như sốt xuất huyết <span class="citation" data-cites="brady2015">(<a href="references.html#ref-brady2015" role="doc-biblioref">Brady et al. 2015</a>)</span>, mùa dịch đến sớm sẽ gây báo động dù số ca không nhiều hơn mọi năm.</li>
+<li><strong>Dịch tăng chậm và báo cáo trễ.</strong> Farrington xét riêng từng tuần nên có thể bỏ sót những đợt dịch tăng chậm, vì vậy nên dùng thêm <a href="./cusum.html">CUSUM</a>. Nếu báo cáo của các tuần gần nhất chưa về đủ, nên dùng <a href="./bayes.html#sec-bayes-delay"><code>bodaDelay</code></a>.</li>
+<li><strong>Theo dõi nhiều bệnh cùng lúc.</strong> Với mức 2,5%, cứ 100 chuỗi số liệu thì mỗi tuần có khoảng 2 đến 3 báo động giả. UKHSA dùng mức 0,5% nên ít báo động giả hơn <span class="citation" data-cites="simms2025">(<a href="references.html#ref-simms2025" role="doc-biblioref">Simms et al. 2025</a>)</span>. Khi nhiều chuỗi cùng báo động, nên xem trước chuỗi có điểm vượt ngưỡng (exceedance score) cao nhất. Với tuần có <span class="math inline">\(y_t\)</span> ca, điểm này bằng <span class="math inline">\((y_t - \hat\mu_t)/(U_t - \hat\mu_t)\)</span> <span class="citation" data-cites="enki2013 enki2016">(<a href="references.html#ref-enki2013" role="doc-biblioref">Enki et al. 2013</a>, <a href="references.html#ref-enki2016" role="doc-biblioref">2016</a>)</span>.</li>
+<li><strong>Báo động và đợt dịch.</strong> Có báo động chưa chắc đã có dịch. Trước hết cần kiểm tra lại số liệu, sau đó mới tìm nguyên nhân khiến số ca tăng.</li>
+</ul>
+</div>
+</section>
+<section id="farr-key-points" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="farr-key-points"><span class="lang-en" lang="en">Key points</span><span class="lang-vi" lang="vi">Những điểm cần nhớ</span></h2>
+<div class="lang-en" lang="en">
+<ul>
+<li>Farrington compares this week with the same time of year in the past 5 years. The expected count comes from a regression line, so it follows the rise or fall over the years.</li>
+<li>The threshold is the expected count plus a safety margin. A week above its threshold signals.</li>
+<li>Old outbreaks raise the threshold. Farrington reduces their weight by itself, but if you know which weeks they are, replace their cases with <code>NA</code>.</li>
+<li>Use the improved version of 2013, because it gives fewer false alarms.</li>
+</ul>
+</div>
+<div class="lang-vi" lang="vi">
+<ul>
+<li>Farrington so số ca của tuần đang xét với cùng thời điểm của 5 năm trước. Số ca kỳ vọng lấy từ đường hồi quy nên theo được xu hướng tăng hoặc giảm qua các năm.</li>
+<li>Ngưỡng bằng số ca kỳ vọng cộng một biên an toàn. Tuần nào có số ca vượt ngưỡng thì báo động.</li>
+<li>Đợt dịch cũ làm ngưỡng tăng cao. Farrington tự giảm trọng số của những tuần này, nhưng nếu đã biết đó là những tuần nào thì nên thay số ca bằng <code>NA</code>.</li>
+<li>Nên dùng bản cải tiến năm 2013 vì ít báo động giả hơn.</li>
+</ul>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="js/viz-kit.js"></script>
+<script src="js/cusum-core.js"></script>
+<script src="js/bayes-core.js"></script>
 <script src="js/farrington-core.js"></script>
-<script src="js/farrington-data.js"></script>
 <script src="js/farrington-plot.js"></script>
-<script src="js/farrington-reference.js"></script>
-<script src="js/farrington-fit.js"></script>
-<script src="js/farrington-reweight.js"></script>
+<script src="js/farrington-line.js"></script>
+<script src="js/farrington-watch.js"></script>
+<script src="js/farrington-outbreak.js"></script>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bayer2014" class="csl-entry" role="listitem">
+<span class="nocase">Bayer, C., H. Bernard, R. Prager, et al.</span> 2014. <span>“An Outbreak of <span>Salmonella</span> <span>Newport</span> Associated with Mung Bean Sprouts in <span>Germany</span> and the <span>Netherlands</span>, <span>October</span> to <span>November</span> 2011.”</span> <em>Eurosurveillance</em> 19 (1): 20665. <a href="https://doi.org/10.2807/1560-7917.ES2014.19.1.20665">https://doi.org/10.2807/1560-7917.ES2014.19.1.20665</a>.
+</div>
+<div id="ref-brady2015" class="csl-entry" role="listitem">
+Brady, Oliver J., David L. Smith, Thomas W. Scott, and Simon I. Hay. 2015. <span>“Dengue Disease Outbreak Definitions Are Implicitly Variable.”</span> <em>Epidemics</em> 11: 92–102. <a href="https://doi.org/10.1016/j.epidem.2015.03.002">https://doi.org/10.1016/j.epidem.2015.03.002</a>.
+</div>
 <div id="ref-enki2016" class="csl-entry" role="listitem">
 Enki, Doyo G., Paul H. Garthwaite, C. Paddy Farrington, Angela Noufaily, Nick J. Andrews, and Andre Charlett. 2016. <span>“Comparison of Statistical Algorithms for the Detection of Infectious Disease Outbreaks in Large Multiple Surveillance Systems.”</span> <em>PLOS ONE</em> 11 (8): e0160759. <a href="https://doi.org/10.1371/journal.pone.0160759">https://doi.org/10.1371/journal.pone.0160759</a>.
 </div>
+<div id="ref-enki2013" class="csl-entry" role="listitem">
+Enki, Doyo G., Angela Noufaily, Paul H. Garthwaite, et al. 2013. <span>“Automated Biosurveillance Data from <span>England</span> and <span>Wales</span>, 1991–2011.”</span> <em>Emerging Infectious Diseases</em> 19 (1): 35–42. <a href="https://doi.org/10.3201/eid1901.120493">https://doi.org/10.3201/eid1901.120493</a>.
+</div>
 <div id="ref-farrington1996" class="csl-entry" role="listitem">
-Farrington, C. P., N. J. Andrews, A. D. Beale, and M. A. Catchpole. 1996. <span>“A Statistical Algorithm for the Early Detection of Outbreaks of Infectious Disease.”</span> <em>Journal of the Royal Statistical Society: Series A</em> 159 (3): 547–63.
+Farrington, C. P., N. J. Andrews, A. D. Beale, and M. A. Catchpole. 1996. <span>“A Statistical Algorithm for the Early Detection of Outbreaks of Infectious Disease.”</span> <em>Journal of the Royal Statistical Society: Series A</em> 159 (3): 547–63. <a href="https://doi.org/10.2307/2983331">https://doi.org/10.2307/2983331</a>.
+</div>
+<div id="ref-bfr2006" class="csl-entry" role="listitem">
+German Federal Institute for Risk Assessment. 2006. <em>Observe Hygiene Rules When Preparing Poultry Meat! <span>Press</span> Release 26/2006</em>. <a href="https://bfr.bund.de/cd/8347">https://bfr.bund.de/cd/8347</a>.
+</div>
+<div id="ref-hulth2010" class="csl-entry" role="listitem">
+Hulth, Anette, Nick Andrews, Steen Ethelberg, et al. 2010. <span>“Practical Usage of Computer-Supported Outbreak Detection in Five <span>European</span> Countries.”</span> <em>Eurosurveillance</em> 15 (36): 19658. <a href="https://doi.org/10.2807/ese.15.36.19658-en">https://doi.org/10.2807/ese.15.36.19658-en</a>.
 </div>
 <div id="ref-noufaily2013" class="csl-entry" role="listitem">
-Noufaily, Angela, Doyo G. Enki, Paddy Farrington, Paul Garthwaite, Nick Andrews, and Andre Charlett. 2013. <span>“An Improved Algorithm for Outbreak Detection in Multiple Surveillance Systems.”</span> <em>Statistics in Medicine</em> 32 (7): 1206–22.
+Noufaily, Angela, Doyo G. Enki, Paddy Farrington, Paul Garthwaite, Nick Andrews, and Andre Charlett. 2013. <span>“An Improved Algorithm for Outbreak Detection in Multiple Surveillance Systems.”</span> <em>Statistics in Medicine</em> 32 (7): 1206–22. <a href="https://doi.org/10.1002/sim.5595">https://doi.org/10.1002/sim.5595</a>.
 </div>
 <div id="ref-salmon2016" class="csl-entry" role="listitem">
-Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35.
+Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring Count Time Series in <span>R</span>: Aberration Detection in Public Health Surveillance.”</span> <em>Journal of Statistical Software</em> 70 (10): 1–35. <a href="https://doi.org/10.18637/jss.v070.i10">https://doi.org/10.18637/jss.v070.i10</a>.
+</div>
+<div id="ref-simms2025" class="csl-entry" role="listitem">
+Simms, Ian, André Charlett, Felipe J. Colón-González, et al. 2025. <span>“Adapting the <span>Flexible</span> <span>Farrington</span> <span>Algorithm</span> for Daily Situational Awareness and Alert System to Support Public Health Decision-Making During the <span>SARS-CoV-2</span> Epidemic in <span>England</span>.”</span> <em>Epidemiology and Infection</em> 153: e28. <a href="https://doi.org/10.1017/S0950268825000160">https://doi.org/10.1017/S0950268825000160</a>.
 </div>
 </div>
 </section>
@@ -582,7 +765,7 @@ Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/thinhong\.github\.io\/epr\/");
+        var filterRegex = new RegExp("https:\/\/drthinhong\.com\/epr\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -998,6 +1181,128 @@ Salmon, Maëlle, Dirk Schumacher, and Michael Höhle. 2016. <span>“Monitoring 
   </div>
 </nav>
 </div> <!-- /content -->
+<!-- Added by i18n/lang.lua to bilingual pages only. Runs the English | Tiếng Việt switch. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'epr-lang';
+    // Labels that Quarto writes once for the page (English), swapped when Vietnamese is chosen.
+    var WORD = { vi: { 'Figure': 'Hình', 'Table': 'Bảng' }, en: { 'Hình': 'Figure', 'Bảng': 'Table' } };
+    var TOC = { en: 'Table of contents', vi: 'Mục lục' };
+    var prefixes = [];
+    document.querySelectorAll('figcaption').forEach(function (c) {
+      var t = c.firstChild;
+      if (t && t.nodeType === 3) prefixes.push(t);
+    });
+    var tocTitle = document.getElementById('toc-title');
+    // The author of a chapter (author: in its YAML) stands under the title, with an English label.
+    // The home page also shows the date of the book: 26 June 2026, or 26/6/2026 in Vietnamese.
+    var META = { 'Author': 'Tác giả', 'Authors': 'Tác giả', 'Published': 'Ngày công bố' };
+    var metaLabels = [].filter.call(document.querySelectorAll('.quarto-title-meta-heading'), function (d) {
+      return META[d.textContent.trim()];
+    }).map(function (d) { return { node: d, en: d.textContent, vi: META[d.textContent.trim()] }; });
+    var date = document.querySelector('.quarto-title-meta .date');
+    var iso = document.querySelector('meta[name="dcterms.date"]');
+    var ymd = date && iso && /^(\d{4})-(\d\d)-(\d\d)/.exec(iso.content);
+    if (ymd) metaLabels.push({ node: date, en: date.textContent, vi: +ymd[3] + '/' + +ymd[2] + '/' + ymd[1] });
+    // Page title: the YAML title is English; title-vi arrives on the language bar.
+    var bar = document.querySelector('.lang-bar[data-title-vi]');
+    var h1 = document.querySelector('h1.title');
+    var titleEl = h1 && (h1.querySelector('.chapter-title') || h1);
+    var TITLE = (bar && titleEl) ? { en: titleEl.textContent, vi: bar.getAttribute('data-title-vi') } : null;
+    var docTitle = document.title;
+    // Phones show the page title again in the top bar (Quarto's breadcrumb).
+    // In a numbered chapter only the title changes, not the number before it.
+    // On the home page it is the heading in the text (Preface), which has both languages.
+    var own = document.querySelector('main h1 > .lang-vi');
+    var CRUMB = TITLE || (own && { en: own.parentNode.querySelector('.lang-en').textContent, vi: own.textContent });
+    var crumbs = CRUMB ? [].map.call(document.querySelectorAll('.breadcrumb-item a'), function (a) {
+      return a.querySelector('.chapter-title') || a;
+    }).filter(function (a) { return a.textContent.trim() === CRUMB.en.trim(); }) : [];
+
+    // Phones: each table row becomes a card (CSS in lang-head.html). Give every cell
+    // its column name in both languages, for the small label shown above it.
+    document.querySelectorAll('main table.table').forEach(function (t) {
+      var head = t.tHead && t.tHead.rows[0];
+      if (!head) return;
+      var labels = [].map.call(head.cells, function (c) {
+        var en = c.querySelector('.lang-en'), vi = c.querySelector('.lang-vi');
+        return { en: (en || c).textContent.trim(), vi: vi ? vi.textContent.trim() : '' };
+      });
+      [].forEach.call(t.tBodies, function (b) {
+        [].forEach.call(b.rows, function (r) {
+          [].forEach.call(r.cells, function (c, j) {
+            var l = labels[j];
+            if (!l) return;
+            if (l.en) c.setAttribute('data-label', l.en);
+            if (l.vi) c.setAttribute('data-label-vi', l.vi);
+          });
+        });
+      });
+      t.classList.add('epr-stack');
+    });
+
+    // Callouts in the Vietnamese text: Quarto writes their screen-reader label in English.
+    var CALLOUT = { 'Note': 'Ghi chú', 'Tip': 'Mẹo', 'Important': 'Quan trọng', 'Warning': 'Lưu ý', 'Caution': 'Thận trọng' };
+    document.querySelectorAll('.lang-vi .callout .screen-reader-only').forEach(function (s) {
+      var w = s.textContent.trim();
+      if (CALLOUT[w]) s.textContent = CALLOUT[w];
+    });
+
+    // Citations are written once, in English. In Vietnamese text "Vega et al." becomes "Vega và cộng sự"
+    // and "Bracher and Littek" becomes "Bracher và Littek". Names of organisations keep their "and".
+    function citeVi(s) {
+      s = s.replace(/\bet\sal\./g, 'và cộng sự');
+      return /\b(for|of)\b/.test(s) ? s : s.replace(/ and (?=\S)/, ' và ');
+    }
+    var cites = [];   // citations outside the language blocks, such as those in table cells
+    document.querySelectorAll('main .citation').forEach(function (c) {
+      if (c.closest('.lang-en')) return;
+      var inVi = c.closest('.lang-vi');
+      var walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t;
+      while ((t = walk.nextNode())) {
+        var en = t.nodeValue, vi = citeVi(en);
+        if (vi === en) continue;
+        if (inVi) t.nodeValue = vi; else cites.push({ node: t, en: en, vi: vi });
+      }
+    });
+
+    function apply(lang, byUser) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      prefixes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/^(\s*)(Figure|Table|Hình|Bảng)/, function (m, sp, w) {
+          return sp + (WORD[lang][w] || w);
+        });
+      });
+      cites.forEach(function (c) { c.node.nodeValue = c[lang]; });
+      if (tocTitle) tocTitle.textContent = TOC[lang];
+      metaLabels.forEach(function (m) { m.node.textContent = m[lang]; });
+      if (TITLE) {
+        titleEl.textContent = TITLE[lang];
+        document.title = docTitle.replace(TITLE.en, TITLE[lang]);
+        h1.setAttribute('data-title-ready', '');
+      }
+      crumbs.forEach(function (a) { a.textContent = CRUMB[lang]; });
+      if (byUser) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u);
+      }
+      // Figures listen for this event to redraw their labels in the chosen language.
+      document.dispatchEvent(new CustomEvent('epr:lang', { detail: { lang: lang } }));
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang'), true); });
+    });
+    apply(root.getAttribute('data-lang') || 'en', false);
+  })();
+</script>
 
 
 

@@ -3,17 +3,46 @@ const MEM = (function () {
   'use strict';
   const C = MEMCORE;
   const weeks = MEMDATA.weeks;
-  const seasons = MEMDATA.seasons.map((s, idx) => Object.assign(C.season(s.t), {
-    j: idx + 1, name: s.name, t: s.t, raw: s.raw, imputed: s.imputed, est: s.est || [], year0: s.y0,
-    short: 'Season ' + (idx + 1), tiny: 'S' + (idx + 1)
-  }));
+  /* The figures speak the language of the page (the switch under the title, i18n/lang-switch.html):
+     tr(English, Vietnamese) gives the text for the language now shown, num(format) a number format
+     with a decimal comma in Vietnamese. */
+  const lang = () => (document.documentElement.getAttribute('data-lang') === 'vi' ? 'vi' : 'en');
+  const tr = (en, vi) => (lang() === 'vi' ? vi : en);
+  const num = spec => { const f = d3.format(spec); return v => { const s = f(v); return lang() === 'vi' ? s.replace(/[.,]/g, c => (c === '.' ? ',' : '.')) : s; }; };
+  const seasons = MEMDATA.seasons.map((s, idx) => Object.defineProperties(Object.assign(C.season(s.t), {
+    j: idx + 1, name: s.name, t: s.t, raw: s.raw, imputed: s.imputed, est: s.est || [], year0: s.y0
+  }), { short: { get: () => tr('Season ', 'Mùa ') + (idx + 1) }, tiny: { get: () => tr('S', 'M') + (idx + 1) } }));
+  /* A figure is built by a function of its mount. When the reader switches language it is built again,
+     so that every text in it changes. keep(state, keys) makes the figure's state and carries the
+     reader's choices (season, delta, week ...) over from the build before; it also stops an animation
+     that is still running there. The listeners of the old build are removed. */
+  let scope = null;
+  function figure(sel, build) {
+    const mount = document.querySelector(sel);
+    if (!mount) return;
+    let shown = null, ctl = null, last = null;
+    const keep = (state, keys) => {
+      if (last) { last.run = (last.run || 0) + 1; keys.forEach(k => { state[k] = last[k]; }); }
+      return (last = state);
+    };
+    const make = () => {
+      if (lang() === shown) return;
+      shown = lang();
+      if (ctl) { ctl.abort(); if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([mount]); mount.innerHTML = ''; }
+      ctl = new AbortController(); scope = ctl.signal;
+      build(mount, keep);
+      scope = null;
+    };
+    make();
+    document.addEventListener('epr:lang', make);
+  }
   // a round upper limit for an axis: 1, 2, 2.5, 5 or 10 times a power of ten
   const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v - 1e-9); };
   function periods(s, delta) {
     const tm = C.timing(s, delta);
     return { r: tm.r, k: tm.k, end: tm.end, pre: [1, tm.k - 1], epi: [tm.k, tm.end], post: [tm.end + 1, s.S] };
   }
-  const f1 = d3.format(',.1f'), f2 = d3.format(',.2f'), f3 = d3.format('.3f');
+  const f0 = num(',.0f'), f1 = num(',.1f'), f2 = num(',.2f'), f3 = num('.3f');
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const sym = (b, sub, sup) => `<span class="sym">${b}${sup ? `<sup>${sup}</sup>` : ''}${sub ? `<sub>${sub}</sub>` : ''}</span>`;
   function card(sel, title) {
@@ -27,9 +56,9 @@ const MEM = (function () {
   function stepper(parent, key, desc, get, set, lim, stepSize, fmt) {
     const p = parent.append('div').attr('class', 'param');
     p.append('span').attr('class', 'k').html(key);
-    const dec = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', 'decrease').text('−');
+    const dec = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', tr('decrease', 'giảm')).text('−');
     const val = p.append('span').attr('class', 'v').attr('aria-live', 'polite');
-    const inc = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', 'increase').text('+');
+    const inc = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', tr('increase', 'tăng')).text('+');
     if (desc) p.append('span').attr('class', 'd').text(desc);
     const clamp = v => Math.max(lim[0], Math.min(lim[1], Math.round(v / stepSize) * stepSize));
     dec.on('click', () => set(clamp(get() - stepSize)));
@@ -90,6 +119,13 @@ const MEM = (function () {
     if (a.length && a[a.length - 1].y > hi) { a[a.length - 1].y = hi; for (let q = a.length - 2; q >= 0; q--) if (a[q + 1].y - a[q].y < gap) a[q].y = a[q + 1].y - gap; }
     if (a.length && a[0].y < lo) { a[0].y = lo; for (let q = 1; q < a.length; q++) if (a[q].y - a[q - 1].y < gap) a[q].y = a[q - 1].y + gap; }
     return items;
+  }
+  // the name of a horizontal line goes just above it, or just below it where the line or the name
+  // above is too close (baselines, in the order of ys)
+  function nameLines(ys) {
+    const out = []; let edge = -Infinity;
+    ys.map((y, q) => ({ y, q })).sort((a, b) => a.y - b.y).forEach(({ y, q }) => { out[q] = y - 20 > edge ? y - 5 : y + 13; edge = Math.max(y, out[q]); });
+    return out;
   }
   // the standard normal distribution: density and cumulative probability
   // (Abramowitz and Stegun 7.1.26, absolute error below 1.5e-7)
@@ -215,10 +251,10 @@ const MEM = (function () {
   function slider(parent, key, desc, get, set, lim, stepSize, fmt) {
     const p = parent.append('div').attr('class', 'param slide');
     p.append('span').attr('class', 'k').html(key);
-    const dec = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', 'decrease').text('−');
+    const dec = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', tr('decrease', 'giảm')).text('−');
     const rng = p.append('input').attr('class', 'rng').attr('type', 'range').attr('min', lim[0]).attr('max', lim[1]).attr('step', stepSize)
       .attr('aria-label', desc || 'value');
-    const inc = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', 'increase').text('+');
+    const inc = p.append('button').attr('class', 'step').attr('type', 'button').attr('aria-label', tr('increase', 'tăng')).text('+');
     const val = p.append('span').attr('class', 'v').attr('aria-live', 'polite');
     if (desc) p.append('span').attr('class', 'd').text(desc);
     const clamp = v => Math.max(lim[0], Math.min(lim[1], Math.round(v / stepSize) * stepSize));
@@ -232,11 +268,13 @@ const MEM = (function () {
     let last = 0;
     const run = () => { const w = node.clientWidth; if (Math.abs(w - last) > 4) { last = w; fn(w); } };
     run();
-    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(run).observe(node);
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(run); ro.observe(node);
+    if (scope) scope.addEventListener('abort', () => ro.disconnect());
   }
   // on a touch screen a readout stays after the finger lifts; a tap outside the figure clears it
   function outsideTap(node, fn) {
-    document.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse' && !node.contains(ev.target)) fn(); }, { passive: true });
+    document.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse' && !node.contains(ev.target)) fn(); }, scope ? { passive: true, signal: scope } : { passive: true });
   }
-  return { C, weeks, seasons, periods, f1, f2, f3, reduce, sym, card, stepper, watchWidth, outsideTap, niceMax, slider, model, nOf, watch, grid, dodge, phi, Phi, stack, normalView, pill, rich, S: weeks.length, N: seasons.length };
+  return { C, weeks, seasons, periods, lang, tr, num, figure, f0, f1, f2, f3, reduce, sym, card, stepper, watchWidth, outsideTap, niceMax, slider, model, nOf, watch, grid, dodge, nameLines, phi, Phi, stack, normalView, pill, rich, S: weeks.length, N: seasons.length };
 })();
